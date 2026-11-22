@@ -1,0 +1,236 @@
+import type { FloorMaterial, ProjectType, Tier } from "@/lib/types"
+
+export interface ProjectMeta {
+  type: ProjectType
+  name: string
+  noun: string
+  guideSlug: string
+  guideTitle: string
+  guideDescription: string
+  lede: string
+  blurb: string
+  includes: string[]
+  typical: { length: number; width: number; label: string }[]
+  dimensionHint: string
+}
+
+export const projectList: ProjectMeta[] = [
+  {
+    type: "kitchen",
+    name: "Kitchen",
+    noun: "kitchen remodel",
+    guideSlug: "kitchen-remodel-cost",
+    guideTitle: "Kitchen remodel material cost",
+    guideDescription:
+      "Itemized kitchen material takeoffs: cabinets, counters, backsplash, flooring, and fixtures at budget, mid-range, and premium prices.",
+    lede: "Cabinets, counters, tile, and the boxes of backsplash you will actually order.",
+    blurb: "Cabinets by the foot, counters, backsplash boxes, flooring, and fixtures.",
+    includes: [
+      "Base and wall cabinets",
+      "Countertop and island allowance",
+      "Backsplash tile, thinset, and grout",
+      "Flooring with waste and box counts",
+      "Sink, faucet, and paint",
+    ],
+    typical: [
+      { length: 10, width: 12, label: "Small galley, 120 sq ft" },
+      { length: 12, width: 14, label: "Typical kitchen, 168 sq ft" },
+      { length: 14, width: 18, label: "Large kitchen, 252 sq ft" },
+    ],
+    dimensionHint: "Length and width are the room, not just the cabinet run.",
+  },
+  {
+    type: "bathroom",
+    name: "Bathroom",
+    noun: "bathroom remodel",
+    guideSlug: "bathroom-remodel-cost",
+    guideTitle: "Bathroom remodel material cost",
+    guideDescription:
+      "Bathroom material quantities for floor tile, wet-wall tile, cement board, a vanity, and fixtures. Labor is shown separately.",
+    lede: "Tile, cement board, a vanity, and the fixture set — counted before you open a wall.",
+    blurb: "Wet-wall tile, floor tile, vanity, toilet, and a shower enclosure.",
+    includes: [
+      "Floor and wet-wall tile with waste",
+      "Cement board and waterproofing",
+      "Vanity, top, faucet, and toilet",
+      "Shower valve, trim, and enclosure",
+      "Fan, mirror, and paint for the dry walls",
+    ],
+    typical: [
+      { length: 5, width: 8, label: "Hall bath, 40 sq ft" },
+      { length: 8, width: 9, label: "Full bath, 72 sq ft" },
+      { length: 10, width: 12, label: "Primary bath, 120 sq ft" },
+    ],
+    dimensionHint: "Use the finished room size. Wet-wall tile follows the tub or shower choice.",
+  },
+  {
+    type: "flooring",
+    name: "Flooring",
+    noun: "flooring install",
+    guideSlug: "flooring-cost",
+    guideTitle: "Flooring material cost",
+    guideDescription:
+      "Flooring takeoffs for LVP, laminate, engineered hardwood, tile, and carpet, with waste, box counts, underlayment, and baseboard.",
+    lede: "Boxes, rolls, and baseboard sticks for the floor you are about to cover.",
+    blurb: "Field material, underlayment, transitions, and baseboard.",
+    includes: [
+      "Field flooring with a waste factor",
+      "Box or roll counts",
+      "Underlayment or mortar and grout",
+      "Transitions, fasteners, and shoe molding",
+      "Baseboard linear feet",
+    ],
+    typical: [
+      { length: 12, width: 14, label: "One room, 168 sq ft" },
+      { length: 18, width: 22, label: "Open area, 396 sq ft" },
+      { length: 28, width: 32, label: "Most of a level, 896 sq ft" },
+    ],
+    dimensionHint: "Enter the area being covered. Closets you will floor should be inside the rectangle or sketched.",
+  },
+  {
+    type: "painting",
+    name: "Painting",
+    noun: "interior painting",
+    guideSlug: "interior-painting-cost",
+    guideTitle: "Interior painting material cost",
+    guideDescription:
+      "Gallons of paint, primer, and trim coating from room size, ceiling height, coats, and door and window deductions.",
+    lede: "Gallons, not guesses: walls, ceiling, primer, and trim from the room you measure.",
+    blurb: "Wall and ceiling gallons, primer, tape, and caulk.",
+    includes: [
+      "Wall paint by coverage and coat count",
+      "Ceiling paint",
+      "Primer",
+      "Trim paint",
+      "Tape, caulk, and drop cloths",
+    ],
+    typical: [
+      { length: 12, width: 12, label: "Bedroom, 144 sq ft" },
+      { length: 16, width: 20, label: "Living room, 320 sq ft" },
+      { length: 24, width: 30, label: "Open level, 720 sq ft" },
+    ],
+    dimensionHint: "Ceiling height changes wall area. Doors and windows are deducted.",
+  },
+  {
+    type: "drywall",
+    name: "Drywall",
+    noun: "drywall install",
+    guideSlug: "drywall-cost",
+    guideTitle: "Drywall material cost",
+    guideDescription:
+      "Drywall sheet counts, screws, joint compound, tape, and corner bead from wall and ceiling area, with a waste factor.",
+    lede: "Sheets, mud, and tape from the walls and ceiling, rounded up to whole boards.",
+    blurb: "4×8 sheets, screws, compound, tape, and corner bead.",
+    includes: [
+      "4×8 sheets with 10% waste",
+      "Screws by the pound",
+      "Joint compound buckets",
+      "Tape and corner bead",
+      "PVA primer",
+    ],
+    typical: [
+      { length: 12, width: 14, label: "One room, 168 sq ft" },
+      { length: 16, width: 20, label: "Large room, 320 sq ft" },
+      { length: 24, width: 30, label: "Open basement, 720 sq ft" },
+    ],
+    dimensionHint: "Include the ceiling unless you turn that off. Openings come out of the wall area.",
+  },
+  {
+    type: "deck",
+    name: "Deck",
+    noun: "deck build",
+    guideSlug: "deck-building-cost",
+    guideTitle: "Deck material cost",
+    guideDescription:
+      "Deck board counts, joists, beams, posts, concrete bags, fasteners, and railing from a rectangular deck size.",
+    lede: "Boards, joists, footings, and railing for a rectangular deck — a takeoff, not a stamp.",
+    blurb: "Decking, joists, beams, posts, concrete, and railing.",
+    includes: [
+      "Decking with 10% waste and 12-ft board counts",
+      "Joists at 16 inches on center",
+      "Rim, double beam, and posts",
+      "80 lb concrete bags and cubic yards",
+      "Hangers, screws, and railing",
+    ],
+    typical: [
+      { length: 12, width: 10, label: "Small deck, 120 sq ft" },
+      { length: 16, width: 12, label: "Typical deck, 192 sq ft" },
+      { length: 20, width: 16, label: "Large deck, 320 sq ft" },
+    ],
+    dimensionHint: "Length runs along the house. Height is the walking surface above grade.",
+  },
+  {
+    type: "roofing",
+    name: "Roofing",
+    noun: "roof replacement",
+    guideSlug: "roofing-cost",
+    guideTitle: "Roofing material cost",
+    guideDescription:
+      "Shingle bundles, underlayment, ice-and-water, drip edge, and ridge materials from footprint and roof pitch.",
+    lede: "Bundles, rolls, and sticks for a simple gable, adjusted for pitch and waste.",
+    blurb: "Shingles, underlayment, ice-and-water, drip edge, and ridge.",
+    includes: [
+      "Field shingles in bundles",
+      "Pitch factor and waste",
+      "Synthetic or felt underlayment",
+      "Ice-and-water at the eaves",
+      "Drip edge, starter, ridge cap, and vents",
+    ],
+    typical: [
+      { length: 32, width: 24, label: "Smaller house, 768 sq ft footprint" },
+      { length: 40, width: 28, label: "Typical gable, 1,120 sq ft footprint" },
+      { length: 50, width: 36, label: "Larger roof, 1,800 sq ft footprint" },
+    ],
+    dimensionHint: "Length and width are the footprint. Pitch is rise per 12 inches of run. A simple gable is assumed.",
+  },
+  {
+    type: "basement",
+    name: "Basement",
+    noun: "basement finish",
+    guideSlug: "basement-finishing-cost",
+    guideTitle: "Basement finishing material cost",
+    guideDescription:
+      "Basement finish materials: studs, insulation, drywall, flooring, paint, and a rough electrical device count.",
+    lede: "Studs, insulation, drywall, a floor, and a device count for finishing an existing basement.",
+    blurb: "Framing, insulation, drywall, flooring, paint, and rough electrical.",
+    includes: [
+      "2×4 studs and plates",
+      "Batt insulation",
+      "Drywall, tape, and compound",
+      "Flooring and baseboard",
+      "Devices, boxes, and cable rolls",
+    ],
+    typical: [
+      { length: 18, width: 16, label: "Partial finish, 288 sq ft" },
+      { length: 24, width: 18, label: "Typical basement, 432 sq ft" },
+      { length: 32, width: 24, label: "Large basement, 768 sq ft" },
+    ],
+    dimensionHint: "Measure the area you will finish. Egress window is optional and is the window unit only.",
+  },
+]
+
+export const projects: Record<ProjectType, ProjectMeta> = Object.fromEntries(
+  projectList.map((project) => [project.type, project]),
+) as Record<ProjectType, ProjectMeta>
+
+export function projectMeta(type: ProjectType): ProjectMeta {
+  return projects[type]
+}
+
+export const tierLabel: Record<Tier, string> = {
+  budget: "Budget",
+  midrange: "Mid-range",
+  premium: "Premium",
+}
+
+export const floorMaterialLabel: Record<FloorMaterial, string> = {
+  lvp: "Luxury vinyl plank",
+  laminate: "Laminate",
+  engineered: "Engineered hardwood",
+  tile: "Tile",
+  carpet: "Carpet",
+}
+
+export function guidePath(type: ProjectType): string {
+  return `/${projects[type].guideSlug}`
+}

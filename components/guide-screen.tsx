@@ -1,0 +1,122 @@
+import Link from "next/link"
+import { projectMeta } from "@/data/projects"
+import { Disclaimer } from "@/components/disclaimer"
+import { EstimateCards } from "@/components/estimate-cards"
+import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { computeEstimate, createInput } from "@/lib/estimate"
+import { formatMoney } from "@/lib/format"
+import { listEstimates } from "@/lib/estimates-store"
+import type { ProjectType } from "@/lib/types"
+import type { Metadata } from "next"
+
+export function guideMetadata(type: ProjectType): Metadata {
+  const project = projectMeta(type)
+  return {
+    title: project.guideTitle,
+    description: project.guideDescription,
+    alternates: { canonical: `/${project.guideSlug}` },
+    openGraph: {
+      title: project.guideTitle,
+      description: project.guideDescription,
+      url: `/${project.guideSlug}`,
+    },
+  }
+}
+
+export async function GuideScreen({ type }: { type: ProjectType }) {
+  const project = projectMeta(type)
+  const ranges = project.typical.map((size) => {
+    const priced = (tier: "budget" | "midrange" | "premium") =>
+      computeEstimate(
+        createInput(type, {
+          useSketch: false,
+          lengthFt: size.length,
+          widthFt: size.width,
+          tier,
+          regionId: "national",
+        }),
+      ).materialTotal
+    return { ...size, budget: priced("budget"), mid: priced("midrange"), premium: priced("premium") }
+  })
+  let estimates: Awaited<ReturnType<typeof listEstimates>> = []
+  let dbError = false
+  try {
+    estimates = await listEstimates({ projectType: type, indexableOnly: true, take: 12 })
+  } catch {
+    dbError = true
+  }
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto grid max-w-6xl gap-8 px-4 py-10">
+        <nav className="text-sm text-muted-foreground">
+          <Link href="/" className="underline-offset-4 hover:underline">Home</Link>
+          <span aria-hidden> / </span>
+          <span className="text-foreground">{project.guideTitle}</span>
+        </nav>
+        <header className="max-w-3xl">
+          <h1 className="text-4xl leading-tight">{project.guideTitle}</h1>
+          <p className="mt-3 text-lg leading-8 text-muted-foreground">{project.lede}</p>
+          <p className="mt-3 text-sm leading-6">{project.dimensionHint}</p>
+        </header>
+        <section>
+          <h2 className="text-2xl">What the takeoff includes</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {project.includes.map((item) => (
+              <li key={item} className="rounded-lg border border-border bg-card px-3 py-2 text-sm">{item}</li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 className="text-2xl">Typical material ranges</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+            National average from the current price file, for a single rectangle with standard openings. Labor is not included. Your sketch, tier, and region will move these numbers.
+          </p>
+          <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <caption className="sr-only">Material subtotals by size and tier</caption>
+              <thead className="bg-muted/70 text-xs tracking-wide text-muted-foreground uppercase">
+                <tr>
+                  <th className="px-3 py-2 font-medium">Size</th>
+                  <th className="px-3 py-2 font-medium">Budget</th>
+                  <th className="px-3 py-2 font-medium">Mid-range</th>
+                  <th className="px-3 py-2 font-medium">Premium</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ranges.map((row) => (
+                  <tr key={row.label} className="border-t border-border">
+                    <td className="px-3 py-3">{row.label}</td>
+                    <td className="px-3 py-3">{formatMoney(row.budget)}</td>
+                    <td className="px-3 py-3">{formatMoney(row.mid)}</td>
+                    <td className="px-3 py-3">{formatMoney(row.premium)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2 className="text-2xl">Estimates of this type</h2>
+          {dbError ? (
+            <p className="mt-3 text-sm text-muted-foreground">The library is unavailable. Run npm run db:setup.</p>
+          ) : estimates.length === 0 ? (
+            <p className="mt-3 text-sm text-muted-foreground">None published yet.</p>
+          ) : (
+            <div className="mt-4">
+              <EstimateCards estimates={estimates} />
+            </div>
+          )}
+        </section>
+        <div>
+          <Link href={`/workspace?type=${type}`} className="inline-flex h-11 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">
+            Start your own {project.name.toLowerCase()} estimate
+          </Link>
+        </div>
+        <Disclaimer />
+      </main>
+      <SiteFooter />
+    </>
+  )
+}
