@@ -9,7 +9,7 @@ databases:
   - name: builditcost-db
     databaseName: builditcost
     user: builditcost
-    plan: basic-256mb
+    plan: 0.1c-256mb
     region: oregon
     postgresMajorVersion: "16"
 
@@ -17,7 +17,7 @@ services:
   - type: web
     name: builditcost
     runtime: node
-    plan: starter
+    plan: 0.5c-512mb
     region: oregon
     branch: main
     healthCheckPath: /api/health
