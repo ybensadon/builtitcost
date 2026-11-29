@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Estimate {
+  id              String   @id @default(cuid())
+  shortId         String   @unique
+  slug            String   @unique
+  projectType     String
+  tier            String
+  title           String
+  metaDescription String
+  narrative       String
+  city            String   @default("")
+  state           String   @default("")
+  locationSlug    String   @default("")
+  regionId        String
+  regionLabel     String
+  zip             String   @default("")
+  floorArea       Float
+  materialTotal   Float
+  laborLow        Float
+  laborHigh       Float
+  laborBasis      String
+  multiplier      Float
+  indexable       Boolean  @default(true)
+  noindexReason   String   @default("")
+  inputJson       String
+  linesJson       String
+  faqJson         String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([projectType, indexable])
+  @@index([locationSlug, indexable])
+  @@index([createdAt])
+}
+
+model ProjectPhoto {
+  id          String   @id @default(cuid())
+  storageKey  String   @unique
+  contentType String
+  byteSize    Int
+  width       Int
+  height      Int
+  kind        String   @default("photo")
+  createdAt   DateTime @default(now())
+}
+
+model QuoteRequest {
+  id           String   @id @default(cuid())
+  estimateSlug String
+  projectType  String
+  zip          String   @default("")
+  city         String   @default("")
+  state        String   @default("")
+  name         String
+  email        String
+  phone        String   @default("")
+  message      String   @default("")
+  createdAt    DateTime @default(now())
+
+  @@index([estimateSlug])
+  @@index([createdAt])
+}

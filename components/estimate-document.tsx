@@ -1,0 +1,247 @@
+import Image from "next/image"
+import Link from "next/link"
+import { planFor } from "@/data/plans"
+import { floorMaterialLabel, projectMeta, tierLabel } from "@/data/projects"
+import { Disclaimer } from "@/components/disclaimer"
+import { FloorPlanFigure } from "@/components/floor-plan-figure"
+import { IsoPreview } from "@/components/iso-preview"
+import { formatMoney, formatPercent, formatQty } from "@/lib/format"
+import type { EstimateInput, EstimateLine, FaqItem } from "@/lib/types"
+
+export function EstimateDocument({
+  title,
+  input,
+  lines,
+  materialTotal,
+  laborLow,
+  laborHigh,
+  laborBasis,
+  floorArea,
+  regionLabel,
+  multiplier,
+  narrative,
+  faq = [],
+  indexable = true,
+  noindexReason = "",
+}: {
+  title: string
+  input: EstimateInput
+  lines: EstimateLine[]
+  materialTotal: number
+  laborLow: number
+  laborHigh: number
+  laborBasis: string
+  floorArea: number
+  regionLabel: string
+  multiplier: number
+  narrative?: string
+  faq?: FaqItem[]
+  indexable?: boolean
+  noindexReason?: string
+}) {
+  const project = projectMeta(input.projectType)
+  const plan = planFor(input.projectType)
+  const timeline = plan.timeline(floorArea, input.tier)
+  const groups = new Map<string, EstimateLine[]>()
+  for (const line of lines) {
+    const list = groups.get(line.category) ?? []
+    list.push(line)
+    groups.set(line.category, list)
+  }
+  const paragraphs = narrative?.split(/\n\n/).filter(Boolean) ?? []
+
+  return (
+    <article className="grid gap-8">
+      <header className="grid gap-3">
+        <p className="text-sm font-medium tracking-wide text-primary uppercase">
+          {project.name} · {tierLabel[input.tier]} · {Math.round(floorArea).toLocaleString("en-US")} sq ft
+        </p>
+        <h1 className="max-w-3xl text-3xl leading-tight sm:text-4xl">{title}</h1>
+        {!indexable ? (
+          <p className="rounded-lg border border-border bg-accent px-3 py-2 text-sm">
+            This page is marked noindex. {noindexReason}
+          </p>
+        ) : null}
+      </header>
+
+      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat label="Materials" value={formatMoney(materialTotal)} detail="Subtotal, before labor" />
+        <Stat label="Labor range" value={`${formatMoney(laborLow)}–${formatMoney(laborHigh)}`} detail={`Per ${laborBasis}. Not in the subtotal.`} />
+        <Stat label="Region" value={regionLabel} detail={multiplier === 1 ? "National average" : `${multiplier}× price adjustment`} />
+        <Stat
+          label="Floor"
+          value={floorMaterialLabel[input.floorMaterial]}
+          detail={input.city && input.state ? `${input.city}, ${input.state}` : "Location not set"}
+        />
+      </dl>
+
+      <Disclaimer />
+
+      {input.sharePhotos && input.photoIds?.length ? (
+        <section>
+          <h2 className="text-xl">Project photos</h2>
+          <p className="mt-1 text-sm text-muted-foreground">The person who published this estimate chose to show these photos.</p>
+          <ul className="mt-3 flex flex-wrap gap-3">
+            {input.photoIds.map((id) => (
+              <li key={id}>
+                <Image src={`/api/photos/${id}`} alt="Photo shared with this estimate" width={192} height={144} unoptimized className="h-36 w-48 rounded-lg border border-border object-cover" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section className="grid gap-4 lg:grid-cols-2">
+        <div>
+          <h2 className="mb-2 text-xl">Sketch</h2>
+          <FloorPlanFigure sketch={input.sketch} />
+        </div>
+        <div>
+          <h2 className="mb-2 text-xl">Preview</h2>
+          <IsoPreview input={input} />
+        </div>
+      </section>
+
+      {paragraphs.length > 0 ? (
+        <section className="grid max-w-3xl gap-4 text-base leading-7">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+          ))}
+        </section>
+      ) : null}
+
+      <section>
+        <h2 className="text-2xl">Material takeoff</h2>
+        <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
+          Net quantity is the measured amount. Order quantity adds the waste factor. Packages round up to a full box, sheet, bundle, or stick, and the line total uses that billed quantity.
+        </p>
+        <div className="mt-4 grid gap-6">
+          {[...groups.entries()].map(([category, group]) => {
+            const subtotal = group.reduce((sum, line) => sum + line.lineTotal, 0)
+            return (
+              <div key={category}>
+                <div className="mb-2 flex items-baseline justify-between gap-3">
+                  <h3 className="text-lg">{category}</h3>
+                  <p className="text-sm text-muted-foreground">{formatMoney(subtotal)}</p>
+                </div>
+                <div className="overflow-x-auto rounded-xl border border-border">
+                  <table className="w-full min-w-[720px] text-left text-sm">
+                    <caption className="sr-only">{category} materials</caption>
+                    <thead className="bg-muted/70 text-xs tracking-wide text-muted-foreground uppercase">
+                      <tr>
+                        <th className="px-3 py-2 font-medium">Material</th>
+                        <th className="px-3 py-2 font-medium">Net qty</th>
+                        <th className="px-3 py-2 font-medium">Waste</th>
+                        <th className="px-3 py-2 font-medium">Qty with waste</th>
+                        <th className="px-3 py-2 font-medium">Unit</th>
+                        <th className="px-3 py-2 font-medium">Unit price</th>
+                        <th className="px-3 py-2 font-medium text-right">Line total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {group.map((line) => (
+                        <tr key={line.id} className="border-t border-border align-top">
+                          <td className="px-3 py-3">
+                            <p className="font-medium">{line.name}</p>
+                            <p className="mt-1 max-w-sm text-xs leading-5 text-muted-foreground">{line.notes}</p>
+                            {line.packages && line.packageLabel ? (
+                              <p className="mt-1 text-xs">Buy {formatQty(line.packages)} {line.packageLabel}</p>
+                            ) : null}
+                          </td>
+                          <td className="px-3 py-3 whitespace-nowrap">{formatQty(line.netQuantity)}</td>
+                          <td className="px-3 py-3">{formatPercent(line.wasteFactor)}</td>
+                          <td className="px-3 py-3 whitespace-nowrap">{formatQty(line.orderQuantity)}</td>
+                          <td className="px-3 py-3 whitespace-nowrap">{line.unit}</td>
+                          <td className="px-3 py-3 whitespace-nowrap">{formatMoney(line.unitPrice, 2)}</td>
+                          <td className="px-3 py-3 text-right font-medium whitespace-nowrap">{formatMoney(line.lineTotal)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+        <p className="mt-4 text-right text-lg font-medium">Material subtotal {formatMoney(materialTotal)}</p>
+        <p className="mt-1 text-right text-sm text-muted-foreground">
+          Labor, shown separately: {formatMoney(laborLow)}–{formatMoney(laborHigh)}. It is not added to the subtotal.
+        </p>
+      </section>
+
+      <section className="grid gap-6 lg:grid-cols-2">
+        <div>
+          <h2 className="text-2xl">Plan</h2>
+          <p className="mt-2 text-sm leading-6">
+            <span className="font-medium">{timeline.label}.</span> {timeline.detail}
+          </p>
+          <ol className="mt-4 grid gap-3">
+            {plan.steps.map((step, index) => (
+              <li key={step.id} className="rounded-lg border border-border bg-card px-3 py-2">
+                <p className="text-sm font-medium">{index + 1}. {step.title}</p>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{step.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="grid content-start gap-4">
+          <div>
+            <h3 className="text-lg">Permits to check</h3>
+            <ul className="mt-2 grid gap-2">
+              {plan.permits.map((item) => (
+                <li key={item.id} className="text-sm leading-6">
+                  <span className="font-medium">{item.title}. </span>
+                  {item.detail}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-lg">Tools</h3>
+            <p className="mt-2 text-sm leading-6">{plan.tools.join(", ")}.</p>
+          </div>
+          <div>
+            <h3 className="text-lg">Watchouts</h3>
+            <ul className="mt-2 list-disc pl-5 text-sm leading-6">
+              {plan.watchouts.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {faq.length > 0 ? (
+        <section>
+          <h2 className="text-2xl">Questions this estimate answers</h2>
+          <div className="mt-4 grid gap-4">
+            {faq.map((item) => (
+              <div key={item.question}>
+                <h3 className="text-base font-medium">{item.question}</h3>
+                <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <p className="text-sm">
+        Prices come from the editable file <code>data/prices.ts</code>.{" "}
+        <Link href={`/${project.guideSlug}`} className="underline underline-offset-4">
+          Read the {project.name.toLowerCase()} guide
+        </Link>
+        .
+      </p>
+    </article>
+  )
+}
+
+function Stat({ label, value, detail }: { label: string; value: string; detail: string }) {
+  return (
+    <div className="rounded-xl border border-border bg-card px-3 py-3">
+      <dt className="text-xs tracking-wide text-muted-foreground uppercase">{label}</dt>
+      <dd className="mt-1 font-display text-xl leading-tight">{value}</dd>
+      <p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p>
+    </div>
+  )
+}
