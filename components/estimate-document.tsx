@@ -4,9 +4,10 @@ import { planFor } from "@/data/plans"
 import { floorMaterialLabel, projectMeta, tierLabel } from "@/data/projects"
 import { projectSizeLabel } from "@/lib/size-label"
 import { Disclaimer } from "@/components/disclaimer"
-import { FloorPlanFigure } from "@/components/floor-plan-figure"
-import { IsoPreview } from "@/components/iso-preview"
+import { DimensionSketch } from "@/components/dimension-sketch"
+import { ProjectPhoto } from "@/components/project-photo"
 import { formatMoney, formatPercent, formatQty } from "@/lib/format"
+import { pickProjectPhoto } from "@/lib/project-photo"
 import type { EstimateInput, EstimateLine, FaqItem } from "@/lib/types"
 
 export function EstimateDocument({
@@ -24,6 +25,7 @@ export function EstimateDocument({
   faq = [],
   indexable = true,
   noindexReason = "",
+  slug = "",
 }: {
   title: string
   input: EstimateInput
@@ -39,6 +41,7 @@ export function EstimateDocument({
   faq?: FaqItem[]
   indexable?: boolean
   noindexReason?: string
+  slug?: string
 }) {
   const project = projectMeta(input.projectType)
   const plan = planFor(input.projectType)
@@ -50,9 +53,18 @@ export function EstimateDocument({
     groups.set(line.category, list)
   }
   const paragraphs = narrative?.split(/\n\n/).filter(Boolean) ?? []
+  const photo = pickProjectPhoto(input.projectType, input.variant || "", slug || title, undefined, input.floorMaterial)
+  const subject = {
+    projectType: input.projectType,
+    lengthFt: input.lengthFt,
+    widthFt: input.widthFt,
+    heightFt: input.heightFt,
+    variant: input.variant || "",
+    floorArea,
+  }
 
   return (
-    <article className="grid gap-8">
+    <article className="grid min-w-0 gap-8">
       <header className="grid gap-3">
         <p className="text-sm font-medium tracking-wide text-primary uppercase">
           {project.name} · {tierLabel[input.tier]} · {Math.round(floorArea).toLocaleString("en-US")} sq ft
@@ -92,14 +104,16 @@ export function EstimateDocument({
         </section>
       ) : null}
 
-      <section className="grid gap-4 lg:grid-cols-2">
-        <div>
+      <section className="grid min-w-0 gap-4 lg:grid-cols-2">
+        {photo ? (
+          <div className="min-w-0">
+            <h2 className="mb-2 text-xl">Photo</h2>
+            <ProjectPhoto photo={photo} alt={`${photo.alt}. ${title}`} priority sizes="(max-width: 1024px) 100vw, 50vw" />
+          </div>
+        ) : null}
+        <div className={photo ? "min-w-0" : "min-w-0 lg:col-span-2"}>
           <h2 className="mb-2 text-xl">Sketch</h2>
-          <FloorPlanFigure sketch={input.sketch} caption={sketchCaption(input)} />
-        </div>
-        <div>
-          <h2 className="mb-2 text-xl">Preview</h2>
-          <IsoPreview input={input} />
+          <DimensionSketch subject={subject} />
         </div>
       </section>
 
@@ -116,7 +130,7 @@ export function EstimateDocument({
         <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
           Net quantity is the measured amount. Order quantity adds the waste factor. Packages round up to a full box, sheet, bundle, or stick, and the line total uses that billed quantity.
         </p>
-        <div className="mt-4 grid gap-6">
+        <div className="mt-4 grid min-w-0 gap-6">
           {[...groups.entries()].map(([category, group]) => {
             const subtotal = group.reduce((sum, line) => sum + line.lineTotal, 0)
             return (
@@ -125,7 +139,7 @@ export function EstimateDocument({
                   <h3 className="text-lg">{category}</h3>
                   <p className="text-sm text-muted-foreground">{formatMoney(subtotal)}</p>
                 </div>
-                <div className="overflow-x-auto rounded-xl border border-border">
+                <div className="max-w-full min-w-0 overflow-x-auto rounded-xl border border-border">
                   <table className="w-full min-w-[720px] text-left text-sm">
                     <caption className="sr-only">{category} materials</caption>
                     <thead className="bg-muted/70 text-xs tracking-wide text-muted-foreground uppercase">
@@ -235,16 +249,6 @@ export function EstimateDocument({
       </p>
     </article>
   )
-}
-
-function sketchCaption(input: EstimateInput): string {
-  if (input.projectType === "fence" || input.projectType === "retaining") {
-    return "Elevation drawn from the saved length and height. It is a planning sketch, not a surveyed drawing."
-  }
-  if (input.projectType === "gutters") {
-    return "House footprint from the saved dimensions. Gutter length is both eaves, not the depth of this rectangle."
-  }
-  return "Plan generated from the dimensions saved with this estimate. D marks a door and W a window. It is a planning sketch, not a surveyed drawing."
 }
 
 function showsFloor(type: EstimateInput["projectType"]): boolean {

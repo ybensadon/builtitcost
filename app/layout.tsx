@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Fraunces, Source_Sans_3 } from "next/font/google"
 import "./globals.css"
 import { SITE_NAME, siteUrl } from "@/lib/site"
@@ -13,6 +13,11 @@ const display = Fraunces({
   variable: "--font-display",
 })
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
@@ -26,7 +31,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
+      <body className="flex min-h-full max-w-full flex-col overflow-x-clip bg-background text-foreground">{children}</body>
     </html>
   )
 }
