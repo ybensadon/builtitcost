@@ -41,6 +41,17 @@ model Estimate {
   @@index([createdAt])
 }
 
+model ProjectPhoto {
+  id          String   @id @default(cuid())
+  storageKey  String   @unique
+  contentType String
+  byteSize    Int
+  width       Int
+  height      Int
+  kind        String   @default("photo")
+  createdAt   DateTime @default(now())
+}
+
 model QuoteRequest {
   id           String   @id @default(cuid())
   estimateSlug String

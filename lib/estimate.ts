@@ -175,6 +175,8 @@ export function createInput(
     customLines: [],
     finishes: defaultFinishes(projectType, tier, floorMaterial),
     checkedSteps: [],
+    sharePhotos: false,
+    photoIds: [],
   }
   return {
     ...base,
@@ -190,6 +192,8 @@ export function createInput(
     customLines: overrides.customLines ?? [],
     finishes: overrides.finishes ?? base.finishes,
     checkedSteps: overrides.checkedSteps ?? [],
+    sharePhotos: overrides.sharePhotos ?? false,
+    photoIds: overrides.photoIds ?? [],
   }
 }
 

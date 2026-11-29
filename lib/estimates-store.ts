@@ -3,6 +3,14 @@ import type { Estimate } from "@prisma/client"
 import { prisma } from "@/lib/db"
 import type { EstimateInput, EstimateLine, FaqItem, ProjectType, PublishedEstimate, Tier } from "@/lib/types"
 
+function normalizeStoredInput(input: EstimateInput): EstimateInput {
+  return {
+    ...input,
+    sharePhotos: Boolean(input.sharePhotos),
+    photoIds: Array.isArray(input.photoIds) ? input.photoIds : [],
+  }
+}
+
 function toPublished(row: Estimate): PublishedEstimate {
   return {
     slug: row.slug,
@@ -26,7 +34,7 @@ function toPublished(row: Estimate): PublishedEstimate {
     multiplier: row.multiplier,
     indexable: row.indexable,
     noindexReason: row.noindexReason,
-    input: JSON.parse(row.inputJson) as EstimateInput,
+    input: normalizeStoredInput(JSON.parse(row.inputJson) as EstimateInput),
     lines: JSON.parse(row.linesJson) as EstimateLine[],
     faq: JSON.parse(row.faqJson) as FaqItem[],
     createdAt: row.createdAt.toISOString(),

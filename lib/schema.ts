@@ -94,7 +94,9 @@ export const estimateInputSchema = z.object({
     counter: z.enum(["white-quartz", "butcher", "dark"]),
     roof: z.enum(["charcoal", "black", "weathered", "terracotta"]),
   }),
-  checkedSteps: z.array(z.string().max(40)).max(80),
+  checkedSteps: z.array(z.string().max(40)).max(80).default([]),
+  sharePhotos: z.boolean().default(false),
+  photoIds: z.array(z.string().min(1).max(80)).max(8).default([]),
 })
 
 export function cleanInput(input: EstimateInput): EstimateInput {

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { planFor } from "@/data/plans"
 import { floorMaterialLabel, projectMeta, tierLabel } from "@/data/projects"
@@ -75,6 +76,20 @@ export function EstimateDocument({
       </dl>
 
       <Disclaimer />
+
+      {input.sharePhotos && input.photoIds?.length ? (
+        <section>
+          <h2 className="text-xl">Project photos</h2>
+          <p className="mt-1 text-sm text-muted-foreground">The person who published this estimate chose to show these photos.</p>
+          <ul className="mt-3 flex flex-wrap gap-3">
+            {input.photoIds.map((id) => (
+              <li key={id}>
+                <Image src={`/api/photos/${id}`} alt="Photo shared with this estimate" width={192} height={144} unoptimized className="h-36 w-48 rounded-lg border border-border object-cover" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="grid gap-4 lg:grid-cols-2">
         <div>

@@ -31,6 +31,8 @@ export function workspaceReducer(state: EstimateInput, action: WorkspaceAction):
         state: state.state,
         zip: state.zip,
         regionId: state.regionId,
+        sharePhotos: state.sharePhotos,
+        photoIds: state.photoIds,
       })
     case "setSketch":
       return syncPrimary({ ...state, sketch: action.sketch })

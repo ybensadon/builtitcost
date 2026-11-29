@@ -9,7 +9,11 @@ export function loadDraft(): EstimateInput | null {
   try {
     const parsed = JSON.parse(raw) as EstimateInput
     if (!parsed || typeof parsed !== "object" || !parsed.projectType) return null
-    return parsed
+    return {
+      ...parsed,
+      sharePhotos: Boolean(parsed.sharePhotos),
+      photoIds: Array.isArray(parsed.photoIds) ? parsed.photoIds : [],
+    }
   } catch {
     return null
   }

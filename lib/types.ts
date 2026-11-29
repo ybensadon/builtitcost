@@ -120,6 +120,9 @@ export interface EstimateInput {
   customLines: CustomLine[]
   finishes: Finishes
   checkedSteps: string[]
+  /** Public pages omit photos unless this is true. */
+  sharePhotos: boolean
+  photoIds: string[]
 }
 
 export interface RoomMeasure {

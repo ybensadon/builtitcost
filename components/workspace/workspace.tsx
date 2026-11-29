@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { publishEstimate } from "@/app/actions"
 import { FloorPlan } from "@/components/floor-plan"
+import { PhotoPanel } from "@/components/photo-panel"
 import { EstimateDocument } from "@/components/estimate-document"
 import { RoomPreview } from "@/components/room-preview"
 import { Disclaimer } from "@/components/disclaimer"
@@ -144,6 +145,14 @@ export function Workspace({
               </Button>
             </div>
           </div>
+        </div>
+
+        <div className="mx-auto max-w-6xl px-4 pt-5">
+          <PhotoPanel
+            input={input}
+            onPatch={(patch) => dispatch({ type: "patch", patch })}
+            onApply={(next) => dispatch({ type: "replace", input: next })}
+          />
         </div>
 
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-5 lg:grid-cols-[280px_1fr]">

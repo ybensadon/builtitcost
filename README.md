@@ -62,6 +62,25 @@ Authorization: Bearer {CONTRACTOR_DIRECTORY_API_KEY}
 
 **Get quotes from local pros** stores a name, email, optional phone, and note on the `QuoteRequest` table, tied to the estimate slug. The row is not rendered on the public page and is not emailed. BuildItCost does not send the lead to a contractor by itself.
 
+## Photo analysis
+
+On a new estimate, the workspace accepts JPEG, PNG, or WebP photos of the space, a hand-drawn sketch, a tape measure, or an existing plan. Files are limited to 8 MB. The server resizes them and strips metadata, including GPS, before saving.
+
+- Local development stores files in `uploads/` (gitignored).
+- Set `PHOTO_STORAGE=s3` plus `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, and `S3_SECRET_ACCESS_KEY` for S3-compatible storage.
+
+Analysis uses a vision model only when a key is set:
+
+- `OPENAI_API_KEY` calls OpenAI (`OPENAI_VISION_MODEL`, default `gpt-4o`).
+- `ANTHROPIC_API_KEY` calls Anthropic (`ANTHROPIC_VISION_MODEL`, default `claude-sonnet-4-5`).
+- `AI_VISION_PROVIDER=openai` or `anthropic` picks which key to use when both are set.
+
+The model must return JSON matching the schema in `lib/vision/schema.ts`. The review screen labels every value as an AI estimate to verify, shows a confidence level, and lets you accept or edit each one before it changes the sketch or the material list. If the model cannot scale the room, it says so and does not fill the dimensions. Include a standard door or a tape measure in the frame for a better chance at scale.
+
+Without a key, the upload still saves and the page says **AI analysis is not configured**. A sample review is available so you can see the accept/edit flow; that sample is not based on the uploaded photo.
+
+Public estimate pages do not show photos unless **Show these photos on the public estimate page** is checked before publishing. `/api/photos` is disallowed in `robots.txt`.
+
 ## Project types
 
 Recipes: `lib/estimate.ts`. Prices: `data/prices.ts`. Geometry: `lib/geometry.ts`.
