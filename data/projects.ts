@@ -1,4 +1,18 @@
 import type { FloorMaterial, ProjectType, Tier } from "@/lib/types"
+import { extraProjects } from "@/data/extra-projects"
+
+export interface ProjectVariant {
+  id: string
+  label: string
+  noun: string
+}
+
+export interface DimensionLabels {
+  length: string
+  width: string
+  /** Null hides the third dimension field. */
+  height?: string | null
+}
 
 export interface ProjectMeta {
   type: ProjectType
@@ -12,6 +26,10 @@ export interface ProjectMeta {
   includes: string[]
   typical: { length: number; width: number; label: string }[]
   dimensionHint: string
+  variants?: ProjectVariant[]
+  dimensions?: DimensionLabels
+  /** Fence and wall elevations store the height in the width field. */
+  heightFromWidth?: boolean
 }
 
 export const projectList: ProjectMeta[] = [
@@ -207,6 +225,7 @@ export const projectList: ProjectMeta[] = [
     ],
     dimensionHint: "Measure the area you will finish. Egress window is optional and is the window unit only.",
   },
+  ...extraProjects,
 ]
 
 export const projects: Record<ProjectType, ProjectMeta> = Object.fromEntries(
@@ -233,4 +252,14 @@ export const floorMaterialLabel: Record<FloorMaterial, string> = {
 
 export function guidePath(type: ProjectType): string {
   return `/${projects[type].guideSlug}`
+}
+
+export function defaultVariant(type: ProjectType): string {
+  return projects[type].variants?.[0]?.id ?? ""
+}
+
+export function jobLabel(type: ProjectType, variant: string | undefined): string {
+  const meta = projects[type]
+  const match = meta.variants?.find((item) => item.id === variant)
+  return match?.noun ?? meta.noun
 }

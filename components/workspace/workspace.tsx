@@ -77,6 +77,18 @@ export function Workspace({
     if (!source) saveDraft(input)
   }, [input, initial, source])
 
+  function setDimension(key: "lengthFt" | "widthFt", value: string) {
+    if (value.trim() === "") return
+    const number = Number(value)
+    if (!Number.isFinite(number)) return
+    const meta = projectMeta(input.projectType)
+    if (key === "widthFt" && meta.heightFromWidth) {
+      dispatch({ type: "patch", patch: { widthFt: number, heightFt: number } })
+      return
+    }
+    dispatch({ type: "patch", patch: { [key]: number } })
+  }
+
   function setNumber(key: "lengthFt" | "widthFt" | "heightFt" | "pitchRise" | "coats" | "cabinetRunFt", value: string) {
     if (value.trim() === "") return
     const number = Number(value)
@@ -196,22 +208,22 @@ export function Workspace({
               </Select>
             </Field>
             <div className="grid grid-cols-2 gap-2">
-              <Field label={input.projectType === "roofing" ? "Footprint length" : "Length (ft)"}>
-                <Input inputMode="decimal" value={input.lengthFt} onChange={(event) => setNumber("lengthFt", event.target.value)} />
+              <Field label={dimensionLabel(input, "length") ?? "Length (ft)"}>
+                <Input inputMode="decimal" value={input.lengthFt} onChange={(event) => setDimension("lengthFt", event.target.value)} />
               </Field>
-              <Field label={input.projectType === "roofing" ? "Footprint width" : "Width (ft)"}>
-                <Input inputMode="decimal" value={input.widthFt} onChange={(event) => setNumber("widthFt", event.target.value)} />
+              <Field label={dimensionLabel(input, "width") ?? "Width (ft)"}>
+                <Input inputMode="decimal" value={input.widthFt} onChange={(event) => setDimension("widthFt", event.target.value)} />
               </Field>
             </div>
             {input.projectType === "roofing" ? (
               <Field label="Pitch, rise per 12" hint="6 is a common gable. Steeper roofs need more material.">
                 <Input inputMode="decimal" value={input.pitchRise} onChange={(event) => setNumber("pitchRise", event.target.value)} />
               </Field>
-            ) : (
-              <Field label={input.projectType === "deck" ? "Height above grade (ft)" : "Ceiling height (ft)"}>
+            ) : dimensionLabel(input, "height") ? (
+              <Field label={dimensionLabel(input, "height") ?? "Height (ft)"} hint={input.projectType === "concrete" ? "0.33 ft is 4 inches. 0.5 ft is 6 inches." : undefined}>
                 <Input inputMode="decimal" value={input.heightFt} onChange={(event) => setNumber("heightFt", event.target.value)} />
               </Field>
-            )}
+            ) : null}
             <label className="flex items-start gap-2 text-sm">
               <Checkbox checked={input.useSketch} onCheckedChange={(checked) => dispatch({ type: "patch", patch: { useSketch: checked } })} />
               <span>Use the sketch for areas and wall lengths</span>
@@ -326,6 +338,16 @@ export function Workspace({
   )
 }
 
+function dimensionLabel(input: EstimateInput, axis: "length" | "width" | "height"): string | null {
+  const labels = projectMeta(input.projectType).dimensions
+  if (axis === "length") return labels?.length ?? (input.projectType === "roofing" ? "Footprint length" : "Length (ft)")
+  if (axis === "width") return labels?.width ?? (input.projectType === "roofing" ? "Footprint width" : "Width (ft)")
+  if (labels && labels.height === null) return null
+  if (labels?.height) return labels.height
+  if (input.projectType === "deck" || input.projectType === "decking") return "Height above grade (ft)"
+  return "Ceiling height (ft)"
+}
+
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <div className="grid gap-1.5">
@@ -430,15 +452,56 @@ function ProjectExtras({
       </label>
     )
   }
+  if (input.projectType === "basement") {
+    return (
+      <>
+        <Field label="Floor material">
+          <FloorSelect input={input} dispatch={dispatch} />
+        </Field>
+        <label className="flex items-start gap-2 text-sm">
+          <Checkbox checked={input.includeEgress} onCheckedChange={(checked) => dispatch({ type: "patch", patch: { includeEgress: checked } })} />
+          <span>Include an egress window unit</span>
+        </label>
+      </>
+    )
+  }
+  const variants = projectMeta(input.projectType).variants
+  const floorTypes = new Set<ProjectType>(["laundry", "office", "closet", "addition", "shed"])
   return (
     <>
-      <Field label="Floor material">
-        <FloorSelect input={input} dispatch={dispatch} />
-      </Field>
-      <label className="flex items-start gap-2 text-sm">
-        <Checkbox checked={input.includeEgress} onCheckedChange={(checked) => dispatch({ type: "patch", patch: { includeEgress: checked } })} />
-        <span>Include an egress window unit</span>
-      </label>
+      {variants && variants.length > 0 ? (
+        <Field label="Material or layout">
+          <Select
+            value={input.variant || variants[0].id}
+            onValueChange={(value) => {
+              if (!value) return
+              const patch: Partial<EstimateInput> = { variant: value }
+              if (input.projectType === "fence" || input.projectType === "retaining") {
+                const height = value.includes("picket") || value.endsWith("-4") ? 4 : input.projectType === "fence" ? 6 : input.heightFt
+                if (input.projectType === "fence") {
+                  patch.widthFt = height
+                  patch.heightFt = height
+                }
+              }
+              if (value === "slab-4") patch.heightFt = 0.33
+              if (value === "slab-6") patch.heightFt = 0.5
+              dispatch({ type: "patch", patch })
+            }}
+          >
+            <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {variants.map((variant) => (
+                <SelectItem key={variant.id} value={variant.id}>{variant.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      ) : null}
+      {floorTypes.has(input.projectType) ? (
+        <Field label="Floor material">
+          <FloorSelect input={input} dispatch={dispatch} />
+        </Field>
+      ) : null}
     </>
   )
 }

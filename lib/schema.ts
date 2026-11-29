@@ -1,18 +1,9 @@
 import { z } from "zod"
 import { clip } from "@/lib/sanitize"
-import type { EstimateInput } from "@/lib/types"
+import { PROJECT_TYPES, type EstimateInput } from "@/lib/types"
 
 const tier = z.enum(["budget", "midrange", "premium"])
-const projectType = z.enum([
-  "kitchen",
-  "bathroom",
-  "flooring",
-  "painting",
-  "drywall",
-  "deck",
-  "roofing",
-  "basement",
-])
+const projectType = z.enum(PROJECT_TYPES)
 
 export const estimateInputSchema = z.object({
   projectType,
@@ -62,6 +53,7 @@ export const estimateInputSchema = z.object({
   pitchRise: z.number().finite().min(1).max(18),
   tearOff: z.boolean(),
   includeEgress: z.boolean(),
+  variant: z.string().max(40).default(""),
   edits: z
     .record(
       z.string().max(80),
@@ -105,6 +97,7 @@ export function cleanInput(input: EstimateInput): EstimateInput {
     city: clip(input.city, 60),
     state: clip(input.state, 30),
     zip: input.zip.replace(/[^\d-]/g, "").slice(0, 10),
+    variant: clip(input.variant ?? "", 40),
     sketch: {
       rooms: input.sketch.rooms.map((room) => ({ ...room, name: clip(room.name, 80) || "Room" })),
       openings: input.sketch.openings,

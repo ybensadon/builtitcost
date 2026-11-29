@@ -9,7 +9,7 @@ import {
   uniqueWallLength,
   wallFaceLength,
 } from "@/lib/geometry"
-import type { SketchRoom } from "@/lib/types"
+import { PROJECT_TYPES, type SketchRoom } from "@/lib/types"
 
 function line(project: ReturnType<typeof computeEstimate>, id: string) {
   const found = project.lines.find((item) => item.id === id)
@@ -163,17 +163,7 @@ describe("quantity takeoffs", () => {
 
 describe("pricing edits", () => {
   it("prices every project type, with premium above budget and labor kept separate", () => {
-    const types = [
-      "kitchen",
-      "bathroom",
-      "flooring",
-      "painting",
-      "drywall",
-      "deck",
-      "roofing",
-      "basement",
-    ] as const
-    for (const projectType of types) {
+    for (const projectType of PROJECT_TYPES) {
       const budget = computeEstimate(createInput(projectType, { useSketch: false, tier: "budget", regionId: "national" }))
       const mid = computeEstimate(createInput(projectType, { useSketch: false, tier: "midrange", regionId: "national" }))
       const premium = computeEstimate(createInput(projectType, { useSketch: false, tier: "premium", regionId: "national" }))

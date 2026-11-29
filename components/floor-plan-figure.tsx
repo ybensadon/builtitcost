@@ -5,7 +5,7 @@ import type { SketchModel } from "@/lib/types"
  * Dimensioned floor plan drawn from saved room sizes.
  * Server-rendered SVG, so it is in the HTML of a public estimate page.
  */
-export function FloorPlanFigure({ sketch }: { sketch: SketchModel }) {
+export function FloorPlanFigure({ sketch, caption }: { sketch: SketchModel; caption?: string }) {
   const rooms = sketch.rooms.filter((room) => room.length > 0 && room.width > 0)
   if (rooms.length === 0) {
     return <p className="text-sm text-muted-foreground">No room dimensions were saved with this estimate.</p>
@@ -115,7 +115,7 @@ export function FloorPlanFigure({ sketch }: { sketch: SketchModel }) {
         })}
       </svg>
       <figcaption className="px-1 text-xs leading-5 text-muted-foreground">
-        Floor plan generated from the dimensions saved with this estimate. D marks a door and W a window. It is a planning sketch, not a surveyed drawing.
+        {caption ?? "Floor plan generated from the dimensions saved with this estimate. D marks a door and W a window. It is a planning sketch, not a surveyed drawing."}
       </figcaption>
     </figure>
   )

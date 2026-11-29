@@ -1,0 +1,31 @@
+import type { ProjectType } from "@/lib/types"
+
+/** Same-category matches are scored separately. This is the next ring. */
+export const RELATED_TYPES: Record<ProjectType, ProjectType[]> = {
+  kitchen: ["counters", "cabinets", "backsplash", "flooring", "painting"],
+  bathroom: ["vanity", "flooring", "painting", "drywall"],
+  flooring: ["painting", "kitchen", "bathroom", "basement", "office"],
+  painting: ["drywall", "flooring", "cabinets", "office", "closet"],
+  drywall: ["painting", "basement", "addition", "office"],
+  deck: ["decking", "fence", "patio", "concrete", "retaining"],
+  roofing: ["gutters", "siding", "windows", "addition"],
+  basement: ["drywall", "flooring", "painting", "bathroom", "addition"],
+  fence: ["deck", "decking", "patio", "concrete", "retaining"],
+  concrete: ["patio", "shed", "driveway", "fence", "deck"],
+  patio: ["concrete", "deck", "decking", "fence", "retaining"],
+  counters: ["kitchen", "cabinets", "backsplash", "flooring"],
+  cabinets: ["kitchen", "counters", "backsplash", "painting"],
+  backsplash: ["kitchen", "counters", "cabinets", "vanity"],
+  vanity: ["bathroom", "flooring", "painting", "laundry"],
+  decking: ["deck", "fence", "patio", "concrete"],
+  gutters: ["roofing", "siding", "windows", "addition"],
+  siding: ["windows", "gutters", "roofing", "painting", "addition"],
+  windows: ["siding", "gutters", "addition", "roofing"],
+  driveway: ["concrete", "patio", "retaining", "fence"],
+  retaining: ["fence", "patio", "driveway", "concrete", "deck"],
+  shed: ["concrete", "roofing", "siding", "fence"],
+  closet: ["painting", "flooring", "office", "drywall"],
+  laundry: ["bathroom", "vanity", "flooring", "painting"],
+  office: ["painting", "flooring", "closet", "drywall"],
+  addition: ["siding", "roofing", "windows", "drywall", "flooring"],
+}

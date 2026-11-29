@@ -1,5 +1,6 @@
 import type { Tier } from "@/data/prices"
 import type { ProjectType } from "@/lib/types"
+import { extraPlans } from "@/data/extra-plans"
 
 export interface PlanItem {
   id: string
@@ -250,6 +251,7 @@ export const plans: Record<ProjectType, ProjectPlan> = {
           : "Inspections, if the city requires them, usually sit between framing, rough-in, and the finished board.",
       ),
   },
+  ...extraPlans,
 }
 
 export function planFor(type: ProjectType): ProjectPlan {
