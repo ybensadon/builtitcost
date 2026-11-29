@@ -123,7 +123,7 @@ async function EstimateBody({ params }: { params: Promise<{ slug: string }> }) {
   }
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8">
+    <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Breadcrumbs items={crumbs} />
       <EstimateDocument
@@ -139,6 +139,7 @@ async function EstimateBody({ params }: { params: Promise<{ slug: string }> }) {
         multiplier={estimate.multiplier}
         narrative={estimate.narrative}
         faq={estimate.faq}
+        slug={estimate.slug}
         indexable={estimate.indexable}
         noindexReason={estimate.noindexReason}
       />

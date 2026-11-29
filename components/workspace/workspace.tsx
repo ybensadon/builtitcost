@@ -167,8 +167,8 @@ export function Workspace({
           />
         </div>
 
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-5 lg:grid-cols-[280px_1fr]">
-          <aside className="grid content-start gap-4">
+        <div className="mx-auto grid max-w-6xl min-w-0 gap-6 px-4 py-5 lg:grid-cols-[280px_minmax(0,1fr)]">
+          <aside className="grid min-w-0 content-start gap-4">
             {source ? (
               <p className="rounded-lg bg-secondary px-3 py-2 text-sm text-secondary-foreground">
                 Copied from <Link className="underline" href={`/estimates/${source.slug}`}>{source.title}</Link>. Publishing creates a new page.
@@ -276,7 +276,7 @@ export function Workspace({
             </div>
           </aside>
 
-          <div>
+          <div className="min-w-0">
             <Tabs
               value={tab}
               onValueChange={(value) => {

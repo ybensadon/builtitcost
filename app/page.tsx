@@ -28,7 +28,7 @@ export default function HomePage() {
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
+        <section className="mx-auto grid min-w-0 max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
           <div>
             <p className="text-sm font-medium tracking-[0.16em] text-primary uppercase">Pre-construction planning</p>
             <h1 className="mt-3 max-w-xl text-4xl leading-[1.05] sm:text-5xl">

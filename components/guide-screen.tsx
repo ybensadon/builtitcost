@@ -88,7 +88,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
             National average from the current price file, for a single rectangle with standard openings. Labor is not included. Your sketch, tier, and region will move these numbers.
           </p>
-          <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+          <div className="mt-4 max-w-full min-w-0 overflow-x-auto rounded-xl border border-border">
             <table className="w-full min-w-[640px] text-left text-sm">
               <caption className="sr-only">Material subtotals by size and tier</caption>
               <thead className="bg-muted/70 text-xs tracking-wide text-muted-foreground uppercase">

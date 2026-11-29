@@ -122,15 +122,49 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
     font-size: 17px;
+    max-width: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    line-height: 1.6;
+    overflow-wrap: break-word;
   }
   h1, h2, h3 {
     font-family: var(--font-display), Georgia, serif;
+    line-height: 1.2;
+  }
+  img, video, canvas, svg {
+    max-width: 100%;
+  }
+  .grid > * {
+    min-width: 0;
+  }
+  .sketch-frame svg {
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  html { font-size: 18px; }
+  .text-xs { font-size: 1rem !important; line-height: 1.45 !important; }
+  .text-sm { font-size: 1.05rem !important; line-height: 1.55 !important; }
+  h1, .text-3xl { font-size: 2rem !important; line-height: 1.2 !important; }
+  .text-4xl, .text-5xl { font-size: 2.25rem !important; line-height: 1.15 !important; }
+  .text-2xl { font-size: 1.6rem !important; line-height: 1.25 !important; }
+  .text-xl, .text-lg { font-size: 1.3rem !important; line-height: 1.35 !important; }
+  [data-slot="button"],
+  header nav a,
+  [role="tab"],
+  a.inline-flex {
+    min-height: 44px;
+  }
+  [data-slot="input"],
+  [data-slot="select-trigger"] {
+    min-height: 44px;
+    font-size: 1rem !important;
   }
 }
 

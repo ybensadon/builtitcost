@@ -2,7 +2,7 @@ import { cacheLife, cacheTag } from "next/cache"
 import type { Estimate } from "@prisma/client"
 import { prisma } from "@/lib/db"
 import { RELATED_COUNT, relatedSlugs } from "@/lib/related"
-import type { EstimateInput, EstimateLine, FaqItem, ProjectType, PublishedEstimate, SketchModel, Tier } from "@/lib/types"
+import type { EstimateInput, EstimateLine, FaqItem, FloorMaterial, ProjectType, PublishedEstimate, SketchModel, Tier } from "@/lib/types"
 
 function normalizeStoredInput(input: EstimateInput): EstimateInput {
   return {
@@ -58,6 +58,7 @@ export interface EstimateSummary {
   widthFt: number
   heightFt: number
   variant: string
+  floorMaterial: FloorMaterial
   sketch: SketchModel
   materialTotal: number
   laborLow: number
@@ -116,6 +117,7 @@ function toSummary(row: {
     widthFt: input.widthFt,
     heightFt: input.heightFt,
     variant: input.variant,
+    floorMaterial: input.floorMaterial,
     sketch: input.sketch,
     materialTotal: row.materialTotal,
     laborLow: row.laborLow,
@@ -188,6 +190,7 @@ function summaryFromPublished(current: PublishedEstimate): EstimateSummary {
     widthFt: current.input.widthFt,
     heightFt: current.input.heightFt,
     variant: current.input.variant || "",
+    floorMaterial: current.input.floorMaterial,
     sketch: current.input.sketch,
     materialTotal: current.materialTotal,
     laborLow: current.laborLow,
