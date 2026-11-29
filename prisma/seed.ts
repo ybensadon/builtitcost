@@ -72,9 +72,17 @@ function sampleInput(sample: Sample): EstimateInput {
 
 async function main() {
   const ids = samples.map((sample) => sample.shortId)
-  await prisma.estimate.deleteMany({ where: { shortId: { in: ids } } })
+  const existing = await prisma.estimate.findMany({
+    where: { shortId: { in: ids } },
+    select: { shortId: true },
+  })
+  const present = new Set(existing.map((row) => row.shortId))
 
   for (const sample of samples) {
+    if (present.has(sample.shortId)) {
+      console.log(`skip ${sample.shortId}`)
+      continue
+    }
     const input = sampleInput(sample)
     const estimate = computeEstimate(input)
     const slug = buildSlug(input, estimate.floorArea, sample.shortId)

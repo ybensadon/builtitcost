@@ -6,10 +6,18 @@ Materials are the focus. Labor is a separate range and is never added to the mat
 
 ## Run it locally
 
-Requires Node.js 20.9 or newer.
+Requires Node.js 20.9 or newer and Postgres 16.
+
+With Docker:
 
 ```bash
+docker compose up -d
 cp .env.example .env
+```
+
+Set `DATABASE_URL` to `postgresql://builditcost:builditcost@127.0.0.1:54329/builditcost` when using that Compose file. The example file uses port 5432 for a Postgres installed on the machine.
+
+```bash
 npm install
 npm run db:setup
 npm run dev
@@ -17,13 +25,13 @@ npm run dev
 
 Open [http://localhost:4317](http://localhost:4317).
 
-`npm run db:setup` creates the SQLite database, generates the Prisma client, and loads sample estimates. `npm install` also runs `prisma generate`.
+`npm run db:setup` applies Prisma migrations and inserts the sample estimates only when their ids are missing. `npm install` also runs `prisma generate`.
 
 ```bash
 npm test
 npm run lint
 npm run build
-npm run db:seed   # reload the sample estimates; pages you published are kept
+npm run db:seed
 ```
 
 ## Workspace
@@ -115,22 +123,52 @@ Checklists are in `data/plans.ts`. Guide copy is in `data/projects.ts`.
 
 ## Database
 
-Local development uses SQLite:
+The app uses Postgres. Schema changes go in `prisma/migrations` and are applied with `npx prisma migrate deploy`. Do not use `db push` for this project.
 
-```bash
-DATABASE_URL="file:./dev.db"
-NEXT_PUBLIC_SITE_URL="http://localhost:4317"
-```
+Local development can use `docker compose up -d` or any Postgres you already run. Point `DATABASE_URL` at it, then `npm run db:setup`.
 
-The file is `prisma/dev.db` and is gitignored.
+The seed inserts the 20 sample estimates only when their `shortId` is not already present. Publishing your own estimate, or editing a sample, is left alone on the next seed.
 
-### Postgres
+Estimates are anonymous. Quote requests are the only rows with a name and email, and they are not part of the public page.
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the public origin, with no trailing slash.
-2. In `prisma/schema.prisma`, change the provider from `sqlite` to `postgresql`.
-3. Point `DATABASE_URL` at Postgres.
-4. Run `npx prisma db push` and `npm run db:seed`.
+Canonical URLs, the sitemap, and Open Graph URLs use `NEXT_PUBLIC_SITE_URL` with no trailing slash. Requests to `www.builditcost.com` redirect to `https://builditcost.com`.
 
-The same models work on both databases. Estimates are anonymous. Quote requests are the only rows with a name and email, and they are not part of the public page.
+## Deploy on Render
+
+`render.yaml` describes a Node web service and a Render Managed Postgres database. Connect the repo in the Render dashboard and apply the Blueprint. This repository does not create those resources for you.
+
+| | |
+| --- | --- |
+| Build command | `npm ci && npx prisma generate && npx prisma migrate deploy && npx tsx prisma/seed.ts && npm run build` |
+| Start command | `npx prisma migrate deploy && npm run start` |
+| Health check | `/api/health` |
+
+`npm run start` runs `next start` on `0.0.0.0` and `$PORT` (4317 if `PORT` is unset).
+
+Set these in Render. The Blueprint fills the first two. Leave the optional keys empty until you have them. `sync: false` means Render will not overwrite a value you type in the dashboard.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | yes | From the Blueprint database (`connectionString`) |
+| `NEXT_PUBLIC_SITE_URL` | yes | `https://builditcost.com` |
+| `NODE_VERSION` | set by Blueprint | `22` |
+| `AI_VISION_PROVIDER` | no | `openai` or `anthropic` when both keys exist |
+| `OPENAI_API_KEY` | no | Photo analysis |
+| `OPENAI_VISION_MODEL` | no | Default `gpt-4o` |
+| `ANTHROPIC_API_KEY` | no | Photo analysis |
+| `ANTHROPIC_VISION_MODEL` | no | Default `claude-sonnet-4-5` |
+| `GOOGLE_PLACES_API_KEY` | no | Real contractor listings |
+| `CONTRACTOR_DIRECTORY_API_URL` | no | Your directory, if Places is unset |
+| `CONTRACTOR_DIRECTORY_API_KEY` | no | Bearer token for that directory |
+| `PHOTO_STORAGE` | for uploads | Must be `s3` in production |
+| `S3_ENDPOINT` | with S3 | S3-compatible endpoint |
+| `S3_BUCKET` | with S3 | Bucket name |
+| `S3_REGION` | with S3 | Region, for example `us-east-1` |
+| `S3_ACCESS_KEY_ID` | with S3 | Access key |
+| `S3_SECRET_ACCESS_KEY` | with S3 | Secret key |
+
+`DATABASE_URL` must be present at build time so the sample pages can be prerendered. The Blueprint's `fromDatabase` link does that. The Blueprint attaches `builditcost.com`. Render then adds `www.builditcost.com` and redirects it to the apex. Point both DNS records at Render. The app also redirects `www` to `https://builditcost.com` if a www request reaches the service.
+
+Photo uploads in production return an error instead of writing to the instance disk until `PHOTO_STORAGE=s3` and the `S3_*` variables are set. Local development still uses the `uploads/` directory.
 
 Detail pages that exist at build time are prerendered. New publishes are rendered on demand, and the `estimates` cache tag is cleared so hubs pick them up.

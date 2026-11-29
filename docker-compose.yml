@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: builditcost
+      POSTGRES_PASSWORD: builditcost
+      POSTGRES_DB: builditcost
+    ports:
+      - "54329:5432"
+    volumes:
+      - builditcost-pg:/var/lib/postgresql/data
+
+volumes:
+  builditcost-pg:

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Fraunces, Source_Sans_3 } from "next/font/google"
 import "./globals.css"
-import { SITE_NAME } from "@/lib/site"
+import { SITE_NAME, siteUrl } from "@/lib/site"
 
 const sans = Source_Sans_3({
   subsets: ["latin"],
@@ -14,7 +14,7 @@ const display = Fraunces({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:4317"),
+  metadataBase: new URL(siteUrl()),
   title: {
     default: `${SITE_NAME} — remodel material takeoffs`,
     template: `%s · ${SITE_NAME}`,

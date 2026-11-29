@@ -32,7 +32,12 @@ export async function POST(request: Request) {
         },
       })
       const storageKey = `${row.id}.jpg`
-      await photoStorage().put(storageKey, processed.body, processed.contentType)
+      try {
+        await photoStorage().put(storageKey, processed.body, processed.contentType)
+      } catch (error) {
+        await prisma.projectPhoto.delete({ where: { id: row.id } }).catch(() => undefined)
+        throw error
+      }
       await prisma.projectPhoto.update({ where: { id: row.id }, data: { storageKey } })
       saved.push({ id: row.id, kind, width: processed.width, height: processed.height })
     }

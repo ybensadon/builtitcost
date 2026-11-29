@@ -1,0 +1,64 @@
+# Render Blueprint for BuildItCost.
+# Apply this from the Render dashboard after connecting the repo. It does not
+# create anything until you confirm it there.
+#
+# Listing the apex domain makes Render attach www.builditcost.com and redirect
+# it to the apex. The app does the same redirect if a www request still reaches it.
+
+databases:
+  - name: builditcost-db
+    databaseName: builditcost
+    user: builditcost
+    plan: basic-256mb
+    region: oregon
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: builditcost
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: main
+    healthCheckPath: /api/health
+    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy && npx tsx prisma/seed.ts && npm run build
+    startCommand: npx prisma migrate deploy && npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: builditcost-db
+          property: connectionString
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://builditcost.com
+      - key: AI_VISION_PROVIDER
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_VISION_MODEL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_VISION_MODEL
+        sync: false
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false
+      - key: CONTRACTOR_DIRECTORY_API_URL
+        sync: false
+      - key: CONTRACTOR_DIRECTORY_API_KEY
+        sync: false
+      - key: PHOTO_STORAGE
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_REGION
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+    domains:
+      - builditcost.com

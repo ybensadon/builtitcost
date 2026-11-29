@@ -14,15 +14,30 @@ export interface PhotoStorage {
 }
 
 export function photoStorage(): PhotoStorage {
-  if (process.env.PHOTO_STORAGE?.trim().toLowerCase() === "s3") return s3Storage()
-  return localStorage()
+  const mode = process.env.PHOTO_STORAGE?.trim().toLowerCase()
+  if (mode === "s3") return s3Storage()
+  if (process.env.NODE_ENV === "production") return unconfiguredStorage()
+  return localDisk()
+}
+
+function unconfiguredStorage(): PhotoStorage {
+  const message =
+    "Photo storage is not configured. Set PHOTO_STORAGE=s3 and the S3_* variables. Production does not write uploads to the server disk."
+  return {
+    async put() {
+      throw new Error(message)
+    },
+    async get() {
+      return null
+    },
+  }
 }
 
 function localRoot(): string {
   return path.join(process.cwd(), "uploads")
 }
 
-function localStorage(): PhotoStorage {
+function localDisk(): PhotoStorage {
   return {
     async put(key, body) {
       const file = path.join(localRoot(), key)
