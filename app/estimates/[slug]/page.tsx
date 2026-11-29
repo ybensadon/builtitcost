@@ -166,9 +166,12 @@ async function EstimateBody({ params }: { params: Promise<{ slug: string }> }) {
       </section>
       {related.length > 0 ? (
         <section className="no-print">
-          <h2 className="text-2xl">Related estimates</h2>
+          <h2 className="text-2xl">Related projects</h2>
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+            Same kind of job first, then nearby project types, then a similar budget or region.
+          </p>
           <div className="mt-4">
-            <EstimateCards estimates={related} />
+            <EstimateCards estimates={related} featured />
           </div>
         </section>
       ) : null}

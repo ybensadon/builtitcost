@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { listEstimates, listLocations } from "@/lib/estimates-store"
+import { siteUrl } from "@/lib/site"
 
 export async function generateStaticParams() {
   try {
@@ -35,11 +36,26 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
   const location = locations.find((item) => item.slug === slug)
   if (!location) notFound()
   const estimates = await listEstimates({ locationSlug: slug, indexableOnly: true, take: 40 })
+  const crumbName = `${location.city}, ${location.state}`
   return (
     <>
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-4 py-10">
-        <nav className="text-sm text-muted-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl()}/` },
+                { "@type": "ListItem", position: 2, name: "Locations", item: `${siteUrl()}/locations` },
+                { "@type": "ListItem", position: 3, name: crumbName, item: `${siteUrl()}/locations/${slug}` },
+              ],
+            }),
+          }}
+        />
+        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <Link href="/" className="underline-offset-4 hover:underline">Home</Link>
           <span aria-hidden> / </span>
           <Link href="/locations" className="underline-offset-4 hover:underline">Locations</Link>

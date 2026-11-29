@@ -1,0 +1,80 @@
+import type { EstimateInput } from "@/lib/types"
+
+export function roundHalf(n: number): number {
+  return Math.round(n * 2) / 2
+}
+
+export function variantOf(input: Pick<EstimateInput, "variant">): string {
+  return typeof input.variant === "string" ? input.variant : ""
+}
+
+export function cabinetRunFt(input: EstimateInput, perimeter: number): number {
+  if (input.cabinetRunFt && input.cabinetRunFt > 0) return input.cabinetRunFt
+  return Math.min(36, Math.max(6, roundHalf(perimeter * 0.42)))
+}
+
+export function counterSquareFeet(input: EstimateInput, perimeter: number): number {
+  return cabinetRunFt(input, perimeter) * 2.1 + (input.includeIsland ? 18 : 0)
+}
+
+export function backsplashSquareFeet(input: EstimateInput, perimeter: number): number {
+  const run = cabinetRunFt(input, perimeter)
+  if (variantOf(input) === "full") return run * Math.max(2, (input.heightFt || 8) - 3.5)
+  return run * 1.5
+}
+
+export function fenceHeightFt(input: EstimateInput): number {
+  if (input.heightFt >= 3) return input.heightFt
+  if (input.widthFt >= 3 && input.widthFt <= 8) return input.widthFt
+  return variantOf(input).includes("privacy") ? 6 : 4
+}
+
+/** Both eaves of a simple gable. Length is one eave. */
+export function gutterLinearFeet(input: EstimateInput): number {
+  return Math.max(0, input.lengthFt) * 2
+}
+
+export function windowUnits(input: EstimateInput): number {
+  if (variantOf(input) === "slider") return Math.max(1, Math.round(input.lengthFt / 6))
+  return Math.max(1, Math.round((input.lengthFt || 12) / 4))
+}
+
+export function slabInches(input: EstimateInput): number {
+  const variant = variantOf(input)
+  if (variant === "slab-6") return 6
+  if (variant === "slab-4" || variant === "concrete") return 4
+  if (input.heightFt > 0 && input.heightFt < 1.5) return Math.max(3, Math.round(input.heightFt * 12))
+  return 4
+}
+
+export function cubicYards(area: number, inches: number): number {
+  if (area <= 0 || inches <= 0) return 0
+  return (area * (inches / 12)) / 27
+}
+
+/** An 80 lb bag yields about 0.6 cubic feet. */
+export function concreteBags(yards: number): number {
+  return (yards * 27) / 0.6
+}
+
+export function asphaltTons(area: number, inches: number): number {
+  const cubicFeet = area * (inches / 12)
+  return (cubicFeet * 145) / 2000
+}
+
+export function pierCount(length: number, width: number): number {
+  const area = Math.max(0, length) * Math.max(0, width)
+  if (area <= 160) return 4
+  if (area <= 280) return 6
+  return 9
+}
+
+export function retainingHeightFt(input: EstimateInput): number {
+  if (input.heightFt >= 1.5 && input.heightFt <= 8) return input.heightFt
+  if (input.widthFt >= 1.5 && input.widthFt <= 8) return input.widthFt
+  return 3
+}
+
+export function primaryPerimeter(length: number, width: number): number {
+  return 2 * (Math.max(0, length) + Math.max(0, width))
+}

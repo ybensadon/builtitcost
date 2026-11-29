@@ -1,4 +1,4 @@
-import { projectMeta } from "@/data/projects"
+import { defaultVariant, projectMeta } from "@/data/projects"
 import {
   PAINT_COVERAGE_SQFT,
   PRIMER_COVERAGE_SQFT,
@@ -13,7 +13,18 @@ import {
   roofSection,
   starterSketch,
 } from "@/lib/geometry"
+import { diyRecipe, drywallPatchRecipe, isDiyType } from "@/lib/diy-recipes"
 import { money } from "@/lib/format"
+import {
+  backsplashSquareFeet,
+  cabinetRunFt,
+  counterSquareFeet,
+  fenceHeightFt,
+  gutterLinearFeet,
+  primaryPerimeter,
+  variantOf,
+  windowUnits,
+} from "@/lib/job-metrics"
 import { regionById } from "@/lib/regions"
 import type {
   CategoryTotal,
@@ -40,6 +51,19 @@ const FLOOR_IDS: Record<FloorMaterial, string> = {
 }
 
 const FLOOR_SWAPS = Object.values(FLOOR_IDS)
+
+const FLAT_TYPES = new Set<ProjectType>([
+  "deck",
+  "roofing",
+  "fence",
+  "concrete",
+  "patio",
+  "decking",
+  "gutters",
+  "driveway",
+  "retaining",
+  "siding",
+])
 
 interface RawSpec {
   id: string
@@ -92,6 +116,96 @@ const LABOR: Record<ProjectType, Record<Tier, { low: number; high: number; basis
     midrange: { low: 36, high: 58, basis: "sq ft of floor" },
     premium: { low: 52, high: 82, basis: "sq ft of floor" },
   },
+  fence: {
+    budget: { low: 12, high: 20, basis: "lin ft of fence" },
+    midrange: { low: 18, high: 32, basis: "lin ft of fence" },
+    premium: { low: 28, high: 48, basis: "lin ft of fence" },
+  },
+  concrete: {
+    budget: { low: 4, high: 7, basis: "sq ft of slab" },
+    midrange: { low: 6, high: 11, basis: "sq ft of slab" },
+    premium: { low: 9, high: 15, basis: "sq ft of slab" },
+  },
+  patio: {
+    budget: { low: 6, high: 10, basis: "sq ft of patio" },
+    midrange: { low: 9, high: 16, basis: "sq ft of patio" },
+    premium: { low: 14, high: 24, basis: "sq ft of patio" },
+  },
+  counters: {
+    budget: { low: 8, high: 16, basis: "sq ft of counter" },
+    midrange: { low: 18, high: 32, basis: "sq ft of counter" },
+    premium: { low: 30, high: 50, basis: "sq ft of counter" },
+  },
+  cabinets: {
+    budget: { low: 25, high: 45, basis: "door or drawer front" },
+    midrange: { low: 40, high: 70, basis: "door or drawer front" },
+    premium: { low: 65, high: 110, basis: "door or drawer front" },
+  },
+  backsplash: {
+    budget: { low: 8, high: 14, basis: "sq ft of tile" },
+    midrange: { low: 14, high: 24, basis: "sq ft of tile" },
+    premium: { low: 22, high: 38, basis: "sq ft of tile" },
+  },
+  vanity: {
+    budget: { low: 250, high: 450, basis: "vanity" },
+    midrange: { low: 400, high: 700, basis: "vanity" },
+    premium: { low: 650, high: 1100, basis: "vanity" },
+  },
+  decking: {
+    budget: { low: 3, high: 6, basis: "sq ft of deck" },
+    midrange: { low: 6, high: 11, basis: "sq ft of deck" },
+    premium: { low: 10, high: 16, basis: "sq ft of deck" },
+  },
+  gutters: {
+    budget: { low: 4, high: 7, basis: "lin ft of gutter" },
+    midrange: { low: 6, high: 10, basis: "lin ft of gutter" },
+    premium: { low: 9, high: 15, basis: "lin ft of gutter" },
+  },
+  siding: {
+    budget: { low: 2.5, high: 4.5, basis: "sq ft of siding" },
+    midrange: { low: 4, high: 7, basis: "sq ft of siding" },
+    premium: { low: 6, high: 11, basis: "sq ft of siding" },
+  },
+  windows: {
+    budget: { low: 150, high: 280, basis: "window or door unit" },
+    midrange: { low: 250, high: 450, basis: "window or door unit" },
+    premium: { low: 400, high: 700, basis: "window or door unit" },
+  },
+  driveway: {
+    budget: { low: 3, high: 6, basis: "sq ft of driveway" },
+    midrange: { low: 5, high: 9, basis: "sq ft of driveway" },
+    premium: { low: 8, high: 14, basis: "sq ft of driveway" },
+  },
+  retaining: {
+    budget: { low: 12, high: 20, basis: "sq ft of wall face" },
+    midrange: { low: 18, high: 30, basis: "sq ft of wall face" },
+    premium: { low: 28, high: 45, basis: "sq ft of wall face" },
+  },
+  shed: {
+    budget: { low: 12, high: 22, basis: "sq ft of floor" },
+    midrange: { low: 20, high: 36, basis: "sq ft of floor" },
+    premium: { low: 32, high: 55, basis: "sq ft of floor" },
+  },
+  closet: {
+    budget: { low: 18, high: 35, basis: "lin ft of closet" },
+    midrange: { low: 35, high: 60, basis: "lin ft of closet" },
+    premium: { low: 55, high: 95, basis: "lin ft of closet" },
+  },
+  laundry: {
+    budget: { low: 12, high: 22, basis: "sq ft of floor" },
+    midrange: { low: 22, high: 40, basis: "sq ft of floor" },
+    premium: { low: 35, high: 60, basis: "sq ft of floor" },
+  },
+  office: {
+    budget: { low: 6, high: 12, basis: "sq ft of floor" },
+    midrange: { low: 10, high: 18, basis: "sq ft of floor" },
+    premium: { low: 16, high: 28, basis: "sq ft of floor" },
+  },
+  addition: {
+    budget: { low: 70, high: 120, basis: "sq ft of floor" },
+    midrange: { low: 110, high: 180, basis: "sq ft of floor" },
+    premium: { low: 160, high: 260, basis: "sq ft of floor" },
+  },
 }
 
 export function defaultFloorMaterial(type: ProjectType, tier: Tier): FloorMaterial {
@@ -107,21 +221,25 @@ export function defaultFinishes(
   floorMaterial: FloorMaterial,
 ): Finishes {
   const floor =
-    floorMaterial === "tile"
-      ? "gray-tile"
-      : floorMaterial === "carpet"
-        ? "carpet"
-        : floorMaterial === "lvp" || floorMaterial === "laminate"
-          ? "lvp"
-          : tier === "premium"
-            ? "walnut"
-            : "oak"
+    type === "concrete" || type === "driveway"
+      ? "concrete"
+      : type === "patio"
+        ? "gray-tile"
+        : floorMaterial === "tile"
+          ? "gray-tile"
+          : floorMaterial === "carpet"
+            ? "carpet"
+            : floorMaterial === "lvp" || floorMaterial === "laminate"
+              ? "lvp"
+              : tier === "premium"
+                ? "walnut"
+                : "oak"
   return {
     floor,
     wall: type === "basement" ? "greige" : tier === "premium" && type === "kitchen" ? "clay" : "warm-white",
     cabinet: type === "bathroom" || type === "kitchen" ? (tier === "premium" ? "navy" : "white") : "none",
     counter: tier === "premium" ? "dark" : tier === "budget" ? "butcher" : "white-quartz",
-    roof: "charcoal",
+    roof: type === "siding" && tier === "premium" ? "weathered" : "charcoal",
   }
 }
 
@@ -138,6 +256,24 @@ export function createInput(
     deck: { lengthFt: 16, widthFt: 12, heightFt: 3 },
     roofing: { lengthFt: 40, widthFt: 28, heightFt: 8 },
     basement: { lengthFt: 24, widthFt: 18, heightFt: 8 },
+    fence: { lengthFt: 80, widthFt: 6, heightFt: 6 },
+    concrete: { lengthFt: 10, widthFt: 10, heightFt: 0.33 },
+    patio: { lengthFt: 12, widthFt: 16, heightFt: 0 },
+    counters: { lengthFt: 12, widthFt: 14, heightFt: 8 },
+    cabinets: { lengthFt: 12, widthFt: 14, heightFt: 8 },
+    backsplash: { lengthFt: 12, widthFt: 14, heightFt: 8 },
+    vanity: { lengthFt: 8, widthFt: 5, heightFt: 8 },
+    decking: { lengthFt: 16, widthFt: 12, heightFt: 3 },
+    gutters: { lengthFt: 40, widthFt: 28, heightFt: 10 },
+    siding: { lengthFt: 40, widthFt: 28, heightFt: 9 },
+    windows: { lengthFt: 16, widthFt: 8, heightFt: 8 },
+    driveway: { lengthFt: 40, widthFt: 12, heightFt: 0.33 },
+    retaining: { lengthFt: 32, widthFt: 3, heightFt: 3 },
+    shed: { lengthFt: 8, widthFt: 12, heightFt: 8 },
+    closet: { lengthFt: 8, widthFt: 4, heightFt: 8 },
+    laundry: { lengthFt: 8, widthFt: 9, heightFt: 8 },
+    office: { lengthFt: 11, widthFt: 12, heightFt: 8 },
+    addition: { lengthFt: 12, widthFt: 16, heightFt: 8 },
   }
   const preset = presets[projectType]
   const lengthFt = overrides.lengthFt ?? preset.lengthFt
@@ -145,6 +281,7 @@ export function createInput(
   const heightFt = overrides.heightFt ?? preset.heightFt
   const tier = overrides.tier ?? "midrange"
   const floorMaterial = overrides.floorMaterial ?? defaultFloorMaterial(projectType, tier)
+  const variant = overrides.variant ?? defaultVariant(projectType)
   const defined = Object.fromEntries(
     Object.entries(overrides).filter(([, value]) => value !== undefined),
   ) as Partial<EstimateInput>
@@ -165,12 +302,13 @@ export function createInput(
     fixtureSet: "tub-shower",
     floorMaterial,
     coats: 2,
-    includeCeiling: projectType !== "deck" && projectType !== "roofing",
+    includeCeiling: !FLAT_TYPES.has(projectType),
     includeTrim: true,
     includeRailing: true,
     pitchRise: 6,
     tearOff: true,
     includeEgress: false,
+    variant,
     edits: {},
     customLines: [],
     finishes: defaultFinishes(projectType, tier, floorMaterial),
@@ -187,6 +325,7 @@ export function createInput(
     heightFt,
     tier,
     floorMaterial: overrides.floorMaterial ?? floorMaterial,
+    variant: overrides.variant ?? variant,
     sketch: overrides.sketch ?? base.sketch,
     edits: overrides.edits ?? {},
     customLines: overrides.customLines ?? [],
@@ -254,16 +393,7 @@ export function indexability(
 
 function laborFor(input: EstimateInput, measured: Measured, multiplier: number) {
   const rates = LABOR[input.projectType][input.tier]
-  let quantity = measured.floorArea
-  if (input.projectType === "painting" || input.projectType === "drywall") {
-    quantity = measured.netWallArea + (input.includeCeiling ? measured.floorArea : 0)
-  } else if (input.projectType === "roofing") {
-    quantity =
-      rectangles(input, measured).reduce(
-        (sum, rect) => sum + roofSection(rect.length, rect.width, input.pitchRise).area,
-        0,
-      ) / 100
-  }
+  const quantity = laborQuantity(input, measured)
   return {
     low: money(rates.low * quantity * multiplier),
     high: money(rates.high * quantity * multiplier),
@@ -374,7 +504,57 @@ function rectangles(input: EstimateInput, measured: Measured) {
   return [{ length: Math.max(0, input.lengthFt), width: Math.max(0, input.widthFt) }]
 }
 
+function laborQuantity(input: EstimateInput, measured: Measured): number {
+  const perimeter = measured.primary?.perimeter || primaryPerimeter(input.lengthFt, input.widthFt)
+  switch (input.projectType) {
+    case "painting":
+      return measured.netWallArea + (input.includeCeiling ? measured.floorArea : 0)
+    case "drywall":
+      if (variantOf(input) === "patch") {
+        const wall = Math.max(input.lengthFt, measured.primary.length) * Math.max(input.heightFt, 8)
+        return wall + (input.includeCeiling ? measured.floorArea : 0)
+      }
+      return measured.netWallArea + (input.includeCeiling ? measured.floorArea : 0)
+    case "roofing":
+      return (
+        rectangles(input, measured).reduce(
+          (sum, rect) => sum + roofSection(rect.length, rect.width, input.pitchRise).area,
+          0,
+        ) / 100
+      )
+    case "fence":
+      return input.lengthFt
+    case "gutters":
+      return gutterLinearFeet(input)
+    case "retaining":
+      return input.lengthFt * fenceHeightFt(input)
+    case "counters":
+      return counterSquareFeet(input, perimeter)
+    case "backsplash":
+      return backsplashSquareFeet(input, perimeter)
+    case "cabinets": {
+      const run = cabinetRunFt(input, perimeter)
+      const wall = roundHalf(run * 0.72)
+      return Math.max(2, Math.round(run * 0.65 + wall * 0.7)) + Math.max(1, Math.round(run * 0.4))
+    }
+    case "vanity":
+      return variantOf(input) === "double" ? 2 : 1
+    case "windows":
+      return windowUnits(input)
+    case "closet":
+      return input.lengthFt
+    case "siding": {
+      const height = input.heightFt >= 7 ? input.heightFt : 8
+      const openings = 21 + 15 * Math.max(1, Math.round(perimeter / 18))
+      return Math.max(0, perimeter * height - openings)
+    }
+    default:
+      return measured.floorArea
+  }
+}
+
 function buildSpecs(input: EstimateInput, measured: Measured): RawSpec[] {
+  if (isDiyType(input.projectType)) return diyRecipe(input, measured)
   switch (input.projectType) {
     case "kitchen":
       return kitchenSpecs(input, measured)
@@ -392,6 +572,8 @@ function buildSpecs(input: EstimateInput, measured: Measured): RawSpec[] {
       return roofSpecs(input, measured)
     case "basement":
       return basementSpecs(input, measured)
+    default:
+      return diyRecipe(input, measured)
   }
 }
 
@@ -596,6 +778,7 @@ function paintSpecs(input: EstimateInput, measured: Measured, includeSupplies: b
 }
 
 function drywallSpecs(input: EstimateInput, measured: Measured): RawSpec[] {
+  if (variantOf(input) === "patch") return drywallPatchRecipe(input, measured)
   const board = measured.netWallArea + (input.includeCeiling ? measured.floorArea : 0)
   const corners = measured.roomCount * 4 * Math.max(input.heightFt, 0)
   return [

@@ -1,6 +1,9 @@
 import type { Tier } from "@/data/prices"
-import { projectMeta, tierLabel } from "@/data/projects"
+import { jobLabel, projectMeta, tierLabel } from "@/data/projects"
 import { formatMoney, formatPercent, formatQty } from "@/lib/format"
+import { gutterLinearFeet, windowUnits } from "@/lib/job-metrics"
+import { composeNarrative, extraExcluded, extraFaq } from "@/lib/project-copy"
+import { projectSizeLabel } from "@/lib/size-label"
 import type { ComputedEstimate, EstimateInput, FaqItem, ProjectType } from "@/lib/types"
 
 const PROJECT_SLUG: Record<ProjectType, string> = {
@@ -12,7 +15,36 @@ const PROJECT_SLUG: Record<ProjectType, string> = {
   deck: "deck-build",
   roofing: "roof-replacement",
   basement: "basement-finish",
+  fence: "wood-fence",
+  concrete: "concrete-slab",
+  patio: "paver-patio",
+  counters: "countertop-replacement",
+  cabinets: "cabinet-doors",
+  backsplash: "tile-backsplash",
+  vanity: "vanity-replacement",
+  decking: "deck-boards",
+  gutters: "gutter-replacement",
+  siding: "siding-replacement",
+  windows: "window-replacement",
+  driveway: "driveway",
+  retaining: "retaining-wall",
+  shed: "shed-build",
+  closet: "closet-system",
+  laundry: "laundry-room",
+  office: "home-office",
+  addition: "room-addition",
 }
+
+const CLASSIC_TITLE = new Set<ProjectType>([
+  "kitchen",
+  "bathroom",
+  "flooring",
+  "painting",
+  "drywall",
+  "deck",
+  "roofing",
+  "basement",
+])
 
 export function slugify(value: string): string {
   return value
@@ -29,20 +61,13 @@ export function locationSlug(city: string, state: string): string {
   return `${slugify(city)}-${slugify(state)}`
 }
 
-export function hashString(value: string): number {
-  let hash = 2166136261
-  for (let i = 0; i < value.length; i++) {
-    hash ^= value.charCodeAt(i)
-    hash = Math.imul(hash, 16777619)
-  }
-  return hash >>> 0
-}
+export { hashString } from "@/lib/hash"
 
 export function buildSlug(input: EstimateInput, floorArea: number, shortId: string): string {
   const place = input.city.trim() && input.state.trim() ? locationSlug(input.city, input.state) : ""
   return [
     PROJECT_SLUG[input.projectType],
-    `${Math.round(floorArea)}-sq-ft`,
+    sizeToken(input, floorArea),
     input.tier === "midrange" ? "mid-range" : input.tier,
     place,
     shortId,
@@ -54,7 +79,9 @@ export function buildSlug(input: EstimateInput, floorArea: number, shortId: stri
 export function buildTitle(input: EstimateInput, floorArea: number): string {
   const area = Math.round(floorArea).toLocaleString("en-US")
   const place = placePhrase(input)
-  return `${area} sq ft ${tierLabel[input.tier].toLowerCase()} ${projectMeta(input.projectType).noun} material estimate${place}`
+  const job = jobLabel(input.projectType, input.variant)
+  const size = CLASSIC_TITLE.has(input.projectType) ? `${area} sq ft` : projectSizeLabel(input, floorArea)
+  return `${size} ${tierLabel[input.tier].toLowerCase()} ${job} material estimate${place}`
 }
 
 export function buildMetaDescription(input: EstimateInput, estimate: ComputedEstimate): string {
@@ -67,38 +94,9 @@ export function buildMetaDescription(input: EstimateInput, estimate: ComputedEst
 }
 
 export function buildNarrative(input: EstimateInput, estimate: ComputedEstimate, shortId: string): string {
-  const project = projectMeta(input.projectType)
-  const variant = hashString(shortId || `${input.projectType}-${estimate.floorArea}`) % 3
-  const area = Math.round(estimate.floorArea).toLocaleString("en-US")
-  const place = placePhrase(input)
-  const where = input.city.trim() && input.state.trim() ? `${input.city.trim()}, ${input.state.trim()}` : estimate.regionLabel
-  const openers = [
-    `This ${tierLabel[input.tier].toLowerCase()} ${project.noun} covers ${area} sq ft${place}.`,
-    `A ${area} sq ft ${project.noun} at the ${tierLabel[input.tier].toLowerCase()} tier${place} needs the material list below.`,
-    `For planning a ${tierLabel[input.tier].toLowerCase()} ${project.noun} of ${area} sq ft${place}, the quantities here are the ordering list.`,
-  ]
-  const topCategory = estimate.categories[0]
-  const packaged = estimate.lines.find((line) => line.packages && line.packageLabel && line.packages > 1)
-  const packageSentence = packaged
-    ? ` One concrete count: ${formatQty(packaged.packages ?? 0)} ${packaged.packageLabel} of ${packaged.name.toLowerCase()}, after ${formatPercent(packaged.wasteFactor)} waste${packaged.billedQuantity !== packaged.orderQuantity ? " and full-package rounding" : ""}.`
-    : ""
-  const regionSentence =
-    estimate.multiplier === 1
-      ? " Prices sit on the national average, with no regional multiplier."
-      : ` Unit prices include a ${estimate.multiplier}× ${estimate.regionLabel.toLowerCase()} adjustment, so the same list priced nationally would land near ${formatMoney(estimate.materialTotal / estimate.multiplier)}.`
-  const labor = `Labor is not in that subtotal. A separate typical range for this size and tier is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, figured per ${estimate.laborBasis}.`
+  const narrative = composeNarrative(input, estimate, shortId)
   const finish = finishSentence(input)
-  const excluded = excludedSentence(input)
-  const second = [
-    `Material subtotal is ${formatMoney(estimate.materialTotal)}.${topCategory ? ` ${topCategory.name} is the largest group at ${formatMoney(topCategory.total)}.` : ""}${packageSentence}`,
-    `The material list totals ${formatMoney(estimate.materialTotal)}.${topCategory ? ` Most of that is ${topCategory.name.toLowerCase()} (${formatMoney(topCategory.total)}).` : ""}${packageSentence}`,
-    `Add the lines and the materials come to ${formatMoney(estimate.materialTotal)}.${topCategory ? ` ${topCategory.name} leads the groups at ${formatMoney(topCategory.total)}.` : ""}${packageSentence}`,
-  ]
-  return [
-    `${openers[variant]} It is written for ${where} and uses ${tierLabel[input.tier].toLowerCase()} product assumptions from the BuildItCost price file.${finish}`,
-    `${second[variant]} ${regionSentence}`,
-    `${labor} ${excluded}`,
-  ].join("\n\n")
+  return `${narrative}\n\n${finish}`
 }
 
 export function buildFaq(input: EstimateInput, estimate: ComputedEstimate): FaqItem[] {
@@ -143,7 +141,16 @@ export function buildFaq(input: EstimateInput, estimate: ComputedEstimate): FaqI
     answer:
       "Yes. Open the estimate in the workspace, edit any order quantity, swap a material or tier on a line, delete a line, or add one. The subtotal recalculates from the edited list. Publishing again creates a new page and leaves this one as it was.",
   })
-  return questions
+  return [...questions, ...extraFaq(input, estimate, input.city + input.zip + input.variant)]
+}
+
+function sizeToken(input: EstimateInput, floorArea: number): string {
+  if (input.projectType === "fence" || input.projectType === "retaining") {
+    return `${Math.round(input.lengthFt)}-lin-ft`
+  }
+  if (input.projectType === "gutters") return `${Math.round(gutterLinearFeet(input))}-lin-ft`
+  if (input.projectType === "windows") return `${windowUnits(input)}-units`
+  return `${Math.round(floorArea)}-sq-ft`
 }
 
 function placePhrase(input: EstimateInput): string {
@@ -180,6 +187,8 @@ function finishSentence(input: EstimateInput): string {
 function excludedSentence(input: EstimateInput): string {
   const common =
     "Sales tax, delivery, demolition, permits, and installation are not in the material subtotal. Prices are approximate averages from the BuildItCost price file, not a supplier quote."
+  const extra = extraExcluded(input)
+  if (extra) return `${common} ${extra}`
   if (input.projectType === "roofing") {
     return `${common} ${input.tearOff ? "Tear-off and dump fees are called out as part of the work but are not priced as materials." : "This list assumes the deck is ready for new underlayment."} A cut-up roof or a second layer will need more waste than this simple gable.`
   }

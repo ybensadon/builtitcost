@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { planFor } from "@/data/plans"
 import { floorMaterialLabel, projectMeta, tierLabel } from "@/data/projects"
+import { projectSizeLabel } from "@/lib/size-label"
 import { Disclaimer } from "@/components/disclaimer"
 import { FloorPlanFigure } from "@/components/floor-plan-figure"
 import { IsoPreview } from "@/components/iso-preview"
@@ -69,8 +70,8 @@ export function EstimateDocument({
         <Stat label="Labor range" value={`${formatMoney(laborLow)}–${formatMoney(laborHigh)}`} detail={`Per ${laborBasis}. Not in the subtotal.`} />
         <Stat label="Region" value={regionLabel} detail={multiplier === 1 ? "National average" : `${multiplier}× price adjustment`} />
         <Stat
-          label="Floor"
-          value={floorMaterialLabel[input.floorMaterial]}
+          label={showsFloor(input.projectType) ? "Floor" : "Size"}
+          value={showsFloor(input.projectType) ? floorMaterialLabel[input.floorMaterial] : projectSizeLabel(input, floorArea)}
           detail={input.city && input.state ? `${input.city}, ${input.state}` : "Location not set"}
         />
       </dl>
@@ -94,7 +95,7 @@ export function EstimateDocument({
       <section className="grid gap-4 lg:grid-cols-2">
         <div>
           <h2 className="mb-2 text-xl">Sketch</h2>
-          <FloorPlanFigure sketch={input.sketch} />
+          <FloorPlanFigure sketch={input.sketch} caption={sketchCaption(input)} />
         </div>
         <div>
           <h2 className="mb-2 text-xl">Preview</h2>
@@ -234,6 +235,20 @@ export function EstimateDocument({
       </p>
     </article>
   )
+}
+
+function sketchCaption(input: EstimateInput): string {
+  if (input.projectType === "fence" || input.projectType === "retaining") {
+    return "Elevation drawn from the saved length and height. It is a planning sketch, not a surveyed drawing."
+  }
+  if (input.projectType === "gutters") {
+    return "House footprint from the saved dimensions. Gutter length is both eaves, not the depth of this rectangle."
+  }
+  return "Plan generated from the dimensions saved with this estimate. D marks a door and W a window. It is a planning sketch, not a surveyed drawing."
+}
+
+function showsFloor(type: EstimateInput["projectType"]): boolean {
+  return type === "kitchen" || type === "bathroom" || type === "flooring" || type === "basement" || type === "laundry" || type === "office" || type === "closet"
 }
 
 function Stat({ label, value, detail }: { label: string; value: string; detail: string }) {

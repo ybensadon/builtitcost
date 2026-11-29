@@ -43,7 +43,7 @@ async function Library({
   const projectType = projectList.some((project) => project.type === type) ? (type as ProjectType) : undefined
   let estimates: Awaited<ReturnType<typeof listEstimates>> = []
   try {
-    estimates = await listEstimates({ projectType, indexableOnly: true, take: 60 })
+    estimates = await listEstimates({ projectType, indexableOnly: true, take: 200 })
   } catch {
     return <p className="mt-6 text-sm">The library is unavailable. Run npm run db:setup and refresh.</p>
   }

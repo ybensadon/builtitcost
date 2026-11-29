@@ -19,9 +19,17 @@ export function IsoPreview({ input }: { input: EstimateInput }) {
     (best, item) => (item.length * item.width > best.length * best.width ? item : best),
     input.sketch.rooms[0] ?? { id: "box", name: "Room", x: 0, y: 0, length: input.lengthFt || 12, width: input.widthFt || 10 },
   )
-  const length = Math.max(4, room.length)
-  const width = Math.max(4, room.width)
-  const height = input.projectType === "deck" ? 0.35 : input.projectType === "roofing" ? 8 : Math.max(7, input.heightFt || 8)
+  const fenceLike = input.projectType === "fence" || input.projectType === "retaining"
+  const flat = input.projectType === "deck" || input.projectType === "concrete" || input.projectType === "patio" || input.projectType === "driveway" || input.projectType === "decking"
+  const length = Math.max(fenceLike ? 1 : 4, fenceLike ? input.lengthFt : room.length)
+  const width = fenceLike ? 0.45 : Math.max(flat ? 1 : 4, room.width)
+  const height = flat
+    ? 0.35
+    : fenceLike
+      ? Math.max(3, input.heightFt || input.widthFt || 6)
+      : input.projectType === "roofing"
+        ? 8
+        : Math.max(7, input.heightFt || 8)
   const floor = swatch(floorFinishes, input.finishes.floor)
   const wall = swatch(wallFinishes, input.finishes.wall)
   const cabinet = swatch(cabinetFinishes, input.finishes.cabinet)
@@ -46,7 +54,7 @@ export function IsoPreview({ input }: { input: EstimateInput }) {
     <figure className="rounded-xl border border-border bg-[#f7f3ea] p-3">
       <svg viewBox={`${minX} ${minY} ${maxX - minX} ${maxY - minY}`} role="img" aria-label="Isometric preview" className="h-64 w-full">
         <polygon points={poly([[0, 0, 0], [length, 0, 0], [length, width, 0], [0, width, 0]])} fill={floor.color} stroke="#1d1a16" strokeWidth="0.05" />
-        {input.projectType !== "deck" ? (
+        {input.projectType !== "deck" && !flat ? (
           <>
             <polygon points={poly([[0, width, 0], [length, width, 0], [length, width, height], [0, width, height]])} fill={wall.color} stroke="#1d1a16" strokeWidth="0.05" />
             <polygon points={poly([[length, 0, 0], [length, width, 0], [length, width, height], [length, 0, height]])} fill={wall.color} stroke="#1d1a16" strokeWidth="0.05" />

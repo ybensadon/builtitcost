@@ -6,6 +6,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { computeEstimate, createInput } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
 import { listEstimates } from "@/lib/estimates-store"
+import { siteUrl } from "@/lib/site"
 import type { ProjectType } from "@/lib/types"
 import type { Metadata } from "next"
 
@@ -32,6 +33,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           useSketch: false,
           lengthFt: size.length,
           widthFt: size.width,
+          heightFt: project.heightFromWidth ? size.width : undefined,
           tier,
           regionId: "national",
         }),
@@ -41,7 +43,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
   let estimates: Awaited<ReturnType<typeof listEstimates>> = []
   let dbError = false
   try {
-    estimates = await listEstimates({ projectType: type, indexableOnly: true, take: 12 })
+    estimates = await listEstimates({ projectType: type, indexableOnly: true, take: 40 })
   } catch {
     dbError = true
   }
@@ -50,7 +52,20 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
     <>
       <SiteHeader />
       <main className="mx-auto grid max-w-6xl gap-8 px-4 py-10">
-        <nav className="text-sm text-muted-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl()}/` },
+                { "@type": "ListItem", position: 2, name: project.guideTitle, item: `${siteUrl()}/${project.guideSlug}` },
+              ],
+            }),
+          }}
+        />
+        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <Link href="/" className="underline-offset-4 hover:underline">Home</Link>
           <span aria-hidden> / </span>
           <span className="text-foreground">{project.guideTitle}</span>

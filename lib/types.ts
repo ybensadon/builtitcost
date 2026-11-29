@@ -2,15 +2,36 @@ import type { Tier } from "@/data/prices"
 
 export type { Tier }
 
-export type ProjectType =
-  | "kitchen"
-  | "bathroom"
-  | "flooring"
-  | "painting"
-  | "drywall"
-  | "deck"
-  | "roofing"
-  | "basement"
+export const PROJECT_TYPES = [
+  "kitchen",
+  "bathroom",
+  "flooring",
+  "painting",
+  "drywall",
+  "deck",
+  "roofing",
+  "basement",
+  "fence",
+  "concrete",
+  "patio",
+  "counters",
+  "cabinets",
+  "backsplash",
+  "vanity",
+  "decking",
+  "gutters",
+  "siding",
+  "windows",
+  "driveway",
+  "retaining",
+  "shed",
+  "closet",
+  "laundry",
+  "office",
+  "addition",
+] as const
+
+export type ProjectType = (typeof PROJECT_TYPES)[number]
 
 export type FloorMaterial = "lvp" | "laminate" | "engineered" | "tile" | "carpet"
 
@@ -116,6 +137,8 @@ export interface EstimateInput {
   pitchRise: number
   tearOff: boolean
   includeEgress: boolean
+  /** Recipe switch for everyday variants: cedar vs pressure-treated, laminate vs quartz, and so on. */
+  variant: string
   edits: Record<string, LineEdit>
   customLines: CustomLine[]
   finishes: Finishes

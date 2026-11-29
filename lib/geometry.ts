@@ -306,7 +306,19 @@ export function starterSketch(
     width,
   }
   const openings: SketchModel["openings"] = []
-  if (length >= 4 && projectType !== "deck" && projectType !== "roofing") {
+  const exterior = new Set<ProjectType>([
+    "deck",
+    "roofing",
+    "fence",
+    "concrete",
+    "patio",
+    "decking",
+    "gutters",
+    "driveway",
+    "retaining",
+    "siding",
+  ])
+  if (length >= 4 && width >= 3 && !exterior.has(projectType)) {
     openings.push({
       id: "opening-door",
       roomId: room.id,
@@ -326,8 +338,8 @@ export function starterSketch(
       widthFt: Math.min(3, width - 1),
     })
   }
-  const windowWallLength = projectType === "bathroom" ? 0 : length
-  if (windowWallLength >= 6 && projectType !== "deck" && projectType !== "roofing") {
+  const windowWallLength = projectType === "bathroom" || projectType === "vanity" ? 0 : length
+  if (windowWallLength >= 6 && width >= 4 && !exterior.has(projectType)) {
     const windowWidth = projectType === "kitchen" && length >= 8 ? 4 : 3
     openings.push({
       id: "opening-window",

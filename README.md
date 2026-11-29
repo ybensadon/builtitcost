@@ -25,7 +25,7 @@ npm run dev
 
 Open [http://localhost:4317](http://localhost:4317).
 
-`npm run db:setup` applies Prisma migrations and inserts the sample estimates only when their ids are missing. `npm install` also runs `prisma generate`.
+`npm run db:setup` applies Prisma migrations and upserts the sample estimates by their stable ids. Running it again updates those sample pages and does not delete estimates someone published from the workspace. `npm install` also runs `prisma generate`.
 
 ```bash
 npm test
@@ -49,7 +49,7 @@ There is no account on the estimate itself. Do not put your name, email, or phon
 
 **Customize this estimate** copies a public page into the workspace. Publishing again creates a new page.
 
-Hubs: `/estimates`, a guide for each project type (`/kitchen-remodel-cost` and the other seven), `/locations`, `/sitemap.xml`, and `/robots.txt` (`/workspace` is disallowed).
+Hubs: `/estimates`, a guide for each project type (full remodels and everyday jobs such as fences, slabs, and countertops), `/locations`, `/sitemap.xml`, and `/robots.txt` (`/workspace` is disallowed).
 
 ## Build it for me
 

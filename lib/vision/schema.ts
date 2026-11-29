@@ -1,15 +1,7 @@
 import { z } from "zod"
+import { PROJECT_TYPES } from "@/lib/types"
 
-export const projectTypes = [
-  "kitchen",
-  "bathroom",
-  "flooring",
-  "painting",
-  "drywall",
-  "deck",
-  "roofing",
-  "basement",
-] as const
+export const projectTypes = PROJECT_TYPES
 
 const confidence = z.number().finite().min(0).max(1)
 

@@ -105,7 +105,7 @@ function round(value: number): number {
 
 export const VISION_INSTRUCTIONS = `You analyze photos of a home remodel area for a planning takeoff. Return only JSON with this shape:
 {
-  "projectType": "kitchen"|"bathroom"|"flooring"|"painting"|"drywall"|"deck"|"roofing"|"basement"|null,
+  "projectType": "kitchen"|"bathroom"|"flooring"|"painting"|"drywall"|"deck"|"roofing"|"basement"|"fence"|"concrete"|"patio"|"counters"|"cabinets"|"backsplash"|"vanity"|"decking"|"gutters"|"siding"|"windows"|"driveway"|"retaining"|"shed"|"closet"|"laundry"|"office"|"addition"|null,
   "projectTypeConfidence": 0-1,
   "dimensions": {
     "lengthFt": number|null, "widthFt": number|null, "heightFt": number|null,
