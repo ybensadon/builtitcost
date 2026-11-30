@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: `${SITE_NAME} — remodel material takeoffs`,
+    default: `${SITE_NAME} — remodel materials lists`,
     template: `%s · ${SITE_NAME}`,
   },
   description:

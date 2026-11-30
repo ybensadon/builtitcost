@@ -146,7 +146,7 @@ export const extraProjects: ProjectMeta[] = [
       { length: 8, width: 8, label: "Full bath, 8×8" },
       { length: 10, width: 10, label: "Primary bath, 10×10" },
     ],
-    dimensionHint: "The sketch is the bathroom. The takeoff is the vanity swap, one or two sinks.",
+    dimensionHint: "The sketch is the bathroom. The materials list is the vanity swap, one or two sinks.",
     variants: [
       { id: "single", label: "Single vanity", noun: "bathroom vanity replacement" },
       { id: "double", label: "Double vanity", noun: "double vanity replacement" },
@@ -190,7 +190,7 @@ export const extraProjects: ProjectMeta[] = [
       { length: 48, width: 28, label: "96 ft of gutter, 48 ft eave" },
       { length: 60, width: 32, label: "120 ft of gutter, 60 ft eave" },
     ],
-    dimensionHint: "Length is one eave. The takeoff doubles it for both sides. Width is the house depth, drawn on the sketch, and it does not add gutter.",
+    dimensionHint: "Length is one eave. The materials list doubles it for both sides. Width is the house depth, drawn on the sketch, and it does not add gutter.",
     dimensions: { length: "Eave length, one side (ft)", width: "House depth (ft)", height: "Eave height (ft)" },
     variants: [
       { id: "aluminum", label: "Aluminum", noun: "aluminum gutter replacement" },
@@ -278,7 +278,7 @@ export const extraProjects: ProjectMeta[] = [
       { length: 40, width: 3, label: "40 ft wall, 3 ft tall" },
       { length: 24, width: 4, label: "24 ft wall, 4 ft tall" },
     ],
-    dimensionHint: "Length is the wall. The second dimension is the height. Walls over about 4 ft often need an engineer and a permit. This list is a garden-wall takeoff.",
+    dimensionHint: "Length is the wall. The second dimension is the height. Walls over about 4 ft often need an engineer and a permit. This list is a garden-wall materials list.",
     heightFromWidth: true,
     dimensions: { length: "Wall length (ft)", width: "Wall height (ft)", height: null },
   },

@@ -1,6 +1,6 @@
 # BuildItCost
 
-BuildItCost is a pre-construction planning site for homeowners. You sketch a room, get a material takeoff with waste and purchase quantities, price it at budget, mid-range, or premium, preview finishes, and publish an anonymous estimate page.
+BuildItCost is a pre-construction planning site for homeowners. You sketch a room, get a materials list with waste and purchase quantities, price it at budget, mid-range, or premium, preview finishes, and publish an anonymous estimate page.
 
 Materials are the focus. Labor is a separate range and is never added to the material subtotal. Prices are approximate U.S. averages, not quotes.
 
@@ -36,9 +36,9 @@ npm run db:seed
 
 ## Workspace
 
-- **Sketch.** Draw rooms on a one-foot grid or type length and width. Mark doors and windows. Export a PNG. “Use the sketch for areas and wall lengths” feeds the takeoff.
-- **Takeoff & cost.** Net quantity, waste, quantity with waste, unit, unit price, and line total. Edit quantities, swap a material or tier, remove a line, or add one. Export CSV.
-- **Preview.** Drag to orbit a simple 3D room. Finish colors are visual. “Use this floor finish in the takeoff” updates the flooring line.
+- **Sketch.** Draw rooms on a one-foot grid or type length and width. Mark doors and windows. Export a PNG. “Use the sketch for areas and wall lengths” feeds the materials list.
+- **Materials & cost.** Net quantity, waste, quantity with waste, unit, unit price, and line total. Edit quantities, swap a material or tier, remove a line, or add one. Export CSV.
+- **Preview.** Drag to orbit a simple 3D room. Finish colors are visual. “Use this floor finish in the materials list” updates the flooring line.
 - **Plan.** Permits to check, tools, step order, and a timeline.
 
 **Publish page** saves the estimate and opens a URL such as `/estimates/kitchen-remodel-168-sq-ft-mid-range-austin-tx-b3n8q`. The page is server-rendered with its own title, description, canonical URL, JSON-LD, and an Open Graph image that includes the material total and a dimensioned sketch. Thin estimates stay reachable but are marked `noindex`.
@@ -93,7 +93,7 @@ Public estimate pages do not show photos unless **Show these photos on the publi
 
 Recipes: `lib/estimate.ts`. Prices: `data/prices.ts`. Geometry: `lib/geometry.ts`.
 
-| Project | Size means | Takeoff, in short |
+| Project | Size means | Materials list, in short |
 | --- | --- | --- |
 | Kitchen | Room length and width | Base cabinets at about 42% of the main perimeter, wall cabinets, counters, optional island, backsplash, flooring, sink, faucet, paint |
 | Bathroom | Finished room | Floor tile, wet-wall tile from the tub or shower choice, cement board, membrane, vanity and fixtures |

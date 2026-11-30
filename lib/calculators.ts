@@ -383,7 +383,7 @@ function fence(inputs: ToolInputs): CalcResult {
       { label: "Posts", value: `${posts}`, detail: "One more than the bay count" },
       { label: "Rails", value: `${rails}`, detail: `${railsPerBay} per bay, each rail one bay long` },
       { label: "Pickets", value: `${pickets}`, detail: privacy ? "5.5 in boards, no gap" : "5.5 in boards with a 2 in gap" },
-      { label: "Concrete, takeoff allowance", value: `${posts * bagsEach} bags`, detail: privacy ? "2 × 80 lb bags per post, matching the fence takeoff" : "1 × 80 lb bag per post, matching the picket takeoff" },
+      { label: "Concrete, estimate allowance", value: `${posts * bagsEach} bags`, detail: privacy ? "2 × 80 lb bags per post, matching the fence materials list" : "1 × 80 lb bag per post, matching the picket materials list" },
       { label: "Concrete from the hole", value: `${posts * holeBags} bags`, detail: `${formatQty(hole)} ft³ per hole → ${holeBags} bags of 80 lb, rounded up` },
     ],
     steps: [
@@ -391,7 +391,7 @@ function fence(inputs: ToolInputs): CalcResult {
       privacy
         ? `Pickets = ceil(${formatQty(run, 1)} × 12 ÷ 5.5) = ${pickets}.`
         : `Pickets = ceil(${formatQty(run, 1)} × 12 ÷ 7.5) = ${pickets}. A 5.5 in board plus a 2 in gap is 7.5 in.`,
-      `The published fence takeoff uses ${bagsEach} bag${bagsEach === 1 ? "" : "s"} per post. The hole line uses the diameter and depth you entered, at 0.60 ft³ per 80 lb bag.`,
+      `The published fence materials list uses ${bagsEach} bag${bagsEach === 1 ? "" : "s"} per post. The hole line uses the diameter and depth you entered, at 0.60 ft³ per 80 lb bag.`,
     ],
   }
 }
@@ -425,7 +425,7 @@ function deck(inputs: ToolInputs): CalcResult {
         : []),
     ],
     steps: [
-      `Joists follow the deck takeoff: ceil(length ÷ 16 in) + 1, stocked to the next common length, across the width.`,
+      `Joists follow the deck materials list: ceil(length ÷ 16 in) + 1, stocked to the next common length, across the width.`,
       `Boards = ceil(area × (1 + waste) ÷ board coverage). A ${formatQty(boardFace, 1)} in face on a ${formatQty(boardLength, 1)} ft board covers ${formatQty(cover)} sq ft.`,
       `Footing bags = ceil(post count × π × 0.5² × pier depth ÷ 0.60). The same function prices a full deck estimate.`,
     ],
@@ -537,7 +537,7 @@ function countertop(inputs: ToolInputs): CalcResult {
     ],
     steps: [
       `Square feet = run × (depth ÷ 12) + island. ${formatQty(run, 1)} × (${formatQty(depth, 1)} ÷ 12) = ${formatQty(run * (depth / 12))}.`,
-      `The full countertop takeoff uses about 25 inches of depth and adds 18 sq ft when an island is included. Fabrication waste is separate from install labor.`,
+      `The full countertop materials list uses about 25 inches of depth and adds 18 sq ft when an island is included. Fabrication waste is separate from install labor.`,
     ],
   }
 }

@@ -286,7 +286,7 @@ export function Workspace({
             >
               <TabsList className="h-auto w-full flex-wrap justify-start">
                 <TabsTrigger value="sketch">Sketch</TabsTrigger>
-                <TabsTrigger value="takeoff">Takeoff & cost</TabsTrigger>
+                <TabsTrigger value="takeoff">Materials & cost</TabsTrigger>
                 <TabsTrigger value="preview">Preview</TabsTrigger>
                 <TabsTrigger value="plan">Plan</TabsTrigger>
               </TabsList>
@@ -295,7 +295,7 @@ export function Workspace({
                 <p className="mt-3 text-sm text-muted-foreground">
                   {estimate.measured.source === "sketch"
                     ? `Sketch measurements: ${formatQty(estimate.floorArea)} sq ft of floor, ${formatQty(estimate.measured.faceLength)} lin ft of finish wall, ${formatQty(estimate.measured.openingArea)} sq ft of openings.`
-                    : "Sketch measurements are off. The length and width fields are driving the takeoff."}
+                    : "Sketch measurements are off. The length and width fields are driving the materials list."}
                 </p>
               </TabsContent>
               <TabsContent value="takeoff" className="pt-4">
@@ -544,7 +544,7 @@ function Takeoff({
     <div className="grid gap-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-2xl">Takeoff and cost</h2>
+          <h2 className="text-2xl">Materials and cost</h2>
           <p className="max-w-xl text-sm leading-6 text-muted-foreground">
             Edit an order quantity, swap the material, or remove a line. Totals update immediately. Reset if you want the recipe back.
           </p>
@@ -690,7 +690,7 @@ function Preview({
           variant="secondary"
           onClick={() => dispatch({ type: "patch", patch: { floorMaterial: floorFromFinish[input.finishes.floor]! } })}
         >
-          Use this floor finish in the takeoff
+          Use this floor finish in the materials list
         </Button>
       ) : null}
     </div>

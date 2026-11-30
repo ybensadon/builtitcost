@@ -77,7 +77,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             <p className="mt-2 text-base text-muted-foreground">Updated {guide.updated}</p>
             {guide.slug === "how-to-read-a-quote" ? (
               <p className="mt-4 rounded-xl border border-border bg-card px-4 py-3 text-base leading-7">
-                Compare a number you already have with a materials takeoff on the{" "}
+                Compare a number you already have with a materials list on the{" "}
                 <Link href="/quote-checker" className="font-medium text-primary underline-offset-4 hover:underline">
                   quote checker
                 </Link>

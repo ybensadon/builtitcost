@@ -67,7 +67,7 @@ export function extraExcluded(input: EstimateInput): string {
     case "driveway":
       return "Breaking out the old driveway, dump fees, and the public street apron are not in the new surface."
     case "retaining":
-      return "This is a garden-wall takeoff. A wall holding a drive or a house, or anything over about 4 feet, needs an engineer this block count does not replace."
+      return "This is a garden-wall materials list. A wall holding a drive or a house, or anything over about 4 feet, needs an engineer this block count does not replace."
     case "shed":
       return "The concrete pad is a separate estimate. Skids in this list assume the ground under them is already prepared."
     case "closet":
@@ -128,7 +128,7 @@ function scopeParagraph(
   const names = estimate.lines.slice(0, 4).map((line) => line.name.toLowerCase())
   const lead = names.length ? `The ordering list starts with ${names.join(", ")}.` : ""
   const openers = [
-    `Scope of work. This page is a material takeoff for a ${tier} ${job}, ${size}, planned in ${where}. Every quantity is computed from those dimensions by the same estimator the workspace uses, so the dollar totals match the line quantities.`,
+    `Scope of work. This page is a materials list for a ${tier} ${job}, ${size}, planned in ${where}. Every quantity is computed from those dimensions by the same estimator the workspace uses, so the dollar totals match the line quantities.`,
     `Scope of work. A homeowner planning a ${tier} ${job} in ${where} can read this as the shopping list for ${size}. It is not a bid and it is not a generic cost-per-foot article. The sketch, the quantities, and the subtotal are the same project.`,
     `Scope of work. Use this ${tier} ${job} in ${where} when your job is close to ${size}. Change a dimension in the workspace and the quantities move with it. The numbers below are the ones for this exact size.`,
   ]
@@ -144,9 +144,9 @@ function takeoffParagraph(estimate: ComputedEstimate, salt: string): string {
   const ordered = lines.slice(start).concat(lines.slice(0, start))
   const intro = pickVariant(
     [
-      "Takeoff. Read each line as net quantity, then waste, then the package you actually buy.",
-      "Takeoff. The notes under each material are the measuring rule. The amounts here are that rule applied to this project.",
-      "Takeoff. Nothing in the subtotal is a round allowance typed in after the fact. Each line is a quantity times a unit price.",
+      "Materials list. Read each line as net quantity, then waste, then the package you actually buy.",
+      "Materials list. The notes under each material are the measuring rule. The amounts here are that rule applied to this project.",
+      "Materials list. Nothing in the subtotal is a round allowance typed in after the fact. Each line is a quantity times a unit price.",
     ],
     `${salt}-take`,
   )
@@ -199,7 +199,7 @@ function stepsParagraph(input: EstimateInput, estimate: ComputedEstimate, job: s
   const lead = pickVariant(
     [
       "Order of work. The checklist on this page is the sequence. Here it is tied to the quantities above.",
-      "Order of work. Do not buy the finish material and then discover the substrate is wrong. The sequence below is the one that matches this takeoff.",
+      "Order of work. Do not buy the finish material and then discover the substrate is wrong. The sequence below is the one that matches this materials list.",
       "Order of work. A material list fails when the steps run backwards. This is the order that keeps the quantities meaningful.",
     ],
     `${salt}-steps`,
@@ -261,7 +261,7 @@ function pitfallParagraph(input: EstimateInput, estimate: ComputedEstimate, salt
   const lead = pickVariant(
     [
       "Pitfalls. The mistakes that make this list wrong are usually measurement and scope, not the arithmetic.",
-      "Pitfalls. These are the places this kind of project overruns a careful takeoff.",
+      "Pitfalls. These are the places this kind of project overruns a careful materials list.",
       "Pitfalls. Read these before you treat the subtotal as a budget you can hand to someone.",
     ],
     `${salt}-pitlead`,

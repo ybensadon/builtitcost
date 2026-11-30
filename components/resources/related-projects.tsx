@@ -24,7 +24,7 @@ export async function RelatedProjects({ types }: { types: ProjectType[] }) {
     <section>
       <h2 className="text-2xl">Related project pages</h2>
       <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
-        Published takeoffs use the same quantity rules as these tools, then price the materials and keep labor separate.
+        Published estimates use the same quantity rules as these tools, then price the materials and keep labor separate.
       </p>
       <div className="mt-4">
         <EstimateCards estimates={estimates} featured />

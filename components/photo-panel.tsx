@@ -260,7 +260,7 @@ function AnalysisReview(props: {
         {dimsOk ? (
           <label className="flex items-center gap-2 text-sm">
             <Checkbox checked={props.acceptDims} onCheckedChange={props.setAcceptDims} />
-            Use these dimensions for the sketch and takeoff
+            Use these dimensions for the sketch and materials list
           </label>
         ) : (
           <>

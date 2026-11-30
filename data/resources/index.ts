@@ -24,6 +24,7 @@ export const glossary: GlossaryEntry[] = [
   { term: "Refacing", definition: "New doors, drawer fronts, and a skin on the cabinet boxes you keep. HomeGuide prices it as a kitchen total, not as new boxes." },
   { term: "Wear layer", definition: "The clear top of luxury vinyl. This site’s price file labels LVP tiers by mils. A cost page that quotes thickness in tens of millimeters is not used as a spec here." },
   { term: "LVP", definition: "Luxury vinyl plank. HomeGuide’s flooring guide and its vinyl guide both put installed LVP at $4–$16 per square foot. Laminate and hardwood do not share that agreement." },
+  { term: "Takeoff", definition: "A materials list: measured quantities, waste on each line, and the packages you would buy. This site says “materials list” for the same thing. A takeoff is not a contractor bid." },
 ]
 
 export const checklists: Checklist[] = [

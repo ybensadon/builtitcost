@@ -37,7 +37,7 @@ export default function QuoteCheckerPage(props: {
         <header className="max-w-3xl">
           <h1 className="text-4xl leading-tight">Check a contractor quote</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            Pick the project, the size, the city, and the finish. Type the total on the quote. The check uses the same materials estimate and labor range as a full takeoff. It is a planning check, not an appraisal.
+            Pick the project, the size, the city, and the finish. Type the total on the quote. The check uses the same materials estimate and labor range as a full estimate. It is a planning check, not an appraisal.
           </p>
         </header>
         <Suspense fallback={<p className="text-base text-muted-foreground">Opening the checker…</p>}>

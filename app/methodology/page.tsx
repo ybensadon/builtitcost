@@ -26,14 +26,14 @@ export default function MethodologyPage() {
         <header>
           <h1 className="text-4xl">How {SITE_NAME} estimates</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            A published page is a takeoff: measured quantities, a waste factor, packages rounded up, and a labor range that is never folded into the material total.
+            A published page is a materials list: measured quantities, a waste factor, packages rounded up, and a labor range that is never folded into the material total.
           </p>
         </header>
         <section className="grid gap-3 text-base leading-7">
           <h2 className="text-2xl">Volume</h2>
-          <p>Length times width times thickness, with thickness converted to feet, then divided by 27, is a cubic yard. The same divisor is 324 when the depth stays in inches: square feet times inches, divided by 324. UF/IFAS uses that form for mulch. The calculators and the slab takeoff use it for concrete and gravel.</p>
+          <p>Length times width times thickness, with thickness converted to feet, then divided by 27, is a cubic yard. The same divisor is 324 when the depth stays in inches: square feet times inches, divided by 324. UF/IFAS uses that form for mulch. The calculators and the slab materials list use it for concrete and gravel.</p>
           <h2 className="text-2xl">Bags</h2>
-          <p>Bag counts use QUIKRETE Concrete Mix No. 1101, revised October 2022: about 0.30 cubic feet for 40 lb, 0.45 for 60 lb, and 0.60 for 80 lb. Waste is applied first. Any remainder rounds up to a whole bag. The deck and fence takeoffs use that 0.60 cubic foot yield as well.</p>
+          <p>Bag counts use QUIKRETE Concrete Mix No. 1101, revised October 2022: about 0.30 cubic feet for 40 lb, 0.45 for 60 lb, and 0.60 for 80 lb. Waste is applied first. Any remainder rounds up to a whole bag. The deck and fence materials lists use that 0.60 cubic foot yield as well.</p>
           <h2 className="text-2xl">Packages</h2>
           <p>Tile boxes, drywall sheets, and paint gallons round up the same way. Thinset and grout follow Custom’s coverage charts. Joint compound follows USG’s 10 gallons per 1,000 square feet. Paint coverage starts from Sherwin-Williams SuperPaint’s 350–400 square feet per gallon. Where a chart prints a range, the tool shows both ends.</p>
           <h2 className="text-2xl">Prices</h2>

@@ -133,7 +133,7 @@ export function EstimateDocument({
       ) : null}
 
       <section>
-        <h2 className="text-2xl">Material takeoff</h2>
+        <h2 className="text-2xl">Materials list</h2>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
           Net quantity is the measured amount. Order quantity adds the waste factor. Packages round up to a full box, sheet, bundle, or stick, and the line total uses that billed quantity.
         </p>

@@ -6,7 +6,7 @@ export function quoteCheckerFaqs(): FaqItem[] {
     {
       question: "What does the quote checker compare?",
       answer:
-        "It compares the total you type with a materials subtotal and a separate labor range from the same estimator a full takeoff uses. Where the quote falls is a planning check, not an appraisal and not a statement that the price is fair.",
+        "It compares the total you type with a materials subtotal and a separate labor range from the same estimator a full estimate uses. Where the quote falls is a planning check, not an appraisal and not a statement that the price is fair.",
     },
     {
       question: "Is the quote I type saved or sent anywhere?",
