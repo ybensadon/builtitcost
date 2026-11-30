@@ -127,11 +127,22 @@ function toSummary(row: {
   }
 }
 
+async function readDb<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run()
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    if (!/P1001|Can't reach database|closed the connection|ECONNREFUSED|ETIMEDOUT/i.test(message)) throw error
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+    return await run()
+  }
+}
+
 export async function getEstimate(slug: string): Promise<PublishedEstimate | null> {
   "use cache"
   cacheTag("estimates", `estimate:${slug}`)
   cacheLife("hours")
-  const row = await prisma.estimate.findUnique({ where: { slug } })
+  const row = await readDb(() => prisma.estimate.findUnique({ where: { slug } }))
   return row ? toPublished(row) : null
 }
 
@@ -144,16 +155,18 @@ export async function listEstimates(filter: {
   "use cache"
   cacheTag("estimates")
   cacheLife("hours")
-  const rows = await prisma.estimate.findMany({
-    where: {
-      ...(filter.projectType ? { projectType: filter.projectType } : {}),
-      ...(filter.locationSlug ? { locationSlug: filter.locationSlug } : {}),
-      ...(filter.indexableOnly ? { indexable: true } : {}),
-    },
-    orderBy: { createdAt: "desc" },
-    take: filter.take ?? 200,
-    select: summarySelect,
-  })
+  const rows = await readDb(() =>
+    prisma.estimate.findMany({
+      where: {
+        ...(filter.projectType ? { projectType: filter.projectType } : {}),
+        ...(filter.locationSlug ? { locationSlug: filter.locationSlug } : {}),
+        ...(filter.indexableOnly ? { indexable: true } : {}),
+      },
+      orderBy: { createdAt: "desc" },
+      take: filter.take ?? 200,
+      select: summarySelect,
+    }),
+  )
   return rows.map(toSummary)
 }
 
@@ -161,10 +174,12 @@ export async function listRelated(current: PublishedEstimate): Promise<EstimateS
   "use cache"
   cacheTag("estimates")
   cacheLife("hours")
-  const rows = await prisma.estimate.findMany({
-    where: { indexable: true },
-    select: summarySelect,
-  })
+  const rows = await readDb(() =>
+    prisma.estimate.findMany({
+      where: { indexable: true },
+      select: summarySelect,
+    }),
+  )
   const summaries = rows.map(toSummary)
   const pool = summaries.some((item) => item.slug === current.slug) ? summaries : [...summaries, summaryFromPublished(current)]
   const lists = relatedSlugs(pool, RELATED_COUNT)
@@ -204,10 +219,12 @@ export async function listLocations(): Promise<{ slug: string; city: string; sta
   "use cache"
   cacheTag("estimates")
   cacheLife("hours")
-  const rows = await prisma.estimate.findMany({
-    where: { indexable: true, locationSlug: { not: "" } },
-    select: { locationSlug: true, city: true, state: true },
-  })
+  const rows = await readDb(() =>
+    prisma.estimate.findMany({
+      where: { indexable: true, locationSlug: { not: "" } },
+      select: { locationSlug: true, city: true, state: true },
+    }),
+  )
   const map = new Map<string, { slug: string; city: string; state: string; count: number }>()
   for (const row of rows) {
     const existing = map.get(row.locationSlug)
@@ -221,10 +238,12 @@ export async function listSitemapEstimates(): Promise<{ slug: string; updatedAt:
   "use cache"
   cacheTag("estimates")
   cacheLife("hours")
-  const rows = await prisma.estimate.findMany({
-    where: { indexable: true },
-    select: { slug: true, updatedAt: true },
-    orderBy: { updatedAt: "desc" },
-  })
+  const rows = await readDb(() =>
+    prisma.estimate.findMany({
+      where: { indexable: true },
+      select: { slug: true, updatedAt: true },
+      orderBy: { updatedAt: "desc" },
+    }),
+  )
   return rows.map((row) => ({ slug: row.slug, updatedAt: row.updatedAt.toISOString() }))
 }
