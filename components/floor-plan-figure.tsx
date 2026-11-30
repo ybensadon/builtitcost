@@ -16,7 +16,7 @@ export function FloorPlanFigure({ sketch, caption }: { sketch: SketchModel; capt
   const maxY = Math.max(...rooms.map((room) => room.y + room.width)) + 3.2
 
   return (
-    <figure className="rounded-xl border border-border bg-[#f7f3ea] p-3">
+    <figure className="rounded-xl border border-border bg-[#f8f4ec] p-3">
       <svg
         viewBox={`${minX} ${minY} ${maxX - minX} ${maxY - minY}`}
         role="img"
@@ -30,7 +30,7 @@ export function FloorPlanFigure({ sketch, caption }: { sketch: SketchModel; capt
               y={room.y}
               width={room.length}
               height={room.width}
-              fill="#fffdf8"
+              fill="#ffffff"
               stroke="#234036"
               strokeWidth="0.08"
             />
@@ -100,7 +100,7 @@ export function FloorPlanFigure({ sketch, caption }: { sketch: SketchModel; capt
           const h = horizontal ? 0.32 : opening.widthFt
           return (
             <g key={opening.id}>
-              <rect x={x} y={y} width={w} height={h} fill="#f7f3ea" stroke="#8f3d24" strokeWidth="0.06" />
+              <rect x={x} y={y} width={w} height={h} fill="#f8f4ec" stroke="#8f3d24" strokeWidth="0.06" />
               <text
                 x={horizontal ? x + w / 2 : x + (opening.wall === "e" ? -0.45 : 0.55)}
                 y={horizontal ? y + (opening.wall === "s" ? -0.35 : 0.7) : y + h / 2}

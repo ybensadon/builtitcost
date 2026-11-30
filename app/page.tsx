@@ -50,7 +50,7 @@ export default function HomePage() {
           <QuickTakeoff />
         </section>
 
-        <section className="border-y border-border bg-[#f1f2f0]">
+        <section className="border-y border-border bg-[#f3eee4]">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-4">
             {[
               ["Sketch", "Draw rooms on a one-foot grid, or type the dimensions. Doors and windows come out of the wall area."],
@@ -123,7 +123,7 @@ export default function HomePage() {
           <p className="mt-2 text-sm text-muted-foreground">File dated {PRICE_AS_OF}. Edit <code>data/prices.ts</code> to change them.</p>
           <ul className="mt-4 grid gap-2 text-sm leading-6">
             {PRICING_ASSUMPTIONS.map((item) => (
-              <li key={item} className="rounded-lg border border-border bg-card px-3 py-2">{item}</li>
+              <li key={item} className="rounded-xl border border-border bg-card px-3 py-2">{item}</li>
             ))}
           </ul>
           <div className="mt-6 max-w-3xl">

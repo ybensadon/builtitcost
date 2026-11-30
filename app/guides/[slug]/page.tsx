@@ -172,7 +172,7 @@ function BlockView({ block }: { block: Block }) {
     case "p":
       return <p className="text-base leading-7"><RichText text={block.text} /></p>
     case "note":
-      return <p className="rounded-xl border border-border bg-[#f3f4f2] px-4 py-3 text-base leading-7"><RichText text={block.text} /></p>
+      return <p className="rounded-xl border border-border bg-card px-4 py-3 text-base leading-7"><RichText text={block.text} /></p>
     case "ul":
       return (
         <ul className="grid list-disc gap-2 pl-5 text-base leading-7">

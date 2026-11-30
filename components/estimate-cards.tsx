@@ -45,7 +45,7 @@ export function EstimateCards({ estimates, featured = false }: { estimates: Esti
 function CardVisual({ photo, subject, title }: { photo: StockPhoto | null; subject: SketchSubject; title: string }) {
   if (photo) {
     return (
-      <div className="relative aspect-[4/3] w-full border-b border-border bg-[#f7f3ea]">
+      <div className="relative aspect-[4/3] w-full border-b border-border bg-[#f8f4ec]">
         <Image src={photo.file} alt={`${photo.alt}. ${title}`} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
       </div>
     )

@@ -35,7 +35,7 @@ export function FaqSection({
       {intro ? <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">{intro}</p> : null}
       <div className="mt-4 grid max-w-3xl gap-5">
         {items.map((item) => (
-          <article key={item.question}>
+          <article key={item.question} className="rounded-2xl border border-border bg-card px-4 py-3">
             <h3 className="text-xl">{item.question}</h3>
             <p className="mt-1 text-base leading-7">{linkify(item.answer)}</p>
           </article>

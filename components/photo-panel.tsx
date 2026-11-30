@@ -239,7 +239,7 @@ function AnalysisReview(props: {
   const { analysis } = props
   const dimsOk = analysis.dimensions.reliable
   return (
-    <div className="mt-4 grid gap-4 rounded-xl border border-primary/30 bg-[#fffaf4] p-3">
+    <div className="mt-4 grid gap-4 rounded-xl border border-border bg-card p-3">
       <p className="text-sm font-medium text-primary">AI estimate — please verify</p>
       {props.sample ? (
         <p className="text-sm text-muted-foreground">This sample is not an analysis of your photos. It shows how accepted values fill the sketch and the material list.</p>

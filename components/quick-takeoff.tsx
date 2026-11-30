@@ -28,17 +28,17 @@ export function QuickTakeoff() {
   const where = place.city ? place.label : region.label
 
   return (
-    <div className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-sm">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <div className="min-w-0 rounded-2xl border border-border bg-card p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 rounded-xl bg-[#2c241e] px-4 py-3 text-white">
         <div className="min-w-0">
-          <p className="text-xs tracking-wide text-muted-foreground uppercase">Quick estimate</p>
+          <p className="text-xs tracking-wide text-[#f3eee4] uppercase">Quick estimate</p>
           <p className="font-display text-xl">
             {formatQty(size)} {profile.unit} {tierLabel[tier].toLowerCase()}
           </p>
         </div>
         <p className="text-right">
           <span className="block font-display text-2xl">{formatMoney(estimate.materialTotal)}</span>
-          <span className="text-xs text-muted-foreground">materials subtotal</span>
+          <span className="text-xs text-[#f3eee4]">materials subtotal</span>
         </p>
       </div>
       <div className="mt-4">
