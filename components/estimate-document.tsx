@@ -1,13 +1,16 @@
 import Image from "next/image"
 import Link from "next/link"
 import { planFor } from "@/data/plans"
+import { PRICE_AS_OF } from "@/data/prices"
 import { floorMaterialLabel, projectMeta, tierLabel } from "@/data/projects"
 import { projectSizeLabel } from "@/lib/size-label"
 import { Disclaimer } from "@/components/disclaimer"
 import { DimensionSketch } from "@/components/dimension-sketch"
+import { PrintButton } from "@/components/print-button"
 import { ProjectPhoto } from "@/components/project-photo"
 import { formatMoney, formatPercent, formatQty } from "@/lib/format"
 import { pickProjectPhoto } from "@/lib/project-photo"
+import { siteUrl } from "@/lib/site"
 import type { EstimateInput, EstimateLine, FaqItem } from "@/lib/types"
 
 export function EstimateDocument({
@@ -54,6 +57,7 @@ export function EstimateDocument({
   }
   const paragraphs = narrative?.split(/\n\n/).filter(Boolean) ?? []
   const photo = pickProjectPhoto(input.projectType, input.variant || "", slug || title, undefined, input.floorMaterial)
+  const pageUrl = slug ? `${siteUrl()}/estimates/${slug}` : ""
   const subject = {
     projectType: input.projectType,
     lengthFt: input.lengthFt,
@@ -69,7 +73,10 @@ export function EstimateDocument({
         <p className="text-sm font-medium tracking-wide text-primary uppercase">
           {project.name} · {tierLabel[input.tier]} · {Math.round(floorArea).toLocaleString("en-US")} sq ft
         </p>
-        <h1 className="max-w-3xl text-3xl leading-tight sm:text-4xl">{title}</h1>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h1 className="max-w-3xl text-3xl leading-tight sm:text-4xl">{title}</h1>
+          <PrintButton />
+        </div>
         {!indexable ? (
           <p className="rounded-lg border border-border bg-accent px-3 py-2 text-sm">
             This page is marked noindex. {noindexReason}
@@ -104,7 +111,7 @@ export function EstimateDocument({
         </section>
       ) : null}
 
-      <section className="grid min-w-0 gap-4 lg:grid-cols-2">
+      <section className="no-print grid min-w-0 gap-4 lg:grid-cols-2">
         {photo ? (
           <div className="min-w-0">
             <h2 className="mb-2 text-xl">Photo</h2>
@@ -180,7 +187,10 @@ export function EstimateDocument({
         </div>
         <p className="mt-4 text-right text-lg font-medium">Material subtotal {formatMoney(materialTotal)}</p>
         <p className="mt-1 text-right text-sm text-muted-foreground">
-          Labor, shown separately: {formatMoney(laborLow)}–{formatMoney(laborHigh)}. It is not added to the subtotal.
+          Labor, not included: {formatMoney(laborLow)}–{formatMoney(laborHigh)}. It is not added to the subtotal.
+        </p>
+        <p className="mt-2 text-right text-sm text-muted-foreground">
+          Price file dated {PRICE_AS_OF}. {regionLabel} multiplier {multiplier}×.
         </p>
       </section>
 
@@ -240,13 +250,18 @@ export function EstimateDocument({
         </section>
       ) : null}
 
-      <p className="text-sm">
-        Prices come from the editable file <code>data/prices.ts</code>.{" "}
+      <p className="text-sm leading-6">
+        Prices come from the price file dated {PRICE_AS_OF}.{" "}
+        <Link href="/methodology" className="underline underline-offset-4">
+          How we estimate
+        </Link>
+        .{" "}
         <Link href={`/${project.guideSlug}`} className="underline underline-offset-4">
           Read the {project.name.toLowerCase()} guide
         </Link>
         .
       </p>
+      {pageUrl ? <p className="print-only text-sm">Page: {pageUrl}</p> : <p className="print-only text-sm">Unpublished workspace estimate. Price file dated {PRICE_AS_OF}.</p>}
     </article>
   )
 }

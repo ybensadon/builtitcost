@@ -26,6 +26,12 @@ export default function ToolsPage() {
             Fast counts you can do before a full estimate. Volumes use the same yard conversion as the takeoff. Bags, boxes, and sheets round up.
           </p>
         </header>
+        <Link href="/quote-checker" className="flex min-h-11 min-w-0 flex-col rounded-2xl border border-border bg-card p-4 hover:border-primary/40">
+          <h2 className="text-2xl">Quote checker</h2>
+          <p className="mt-2 text-base leading-7 text-muted-foreground">
+            Compare a contractor&apos;s total with a materials subtotal and a separate labor range. Nothing you type is stored.
+          </p>
+        </Link>
         <ul className="grid gap-4 sm:grid-cols-2">
           {toolList.map((tool) => (
             <li key={tool.slug}>

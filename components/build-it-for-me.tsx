@@ -17,7 +17,7 @@ export function BuildItForMe({
   state: string
 }) {
   return (
-    <section id="build-it-for-me" className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+    <section id="build-it-for-me" className="no-print rounded-2xl border border-border bg-card p-4 sm:p-5">
       <p className="text-sm font-medium tracking-wide text-primary uppercase">Build it for me</p>
       <h2 className="mt-1 text-2xl">Contractors for this project</h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">

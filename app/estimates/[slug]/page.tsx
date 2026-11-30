@@ -134,7 +134,9 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
   return (
     <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Breadcrumbs items={crumbs} />
+      <div className="no-print">
+        <Breadcrumbs items={crumbs} />
+      </div>
       <EstimateDocument
         title={estimate.title}
         input={estimate.input}

@@ -75,6 +75,15 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             <h1 className="text-4xl">{guide.title}</h1>
             <p className="mt-3 text-lg leading-8 text-muted-foreground">{guide.dek}</p>
             <p className="mt-2 text-base text-muted-foreground">Updated {guide.updated}</p>
+            {guide.slug === "how-to-read-a-quote" ? (
+              <p className="mt-4 rounded-xl border border-border bg-card px-4 py-3 text-base leading-7">
+                Compare a number you already have with a materials takeoff on the{" "}
+                <Link href="/quote-checker" className="font-medium text-primary underline-offset-4 hover:underline">
+                  quote checker
+                </Link>
+                . Labor stays a separate range. The page does not store the quote.
+              </p>
+            ) : null}
           </header>
           <div className="mt-6 grid gap-4">
             {guide.blocks.map((block, index) => (
@@ -163,7 +172,7 @@ function BlockView({ block }: { block: Block }) {
     case "p":
       return <p className="text-base leading-7"><RichText text={block.text} /></p>
     case "note":
-      return <p className="rounded-xl border border-border bg-[#ebe4d6]/70 px-4 py-3 text-base leading-7"><RichText text={block.text} /></p>
+      return <p className="rounded-xl border border-border bg-[#f3f4f2] px-4 py-3 text-base leading-7"><RichText text={block.text} /></p>
     case "ul":
       return (
         <ul className="grid list-disc gap-2 pl-5 text-base leading-7">
