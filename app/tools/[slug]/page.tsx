@@ -38,8 +38,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
   const guides = tool.guideSlugs.map((item) => getGuide(item)).filter((guide) => guide != null)
   const crumbs = [
     { href: "/", label: "Home" },
-    { href: "/resources", label: "Resources" },
-    { href: "/tools", label: "Calculators" },
+    { href: "/tools", label: "Tools" },
     { label: tool.title },
   ]
   const faqLd = {

@@ -28,8 +28,7 @@ export default function FinancingCalculatorPage() {
         <ResourceCrumbs
           items={[
             { href: "/", label: "Home" },
-            { href: "/resources", label: "Resources" },
-            { href: "/tools", label: "Calculators" },
+            { href: "/tools", label: "Tools" },
             { label: title },
           ]}
         />

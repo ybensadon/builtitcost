@@ -45,11 +45,11 @@ export function SiteFooter() {
             <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/tools">Calculators</Link></li>
             <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/tools/financing-calculator">Financing calculator</Link></li>
             <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/tools/remodel-roi">Resale value</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/guides">Cost guides</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/resources">Resources</Link></li>
+            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/guides">Guides</Link></li>
+            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/guides/glossary">Glossary</Link></li>
+            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/guides/checklists">Checklists</Link></li>
+            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/quote-checker">Quote check</Link></li>
             <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/methodology">How we estimate</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/resources/glossary">Glossary</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/resources/checklists">Checklists</Link></li>
           </ul>
         </div>
         <div>

@@ -22,7 +22,7 @@ export default function MethodologyPage() {
     <>
       <SiteHeader />
       <main className="mx-auto grid max-w-3xl gap-6 px-4 py-10">
-        <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: "Methodology" }]} />
+        <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/guides", label: "Guides" }, { label: "Methodology" }]} />
         <header>
           <h1 className="text-4xl">How {SITE_NAME} estimates</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
@@ -54,7 +54,7 @@ export default function MethodologyPage() {
             ))}
           </ul>
           <p className="mt-4 text-base">
-            <Link href="/resources" className="font-medium text-primary underline-offset-4 hover:underline">Back to resources</Link>
+            <Link href="/guides" className="font-medium text-primary underline-offset-4 hover:underline">Back to guides</Link>
           </p>
         </section>
         <Disclaimer />

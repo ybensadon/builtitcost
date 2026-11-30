@@ -9,8 +9,8 @@ const description =
 export const metadata: Metadata = {
   title: "Construction glossary",
   description,
-  alternates: { canonical: "/resources/glossary" },
-  openGraph: { title: "Construction glossary", description, url: "/resources/glossary" },
+  alternates: { canonical: "/guides/glossary" },
+  openGraph: { title: "Construction glossary", description, url: "/guides/glossary" },
 }
 
 export default function GlossaryPage() {
@@ -18,7 +18,7 @@ export default function GlossaryPage() {
     <>
       <SiteHeader />
       <main className="mx-auto grid max-w-3xl gap-8 px-4 py-10">
-        <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: "Glossary" }]} />
+        <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/guides", label: "Guides" }, { label: "Glossary" }]} />
         <header>
           <h1 className="text-4xl">Glossary</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
