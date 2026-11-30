@@ -37,7 +37,7 @@ export const QUOTE_CHECKLIST: { title: string; detail: string }[] = [
   },
   {
     title: "Waste",
-    detail: "A quantity that matches the net measurement with nothing extra is tight. A takeoff here adds waste per material, then rounds up to a full package.",
+    detail: "A quantity that matches the net measurement with nothing extra is tight. A materials list here adds waste per material, then rounds up to a full package.",
   },
   {
     title: "Permits, and who pulls them",

@@ -51,7 +51,7 @@ describe("concrete quantities", () => {
     expect(fence.rows.find((row) => row.label === "Posts")?.value).toBe("11")
     expect(fence.rows.find((row) => row.label === "Rails")?.value).toBe("30")
     expect(fence.rows.find((row) => row.label === "Pickets")?.value).toBe("175")
-    expect(fence.rows.find((row) => row.label === "Concrete, takeoff allowance")?.value).toBe("22 bags")
+    expect(fence.rows.find((row) => row.label === "Concrete, estimate allowance")?.value).toBe("22 bags")
   })
 })
 

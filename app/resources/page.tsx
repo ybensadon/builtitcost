@@ -21,7 +21,7 @@ const cards = [
   { href: "/resources/checklists", title: "Checklists", text: `${checklists.length} lists for ordering, a permit packet, and reading a quote.` },
   { href: "/resources/glossary", title: "Glossary", text: `${glossary.length} plain definitions for the words the calculators use.` },
   { href: "/methodology", title: "Methodology", text: "How a quantity becomes a price, and which public pages the ranges come from." },
-  { href: "/estimates", title: "Published estimates", text: "Full takeoffs with waste, package counts, and labor kept off the material total." },
+  { href: "/estimates", title: "Published estimates", text: "Full materials lists with waste, package counts, and labor kept off the material total." },
 ]
 
 export default function ResourcesPage() {

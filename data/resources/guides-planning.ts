@@ -26,7 +26,7 @@ export const planningGuides: GuideDef[] = [
     ],
     blocks: [
       { type: "h2", text: "Start with the run, not the catalog" },
-      { type: "p", text: "Stretch a tape along the line you will actually build, including the returns. The calculator turns that length into bays. Eight feet is the spacing the fence takeoff uses, because an 8 foot rail covers one bay. Shorter spacing adds posts and concrete and does not change the picket math, which follows the boards, not the posts. [[homeguide-fence]]" },
+      { type: "p", text: "Stretch a tape along the line you will actually build, including the returns. The calculator turns that length into bays. Eight feet is the spacing the fence materials list uses, because an 8 foot rail covers one bay. Shorter spacing adds posts and concrete and does not change the picket math, which follows the boards, not the posts. [[homeguide-fence]]" },
       { type: "h2", text: "Privacy and picket are different shopping lists" },
       { type: "ul", items: [
         "Privacy: three rails per bay, boards touching at a 5.5 inch face, two 80 lb bags allowed per post.",
@@ -58,7 +58,7 @@ export const planningGuides: GuideDef[] = [
       },
       {
         question: "How much gravel goes under it?",
-        answer: "The slab takeoff allows about 4 inches of gravel under the concrete. That is a separate cubic-yard order. Use the gravel calculator for the ton range.",
+        answer: "The slab materials list allows about 4 inches of gravel under the concrete. That is a separate cubic-yard order. Use the gravel calculator for the ton range.",
       },
     ],
     blocks: [
@@ -143,7 +143,7 @@ export const planningGuides: GuideDef[] = [
       ] },
       { type: "p", text: "Those three bullets are HomeGuide’s summaries. The “many states” deck sentence is not a statute. If the deck is attached, elevated, or over the size they name, assume you are in the fee line until the city says otherwise. [[homeguide-deck]] [[homeguide-patio]] [[homeguide-drywall]]" },
       { type: "h2", text: "What to take to the counter" },
-      { type: "p", text: "Portland’s fence packet asks for a site plan with property lines, the fence drawn on the lot, and a simple structural elevation with post spacing and footing size. A published BuildItCost page is a material takeoff, not that drawing, but the dimensions and the post count are the numbers the elevation needs. [[portland-fence]]" },
+      { type: "p", text: "Portland’s fence packet asks for a site plan with property lines, the fence drawn on the lot, and a simple structural elevation with post spacing and footing size. A published BuildItCost page is a materials list, not that drawing, but the dimensions and the post count are the numbers the elevation needs. [[portland-fence]]" },
       { type: "note", text: "HomeGuide’s fence page also lists a survey at $200–$1,200. Nashville will not accept an aerial photo in place of a survey for its fence permit. If the line is disputed, the survey comes before the posts." },
     ],
   },
@@ -243,7 +243,7 @@ export const planningGuides: GuideDef[] = [
       { type: "p", text: "Sherwin-Williams’ paint-calculator FAQ says a gallon of primer covers about 200–300 square feet. HomeGuide prices primer at $15–$30 a gallon and wall paint at $15–$50. The calculator plans primer at 250 square feet per gallon, the middle of the Sherwin-Williams range, and only if you turn it on. New drywall is the case the SuperPaint sheet tells you to prime, or to use two finish coats. [[sw-calculator]] [[homeguide-paint]] [[sw-superpaint]]" },
       { type: "h2", text: "The dollar range is mostly the crew" },
       { type: "p", text: "HomeGuide says labor is 70–85 percent of a room and runs $1–$3 per square foot, $400–$1,100 per room, or $20–$50 an hour. A 12×12 bedroom’s walls are $380–$1,400 on their size table, and walls plus trim and ceiling are $770–$2,900. Ceilings over 10 feet add 10–50 percent on that page. Paint the quantity with the calculator, then see whether the quote is a minimum-fee job. [[homeguide-paint]]" },
-      { type: "note", text: "The BuildItCost painting takeoff uses its own coverage by tier (320, 370, or 400 square feet per gallon) and its own door and window sizes. Those are close to the 350–400 sheet and to HomeGuide’s 21 and 16 square foot deductions, not identical. The paint calculator follows the sources above. The full estimate follows the price file." },
+      { type: "note", text: "The BuildItCost painting materials list uses its own coverage by tier (320, 370, or 400 square feet per gallon) and its own door and window sizes. Those are close to the 350–400 sheet and to HomeGuide’s 21 and 16 square foot deductions, not identical. The paint calculator follows the sources above. The full estimate follows the price file." },
     ],
   },
   {
@@ -260,7 +260,7 @@ export const planningGuides: GuideDef[] = [
     faq: [
       {
         question: "How deep is the base?",
-        answer: "HomeGuide’s December 23, 2025 patio guide prices a compacted gravel foundation of 4–10 inches at $2–$5 per square foot installed. The patio takeoff uses 4 inches, or 6 inches on the deep variant. Bedding sand on that cost page is $15–$50 per cubic yard.",
+        answer: "HomeGuide’s December 23, 2025 patio guide prices a compacted gravel foundation of 4–10 inches at $2–$5 per square foot installed. The patio materials list uses 4 inches, or 6 inches on the deep variant. Bedding sand on that cost page is $15–$50 per cubic yard.",
       },
       {
         question: "How many bags of polymeric sand?",
@@ -277,7 +277,7 @@ export const planningGuides: GuideDef[] = [
         "Sealant: $2–$10 per square foot.",
         "A permit, on this page: $200–$300 for most patios up to 400 square feet.",
       ] },
-      { type: "p", text: "The takeoff’s default is 4 inches of gravel and 1 inch of sand, then waste. The calculator applies your waste percent to all three quantities and rounds pavers up from the face size you type. Piece count is meaningless until that face matches the bundle. [[homeguide-patio]]" },
+      { type: "p", text: "The materials list’s default is 4 inches of gravel and 1 inch of sand, then waste. The calculator applies your waste percent to all three quantities and rounds pavers up from the face size you type. Piece count is meaningless until that face matches the bundle. [[homeguide-patio]]" },
       { type: "h2", text: "Joint sand" },
       { type: "p", text: "Techniseal RG+ is a 50 lb polymeric sand for joints from 1/16 inch to 1 inch, at least 1.5 inches deep, over a draining sand bed. Coverage is 60–120 square feet per bag for narrow joints and 25–40 for wide ones. The sheet wants a plate compactor and a full day without rain. The calculator shows both ends of the range you select so a deep joint does not leave you a bag short. [[techniseal]]" },
     ],
@@ -306,7 +306,7 @@ export const planningGuides: GuideDef[] = [
     blocks: [
       { type: "p", text: "The deck calculator and the published deck estimate share one framing function. Joists are 16 inches on center along the length, plus the end joist. Beams are doubled, one row if the joist span is 8 feet or less and two rows if it is wider. Posts sit about every 6 feet under those beams. Footings are 12 inch rounds, and the bags use QUIKRETE’s 0.60 cubic foot yield. None of that is an engineered span table. [[quikrete-1101]]" },
       { type: "h2", text: "Boards are the line you can change" },
-      { type: "p", text: "Coverage is the face width in feet times the board length. The takeoff’s 5.5 inch face is what a nominal 6 inch board actually shows. Composite and some hardwoods are sold in other widths, so the field is editable and the count rounds up after waste. Hidden clips and screws are on the full estimate, not in this count. [[homeguide-deck]]" },
+      { type: "p", text: "Coverage is the face width in feet times the board length. The materials list’s 5.5 inch face is what a nominal 6 inch board actually shows. Composite and some hardwoods are sold in other widths, so the field is editable and the count rounds up after waste. Hidden clips and screws are on the full estimate, not in this count. [[homeguide-deck]]" },
       { type: "h2", text: "Price the height, not only the board" },
       { type: "p", text: "HomeGuide’s February 10, 2026 page: pine $25–$50 per square foot installed, cedar $30–$47, composite $40–$80. A ground-level wood deck is $25–$30. A second-story wood deck is $50–$60. Railing is $20–$60 per foot extra, and stairs are $1,400–$2,600. A 16×12 at the pine row is the 12×16 line in their size table: $4,800–$9,600. [[homeguide-deck]]" },
       { type: "p", text: "Their DIY material band for pine is $14–$28 per square foot, or $2,000–$4,000 for a 12×12 you build yourself. That is the check on a materials-only estimate: if your published material total is far outside $14–$28 a foot for a simple pine deck, the tier or the railing is doing the work, not a quiet error in the joists. [[homeguide-deck]]" },

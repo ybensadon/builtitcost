@@ -89,7 +89,7 @@ export function buildMetaDescription(input: EstimateInput, estimate: ComputedEst
   const place = placePhrase(input)
   const top = [...estimate.lines].sort((a, b) => b.lineTotal - a.lineTotal)[0]
   const topBit = top ? ` Largest line: ${top.name.toLowerCase()} at ${formatMoney(top.lineTotal)}.` : ""
-  const text = `Itemized ${tierLabel[input.tier].toLowerCase()} material takeoff for a ${Math.round(estimate.floorArea).toLocaleString("en-US")} sq ft ${project.noun}${place}. About ${formatMoney(estimate.materialTotal)} in materials before labor.${topBit} Approximate averages, not a quote.`
+  const text = `Itemized ${tierLabel[input.tier].toLowerCase()} materials list for a ${Math.round(estimate.floorArea).toLocaleString("en-US")} sq ft ${project.noun}${place}. About ${formatMoney(estimate.materialTotal)} in materials before labor.${topBit} Approximate averages, not a quote.`
   return text.length > 170 ? `${text.slice(0, 167)}...` : text
 }
 

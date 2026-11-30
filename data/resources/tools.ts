@@ -105,7 +105,7 @@ export const toolList: ToolDef[] = [
     ],
     defaults: { shape: "round", diameter: 12, side: 12, height: 4, count: 4, waste: 10 },
     tips: [
-      "The deck takeoff uses 12 inch tubes. A 12 inch tube, 4 feet deep, is about 3.14 cubic feet, which is 6 bags of 80 lb mix before waste.",
+      "The deck materials list uses 12 inch tubes. A 12 inch tube, 4 feet deep, is about 3.14 cubic feet, which is 6 bags of 80 lb mix before waste.",
       "A gazebo layout in the full estimate uses four piers under 160 square feet and six bags each for a 12 inch tube, 4 feet deep.",
     ],
     faq: [
@@ -141,12 +141,12 @@ export const toolList: ToolDef[] = [
     defaults: { count: 11, diameter: 8, depth: 24, waste: 0 },
     tips: [
       "QUIKRETE’s sheet says to dig the hole about three times the post diameter and about one-third of the post length, then wait 24 hours before the post takes a load.",
-      "The fence takeoff uses a simpler allowance: two 80 lb bags on a privacy post and one on a picket post. An 8 inch by 24 inch hole is about 0.70 cubic feet, which rounds up to two 80 lb bags.",
+      "The fence materials list uses a simpler allowance: two 80 lb bags on a privacy post and one on a picket post. An 8 inch by 24 inch hole is about 0.70 cubic feet, which rounds up to two 80 lb bags.",
     ],
     faq: [
       {
         question: "Why does the fence estimate say two bags when this form can say something else?",
-        answer: "The published fence takeoff is a per-post allowance, not a surveyed hole. This calculator uses the diameter and depth you enter. Match them and the bag counts match.",
+        answer: "The published fence materials list is a per-post allowance, not a surveyed hole. This calculator uses the diameter and depth you enter. Match them and the bag counts match.",
       },
       {
         question: "Should I follow the one-third depth rule?",
@@ -177,7 +177,7 @@ export const toolList: ToolDef[] = [
     tips: [
       "HomeGuide’s gravel driveway guide says a passenger driveway wants about 5 to 6 inches total, in layers, and that you should order 10 to 15 percent extra for compaction.",
       "The same guide says one ton covers about 60 to 80 square feet at 4 inches. This tool shows both ends instead of inventing a single density.",
-      "The BuildItCost driveway and slab takeoffs order gravel by the cubic yard, which is the number to read if your supplier sells by the yard.",
+      "The BuildItCost driveway and slab materials lists order gravel by the cubic yard, which is the number to read if your supplier sells by the yard.",
     ],
     faq: [
       {
@@ -302,7 +302,7 @@ export const toolList: ToolDef[] = [
     ],
     defaults: { length: 12, width: 14, paverL: 8, paverW: 4, base: 4, sand: 1, joint: "narrow", waste: 10 },
     tips: [
-      "The patio takeoff uses 4 inches of gravel (6 inches on the deep or premium variant) and about 1 inch of bedding sand. Edit those depths if your detail is different.",
+      "The patio materials list uses 4 inches of gravel (6 inches on the deep or premium variant) and about 1 inch of bedding sand. Edit those depths if your detail is different.",
       "Techniseal RG+ covers 60–120 square feet per 50 lb bag on narrow joints and 25–40 on wide joints. The tool shows both ends of the range you pick.",
       "Set the paver length and width to the module you are buying. The piece count is only as good as that face size.",
     ],
@@ -328,7 +328,7 @@ export const toolList: ToolDef[] = [
     title: "Fence post, rail, and picket calculator",
     description:
       "Count posts, rails, and pickets for a straight wood fence, plus concrete per post. Spacing, privacy versus picket, and the hole size all stay editable.",
-    summary: "The same bay math the fence takeoff uses, with a hole-volume check.",
+    summary: "The same bay math the fence materials list uses, with a hole-volume check.",
     diagram: "fence",
     fields: [
       { id: "length", label: "Run", type: "number", unit: "ft", min: 0, max: 500, step: 1 },
@@ -358,7 +358,7 @@ export const toolList: ToolDef[] = [
       },
       {
         question: "Which concrete number should I buy?",
-        answer: "The takeoff allowance is 2 bags per privacy post and 1 per picket post. The hole line uses your diameter and depth at 0.60 cubic feet per 80 lb bag. Buy the larger of the two if the hole is bigger than the allowance.",
+        answer: "The estimate allowance is 2 bags per privacy post and 1 per picket post. The hole line uses your diameter and depth at 0.60 cubic feet per 80 lb bag. Buy the larger of the two if the hole is bigger than the allowance.",
       },
     ],
     projectTypes: ["fence"],
@@ -372,7 +372,7 @@ export const toolList: ToolDef[] = [
     name: "Deck boards and joists",
     title: "Deck board and joist calculator",
     description:
-      "Count deck joists, beams, posts, footing bags, and boards from the same deck takeoff used on published estimates. Board width and waste stay editable.",
+      "Count deck joists, beams, posts, footing bags, and boards from the deck materials list used on published estimates. Board width and waste stay editable.",
     summary: "Framing counts plus the boards you actually order.",
     diagram: "deck",
     fields: [
@@ -588,7 +588,7 @@ export const toolList: ToolDef[] = [
     name: "Countertop",
     title: "Countertop square foot calculator",
     description:
-      "Turn a cabinet run and counter depth into square feet, plus an optional 18 sq ft island. Depth starts at 25 inches, matching the estimate takeoff.",
+      "Turn a cabinet run and counter depth into square feet, plus an optional 18 sq ft island. Depth starts at 25 inches, matching the full estimate.",
     summary: "Square feet for a slab, a sheet, or a shop drawing.",
     diagram: "counter",
     fields: [
@@ -613,7 +613,7 @@ export const toolList: ToolDef[] = [
     faq: [
       {
         question: "Why 25 inches?",
-        answer: "The published countertop takeoff assumes about 25 inches of depth on the cabinet run, which is 2.08 feet. A 14 foot run is about 29.2 square feet before waste.",
+        answer: "The published countertop materials list assumes about 25 inches of depth on the cabinet run, which is 2.08 feet. A 14 foot run is about 29.2 square feet before waste.",
       },
       {
         question: "Does this include the backsplash?",

@@ -40,7 +40,7 @@ export const projectList: ProjectMeta[] = [
     guideSlug: "kitchen-remodel-cost",
     guideTitle: "Kitchen remodel material cost",
     guideDescription:
-      "Itemized kitchen material takeoffs: cabinets, counters, backsplash, flooring, and fixtures at budget, mid-range, and premium prices.",
+      "Itemized kitchen materials list: cabinets, counters, backsplash, flooring, and fixtures at budget, mid-range, and premium prices.",
     lede: "Cabinets, counters, tile, and the boxes of backsplash you will actually order.",
     blurb: "Cabinets by the foot, counters, backsplash boxes, flooring, and fixtures.",
     includes: [
@@ -88,7 +88,7 @@ export const projectList: ProjectMeta[] = [
     guideSlug: "flooring-cost",
     guideTitle: "Flooring material cost",
     guideDescription:
-      "Flooring takeoffs for LVP, laminate, engineered hardwood, tile, and carpet, with waste, box counts, underlayment, and baseboard.",
+      "Flooring materials lists for LVP, laminate, engineered hardwood, tile, and carpet, with waste, box counts, underlayment, and baseboard.",
     lede: "Boxes, rolls, and baseboard sticks for the floor you are about to cover.",
     blurb: "Field material, underlayment, transitions, and baseboard.",
     includes: [
@@ -161,7 +161,7 @@ export const projectList: ProjectMeta[] = [
     guideTitle: "Deck material cost",
     guideDescription:
       "Deck board counts, joists, beams, posts, concrete bags, fasteners, and railing from a rectangular deck size.",
-    lede: "Boards, joists, footings, and railing for a rectangular deck — a takeoff, not a stamp.",
+    lede: "Boards, joists, footings, and railing for a rectangular deck — a materials list, not a stamp.",
     blurb: "Decking, joists, beams, posts, concrete, and railing.",
     includes: [
       "Decking with 10% waste and 12-ft board counts",

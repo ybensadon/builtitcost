@@ -188,7 +188,7 @@ export function RoomPreview({ input }: { input: EstimateInput }) {
     <div className="overflow-hidden rounded-xl border border-border bg-[#efe8dc]">
       <div ref={host} className="h-[420px] w-full" role="img" aria-label="Three-dimensional preview. Drag to orbit." />
       <p className="border-t border-border px-3 py-2 text-xs text-muted-foreground">
-        Drag to orbit. Wheel to zoom. Finishes are visual; the takeoff prices follow the tier and line items.
+        Drag to orbit. Wheel to zoom. Finishes are visual; the prices follow the tier and line items.
       </p>
     </div>
   )

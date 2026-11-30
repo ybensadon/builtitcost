@@ -6,7 +6,7 @@ export function homeFaqs(): FaqItem[] {
     {
       question: "What is BuildItCost?",
       answer:
-        "BuildItCost is a materials takeoff for a project you have not demolished yet. You pick a project type, enter a size and a city, and get a list with waste and a planning price from the dated price file. It is not a contractor bid.",
+        "BuildItCost is a materials list for a project you have not demolished yet. You pick a project type, enter a size and a city, and get quantities with waste and a planning price from the dated price file. It is not a contractor bid.",
     },
     {
       question: "Is it free, and do I need an account?",
@@ -20,7 +20,7 @@ export function homeFaqs(): FaqItem[] {
     {
       question: "Does the total include labor, tax, delivery, or permits?",
       answer:
-        "No. The total on a takeoff is materials only. Labor is a separate range and is not added in. Sales tax, delivery, and permits are not in the materials subtotal.",
+        "No. The total on an estimate is materials only. Labor is a separate range and is not added in. Sales tax, delivery, and permits are not in the materials subtotal.",
     },
     {
       question: "Can I save or publish a page?",
@@ -30,7 +30,7 @@ export function homeFaqs(): FaqItem[] {
     {
       question: "Do you share my contact information with contractors?",
       answer:
-        "The quick takeoff and the quote checker do not ask for your name, email, or phone, and they do not send anything. On a published estimate, the form labeled Get quotes from local pros saves your name, email, phone, and message in this app's database, attached to that estimate. Those details are not shown on the public page, and BuildItCost does not email them to contractors. Nothing in the app currently reads those saved requests to contact a pro. The form notes that a connected directory could use stored requests later.",
+        "The quick estimate and the quote checker do not ask for your name, email, or phone, and they do not send anything. On a published estimate, the form labeled Get quotes from local pros saves your name, email, phone, and message in this app's database, attached to that estimate. Those details are not shown on the public page, and BuildItCost does not email them to contractors. Nothing in the app currently reads those saved requests to contact a pro. The form notes that a connected directory could use stored requests later.",
     },
   ]
 }

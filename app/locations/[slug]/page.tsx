@@ -21,7 +21,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const location = locations.find((item) => item.slug === slug)
   if (!location) return { title: "Location" }
   const title = `Remodel material estimates in ${location.city}, ${location.state}`
-  const description = `Published material takeoffs for remodels in ${location.city}, ${location.state}. Quantities, waste, and a separate labor range.`
+  const description = `Published materials lists for remodels in ${location.city}, ${location.state}. Quantities, waste, and a separate labor range.`
   return {
     title,
     description,

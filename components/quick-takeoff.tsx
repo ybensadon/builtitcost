@@ -31,7 +31,7 @@ export function QuickTakeoff() {
     <div className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-xs tracking-wide text-muted-foreground uppercase">Quick takeoff</p>
+          <p className="text-xs tracking-wide text-muted-foreground uppercase">Quick estimate</p>
           <p className="font-display text-xl">
             {formatQty(size)} {profile.unit} {tierLabel[tier].toLowerCase()}
           </p>
@@ -88,7 +88,7 @@ export function QuickTakeoff() {
         href={workspaceHref(input)}
         className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 text-base font-medium text-primary-foreground sm:w-auto"
       >
-        Open the full takeoff →
+        See the full materials list →
       </Link>
     </div>
   )

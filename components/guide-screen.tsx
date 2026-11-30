@@ -83,7 +83,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           <p className="mt-3 text-sm leading-6">{project.dimensionHint}</p>
         </header>
         <section>
-          <h2 className="text-2xl">What the takeoff includes</h2>
+          <h2 className="text-2xl">What the materials list includes</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {project.includes.map((item) => (
               <li key={item} className="rounded-lg border border-border bg-card px-3 py-2 text-sm">{item}</li>
@@ -120,7 +120,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           </div>
         </section>
         <FaqSection
-          title="Questions about this takeoff"
+          title="Questions about this estimate"
           intro={`Answers use the mid-range national estimate for ${middle.label.toLowerCase()}, the same size as the middle row above. Price file dated ${PRICE_AS_OF}. Labor is not in the material subtotal.`}
           items={faqs}
         />

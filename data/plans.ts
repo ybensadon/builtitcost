@@ -167,7 +167,7 @@ export const plans: Record<ProjectType, ProjectPlan> = {
   },
   deck: {
     permits: [
-      { id: "deck-permit", title: "Deck permit", detail: "Most cities permit a new deck, especially if it is attached or more than a step off the ground. Take this takeoff to the permit desk; do not treat it as the drawing." },
+      { id: "deck-permit", title: "Deck permit", detail: "Most cities permit a new deck, especially if it is attached or more than a step off the ground. Take this materials list to the permit desk; do not treat it as the drawing." },
       { id: "deck-hoa", title: "HOA or historic review", detail: "Height, color, and railing style are common review items and can outlast the lumber order." },
     ],
     tools: ["Tape measure", "String line", "Post-hole digger or auger", "Circular saw", "Speed square", "Level", "Impact driver", "Clamps"],

@@ -23,7 +23,7 @@ export default function ToolsPage() {
         <header className="max-w-3xl">
           <h1 className="text-4xl">Calculators</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            Fast counts you can do before a full estimate. Volumes use the same yard conversion as the takeoff. Bags, boxes, and sheets round up.
+            Fast counts you can do before a full estimate. Volumes use the same yard conversion as the materials list. Bags, boxes, and sheets round up.
           </p>
         </header>
         <Link href="/quote-checker" className="flex min-h-11 min-w-0 flex-col rounded-2xl border border-border bg-card p-4 hover:border-primary/40">
