@@ -65,7 +65,7 @@ export function FinancingCalculator({
   const compact = mode === "compact"
 
   return (
-    <section id="financing" className="plan-module min-w-0 scroll-mt-24">
+    <section id="financing" className="plan-module min-w-0">
       <h2 className="text-2xl">Financing calculator</h2>
       <p className="mt-2 max-w-3xl text-base leading-7 text-muted-foreground">
         {compact

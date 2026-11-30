@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { PRICE_AS_OF } from "@/data/prices"
 import { defaultVariant, projectMeta } from "@/data/projects"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 import { Disclaimer } from "@/components/disclaimer"
 import { FaqSection } from "@/components/faq-section"
 import { FinancingCalculator } from "@/components/financing-calculator"
@@ -87,11 +88,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             }),
           }}
         />
-        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-          <Link href="/" className="underline-offset-4 hover:underline">Home</Link>
-          <span aria-hidden> / </span>
-          <span className="text-foreground">{project.guideTitle}</span>
-        </nav>
+        <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: project.guideTitle }]} />
         <header className="max-w-3xl">
           <h1 className="text-4xl leading-tight">{project.guideTitle}</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">{project.lede}</p>

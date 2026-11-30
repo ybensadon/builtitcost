@@ -126,6 +126,46 @@
     @apply font-sans;
     font-size: 17px;
     max-width: 100%;
+    scroll-padding-top: 8.5rem;
+  }
+  header .nav-link {
+    position: relative;
+    outline: none;
+  }
+  header .nav-link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: transparent;
+  }
+  header .nav-link.is-active::after,
+  header .nav-link[aria-current="page"]::after {
+    background: var(--primary);
+  }
+  header .nav-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  select, input, textarea {
+    font-size: 16px;
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235c564c' stroke-width='1.6'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 1rem;
+    padding-right: 2.1rem;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   body {
     @apply bg-background text-foreground;
@@ -166,9 +206,21 @@
     min-height: 44px;
   }
   [data-slot="input"],
-  [data-slot="select-trigger"] {
+  [data-slot="select-trigger"],
+  select,
+  input,
+  textarea {
     min-height: 44px;
     font-size: 1rem !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  header .nav-link:hover {
+    color: var(--primary);
+  }
+  header .nav-link:hover::after {
+    background: var(--primary);
   }
 }
 

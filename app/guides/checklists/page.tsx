@@ -26,7 +26,7 @@ export default function ChecklistsPage() {
           </p>
         </header>
         {checklists.map((list) => (
-          <section key={list.slug} id={list.slug} className="scroll-mt-24">
+          <section key={list.slug} id={list.slug}>
             <h2 className="text-2xl">{list.title}</h2>
             <p className="mt-2 text-base leading-7">{list.intro}</p>
             <ol className="mt-4 grid list-decimal gap-4 pl-5">

@@ -23,7 +23,7 @@ export function RemodelRoiPanel({
   const placement = roiPlacement(projectType, tier, variant, priceRegionId)
 
   return (
-    <section id="resale" className="plan-module min-w-0 scroll-mt-24">
+    <section id="resale" className="plan-module min-w-0">
       <h2 className="text-2xl">Cost recouped at resale</h2>
       {placement.kind === "none" ? (
         <p className="mt-2 max-w-3xl text-base leading-7">{placement.note}</p>

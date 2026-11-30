@@ -5,7 +5,7 @@ import { SITE_NAME } from "@/lib/site"
 
 export function SiteHeader() {
   return (
-    <header className="no-print sticky top-0 z-40 min-w-0 max-w-full border-b border-border bg-[#fcfaf5]/95 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 min-w-0 max-w-full border-b border-border bg-[#fcfaf5]">
       <div className="mx-auto min-w-0 max-w-6xl px-4">
         <div className="flex min-h-14 items-center justify-between gap-3 py-2">
           <Link href="/" className="flex min-w-0 items-center gap-2">
