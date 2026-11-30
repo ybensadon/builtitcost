@@ -6,8 +6,10 @@ import { floorMaterialLabel, projectMeta, tierLabel } from "@/data/projects"
 import { projectSizeLabel } from "@/lib/size-label"
 import { Disclaimer } from "@/components/disclaimer"
 import { DimensionSketch } from "@/components/dimension-sketch"
+import { FinancingCalculator } from "@/components/financing-calculator"
 import { PrintButton } from "@/components/print-button"
 import { ProjectPhoto } from "@/components/project-photo"
+import { RemodelRoiPanel } from "@/components/remodel-roi-panel"
 import { formatMoney, formatPercent, formatQty } from "@/lib/format"
 import { pickProjectPhoto } from "@/lib/project-photo"
 import { siteUrl } from "@/lib/site"
@@ -193,6 +195,22 @@ export function EstimateDocument({
           Price file dated {PRICE_AS_OF}. {regionLabel} multiplier {multiplier}×.
         </p>
       </section>
+
+      <FinancingCalculator
+        mode="compact"
+        materialsSubtotal={materialTotal}
+        laborLow={laborLow}
+        laborHigh={laborHigh}
+        costHint="Starts as this estimate’s material subtotal. Change it if you want a different amount."
+      />
+      <RemodelRoiPanel
+        projectType={input.projectType}
+        tier={input.tier}
+        variant={input.variant}
+        priceRegionId={input.regionId}
+        illustrativeCost={materialTotal}
+        illustrativeLabel="the material subtotal"
+      />
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div>

@@ -1,9 +1,11 @@
 import Link from "next/link"
 import { PRICE_AS_OF } from "@/data/prices"
-import { projectMeta } from "@/data/projects"
+import { defaultVariant, projectMeta } from "@/data/projects"
 import { Disclaimer } from "@/components/disclaimer"
 import { FaqSection } from "@/components/faq-section"
+import { FinancingCalculator } from "@/components/financing-calculator"
 import { PlanYourself } from "@/components/resources/plan-yourself"
+import { RemodelRoiPanel } from "@/components/remodel-roi-panel"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { computeEstimate, createInput } from "@/lib/estimate"
@@ -30,6 +32,19 @@ export function guideMetadata(type: ProjectType): Metadata {
 
 export async function GuideScreen({ type }: { type: ProjectType }) {
   const project = projectMeta(type)
+  const sampleSize = project.typical[Math.min(1, project.typical.length - 1)]
+  const sampleVariant = defaultVariant(type)
+  const sampleEstimate = computeEstimate(
+    createInput(type, {
+      useSketch: false,
+      lengthFt: sampleSize.length,
+      widthFt: sampleSize.width,
+      heightFt: project.heightFromWidth ? sampleSize.width : undefined,
+      tier: "midrange",
+      regionId: "national",
+      variant: sampleVariant,
+    }),
+  )
   const ranges = project.typical.map((size) => {
     const priced = (tier: "budget" | "midrange" | "premium") =>
       computeEstimate(
@@ -119,6 +134,21 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             </table>
           </div>
         </section>
+        <FinancingCalculator
+          mode="compact"
+          materialsSubtotal={sampleEstimate.materialTotal}
+          laborLow={sampleEstimate.laborLow}
+          laborHigh={sampleEstimate.laborHigh}
+          costHint={`Starts as the mid-range material subtotal for ${sampleSize.label}, at national prices. Change it if you want a different amount.`}
+        />
+        <RemodelRoiPanel
+          projectType={type}
+          tier="midrange"
+          variant={sampleVariant}
+          priceRegionId="national"
+          illustrativeCost={sampleEstimate.materialTotal}
+          illustrativeLabel={`the mid-range material subtotal for ${sampleSize.label}`}
+        />
         <FaqSection
           title="Questions about this estimate"
           intro={`Answers use the mid-range national estimate for ${middle.label.toLowerCase()}, the same size as the middle row above. Price file dated ${PRICE_AS_OF}. Labor is not in the material subtotal.`}

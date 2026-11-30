@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 }
 
 const cards = [
-  { href: "/tools", title: "Calculators", text: `${toolList.length} client-side tools for yards, bags, boards, boxes, and gallons.` },
+  { href: "/tools", title: "Calculators", text: `${toolList.length} quantity tools, plus a financing calculator and a resale-value index.` },
   { href: "/guides", title: "Guides", text: `${guideList.length} articles on cost ranges and how to plan the common projects.` },
   { href: "/resources/checklists", title: "Checklists", text: `${checklists.length} lists for ordering, a permit packet, and reading a quote.` },
   { href: "/resources/glossary", title: "Glossary", text: `${glossary.length} plain definitions for the words the calculators use.` },

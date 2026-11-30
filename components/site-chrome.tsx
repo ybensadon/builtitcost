@@ -43,6 +43,8 @@ export function SiteFooter() {
           <p className="text-sm font-medium">Plan</p>
           <ul className="mt-2 grid gap-1 text-sm">
             <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/tools">Calculators</Link></li>
+            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/tools/financing-calculator">Financing calculator</Link></li>
+            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/tools/remodel-roi">Resale value</Link></li>
             <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/guides">Cost guides</Link></li>
             <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/resources">Resources</Link></li>
             <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/methodology">How we estimate</Link></li>
