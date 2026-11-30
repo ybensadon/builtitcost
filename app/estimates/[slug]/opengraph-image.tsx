@@ -30,19 +30,19 @@ export default async function Image(props: { params: Promise<{ slug: string }> }
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#f3efe6", color: "#1d1a16", fontFamily: "Georgia, serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#fcfaf5", color: "#1a1a1a", fontFamily: "Georgia, serif" }}>
         <div style={{ display: "flex", flexDirection: "column", width: photoSrc ? 640 : 720, padding: 48 }}>
           <div style={{ fontSize: 24, letterSpacing: 2, color: "#6e2e1a" }}>BUILDITCOST</div>
           <div style={{ fontSize: 40, lineHeight: 1.15, marginTop: 20 }}>{title}</div>
           <div style={{ display: "flex", fontSize: 36, marginTop: 24 }}>{total} materials</div>
-          <div style={{ fontSize: 22, marginTop: 10, color: "#5e574c" }}>{labor}</div>
+          <div style={{ fontSize: 22, marginTop: 10, color: "#5c564c" }}>{labor}</div>
           <div style={{ fontSize: 24, marginTop: 28 }}>{sizeLabel}</div>
         </div>
         <div style={{ display: "flex", width: photoSrc ? 560 : 480, padding: 36, alignItems: "center" }}>
           {photoSrc ? (
             <img src={photoSrc} alt="" width={520} height={390} style={{ width: 520, height: 390, objectFit: "cover", border: "8px solid #234036" }} />
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", border: "8px solid #234036", background: "#fffdf8", width: 400, height: 360, justifyContent: "center", padding: 28 }}>
+            <div style={{ display: "flex", flexDirection: "column", border: "8px solid #234036", background: "#ffffff", width: 400, height: 360, justifyContent: "center", padding: 28 }}>
               <div style={{ fontSize: 28, color: "#6e2e1a" }}>Dimensioned sketch</div>
               <div style={{ fontSize: 40, marginTop: 16 }}>{sizeLabel}</div>
             </div>

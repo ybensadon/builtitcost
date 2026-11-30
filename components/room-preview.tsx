@@ -28,7 +28,7 @@ export function RoomPreview({ input }: { input: EstimateInput }) {
       element.replaceChildren(renderer.domElement)
 
       const scene = new THREE.Scene()
-      scene.background = new THREE.Color("#efe8dc")
+      scene.background = new THREE.Color("#f8f4ec")
       const rooms = input.sketch.rooms.length
         ? input.sketch.rooms
         : [{ id: "box", name: "Room", x: 0, y: 0, length: input.lengthFt || 12, width: input.widthFt || 10 }]
@@ -185,7 +185,7 @@ export function RoomPreview({ input }: { input: EstimateInput }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-[#efe8dc]">
+    <div className="overflow-hidden rounded-xl border border-border bg-[#f8f4ec]">
       <div ref={host} className="h-[420px] w-full" role="img" aria-label="Three-dimensional preview. Drag to orbit." />
       <p className="border-t border-border px-3 py-2 text-xs text-muted-foreground">
         Drag to orbit. Wheel to zoom. Finishes are visual; the prices follow the tier and line items.

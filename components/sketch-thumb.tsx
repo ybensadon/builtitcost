@@ -10,7 +10,7 @@ export function SketchThumb({ sketch, label }: { sketch: SketchModel | undefined
   const maxY = Math.max(...rooms.map((room) => room.y + room.width))
   const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.08
   return (
-    <div className="border-b border-border bg-[#f7f3ea] px-3 py-3">
+    <div className="border-b border-border bg-[#f8f4ec] px-3 py-3">
       <svg
         viewBox={`${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2}`}
         role="img"
@@ -19,7 +19,7 @@ export function SketchThumb({ sketch, label }: { sketch: SketchModel | undefined
       >
         {rooms.map((room) => (
           <g key={room.id}>
-            <rect x={room.x} y={room.y} width={room.length} height={room.width} fill="#fffdf8" stroke="#234036" strokeWidth={Math.max((maxX - minX) * 0.012, 0.06)} />
+            <rect x={room.x} y={room.y} width={room.length} height={room.width} fill="#ffffff" stroke="#234036" strokeWidth={Math.max((maxX - minX) * 0.012, 0.06)} />
           </g>
         ))}
       </svg>

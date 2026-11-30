@@ -88,12 +88,12 @@ export function QuoteChecker({ initialType = "kitchen" }: { initialType?: string
           <PrintButton />
         </div>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-border px-3 py-3">
-            <dt className="text-xs tracking-wide text-muted-foreground uppercase">Materials subtotal</dt>
+          <div className="rounded-xl bg-[#2c241e] px-3 py-3 text-white">
+            <dt className="text-xs tracking-wide text-[#f3eee4] uppercase">Materials subtotal</dt>
             <dd className="mt-1 font-display text-2xl">{formatMoney(estimate.materialTotal)}</dd>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">Materials only. Labor is not included.</p>
+            <p className="mt-1 text-xs leading-5 text-[#f3eee4]">Materials only. Labor is not included.</p>
           </div>
-          <div className="rounded-xl border border-border px-3 py-3">
+          <div className="rounded-xl border border-border bg-[#f8f4ec] px-3 py-3">
             <dt className="text-xs tracking-wide text-muted-foreground uppercase">Labor, not included</dt>
             <dd className="mt-1 font-display text-2xl">
               {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}

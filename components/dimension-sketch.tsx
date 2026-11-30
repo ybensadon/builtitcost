@@ -12,7 +12,7 @@ export interface SketchSubject {
 
 const INK = "#234036"
 const MARK = "#6e2e1a"
-const PAPER = "#fffdf8"
+const PAPER = "#ffffff"
 
 export function sketchAlt(subject: SketchSubject): string {
   const length = num(subject.lengthFt)
@@ -57,9 +57,9 @@ export function DimensionSketch({
 }) {
   const alt = sketchAlt(subject)
   return (
-    <figure className={compact ? "sketch-frame bg-[#f7f3ea]" : "sketch-frame rounded-xl border border-border bg-[#f7f3ea] p-2"}>
+    <figure className={compact ? "sketch-frame bg-[#f8f4ec]" : "sketch-frame rounded-xl border border-border bg-[#f8f4ec] p-2"}>
       <svg viewBox="0 0 800 460" role="img" aria-label={alt} className="h-auto w-full max-w-full">
-        <rect width="800" height="460" fill="#f7f3ea" />
+        <rect width="800" height="460" fill="#f8f4ec" />
         {scene(subject)}
       </svg>
       {compact ? null : <figcaption className="px-1 pt-1 text-xs leading-5 text-muted-foreground">{alt}. Planning sketch, not a survey.</figcaption>}
@@ -366,7 +366,7 @@ function roomScene(subject: SketchSubject) {
   return (
     <g>
       <rect x={x} y={y} width={w} height={drawH} fill={PAPER} stroke={INK} strokeWidth="3" />
-      <rect x={x + w / 2 - 24} y={y + drawH - 8} width="48" height="16" fill="#f7f3ea" stroke={MARK} strokeWidth="2" />
+      <rect x={x + w / 2 - 24} y={y + drawH - 8} width="48" height="16" fill="#f8f4ec" stroke={MARK} strokeWidth="2" />
       {hDim(x, x + w, 400, `${num(subject.lengthFt)} ft`)}
       {vDim(y, y + drawH, 90, `${num(subject.widthFt)} ft`)}
       <text x={x + w / 2} y={y + drawH / 2} textAnchor="middle" fontSize="26" fill={INK} fontFamily="Georgia, serif">

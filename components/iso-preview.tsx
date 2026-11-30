@@ -51,7 +51,7 @@ export function IsoPreview({ input }: { input: EstimateInput }) {
   const cabY = Math.max(0.4, width - 2.3)
 
   return (
-    <figure className="rounded-xl border border-border bg-[#f7f3ea] p-3">
+    <figure className="rounded-xl border border-border bg-[#f8f4ec] p-3">
       <svg viewBox={`${minX} ${minY} ${maxX - minX} ${maxY - minY}`} role="img" aria-label="Isometric preview" className="h-64 w-full">
         <polygon points={poly([[0, 0, 0], [length, 0, 0], [length, width, 0], [0, width, 0]])} fill={floor.color} stroke="#1d1a16" strokeWidth="0.05" />
         {input.projectType !== "deck" && !flat ? (

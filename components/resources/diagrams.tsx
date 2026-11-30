@@ -2,7 +2,7 @@ export function ToolDiagram({ kind }: { kind: string }) {
   return (
     <figure className="sketch-frame rounded-2xl border border-border bg-card p-4">
       <svg viewBox="0 0 320 200" role="img" aria-label={labelFor(kind)} className="h-auto w-full">
-        <rect width="320" height="200" fill="#fffdf8" />
+        <rect width="320" height="200" fill="#ffffff" />
         {body(kind)}
       </svg>
       <figcaption className="mt-2 text-base text-muted-foreground">{labelFor(kind)}</figcaption>
@@ -150,7 +150,7 @@ function body(kind: string) {
     case "paint":
       return (
         <>
-          <rect x="40" y="30" width="240" height="140" fill="#fffdf8" stroke={ink} strokeWidth="2" />
+          <rect x="40" y="30" width="240" height="140" fill="#ffffff" stroke={ink} strokeWidth="2" />
           <rect x="70" y="80" width="50" height="90" fill={sand} stroke={ink} strokeWidth="2" />
           <rect x="180" y="60" width="60" height="40" fill="#d7e3ea" stroke={ink} strokeWidth="2" />
           <text x="48" y="24" fill={clay} fontSize="14">perimeter × height</text>

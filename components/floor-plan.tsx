@@ -333,7 +333,7 @@ export function FloorPlan({
         viewBox={`${bounds.minX} ${bounds.minY} ${bounds.width} ${bounds.height}`}
         role="img"
         aria-label="Floor plan"
-        className="h-[420px] w-full rounded-xl border border-border bg-[#f7f3ea] touch-none"
+        className="h-[420px] w-full rounded-xl border border-border bg-[#f8f4ec] touch-none"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -351,7 +351,7 @@ export function FloorPlan({
               y={room.y}
               width={room.length}
               height={room.width}
-              fill={selected === room.id ? "#f3e4d6" : "#fffdf8"}
+              fill={selected === room.id ? "#efe4d4" : "#ffffff"}
               stroke={selected === room.id ? "#6e2e1a" : "#234036"}
               strokeWidth={selected === room.id ? 0.12 : 0.08}
             />
@@ -380,7 +380,7 @@ export function FloorPlan({
           const h = horizontal ? 0.36 : opening.widthFt
           return (
             <g key={opening.id}>
-              <rect x={x} y={y} width={w} height={h} fill="#f7f3ea" stroke="#8f3d24" strokeWidth="0.06" />
+              <rect x={x} y={y} width={w} height={h} fill="#f8f4ec" stroke="#8f3d24" strokeWidth="0.06" />
               <text x={x + w / 2} y={y - 0.15} textAnchor="middle" fontSize="0.42" fill="#6e2e1a">
                 {opening.kind === "door" ? "Door" : "Window"} {opening.widthFt} ft
               </text>

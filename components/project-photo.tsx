@@ -13,7 +13,7 @@ export function ProjectPhoto({
   sizes: string
 }) {
   return (
-    <figure className="sketch-frame overflow-hidden rounded-xl border border-border bg-[#f7f3ea]">
+    <figure className="sketch-frame overflow-hidden rounded-xl border border-border bg-[#f8f4ec]">
       <div className="relative aspect-[4/3] w-full">
         <Image src={photo.file} alt={alt} fill priority={priority} sizes={sizes} className="object-cover" />
       </div>
