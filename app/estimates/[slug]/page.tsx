@@ -70,6 +70,14 @@ async function EstimateBody({ params }: { params: Promise<{ slug: string }> }) {
     return <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library is unavailable. Run npm run db:setup.</p>
   }
   if (!estimate) notFound()
+  try {
+    return await EstimateView(estimate)
+  } catch {
+    return <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library is unavailable. Run npm run db:setup.</p>
+  }
+}
+
+async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getEstimate>>>) {
   const project = projectMeta(estimate.projectType)
   const related = await listRelated(estimate).catch(() => [])
   const contractors = await getContractors({
