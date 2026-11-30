@@ -44,6 +44,9 @@ export default function HomePage() {
               <Link href="/estimates" className="inline-flex h-11 items-center rounded-lg border border-border bg-card px-4 text-sm font-medium">
                 Browse estimates
               </Link>
+              <Link href="/resources" className="inline-flex h-11 items-center rounded-lg border border-border bg-card px-4 text-sm font-medium">
+                Tools and guides
+              </Link>
             </div>
           </div>
           <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">

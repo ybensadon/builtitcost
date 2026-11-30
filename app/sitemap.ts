@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next"
 import { projectList } from "@/data/projects"
+import { guideList } from "@/data/resources"
+import { toolList } from "@/data/resources/tools"
 import { listLocations, listSitemapEstimates } from "@/lib/estimates-store"
 import { siteUrl } from "@/lib/site"
 
@@ -9,6 +11,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/estimates",
     "/locations",
+    "/tools",
+    "/guides",
+    "/resources",
+    "/resources/glossary",
+    "/resources/checklists",
+    "/methodology",
+    ...toolList.map((tool) => `/tools/${tool.slug}`),
+    ...guideList.map((guide) => `/guides/${guide.slug}`),
     ...projectList.map((project) => `/${project.guideSlug}`),
   ]
   let estimates: { slug: string; updatedAt: string }[] = []

@@ -1,0 +1,632 @@
+import type { ToolDef } from "@/data/resources/types"
+
+const waste = { id: "waste", label: "Waste", type: "number" as const, unit: "%", min: 0, max: 30, step: 1 }
+
+export const toolList: ToolDef[] = [
+  {
+    slug: "concrete-slab",
+    kind: "concrete-slab",
+    name: "Concrete slab",
+    title: "Concrete slab calculator",
+    description:
+      "Turn a slab’s length, width, and thickness into cubic yards and 40, 60, and 80 lb bag counts, with waste rounded up and the formula shown in the steps.",
+    summary: "Yards and bags for a rectangular pad, patio, or shed slab.",
+    diagram: "slab",
+    fields: [
+      { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
+      { id: "width", label: "Width", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
+      { id: "thickness", label: "Thickness", type: "number", unit: "in", min: 1, max: 12, step: 0.5 },
+      waste,
+    ],
+    defaults: { length: 10, width: 10, thickness: 4, waste: 10 },
+    tips: [
+      "A 4 inch pad is the usual residential patio thickness in the concrete patio guides. Use 6 inches when the pad will carry a hot tub, a vehicle, or a shed.",
+      "QUIKRETE’s sheet is for pours 2 inches thick or more. Thinner repairs are a different product.",
+      "Under about 2 cubic yards, the full estimate switches to bags. Larger pads are priced as ready-mix because a short truck is still a truck.",
+    ],
+    faq: [
+      {
+        question: "How many 80 lb bags are in a cubic yard?",
+        answer: "QUIKRETE Concrete Mix No. 1101 yields about 0.60 cubic feet per 80 lb bag. A cubic yard is 27 cubic feet, so 27 ÷ 0.60 = 45 bags before waste. This calculator then adds your waste factor and rounds up.",
+      },
+      {
+        question: "Does the count round up?",
+        answer: "Yes. Any remainder becomes a whole bag. QUIKRETE’s own training sheet divides a 10×6×4 inch slab (20 cubic feet) by 0.60 and states 33 bags; 20 ÷ 0.60 is 33.3, so this tool returns 34 before waste.",
+      },
+      {
+        question: "Where does the 0.60 cubic foot yield come from?",
+        answer: "The QUIKRETE Concrete Mix data sheet, product No. 1101, revised October 2022. The same sheet lists 0.45 cubic feet for a 60 lb bag and 0.30 cubic feet for a 40 lb bag.",
+      },
+    ],
+    projectTypes: ["concrete", "driveway", "shed"],
+    guideSlugs: ["concrete-slab-and-gazebo-pad", "concrete-cost-per-yard", "bags-vs-ready-mix"],
+    workspaceType: "concrete",
+    sources: ["quikrete-1101", "homeguide-concrete", "homeguide-concrete-patio"],
+  },
+  {
+    slug: "concrete-footing",
+    kind: "concrete-footing",
+    name: "Concrete footing",
+    title: "Concrete footing calculator",
+    description:
+      "Size a continuous footing in cubic yards and concrete bags from length, width, and depth, using QUIKRETE yields and a waste factor that rounds up.",
+    summary: "Volume for a trench footing or a grade beam you can measure.",
+    diagram: "footing",
+    fields: [
+      { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 300, step: 0.5 },
+      { id: "width", label: "Width", type: "number", unit: "in", min: 4, max: 36, step: 1 },
+      { id: "depth", label: "Depth", type: "number", unit: "in", min: 4, max: 48, step: 1 },
+      waste,
+    ],
+    defaults: { length: 40, width: 16, depth: 8, waste: 10 },
+    tips: [
+      "Footing width and depth are a code question. Frost depth and soil are local. This page only turns the dimensions you enter into volume.",
+      "QUIKRETE lists foundation walls and footings as a use for Concrete Mix, and still says the pour should be 2 inches thick or more.",
+    ],
+    faq: [
+      {
+        question: "Is this an engineered footing?",
+        answer: "No. It multiplies the length, width, and depth you type. A building department or an engineer sets the section that is actually allowed.",
+      },
+      {
+        question: "Why are width and depth in inches?",
+        answer: "Footing sections are usually talked about in inches (a 16 by 8, for example) while the run of the wall is in feet. The formula converts inches to feet before dividing by 27.",
+      },
+    ],
+    projectTypes: ["concrete", "addition", "retaining"],
+    guideSlugs: ["concrete-cost-per-yard", "bags-vs-ready-mix", "permit-basics"],
+    workspaceType: "concrete",
+    sources: ["quikrete-1101"],
+  },
+  {
+    slug: "concrete-column",
+    kind: "concrete-column",
+    name: "Concrete column",
+    title: "Concrete column and pier calculator",
+    description:
+      "Count cubic yards and bags for round or square piers from diameter or side, height, and how many you are pouring. Waste is included and bags round up.",
+    summary: "Sonotube piers and square pads, one at a time or as a set.",
+    diagram: "column",
+    fields: [
+      {
+        id: "shape",
+        label: "Shape",
+        type: "select",
+        options: [
+          { value: "round", label: "Round tube" },
+          { value: "square", label: "Square pier" },
+        ],
+      },
+      { id: "diameter", label: "Diameter", type: "number", unit: "in", min: 6, max: 36, step: 1, showWhen: { id: "shape", value: "round" } },
+      { id: "side", label: "Square side", type: "number", unit: "in", min: 6, max: 36, step: 1, showWhen: { id: "shape", value: "square" } },
+      { id: "height", label: "Height", type: "number", unit: "ft", min: 0.5, max: 12, step: 0.5 },
+      { id: "count", label: "How many", type: "number", min: 1, max: 40, step: 1 },
+      waste,
+    ],
+    defaults: { shape: "round", diameter: 12, side: 12, height: 4, count: 4, waste: 10 },
+    tips: [
+      "The deck takeoff uses 12 inch tubes. A 12 inch tube, 4 feet deep, is about 3.14 cubic feet, which is 6 bags of 80 lb mix before waste.",
+      "A gazebo layout in the full estimate uses four piers under 160 square feet and six bags each for a 12 inch tube, 4 feet deep.",
+    ],
+    faq: [
+      {
+        question: "How is a round pier calculated?",
+        answer: "Volume is π times the radius squared times the height, with the radius converted from inches to feet. Four 12 inch tubes, 4 feet tall, are about 12.57 cubic feet before waste.",
+      },
+      {
+        question: "Can I use this for a sonotube?",
+        answer: "Yes, if you enter the inside diameter of the tube and the filled height. The number is concrete volume, not the cardboard tube itself.",
+      },
+    ],
+    projectTypes: ["concrete", "deck", "shed"],
+    guideSlugs: ["concrete-slab-and-gazebo-pad", "bags-vs-ready-mix", "deck-boards-joists-and-cost"],
+    workspaceType: "concrete",
+    sources: ["quikrete-1101"],
+  },
+  {
+    slug: "concrete-post-holes",
+    kind: "post-holes",
+    name: "Post holes",
+    title: "Fence post hole concrete calculator",
+    description:
+      "Find cubic feet and 80 lb bags for fence-post holes from diameter, depth, and post count. Bag yields follow QUIKRETE and every remainder rounds up.",
+    summary: "Concrete per hole, then for the whole run.",
+    diagram: "post",
+    fields: [
+      { id: "count", label: "Holes", type: "number", min: 1, max: 80, step: 1 },
+      { id: "diameter", label: "Hole diameter", type: "number", unit: "in", min: 4, max: 24, step: 0.5 },
+      { id: "depth", label: "Hole depth", type: "number", unit: "in", min: 6, max: 60, step: 1 },
+      waste,
+    ],
+    defaults: { count: 11, diameter: 8, depth: 24, waste: 0 },
+    tips: [
+      "QUIKRETE’s sheet says to dig the hole about three times the post diameter and about one-third of the post length, then wait 24 hours before the post takes a load.",
+      "The fence takeoff uses a simpler allowance: two 80 lb bags on a privacy post and one on a picket post. An 8 inch by 24 inch hole is about 0.70 cubic feet, which rounds up to two 80 lb bags.",
+    ],
+    faq: [
+      {
+        question: "Why does the fence estimate say two bags when this form can say something else?",
+        answer: "The published fence takeoff is a per-post allowance, not a surveyed hole. This calculator uses the diameter and depth you enter. Match them and the bag counts match.",
+      },
+      {
+        question: "Should I follow the one-third depth rule?",
+        answer: "That is QUIKRETE’s installation note for setting a post. Frost depth, a pool barrier, or a local fence handout can ask for more. Portland, for example, treats pool fences as their own permit case.",
+      },
+    ],
+    projectTypes: ["fence"],
+    guideSlugs: ["wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"],
+    workspaceType: "fence",
+    sources: ["quikrete-1101", "portland-fence"],
+  },
+  {
+    slug: "gravel-calculator",
+    kind: "gravel",
+    name: "Gravel and crushed stone",
+    title: "Gravel and crushed stone calculator",
+    description:
+      "Convert a driveway or base into cubic yards and a ton range. The tons come from HomeGuide’s 60–80 sq ft per ton at 4 inches, plus the waste you set.",
+    summary: "Yards first, then a light and a heavy tonnage.",
+    diagram: "gravel",
+    fields: [
+      { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 400, step: 1 },
+      { id: "width", label: "Width", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      { id: "depth", label: "Depth", type: "number", unit: "in", min: 1, max: 18, step: 0.5 },
+      waste,
+    ],
+    defaults: { length: 50, width: 12, depth: 4, waste: 10 },
+    tips: [
+      "HomeGuide’s gravel driveway guide says a passenger driveway wants about 5 to 6 inches total, in layers, and that you should order 10 to 15 percent extra for compaction.",
+      "The same guide says one ton covers about 60 to 80 square feet at 4 inches. This tool shows both ends instead of inventing a single density.",
+      "The BuildItCost driveway and slab takeoffs order gravel by the cubic yard, which is the number to read if your supplier sells by the yard.",
+    ],
+    faq: [
+      {
+        question: "How many tons are in a cubic yard of gravel?",
+        answer: "Using HomeGuide’s coverage, one ton covers 60 to 80 square feet at 4 inches. A cubic yard at 4 inches covers 81 square feet, so that is about 1.01 to 1.35 tons per yard. The quarry’s scale ticket is the number that matters on delivery day.",
+      },
+      {
+        question: "Is pea gravel the same calculation?",
+        answer: "The volume is the same. The weight may not be. HomeGuide treats pea gravel as a poor driveway surface because the stones roll, and prices it separately from crushed stone.",
+      },
+    ],
+    projectTypes: ["driveway", "concrete", "patio"],
+    guideSlugs: ["gravel-driveway-cost", "paver-base-sand-and-cost", "concrete-vs-asphalt-driveway"],
+    workspaceType: "driveway",
+    sources: ["homeguide-gravel", "homeguide-patio"],
+  },
+  {
+    slug: "mulch-calculator",
+    kind: "mulch",
+    name: "Mulch and topsoil",
+    title: "Mulch and topsoil calculator",
+    description:
+      "Order mulch or topsoil in cubic yards from bed length, width, and depth. The yard math matches UF/IFAS: square feet times inches, divided by 324.",
+    summary: "Bulk yards for a bed, plus bags if you enter a bag size.",
+    diagram: "bed",
+    fields: [
+      { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
+      { id: "width", label: "Width", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      { id: "depth", label: "Depth", type: "number", unit: "in", min: 0.5, max: 8, step: 0.5 },
+      { id: "bagCuFt", label: "Bag size (optional)", type: "number", unit: "ft³", min: 0, max: 4, step: 0.25 },
+    ],
+    defaults: { length: 20, width: 4, depth: 3, bagCuFt: 0 },
+    tips: [
+      "UF/IFAS says one cubic yard covers 108 square feet at 3 inches, and recommends about 3 inches around established plants. Seedlings and herbs stay closer to 1 inch.",
+      "Keep mulch off the trunk. UF/IFAS warns that piling it against the bark holds moisture and invites rot.",
+      "Leave bag size at 0 if you are buying bulk. If you type the cubic feet printed on a bag, the tool rounds up to whole bags.",
+    ],
+    faq: [
+      {
+        question: "Why divide by 324?",
+        answer: "A cubic yard is 27 cubic feet. One inch is 1/12 of a foot, and 27 × 12 = 324. UF/IFAS uses the same divisor: square feet times inches, divided by 324.",
+      },
+      {
+        question: "Does this price the mulch?",
+        answer: "No. Coverage here is a volume from UF/IFAS. A delivered price depends on the yard, and this page does not invent one.",
+      },
+    ],
+    projectTypes: ["driveway", "patio"],
+    guideSlugs: ["mulch-and-topsoil-coverage", "gravel-driveway-cost"],
+    workspaceType: "patio",
+    sources: ["uf-mulch"],
+  },
+  {
+    slug: "cubic-yard-converter",
+    kind: "volume",
+    name: "Cubic yard converter",
+    title: "Cubic yard converter",
+    description:
+      "Convert cubic feet, cubic yards, cubic meters, or liters. One cubic yard is 27 cubic feet, the same divisor the slab and gravel tools use for an order.",
+    summary: "A plain volume converter for orders that arrive in mixed units.",
+    diagram: "volume",
+    fields: [
+      { id: "amount", label: "Amount", type: "number", min: 0, max: 100000, step: 0.01 },
+      {
+        id: "unit",
+        label: "Unit",
+        type: "select",
+        options: [
+          { value: "cuft", label: "Cubic feet" },
+          { value: "cuyd", label: "Cubic yards" },
+          { value: "cum", label: "Cubic meters" },
+          { value: "liter", label: "Liters" },
+        ],
+      },
+    ],
+    defaults: { amount: 27, unit: "cuft" },
+    tips: [
+      "Ready-mix is sold by the cubic yard. Bagged concrete is sold by the bag, and the bag’s yield is in cubic feet. Divide cubic feet by 27 when a supplier asks for yards.",
+      "Mulch coverage published by UF/IFAS is also just this conversion: 27 cubic feet spread 1 inch deep covers 324 square feet.",
+    ],
+    faq: [
+      {
+        question: "How many cubic feet are in a yard?",
+        answer: "27. A yard is 3 feet on a side, and 3 × 3 × 3 = 27.",
+      },
+      {
+        question: "How many liters are in a cubic yard?",
+        answer: "One cubic meter is 1,000 liters and about 35.3147 cubic feet. A cubic yard is 27 cubic feet, which is about 764.6 liters.",
+      },
+    ],
+    projectTypes: ["concrete", "driveway"],
+    guideSlugs: ["concrete-cost-per-yard", "bags-vs-ready-mix", "mulch-and-topsoil-coverage"],
+    workspaceType: "concrete",
+    sources: ["quikrete-1101", "uf-mulch"],
+  },
+  {
+    slug: "paver-calculator",
+    kind: "pavers",
+    name: "Pavers, base, and sand",
+    title: "Paver, base, and sand calculator",
+    description:
+      "Count pavers from the piece size you enter, then gravel base, bedding sand, and a Techniseal polymeric-sand range. Waste rounds the paver count up.",
+    summary: "Pieces, base yards, bedding yards, and joint-sand bags.",
+    diagram: "paver",
+    fields: [
+      { id: "length", label: "Patio length", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      { id: "width", label: "Patio width", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      { id: "paverL", label: "Paver length", type: "number", unit: "in", min: 2, max: 36, step: 0.25 },
+      { id: "paverW", label: "Paver width", type: "number", unit: "in", min: 2, max: 36, step: 0.25 },
+      { id: "base", label: "Gravel base", type: "number", unit: "in", min: 0, max: 12, step: 1 },
+      { id: "sand", label: "Bedding sand", type: "number", unit: "in", min: 0, max: 3, step: 0.5 },
+      {
+        id: "joint",
+        label: "Joint width",
+        type: "select",
+        options: [
+          { value: "narrow", label: "Narrow joints" },
+          { value: "wide", label: "Wide joints" },
+        ],
+      },
+      waste,
+    ],
+    defaults: { length: 12, width: 14, paverL: 8, paverW: 4, base: 4, sand: 1, joint: "narrow", waste: 10 },
+    tips: [
+      "The patio takeoff uses 4 inches of gravel (6 inches on the deep or premium variant) and about 1 inch of bedding sand. Edit those depths if your detail is different.",
+      "Techniseal RG+ covers 60–120 square feet per 50 lb bag on narrow joints and 25–40 on wide joints. The tool shows both ends of the range you pick.",
+      "Set the paver length and width to the module you are buying. The piece count is only as good as that face size.",
+    ],
+    faq: [
+      {
+        question: "Does waste apply to the gravel too?",
+        answer: "Yes. The same waste percent is applied to paver area, gravel, and bedding sand, then pavers and sand bags are rounded up. Gravel stays in cubic yards because it is ordered in bulk.",
+      },
+      {
+        question: "What is a narrow joint for polymeric sand?",
+        answer: "Techniseal’s RG+ sheet separates narrow-joint coverage (60–120 sq ft per 50 lb bag) from wide-joint coverage (25–40). The product itself allows joints from 1/16 inch to 1 inch, at least 1.5 inches deep.",
+      },
+    ],
+    projectTypes: ["patio", "driveway"],
+    guideSlugs: ["paver-base-sand-and-cost", "concrete-vs-pavers", "concrete-patio-cost"],
+    workspaceType: "patio",
+    sources: ["techniseal", "homeguide-patio"],
+  },
+  {
+    slug: "fence-calculator",
+    kind: "fence",
+    name: "Fence materials",
+    title: "Fence post, rail, and picket calculator",
+    description:
+      "Count posts, rails, and pickets for a straight wood fence, plus concrete per post. Spacing, privacy versus picket, and the hole size all stay editable.",
+    summary: "The same bay math the fence takeoff uses, with a hole-volume check.",
+    diagram: "fence",
+    fields: [
+      { id: "length", label: "Run", type: "number", unit: "ft", min: 0, max: 500, step: 1 },
+      { id: "spacing", label: "Post spacing", type: "number", unit: "ft", min: 4, max: 10, step: 0.5 },
+      {
+        id: "style",
+        label: "Style",
+        type: "select",
+        options: [
+          { value: "privacy", label: "Privacy, boards touching" },
+          { value: "picket", label: "Picket, 2 in gaps" },
+        ],
+      },
+      { id: "diameter", label: "Hole diameter", type: "number", unit: "in", min: 6, max: 18, step: 1 },
+      { id: "depth", label: "Hole depth", type: "number", unit: "in", min: 12, max: 48, step: 1 },
+    ],
+    defaults: { length: 80, spacing: 8, style: "privacy", diameter: 8, depth: 24 },
+    tips: [
+      "Posts sit at each end and at every spacing break. An 80 foot run at 8 feet is 10 bays and 11 posts.",
+      "Privacy uses three rails per bay and boards butted at 5.5 inches. Picket uses two rails and a 2 inch gap, which is one board about every 7.5 inches.",
+      "Call 811 before you dig, and read the local fence handout. Portland and Nashville do not use the same height rules.",
+    ],
+    faq: [
+      {
+        question: "How many pickets are on a privacy fence?",
+        answer: "Boards are counted at a 5.5 inch face with no gap. An 80 foot run is ceil(80 × 12 ÷ 5.5) = 175 pickets. A gate is extra and is not inside that count.",
+      },
+      {
+        question: "Which concrete number should I buy?",
+        answer: "The takeoff allowance is 2 bags per privacy post and 1 per picket post. The hole line uses your diameter and depth at 0.60 cubic feet per 80 lb bag. Buy the larger of the two if the hole is bigger than the allowance.",
+      },
+    ],
+    projectTypes: ["fence"],
+    guideSlugs: ["wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"],
+    workspaceType: "fence",
+    sources: ["quikrete-1101", "homeguide-fence", "portland-fence", "nashville-fence"],
+  },
+  {
+    slug: "deck-board-calculator",
+    kind: "deck",
+    name: "Deck boards and joists",
+    title: "Deck board and joist calculator",
+    description:
+      "Count deck joists, beams, posts, footing bags, and boards from the same deck takeoff used on published estimates. Board width and waste stay editable.",
+    summary: "Framing counts plus the boards you actually order.",
+    diagram: "deck",
+    fields: [
+      { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 40, step: 0.5 },
+      { id: "width", label: "Width (joist span)", type: "number", unit: "ft", min: 0, max: 20, step: 0.5 },
+      { id: "height", label: "Height above grade", type: "number", unit: "ft", min: 0, max: 12, step: 0.5 },
+      { id: "boardFace", label: "Board face", type: "number", unit: "in", min: 3, max: 12, step: 0.25 },
+      { id: "boardLength", label: "Board length", type: "number", unit: "ft", min: 6, max: 20, step: 1 },
+      {
+        id: "railing",
+        label: "Railing",
+        type: "select",
+        options: [
+          { value: "yes", label: "Include railing" },
+          { value: "no", label: "No railing" },
+        ],
+      },
+      waste,
+    ],
+    defaults: { length: 16, width: 12, height: 3, boardFace: 5.5, boardLength: 12, railing: "yes", waste: 10 },
+    tips: [
+      "Joists are 16 inches on center along the length, with one extra at the end. The width is the joist span, and each joist is stocked to the next common length.",
+      "A 5.5 inch face on a 12 foot board covers 5.5 square feet. That is the coverage the published deck estimate uses before the 10 percent waste.",
+      "Footing bags assume a 12 inch round pier. They are a quantity, not a frost-depth design.",
+    ],
+    faq: [
+      {
+        question: "Why 13 joists on a 16 by 12 deck?",
+        answer: "Sixteen feet divided by 16 inches is 12 spaces, and a deck needs a joist at both ends, so the count is 13. Each one is a 12 foot stock, which is 156 linear feet.",
+      },
+      {
+        question: "Does this include hidden fasteners?",
+        answer: "The board and joist counts are here. A full deck estimate also prices hangers, screws or clips, and railing. Start that estimate from the button below if you want the dollar lines.",
+      },
+    ],
+    projectTypes: ["deck", "decking"],
+    guideSlugs: ["deck-boards-joists-and-cost", "wood-vs-composite-deck"],
+    workspaceType: "deck",
+    sources: ["quikrete-1101", "homeguide-deck"],
+  },
+  {
+    slug: "tile-flooring-calculator",
+    kind: "tile",
+    name: "Tile and flooring",
+    title: "Tile and flooring calculator",
+    description:
+      "Order tile by the box after waste, then thinset and sanded grout from Custom’s coverage charts. Change the box size to the carton you are actually buying.",
+    summary: "Square feet, boxes, mortar bags, and grout bags.",
+    diagram: "tile",
+    fields: [
+      { id: "area", label: "Area", type: "number", unit: "sq ft", min: 0, max: 5000, step: 1 },
+      { id: "box", label: "Coverage per box", type: "number", unit: "sq ft", min: 1, max: 50, step: 0.5 },
+      {
+        id: "trowel",
+        label: "Trowel",
+        type: "select",
+        options: [
+          { value: "quarter", label: "1/4 × 1/4 in notch" },
+          { value: "three-eighth", label: "1/4 × 3/8 in notch" },
+        ],
+      },
+      {
+        id: "tile",
+        label: "Tile size",
+        type: "select",
+        options: [
+          { value: "12x12", label: "12 × 12 in" },
+          { value: "12x24", label: "12 × 24 in" },
+          { value: "6x6", label: "6 × 6 in" },
+        ],
+      },
+      {
+        id: "joint",
+        label: "Grout joint",
+        type: "select",
+        options: [
+          { value: "1/8", label: "1/8 in" },
+          { value: "1/4", label: "1/4 in" },
+          { value: "3/8", label: "3/8 in" },
+          { value: "1/2", label: "1/2 in" },
+        ],
+      },
+      waste,
+    ],
+    defaults: { area: 200, box: 15, trowel: "three-eighth", tile: "12x12", joint: "1/4", waste: 12 },
+    tips: [
+      "Floor tile in the price file carries 12 percent waste and a 15 square foot box. A diagonal layout needs more waste than that.",
+      "VersaBond’s 50 lb chart is 60–67 square feet with a 1/4 × 3/8 inch notch, and 85–95 with a 1/4 × 1/4 inch notch. Larger tile often needs the bigger notch, and sometimes back-troweling.",
+      "Polyblend sanded grout is for joints from 1/8 to 1/2 inch. The bag count uses the square-foot figure on that exact row of the chart.",
+    ],
+    faq: [
+      {
+        question: "Why two thinset counts?",
+        answer: "Custom prints a minimum and a maximum coverage for each trowel. The higher bag count is the minimum coverage. Buy that one unless a test tile shows you are landing at the generous end.",
+      },
+      {
+        question: "Does this work for vinyl plank?",
+        answer: "The box math does: area, waste, square feet per carton, round up. Thinset and grout are for tile. A floating floor does not use them.",
+      },
+    ],
+    projectTypes: ["flooring", "backsplash", "bathroom"],
+    guideSlugs: ["lvp-vs-laminate-vs-hardwood", "paver-base-sand-and-cost"],
+    workspaceType: "flooring",
+    sources: ["versabond", "polyblend"],
+  },
+  {
+    slug: "drywall-calculator",
+    kind: "drywall",
+    name: "Drywall",
+    title: "Drywall sheet, mud, and tape calculator",
+    description:
+      "Count 4×8 or 4×12 drywall sheets, joint-compound gallons, and a tape range. Mud follows USG’s 10 gallons per 1,000 square feet, and sheets round up.",
+    summary: "Sheets, pails, and tape for a rectangular room.",
+    diagram: "wall",
+    fields: [
+      { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      { id: "width", label: "Width", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      { id: "height", label: "Wall height", type: "number", unit: "ft", min: 6, max: 16, step: 0.5 },
+      { id: "openings", label: "Openings to skip", type: "number", unit: "sq ft", min: 0, max: 400, step: 1 },
+      { id: "sheet", label: "Sheet size", type: "number", unit: "sq ft", min: 16, max: 64, step: 1 },
+      {
+        id: "ceiling",
+        label: "Ceiling",
+        type: "select",
+        options: [
+          { value: "yes", label: "Include ceiling" },
+          { value: "no", label: "Walls only" },
+        ],
+      },
+      waste,
+    ],
+    defaults: { length: 12, width: 12, height: 8, openings: 21, sheet: 32, ceiling: "yes", waste: 10 },
+    tips: [
+      "HomeGuide lists common sheets as 4×8, 4×10, and 4×12. Divide by 32, 40, or 48. This form starts at 32.",
+      "USG’s All Purpose compound covers about 10 gallons per 1,000 square feet and is sold in a 4.5 gallon pail. HomeGuide’s “one gallon per 100 square feet” is the same rate.",
+      "HomeGuide’s sheet-count steps say not to subtract doors and windows. You can set openings to 0 to follow that, or leave a deduction if you would rather not buy board for a doorway.",
+    ],
+    faq: [
+      {
+        question: "How much tape is on a sheet?",
+        answer: "HomeGuide says each 4×8 sheet needs about 10 to 16 feet of joint tape. The result shows that range times the sheet count, rather than a single invented length.",
+      },
+      {
+        question: "Does a skim coat use the same mud?",
+        answer: "The USG figure is for embedding tape and the finish coats described on the submittal. A full-wall skim is extra, and the sheet does not give a separate skim rate, so it is not added here.",
+      },
+    ],
+    projectTypes: ["drywall", "basement", "addition"],
+    guideSlugs: ["drywall-cost-and-quantities", "interior-paint-planning"],
+    workspaceType: "drywall",
+    sources: ["usg-compound", "homeguide-drywall"],
+  },
+  {
+    slug: "paint-calculator",
+    kind: "paint",
+    name: "Paint",
+    title: "Paint gallon calculator",
+    description:
+      "Estimate wall and ceiling gallons from room size, coats, and coverage. Doors and windows come out at 21 and 16 square feet, and gallons round up.",
+    summary: "Gallons for walls, an optional ceiling, and primer.",
+    diagram: "paint",
+    fields: [
+      { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      { id: "width", label: "Width", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      { id: "height", label: "Wall height", type: "number", unit: "ft", min: 6, max: 16, step: 0.5 },
+      { id: "doors", label: "Doors", type: "number", min: 0, max: 8, step: 1 },
+      { id: "windows", label: "Windows", type: "number", min: 0, max: 12, step: 1 },
+      { id: "coats", label: "Coats", type: "number", min: 1, max: 4, step: 1 },
+      { id: "coverage", label: "Coverage", type: "number", unit: "sq ft/gal", min: 200, max: 450, step: 10 },
+      {
+        id: "ceiling",
+        label: "Ceiling",
+        type: "select",
+        options: [
+          { value: "yes", label: "Paint the ceiling" },
+          { value: "no", label: "Walls only" },
+        ],
+      },
+      {
+        id: "primer",
+        label: "Primer",
+        type: "select",
+        options: [
+          { value: "yes", label: "Include primer" },
+          { value: "no", label: "No primer" },
+        ],
+      },
+    ],
+    defaults: { length: 12, width: 12, height: 8, doors: 1, windows: 1, coats: 2, coverage: 350, ceiling: "yes", primer: "no" },
+    tips: [
+      "Sherwin-Williams SuperPaint Interior lists 350–400 square feet per gallon at 4 mils wet. The form starts at 350.",
+      "HomeGuide’s own measuring example uses 300–400 square feet per gallon and subtracts 21 square feet per door and 16 per window.",
+      "Sherwin-Williams’ calculator FAQ says a gallon of primer covers about 200–300 square feet. Primer here uses 250, the middle of that range.",
+    ],
+    faq: [
+      {
+        question: "Why might I need more than the label says?",
+        answer: "The SuperPaint sheet measures coverage at a stated film thickness. Bare drywall, a drastic color change, and texture all use more. The sheet’s application notes say two coats help when hiding is the issue.",
+      },
+      {
+        question: "Is labor included?",
+        answer: "No. This is gallons. HomeGuide’s painting guide prices labor separately, often $1 to $3 per square foot, with many painters charging a few hundred dollars as a minimum.",
+      },
+    ],
+    projectTypes: ["painting", "kitchen", "office"],
+    guideSlugs: ["interior-paint-planning", "how-to-read-a-quote"],
+    workspaceType: "painting",
+    sources: ["sw-superpaint", "sw-calculator", "homeguide-paint"],
+  },
+  {
+    slug: "countertop-calculator",
+    kind: "countertop",
+    name: "Countertop",
+    title: "Countertop square foot calculator",
+    description:
+      "Turn a cabinet run and counter depth into square feet, plus an optional 18 sq ft island. Depth starts at 25 inches, matching the estimate takeoff.",
+    summary: "Square feet for a slab, a sheet, or a shop drawing.",
+    diagram: "counter",
+    fields: [
+      { id: "run", label: "Base cabinet run", type: "number", unit: "ft", min: 0, max: 40, step: 0.5 },
+      { id: "depth", label: "Counter depth", type: "number", unit: "in", min: 18, max: 36, step: 0.5 },
+      {
+        id: "island",
+        label: "Island",
+        type: "select",
+        options: [
+          { value: "no", label: "No island" },
+          { value: "yes", label: "Add 18 sq ft" },
+        ],
+      },
+      waste,
+    ],
+    defaults: { run: 14, depth: 25, island: "no", waste: 8 },
+    tips: [
+      "Square feet are what stone shops price. HomeGuide’s installed ranges are per square foot and already mix material and labor, so do not multiply those ranges by a second labor factor.",
+      "An 8 percent waste matches the countertop line in the price file. A simple rectangle with no sink may need less; a busy layout with a cooktop cutout may need more.",
+    ],
+    faq: [
+      {
+        question: "Why 25 inches?",
+        answer: "The published countertop takeoff assumes about 25 inches of depth on the cabinet run, which is 2.08 feet. A 14 foot run is about 29.2 square feet before waste.",
+      },
+      {
+        question: "Does this include the backsplash?",
+        answer: "No. A tile backsplash is a separate area. Use the tile calculator for boxes, thinset, and grout.",
+      },
+    ],
+    projectTypes: ["counters", "kitchen", "cabinets"],
+    guideSlugs: ["countertop-cost-by-material", "plan-a-countertop-swap", "cabinet-refacing-vs-new-doors"],
+    workspaceType: "counters",
+    sources: ["homeguide-cabinets"],
+  },
+]
+
+export function getTool(slug: string): ToolDef | undefined {
+  return toolList.find((tool) => tool.slug === slug)
+}
