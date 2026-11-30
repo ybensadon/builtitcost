@@ -1,0 +1,25 @@
+import { projectMeta } from "@/data/projects"
+import { buildFaq } from "@/lib/content"
+import { computeEstimate, createInput } from "@/lib/estimate"
+import type { ComputedEstimate, EstimateInput, FaqItem, ProjectType } from "@/lib/types"
+
+/** Mid-range national estimate for the guide's middle typical size. Same inputs as the cost table. */
+export function typicalGuideEstimate(type: ProjectType): { input: EstimateInput; estimate: ComputedEstimate } {
+  const meta = projectMeta(type)
+  const row = meta.typical[Math.min(1, meta.typical.length - 1)]
+  const input = createInput(type, {
+    useSketch: false,
+    lengthFt: row.length,
+    widthFt: row.width,
+    heightFt: meta.heightFromWidth ? row.width : undefined,
+    tier: "midrange",
+    regionId: "national",
+  })
+  return { input, estimate: computeEstimate(input) }
+}
+
+/** Four to six questions from the same FAQ builder published estimates use. */
+export function guideFaqs(type: ProjectType): FaqItem[] {
+  const { input, estimate } = typicalGuideEstimate(type)
+  return buildFaq(input, estimate).slice(0, 6)
+}

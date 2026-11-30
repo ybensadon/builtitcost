@@ -1,85 +1,85 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Suspense } from "react"
+import { samples } from "@/data/samples"
 import { PRICING_ASSUMPTIONS, PRICE_AS_OF } from "@/data/prices"
 import { projectList } from "@/data/projects"
 import { Disclaimer } from "@/components/disclaimer"
+import { FaqSection } from "@/components/faq-section"
+import { QuickTakeoff } from "@/components/quick-takeoff"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { EstimateCards } from "@/components/estimate-cards"
+import { buildSlug } from "@/lib/content"
 import { computeEstimate, createInput } from "@/lib/estimate"
+import { homeFaqs } from "@/lib/home-faq"
 import { formatMoney } from "@/lib/format"
 import { listEstimates } from "@/lib/estimates-store"
 
+const headline = "Count the materials before you spend a dime."
+const description =
+  "Pick a project, enter the size and a city, and get a materials list with waste and a planning price from our dated price file, adjusted for your region. Free, no account."
+
+export const metadata: Metadata = {
+  title: { absolute: `${headline} · BuildItCost` },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: headline,
+    description,
+    url: "/",
+  },
+}
+
+function sampleKitchenHref(): string {
+  const sample = samples.find((item) => item.shortId === "b3n8q")
+  if (!sample) return "/kitchen-remodel-cost"
+  const input = createInput(sample.projectType, {
+    tier: sample.tier,
+    lengthFt: sample.lengthFt,
+    widthFt: sample.widthFt,
+    heightFt: sample.heightFt,
+    city: sample.city,
+    state: sample.state,
+    regionId: sample.regionId,
+    zip: sample.zip,
+    includeIsland: sample.includeIsland,
+    useSketch: true,
+  })
+  return `/estimates/${buildSlug(input, computeEstimate(input).floorArea, sample.shortId)}`
+}
+
 export default function HomePage() {
-  const sample = computeEstimate(
-    createInput("kitchen", {
-      useSketch: false,
-      lengthFt: 12,
-      widthFt: 14,
-      tier: "midrange",
-      regionId: "national",
-      includeIsland: true,
-    }),
-  )
-  const previewLines = sample.lines.filter((line) =>
-    ["cabinet-base", "countertop", "backsplash", "kitchen-floor", "sink"].includes(line.id),
-  )
+  const faqs = homeFaqs()
+  const kitchenHref = sampleKitchenHref()
 
   return (
     <>
       <SiteHeader />
-      <main>
-        <section className="mx-auto grid min-w-0 max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
-          <div>
-            <p className="text-sm font-medium tracking-[0.16em] text-primary uppercase">Pre-construction planning</p>
+      <main className="min-w-0">
+        <section className="mx-auto grid min-w-0 max-w-6xl items-start gap-10 px-4 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
+          <div className="min-w-0">
+            <p className="max-w-xl text-sm font-medium tracking-[0.16em] text-primary uppercase">
+              Pre-construction planning · {PRICE_AS_OF}
+            </p>
             <h1 className="mt-3 max-w-xl text-4xl leading-[1.05] sm:text-5xl">
-              Count the materials before the demo starts.
+              {headline}
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-8 text-muted-foreground">
-              BuildItCost is a homeowner&apos;s notebook for a remodel: sketch the rooms, take off quantities with waste, price the materials, and publish a page a supplier can actually read.
+              Pick a project, enter the size and a city, and get a materials list with waste and a planning price from our dated price file, adjusted for your region. Free, no account.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/workspace" className="inline-flex h-11 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">
-                Start a project
+              <Link href="/workspace" className="inline-flex h-11 items-center rounded-lg bg-primary px-4 text-base font-medium text-primary-foreground">
+                Start a takeoff
               </Link>
-              <Link href="/estimates" className="inline-flex h-11 items-center rounded-lg border border-border bg-card px-4 text-sm font-medium">
-                Browse estimates
-              </Link>
-              <Link href="/resources" className="inline-flex h-11 items-center rounded-lg border border-border bg-card px-4 text-sm font-medium">
-                Tools and guides
+              <Link href={kitchenHref} className="inline-flex h-11 items-center rounded-lg border border-border bg-card px-4 text-base font-medium">
+                See a sample kitchen
               </Link>
             </div>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
-            <div className="flex items-baseline justify-between gap-3">
-              <div>
-                <p className="text-xs tracking-wide text-muted-foreground uppercase">Sample takeoff</p>
-                <p className="font-display text-xl">168 sq ft mid-range kitchen</p>
-              </div>
-              <p className="text-right">
-                <span className="block font-display text-2xl">{formatMoney(sample.materialTotal)}</span>
-                <span className="text-xs text-muted-foreground">materials only</span>
-              </p>
-            </div>
-            <ul className="mt-4 divide-y divide-border text-sm">
-              {previewLines.map((line) => (
-                <li key={line.id} className="flex items-baseline justify-between gap-3 py-2">
-                  <span>
-                    {line.name}
-                    <span className="mt-0.5 block text-xs text-muted-foreground">
-                      {line.packages && line.packageLabel ? `${line.packages} ${line.packageLabel}` : `${line.billedQuantity} ${line.unit}`}
-                    </span>
-                  </span>
-                  <span>{formatMoney(line.lineTotal)}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-xs leading-5 text-muted-foreground">
-              Labor, not included: {formatMoney(sample.laborLow)}–{formatMoney(sample.laborHigh)}. National average, {PRICE_AS_OF}.
-            </p>
-          </div>
+          <QuickTakeoff />
         </section>
 
-        <section className="border-y border-border bg-[#ebe4d6]/60">
+        <section className="border-y border-border bg-[#f1f2f0]">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-4">
             {[
               ["Sketch", "Draw rooms on a one-foot grid, or type the dimensions. Doors and windows come out of the wall area."],
@@ -95,7 +95,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="guides" className="mx-auto max-w-6xl px-4 py-12">
+        <section className="mx-auto max-w-6xl px-4 py-12">
+          <FaqSection title="What people ask first" items={faqs} />
+        </section>
+
+        <section id="guides" className="mx-auto max-w-6xl px-4 pb-12">
           <h2 className="text-3xl">Project types</h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
             Each guide explains what the takeoff counts. The ranges below are material subtotals at the national average for a typical size.

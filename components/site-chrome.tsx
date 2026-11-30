@@ -5,7 +5,7 @@ import { SITE_NAME } from "@/lib/site"
 
 export function SiteHeader() {
   return (
-    <header className="no-print sticky top-0 z-40 min-w-0 max-w-full border-b border-border/80 bg-[#f7f3ea]/90 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 min-w-0 max-w-full border-b border-border bg-white/95 backdrop-blur-md">
       <div className="mx-auto min-w-0 max-w-6xl px-4">
         <div className="flex min-h-14 items-center justify-between gap-3 py-2">
           <Link href="/" className="flex min-w-0 items-center gap-2">
@@ -31,7 +31,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="no-print mt-auto min-w-0 max-w-full border-t border-border bg-[#ebe4d6]">
+    <footer className="no-print mt-auto min-w-0 max-w-full border-t border-border bg-[#f3f4f2]">
       <div className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
         <div>
           <p className="font-display text-lg">{SITE_NAME}</p>

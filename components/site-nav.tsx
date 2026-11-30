@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 const LINKS = [
   { href: "/estimates", label: "Estimates" },
   { href: "/tools", label: "Tools" },
+  { href: "/quote-checker", label: "Quote check" },
   { href: "/guides", label: "Guides" },
   { href: "/resources", label: "Resources" },
 ]
@@ -15,7 +16,7 @@ export function SiteNav() {
   return (
     <nav
       aria-label="Primary"
-      className="flex w-full max-w-full flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain border-t border-border/70 py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="flex w-full max-w-full flex-wrap items-center gap-1 border-t border-border/70 py-1"
     >
       {LINKS.map((link) => {
         const active = pathname === link.href || pathname.startsWith(`${link.href}/`)
@@ -24,7 +25,7 @@ export function SiteNav() {
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
-            className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-base ${
+            className={`inline-flex min-h-11 items-center rounded-md px-3 text-base ${
               active ? "bg-primary/10 font-medium text-primary" : "hover:bg-muted"
             }`}
           >

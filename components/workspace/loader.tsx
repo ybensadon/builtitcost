@@ -1,7 +1,6 @@
 import { getEstimate } from "@/lib/estimates-store"
-import { projectList } from "@/data/projects"
 import { Workspace } from "@/components/workspace/workspace"
-import type { ProjectType } from "@/lib/types"
+import { inputFromSearchParams, isProjectType } from "@/lib/planning"
 
 export async function WorkspaceLoader({
   searchParams,
@@ -12,9 +11,8 @@ export async function WorkspaceLoader({
   const from = typeof params.from === "string" ? params.from : ""
   const typeParam = typeof params.type === "string" ? params.type : ""
   const tabParam = typeof params.tab === "string" ? params.tab : ""
-  const defaultType = projectList.some((project) => project.type === typeParam)
-    ? (typeParam as ProjectType)
-    : undefined
+  const defaultType = isProjectType(typeParam) ? typeParam : undefined
+  const prefill = inputFromSearchParams(params)
 
   let copied: Awaited<ReturnType<typeof getEstimate>> = null
   let failed = false
@@ -30,7 +28,7 @@ export async function WorkspaceLoader({
     return (
       <div className="mx-auto max-w-3xl px-4 py-8">
         <p className="mb-4 text-sm">The saved estimate could not be loaded. You can still start from a blank project.</p>
-        <Workspace initial={null} defaultType={defaultType} source={null} initialTab={tabParam} />
+        <Workspace initial={prefill} defaultType={defaultType} source={null} initialTab={tabParam} />
       </div>
     )
   }
@@ -39,5 +37,5 @@ export async function WorkspaceLoader({
     return <Workspace initial={copied.input} source={{ title: copied.title, slug: copied.slug }} initialTab={tabParam} />
   }
 
-  return <Workspace initial={null} defaultType={defaultType} source={null} initialTab={tabParam} />
+  return <Workspace initial={prefill} defaultType={defaultType} source={null} initialTab={tabParam} />
 }

@@ -50,23 +50,23 @@
 }
 
 :root {
-  --background: #f3efe6;
+  --background: #fbfbf9;
   --foreground: #1d1a16;
-  --card: #fffdf8;
+  --card: #ffffff;
   --card-foreground: #1d1a16;
-  --popover: #fffdf8;
+  --popover: #ffffff;
   --popover-foreground: #1d1a16;
   --primary: #6e2e1a;
   --primary-foreground: #fffaf4;
-  --secondary: #e5efe9;
+  --secondary: #e7f1ec;
   --secondary-foreground: #234036;
-  --muted: #ebe4d8;
-  --muted-foreground: #5e574c;
-  --accent: #f3e4d6;
+  --muted: #f1f2f0;
+  --muted-foreground: #5c564c;
+  --accent: #f6f1eb;
   --accent-foreground: #6e2e1a;
   --destructive: #9f2d2d;
-  --border: #ddd4c6;
-  --input: #d7cec0;
+  --border: #d9d3cb;
+  --input: #d4cdc4;
   --ring: #8f3d24;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -169,11 +169,15 @@
 }
 
 @media print {
-  html { font-size: 12pt; }
-  body { background: white; }
-  .no-print { display: none !important; }
+  html { font-size: 11pt; }
+  body, .bg-card { background: #fff !important; color: #111; }
+  .no-print,
+  button { display: none !important; }
   .print-only { display: block !important; }
   a { text-decoration: none; color: inherit; }
+  .overflow-x-auto { overflow: visible !important; }
+  table { min-width: 0 !important; width: 100% !important; }
+  table .whitespace-nowrap { white-space: normal !important; }
 }
 
 .print-only { display: none; }

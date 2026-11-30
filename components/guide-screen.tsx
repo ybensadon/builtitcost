@@ -1,10 +1,13 @@
 import Link from "next/link"
+import { PRICE_AS_OF } from "@/data/prices"
 import { projectMeta } from "@/data/projects"
 import { Disclaimer } from "@/components/disclaimer"
+import { FaqSection } from "@/components/faq-section"
 import { PlanYourself } from "@/components/resources/plan-yourself"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { computeEstimate, createInput } from "@/lib/estimate"
+import { guideFaqs } from "@/lib/guide-faq"
 import { formatMoney } from "@/lib/format"
 import { listEstimates } from "@/lib/estimates-store"
 import { siteUrl } from "@/lib/site"
@@ -49,10 +52,13 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
     dbError = true
   }
 
+  const faqs = guideFaqs(type)
+  const middle = project.typical[Math.min(1, project.typical.length - 1)]
+
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto grid max-w-6xl gap-8 px-4 py-10">
+      <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10 [&>*]:min-w-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -87,7 +93,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
         <section>
           <h2 className="text-2xl">Typical material ranges</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-            National average from the current price file, for a single rectangle with standard openings. Labor is not included. Your sketch, tier, and region will move these numbers.
+            National average from the price file dated {PRICE_AS_OF}, for a single rectangle with standard openings. Labor is not included. Your sketch, tier, and region will move these numbers.
           </p>
           <div className="mt-4 max-w-full min-w-0 overflow-x-auto rounded-xl border border-border">
             <table className="w-full min-w-[640px] text-left text-sm">
@@ -113,6 +119,16 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             </table>
           </div>
         </section>
+        <FaqSection
+          title="Questions about this takeoff"
+          intro={`Answers use the mid-range national estimate for ${middle.label.toLowerCase()}, the same size as the middle row above. Price file dated ${PRICE_AS_OF}. Labor is not in the material subtotal.`}
+          items={faqs}
+        />
+        <p className="text-base">
+          <Link href={`/quote-checker?type=${type}`} className="font-medium text-primary underline-offset-4 hover:underline">
+            Check a contractor quote for this project
+          </Link>
+        </p>
         <section>
           <h2 className="text-2xl">Estimates of this type</h2>
           {dbError ? (
