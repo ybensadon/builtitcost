@@ -1,0 +1,65 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { financingFaq } from "@/data/planning-copy"
+import { Disclaimer } from "@/components/disclaimer"
+import { FinancingCalculator } from "@/components/financing-calculator"
+import { ResourceCrumbs } from "@/components/resources/crumbs"
+import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { faqPageLd } from "@/lib/jsonld"
+import { siteUrl } from "@/lib/site"
+
+const title = "Financing calculator"
+const description =
+  "Estimate a fixed monthly payment, total interest, and total paid from a project cost, down payment, rate you enter, and term. No lender referral."
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/tools/financing-calculator" },
+  openGraph: { title, description, url: "/tools/financing-calculator" },
+}
+
+export default function FinancingCalculatorPage() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd(financingFaq)) }} />
+        <ResourceCrumbs
+          items={[
+            { href: "/", label: "Home" },
+            { href: "/resources", label: "Resources" },
+            { href: "/tools", label: "Calculators" },
+            { label: title },
+          ]}
+        />
+        <header className="max-w-3xl">
+          <h1 className="text-4xl">Financing calculator</h1>
+          <p className="mt-3 text-lg leading-8 text-muted-foreground">
+            Turn a project cost into a monthly payment. You type the rate. The page does not assume one, and it does not send you to a lender.
+          </p>
+        </header>
+        <FinancingCalculator mode="page" />
+        <section className="max-w-3xl">
+          <h2 className="text-2xl">Questions</h2>
+          <div className="mt-3 grid gap-4">
+            {financingFaq.map((item) => (
+              <article key={item.question}>
+                <h3 className="text-xl">{item.question}</h3>
+                <p className="mt-1 text-base leading-7">{item.answer}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <p className="text-base">
+          <Link className="underline underline-offset-4" href="/tools/remodel-roi">
+            Resale figures for projects with a published dataset
+          </Link>
+        </p>
+        <p className="text-base text-muted-foreground">Canonical: {siteUrl()}/tools/financing-calculator</p>
+        <Disclaimer />
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

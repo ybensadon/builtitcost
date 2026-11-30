@@ -12,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/estimates",
     "/locations",
     "/tools",
+    "/tools/financing-calculator",
+    "/tools/remodel-roi",
     "/guides",
     "/resources",
     "/resources/glossary",

@@ -181,3 +181,18 @@
 }
 
 .print-only { display: none; }
+
+@media print {
+  .plan-module {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .plan-module input,
+  .plan-module select,
+  .plan-module button {
+    border: 1px solid #bbb;
+  }
+  .plan-module button {
+    display: inline-flex !important;
+  }
+}
