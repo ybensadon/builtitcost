@@ -9,8 +9,8 @@ const description =
 export const metadata: Metadata = {
   title: "Planning checklists",
   description,
-  alternates: { canonical: "/resources/checklists" },
-  openGraph: { title: "Planning checklists", description, url: "/resources/checklists" },
+  alternates: { canonical: "/guides/checklists" },
+  openGraph: { title: "Planning checklists", description, url: "/guides/checklists" },
 }
 
 export default function ChecklistsPage() {
@@ -18,7 +18,7 @@ export default function ChecklistsPage() {
     <>
       <SiteHeader />
       <main className="mx-auto grid max-w-3xl gap-8 px-4 py-10">
-        <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: "Checklists" }]} />
+        <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/guides", label: "Guides" }, { label: "Checklists" }]} />
         <header>
           <h1 className="text-4xl">Checklists</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
@@ -26,7 +26,7 @@ export default function ChecklistsPage() {
           </p>
         </header>
         {checklists.map((list) => (
-          <section key={list.slug} id={list.slug}>
+          <section key={list.slug} id={list.slug} className="scroll-mt-24">
             <h2 className="text-2xl">{list.title}</h2>
             <p className="mt-2 text-base leading-7">{list.intro}</p>
             <ol className="mt-4 grid list-decimal gap-4 pl-5">

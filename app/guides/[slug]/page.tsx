@@ -36,7 +36,6 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
   const related = guide.related.map((item) => getGuide(item)).filter((item) => item != null)
   const crumbs = [
     { href: "/", label: "Home" },
-    { href: "/resources", label: "Resources" },
     { href: "/guides", label: "Guides" },
     { label: guide.title },
   ]

@@ -19,7 +19,7 @@ export default function ToolsPage() {
     <>
       <SiteHeader />
       <main className="mx-auto grid max-w-6xl gap-8 px-4 py-10">
-        <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: "Calculators" }]} />
+        <ResourceCrumbs items={[{ href: "/", label: "Home" }, { label: "Tools" }]} />
         <header className="max-w-3xl">
           <h1 className="text-4xl">Calculators</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">

@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
         destination: "https://builditcost.com/:path*",
         permanent: true,
       },
+      { source: "/resources", destination: "/guides", statusCode: 301 },
+      { source: "/resources/glossary", destination: "/guides/glossary", statusCode: 301 },
+      { source: "/resources/checklists", destination: "/guides/checklists", statusCode: 301 },
     ]
   },
   cacheComponents: true,
