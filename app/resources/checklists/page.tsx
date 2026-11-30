@@ -1,0 +1,46 @@
+import type { Metadata } from "next"
+import { checklists } from "@/data/resources"
+import { ResourceCrumbs } from "@/components/resources/crumbs"
+import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+
+const description =
+  "Checklists for ordering materials, gathering a permit packet, and reading a contractor quote, with no contact form and no invented prices here."
+
+export const metadata: Metadata = {
+  title: "Planning checklists",
+  description,
+  alternates: { canonical: "/resources/checklists" },
+  openGraph: { title: "Planning checklists", description, url: "/resources/checklists" },
+}
+
+export default function ChecklistsPage() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto grid max-w-3xl gap-8 px-4 py-10">
+        <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: "Checklists" }]} />
+        <header>
+          <h1 className="text-4xl">Checklists</h1>
+          <p className="mt-3 text-lg leading-8 text-muted-foreground">
+            Use these before you call a yard or a contractor. The longer versions live in the guides on permits and quotes.
+          </p>
+        </header>
+        {checklists.map((list) => (
+          <section key={list.slug} id={list.slug}>
+            <h2 className="text-2xl">{list.title}</h2>
+            <p className="mt-2 text-base leading-7">{list.intro}</p>
+            <ol className="mt-4 grid list-decimal gap-4 pl-5">
+              {list.items.map((item) => (
+                <li key={item.title} className="text-base leading-7">
+                  <span className="font-medium">{item.title}. </span>
+                  {item.detail}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

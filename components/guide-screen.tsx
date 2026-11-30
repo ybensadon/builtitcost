@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { projectMeta } from "@/data/projects"
 import { Disclaimer } from "@/components/disclaimer"
+import { PlanYourself } from "@/components/resources/plan-yourself"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { computeEstimate, createInput } from "@/lib/estimate"
@@ -124,6 +125,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             </div>
           )}
         </section>
+        <PlanYourself projectType={type} />
         <div>
           <Link href={`/workspace?type=${type}`} className="inline-flex h-11 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">
             Start your own {project.name.toLowerCase()} estimate

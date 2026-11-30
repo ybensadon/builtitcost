@@ -5,6 +5,7 @@ import { cacheLife, cacheTag } from "next/cache"
 import type { Metadata } from "next"
 import { guidePath, projectMeta } from "@/data/projects"
 import { BuildItForMe } from "@/components/build-it-for-me"
+import { PlanYourself } from "@/components/resources/plan-yourself"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { EstimateCards } from "@/components/estimate-cards"
 import { EstimateDocument } from "@/components/estimate-document"
@@ -165,6 +166,7 @@ async function EstimateBody({ params }: { params: Promise<{ slug: string }> }) {
           </Link>
         </div>
       </section>
+      <PlanYourself projectType={estimate.projectType} />
       {related.length > 0 ? (
         <section className="no-print">
           <h2 className="text-2xl">Related projects</h2>

@@ -1,0 +1,71 @@
+import type { ProjectType } from "@/lib/types"
+import type { ToolInputs } from "@/lib/calculators"
+
+export interface Field {
+  id: string
+  label: string
+  type: "number" | "select"
+  unit?: string
+  min?: number
+  max?: number
+  step?: number
+  options?: { value: string; label: string }[]
+  showWhen?: { id: string; value: string }
+}
+
+export interface Faq {
+  question: string
+  answer: string
+}
+
+export interface ToolDef {
+  slug: string
+  kind: string
+  name: string
+  title: string
+  description: string
+  summary: string
+  fields: Field[]
+  defaults: ToolInputs
+  tips: string[]
+  faq: Faq[]
+  projectTypes: ProjectType[]
+  guideSlugs: string[]
+  workspaceType: ProjectType
+  sources: string[]
+  diagram: "slab" | "footing" | "column" | "post" | "gravel" | "bed" | "volume" | "paver" | "fence" | "deck" | "tile" | "wall" | "paint" | "counter"
+}
+
+export type Block =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "ul"; items: string[] }
+  | { type: "table"; caption: string; headers: string[]; rows: string[][] }
+  | { type: "note"; text: string }
+
+export interface GuideDef {
+  slug: string
+  title: string
+  description: string
+  dek: string
+  updated: string
+  projectTypes: ProjectType[]
+  toolSlugs: string[]
+  related: string[]
+  blocks: Block[]
+  faq: Faq[]
+  sources: string[]
+}
+
+export interface GlossaryEntry {
+  term: string
+  definition: string
+}
+
+export interface Checklist {
+  slug: string
+  title: string
+  intro: string
+  items: { title: string; detail: string }[]
+}
