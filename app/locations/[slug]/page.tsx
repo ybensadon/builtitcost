@@ -35,7 +35,12 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
   const locations = await listLocations().catch(() => [])
   const location = locations.find((item) => item.slug === slug)
   if (!location) notFound()
-  const estimates = await listEstimates({ locationSlug: slug, indexableOnly: true, take: 40 })
+  let estimates: Awaited<ReturnType<typeof listEstimates>> = []
+  try {
+    estimates = await listEstimates({ locationSlug: slug, indexableOnly: true, take: 40 })
+  } catch {
+    estimates = []
+  }
   const crumbName = `${location.city}, ${location.state}`
   return (
     <>
