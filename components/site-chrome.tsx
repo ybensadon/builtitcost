@@ -1,36 +1,29 @@
 import Link from "next/link"
 import { projectList } from "@/data/projects"
+import { SiteNav } from "@/components/site-nav"
 import { SITE_NAME } from "@/lib/site"
 
 export function SiteHeader() {
   return (
     <header className="no-print sticky top-0 z-40 min-w-0 max-w-full border-b border-border/80 bg-[#f7f3ea]/90 backdrop-blur-md">
-      <div className="mx-auto flex min-w-0 max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2">
-        <Link href="/" className="group flex items-center gap-2">
-          <span className="grid size-8 place-items-center rounded-md bg-primary text-primary-foreground" aria-hidden>
-            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7">
-              <path d="M4 18h16M6 18V8h3.5v10M13 18V6h3.5v12" />
-            </svg>
-          </span>
-          <span className="font-display text-xl leading-none tracking-tight">{SITE_NAME}</span>
-        </Link>
-        <nav className="flex min-w-0 max-w-full flex-wrap items-center gap-1 text-base sm:gap-2 sm:text-sm" aria-label="Primary">
-          <Link className="inline-flex min-h-11 items-center rounded-md px-2.5 hover:bg-muted" href="/workspace">
-            New project
+      <div className="mx-auto min-w-0 max-w-6xl px-4">
+        <div className="flex min-h-14 items-center justify-between gap-3 py-2">
+          <Link href="/" className="flex min-w-0 items-center gap-2">
+            <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground" aria-hidden>
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7">
+                <path d="M4 18h16M6 18V8h3.5v10M13 18V6h3.5v12" />
+              </svg>
+            </span>
+            <span className="truncate font-display text-xl leading-none tracking-tight">{SITE_NAME}</span>
           </Link>
-          <Link className="inline-flex min-h-11 items-center rounded-md px-2.5 hover:bg-muted" href="/estimates">
-            Estimates
+          <Link
+            href="/workspace"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-primary px-3 text-base font-medium text-primary-foreground sm:px-4"
+          >
+            New Project
           </Link>
-          <Link className="inline-flex min-h-11 items-center rounded-md px-2.5 hover:bg-muted" href="/tools">
-            Tools
-          </Link>
-          <Link className="inline-flex min-h-11 items-center rounded-md px-2.5 hover:bg-muted" href="/guides">
-            Guides
-          </Link>
-          <Link className="inline-flex min-h-11 items-center rounded-md px-2.5 hover:bg-muted" href="/resources">
-            Resources
-          </Link>
-        </nav>
+        </div>
+        <SiteNav />
       </div>
     </header>
   )
