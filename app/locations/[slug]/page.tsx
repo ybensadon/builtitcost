@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { listEstimates, listLocations } from "@/lib/estimates-store"
@@ -60,13 +61,13 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             }),
           }}
         />
-        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-          <Link href="/" className="underline-offset-4 hover:underline">Home</Link>
-          <span aria-hidden> / </span>
-          <Link href="/locations" className="underline-offset-4 hover:underline">Locations</Link>
-          <span aria-hidden> / </span>
-          <span className="text-foreground">{location.city}, {location.state}</span>
-        </nav>
+        <Breadcrumbs
+          items={[
+            { href: "/", label: "Home" },
+            { href: "/locations", label: "Locations" },
+            { label: `${location.city}, ${location.state}` },
+          ]}
+        />
         <h1 className="mt-4 text-4xl">Remodel estimates in {location.city}, {location.state}</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           These pages use a regional price multiplier chosen by the person who published them. They are planning averages, not local quotes.

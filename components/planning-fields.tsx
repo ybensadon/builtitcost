@@ -6,7 +6,7 @@ import { nationalPlace, planningPlaces, sizeProfile, type PlanningPlace } from "
 import type { ProjectType, Tier } from "@/lib/types"
 
 const fieldClass =
-  "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-base text-foreground"
+  "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
 
 export function PlanningFields({
   type,

@@ -45,24 +45,113 @@ function labelFor(kind: string): string {
   }
 }
 
+function SlabBox() {
+  const ink = "#234036"
+  const ax = 108
+  const ay = 108
+  const bx = 228
+  const by = 108
+  const cx = 276
+  const cy = 70
+  const dx = 156
+  const dy = 70
+  const drop = 32
+  return (
+    <>
+      <polygon points={`${bx},${by} ${cx},${cy} ${cx},${cy + drop} ${bx},${by + drop}`} fill="#c9b089" stroke={ink} strokeWidth="2" />
+      <polygon points={`${ax},${ay} ${bx},${by} ${bx},${by + drop} ${ax},${ay + drop}`} fill="#d9c4a2" stroke={ink} strokeWidth="2" />
+      <polygon points={`${ax},${ay} ${bx},${by} ${cx},${cy} ${dx},${dy}`} fill="#ead7b8" stroke={ink} strokeWidth="2" />
+      <Dimension x1={ax} y1={ay + drop + 18} x2={bx} y2={by + drop + 18} label="length" />
+      <Dimension x1={bx + 18} y1={by - 4} x2={cx + 18} y2={cy - 4} label="width" />
+      <Dimension x1={ax - 18} y1={ay} x2={ax - 18} y2={ay + drop} label="thickness" vertical />
+    </>
+  )
+}
+
+function LayerSection() {
+  const ink = "#234036"
+  return (
+    <>
+      <rect x="36" y="118" width="200" height="28" fill="#cfc6b8" stroke={ink} strokeWidth="2" />
+      <rect x="36" y="78" width="200" height="40" fill="#d7b48a" stroke={ink} strokeWidth="2" />
+      <Dimension x1={36} y1={62} x2={236} y2={62} label="width" />
+      <Dimension x1={250} y1={78} x2={250} y2={118} label="depth" vertical labelSide="right" />
+    </>
+  )
+}
+
+function CubeBox() {
+  const ink = "#234036"
+  const clay = "#6e2e1a"
+  return (
+    <>
+      <polygon points="168,78 248,48 168,18 88,48" fill="#ead7b8" stroke={ink} strokeWidth="2" />
+      <polygon points="88,48 168,78 168,148 88,118" fill="#d9c4a2" stroke={ink} strokeWidth="2" />
+      <polygon points="168,78 248,48 248,118 168,148" fill="#c9b089" stroke={ink} strokeWidth="2" />
+      <text x="70" y="178" fill={clay} fontSize="14">27 cubic feet = 1 yard</text>
+    </>
+  )
+}
+
+function Dimension({
+  x1,
+  y1,
+  x2,
+  y2,
+  label,
+  vertical = false,
+  labelSide = "left",
+}: {
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+  label: string
+  vertical?: boolean
+  labelSide?: "left" | "right"
+}) {
+  const clay = "#6e2e1a"
+  const tick = 5
+  const mx = (x1 + x2) / 2
+  const my = (y1 + y2) / 2
+  return (
+    <g>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={clay} strokeWidth="1.5" />
+      {vertical ? (
+        <>
+          <line x1={x1 - tick} y1={y1} x2={x1 + tick} y2={y1} stroke={clay} strokeWidth="1.5" />
+          <line x1={x2 - tick} y1={y2} x2={x2 + tick} y2={y2} stroke={clay} strokeWidth="1.5" />
+          <text
+            x={labelSide === "right" ? x1 + 8 : x1 - 8}
+            y={my + 4}
+            textAnchor={labelSide === "right" ? "start" : "end"}
+            fill={clay}
+            fontSize="13"
+          >
+            {label}
+          </text>
+        </>
+      ) : (
+        <>
+          <line x1={x1} y1={y1 - tick} x2={x1} y2={y1 + tick} stroke={clay} strokeWidth="1.5" />
+          <line x1={x2} y1={y2 - tick} x2={x2} y2={y2 + tick} stroke={clay} strokeWidth="1.5" />
+          <text x={mx} y={my - 16} textAnchor="middle" fill={clay} fontSize="13">{label}</text>
+        </>
+      )}
+    </g>
+  )
+}
+
 function body(kind: string) {
   const ink = "#234036"
   const clay = "#6e2e1a"
   const sand = "#d7b48a"
   switch (kind) {
     case "slab":
+      return <SlabBox />
     case "gravel":
     case "bed":
-      return (
-        <>
-          <polygon points="70,70 230,70 270,110 110,110" fill={sand} stroke={ink} strokeWidth="2" />
-          <polygon points="70,70 110,110 110,140 70,100" fill="#efe4cf" stroke={ink} strokeWidth="2" />
-          <polygon points="230,70 270,110 270,140 230,100" fill="#e5d3b4" stroke={ink} strokeWidth="2" />
-          <text x="130" y="58" fill={clay} fontSize="14">length</text>
-          <text x="276" y="128" fill={clay} fontSize="14">width</text>
-          <text x="40" y="92" fill={clay} fontSize="14">depth</text>
-        </>
-      )
+      return <LayerSection />
     case "footing":
       return (
         <>
@@ -86,21 +175,14 @@ function body(kind: string) {
     case "post":
       return (
         <>
-          <rect x="120" y="30" width="18" height="150" fill="#c4a574" stroke={ink} strokeWidth="2" />
-          <path d="M90 90 H230 L210 170 H110 Z" fill={sand} stroke={ink} strokeWidth="2" />
-          <text x="40" y="140" fill={clay} fontSize="14">diameter</text>
-          <text x="236" y="140" fill={clay} fontSize="14">depth</text>
+          <rect x="140" y="28" width="16" height="128" fill="#c4a574" stroke={ink} strokeWidth="2" />
+          <path d="M100 96 H220 L202 168 H118 Z" fill={sand} stroke={ink} strokeWidth="2" />
+          <Dimension x1={100} y1={82} x2={220} y2={82} label="diameter" />
+          <Dimension x1={232} y1={96} x2={232} y2={168} label="depth" vertical labelSide="right" />
         </>
       )
     case "volume":
-      return (
-        <>
-          <polygon points="80,60 200,60 240,90 120,90" fill={sand} stroke={ink} strokeWidth="2" />
-          <polygon points="80,60 120,90 120,160 80,130" fill="#efe4cf" stroke={ink} strokeWidth="2" />
-          <polygon points="200,60 240,90 240,160 200,130" fill="#e5d3b4" stroke={ink} strokeWidth="2" />
-          <text x="100" y="180" fill={clay} fontSize="14">27 cubic feet = 1 yard</text>
-        </>
-      )
+      return <CubeBox />
     case "paver":
       return (
         <>
@@ -139,9 +221,10 @@ function body(kind: string) {
     case "tile":
       return (
         <>
+          <rect x="46" y="164" width="228" height="16" fill="#cfc6b8" stroke={ink} strokeWidth="2" />
           {[0, 1, 2].map((row) =>
             [0, 1, 2, 3].map((col) => (
-              <rect key={`${row}-${col}`} x={50 + col * 56} y={40 + row * 48} width="50" height="42" fill="#d7e3ea" stroke={ink} strokeWidth="3" />
+              <rect key={`${row}-${col}`} x={50 + col * 56} y={24 + row * 46} width="50" height="40" fill="#d7e3ea" stroke={ink} strokeWidth="3" />
             )),
           )}
         </>
@@ -150,10 +233,10 @@ function body(kind: string) {
     case "paint":
       return (
         <>
-          <rect x="40" y="30" width="240" height="140" fill="#ffffff" stroke={ink} strokeWidth="2" />
-          <rect x="70" y="80" width="50" height="90" fill={sand} stroke={ink} strokeWidth="2" />
-          <rect x="180" y="60" width="60" height="40" fill="#d7e3ea" stroke={ink} strokeWidth="2" />
-          <text x="48" y="24" fill={clay} fontSize="14">perimeter × height</text>
+          <rect x="40" y="46" width="240" height="130" fill="#ffffff" stroke={ink} strokeWidth="2" />
+          <rect x="70" y="90" width="50" height="86" fill={sand} stroke={ink} strokeWidth="2" />
+          <rect x="180" y="70" width="60" height="40" fill="#d7e3ea" stroke={ink} strokeWidth="2" />
+          <text x="48" y="34" fill={clay} fontSize="14">perimeter × height</text>
         </>
       )
     case "counter":

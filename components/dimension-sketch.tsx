@@ -205,11 +205,16 @@ function paverScene(subject: SketchSubject) {
   const h = 230 / rows
   return (
     <g>
-      {Array.from({ length: rows }, (_, row) =>
-        Array.from({ length: cols }, (_, col) => (
-          <rect key={`${row}-${col}`} x={x0 + col * w + (row % 2 ? w / 2 : 0)} y={y0 + row * h} width={w - 4} height={h - 4} fill={((row + col) % 2) ? "#c3b7a4" : "#d7cbb8"} stroke={INK} strokeWidth="1" />
-        )),
-      )}
+      <clipPath id="paver-field">
+        <rect x={x0} y={y0} width="500" height="230" />
+      </clipPath>
+      <g clipPath="url(#paver-field)">
+        {Array.from({ length: rows }, (_, row) =>
+          Array.from({ length: cols + 1 }, (_, col) => (
+            <rect key={`${row}-${col}`} x={x0 + col * w + (row % 2 ? -w / 2 : 0)} y={y0 + row * h} width={w - 4} height={h - 4} fill={((row + col) % 2) ? "#c3b7a4" : "#d7cbb8"} stroke={INK} strokeWidth="1" />
+          )),
+        )}
+      </g>
       {hDim(x0, x0 + 500, 380, `${num(subject.lengthFt)} ft`)}
       {vDim(y0, y0 + 230, 80, `${num(subject.widthFt)} ft`)}
       <text x="400" y="48" textAnchor="middle" fontSize="22" fill={INK} fontFamily="Georgia, serif">Paver field · {Math.round(subject.lengthFt * subject.widthFt)} sq ft</text>

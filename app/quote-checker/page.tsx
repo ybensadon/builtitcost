@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Suspense } from "react"
 import { projectList } from "@/data/projects"
+import { Breadcrumbs } from "@/components/breadcrumbs"
 import { Disclaimer } from "@/components/disclaimer"
 import { FaqSection } from "@/components/faq-section"
 import { QuoteChecker } from "@/components/quote-checker"
@@ -29,11 +30,9 @@ export default function QuoteCheckerPage(props: {
     <>
       <SiteHeader />
       <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10 [&>*]:min-w-0">
-        <nav aria-label="Breadcrumb" className="no-print text-sm text-muted-foreground">
-          <Link href="/" className="underline-offset-4 hover:underline">Home</Link>
-          <span aria-hidden> / </span>
-          <span className="text-foreground">Quote checker</span>
-        </nav>
+        <div className="no-print">
+          <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Quote checker" }]} />
+        </div>
         <header className="max-w-3xl">
           <h1 className="text-4xl leading-tight">Check a contractor quote</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">

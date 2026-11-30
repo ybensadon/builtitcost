@@ -32,7 +32,7 @@ export default function GuidesPage() {
           </nav>
         </header>
 
-        <section id="articles" className="scroll-mt-24">
+        <section id="articles">
           <h2 className="text-3xl">Articles</h2>
           <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
             Cost ranges and planning notes. When two sources disagree, both ranges stay on the page.
@@ -49,7 +49,7 @@ export default function GuidesPage() {
           </ul>
         </section>
 
-        <section id="glossary" className="scroll-mt-24">
+        <section id="glossary">
           <h2 className="text-3xl">Glossary</h2>
           <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
             {glossary.length} plain definitions for the words the calculators use. A price in a definition is the published range cited on the matching guide.
@@ -70,7 +70,7 @@ export default function GuidesPage() {
           </p>
         </section>
 
-        <section id="checklists" className="scroll-mt-24">
+        <section id="checklists">
           <h2 className="text-3xl">Checklists</h2>
           <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
             Lists for ordering materials, a permit packet, and reading a quote. No contact form on these pages.
