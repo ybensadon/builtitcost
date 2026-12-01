@@ -1,5 +1,5 @@
 import { createHash, createHmac } from "crypto"
-import { mkdir, readFile, writeFile } from "fs/promises"
+import { mkdir, readFile, unlink, writeFile } from "fs/promises"
 import path from "path"
 
 export interface StoredObject {
@@ -11,6 +11,8 @@ export interface StoredObject {
 export interface PhotoStorage {
   put(key: string, body: Buffer, contentType: string): Promise<void>
   get(key: string): Promise<StoredObject | null>
+  /** Removes the object. Resolves when it is gone or was already missing. */
+  delete(key: string): Promise<"removed" | "already-missing">
 }
 
 export function photoStorage(): PhotoStorage {
@@ -29,6 +31,9 @@ function unconfiguredStorage(): PhotoStorage {
     },
     async get() {
       return null
+    },
+    async delete() {
+      return "already-missing"
     },
   }
 }
@@ -52,7 +57,20 @@ function localDisk(): PhotoStorage {
         return null
       }
     },
+    async delete(key) {
+      try {
+        await unlink(path.join(localRoot(), key))
+        return "removed"
+      } catch (error) {
+        if (isMissing(error)) return "already-missing"
+        throw error
+      }
+    },
   }
+}
+
+function isMissing(error: unknown): boolean {
+  return typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT"
 }
 
 function s3Storage(): PhotoStorage {
@@ -72,6 +90,12 @@ function s3Storage(): PhotoStorage {
       const bytes = Buffer.from(await response.arrayBuffer())
       return { key, body: bytes, contentType: response.headers.get("content-type") || "image/jpeg" }
     },
+    async delete(key) {
+      const response = await s3Request({ method: "DELETE", endpoint, bucket, region, accessKey, secretKey, key })
+      if (response.status === 404) return "already-missing"
+      if (!response.ok) throw new Error(`S3 delete failed (${response.status}).`)
+      return "removed"
+    },
   }
 }
 
@@ -82,7 +106,7 @@ function required(name: string): string {
 }
 
 async function s3Request(options: {
-  method: "GET" | "PUT"
+  method: "GET" | "PUT" | "DELETE"
   endpoint: string
   bucket: string
   region: string

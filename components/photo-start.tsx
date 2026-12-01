@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation"
 import { useState } from "react"
+import { DeletePhotoButton } from "@/components/delete-photo-button"
 import { projectMeta } from "@/data/projects"
 import { sampleKitchenAnalysis } from "@/lib/vision/sample"
 import type { PhotoAnalysis } from "@/lib/vision/schema"
@@ -32,6 +33,7 @@ export function PhotoStart({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [analysis, setAnalysis] = useState<PhotoAnalysis | null>(null)
+  const [photoId, setPhotoId] = useState("")
   const [sample, setSample] = useState(false)
 
   async function upload(file: File | null) {
@@ -39,6 +41,7 @@ export function PhotoStart({
     setBusy(true)
     setError("")
     setSample(false)
+    setPhotoId("")
     const form = new FormData()
     form.set("kind", "photo")
     form.append("files", file)
@@ -49,6 +52,7 @@ export function PhotoStart({
       setError(saved.error || "The photo could not be saved. It stays private either way.")
       return
     }
+    setPhotoId(saved.photos[0].id)
     const response = await fetch("/api/photos/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -87,12 +91,22 @@ export function PhotoStart({
       </label>
       <button type="button" onClick={showSample} className="mt-3 block text-[14px] font-semibold text-brick">See the sample kitchen reading</button>
       {error ? <p className="mt-3 text-[14px] text-ink-soft">{error}</p> : null}
+      {photoId && !sample && !(analysis && type) ? (
+        <div className="mt-3">
+          <DeletePhotoButton id={photoId} onDeleted={() => { setPhotoId(""); setAnalysis(null) }} />
+        </div>
+      ) : null}
       {analysis && type ? (
         <div className="mt-4 rounded-xl bg-sand p-4">
           {sample ? <p className="text-[12px] font-semibold tracking-wide text-ink-mute uppercase">Sample reading, not your photo</p> : null}
           <p className="mt-1 font-medium">Looks like a {projectMeta(type).name.toLowerCase()}.</p>
           <p className="mt-1 text-[14px] text-ink-soft">{analysis.summary || dims?.note}</p>
           {dims?.lengthFt && dims.widthFt ? <p className="mono mt-2">{dims.lengthFt}×{dims.widthFt} ft{dims.reliable ? "" : " · scale is a guess, confirm it"}</p> : <p className="mt-2 text-[14px]">No reliable size in this reading. You can still pick the type and enter the size.</p>}
+          {photoId && !sample ? (
+            <div className="mt-3">
+              <DeletePhotoButton id={photoId} onDeleted={() => { setPhotoId(""); setAnalysis(null) }} />
+            </div>
+          ) : null}
           <button
             type="button"
             disabled={!canUse}
