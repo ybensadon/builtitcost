@@ -27,6 +27,18 @@ export function projectSizeLabel(input: Pick<EstimateInput, "projectType" | "len
   }
 }
 
+/** Last breadcrumb: "8×12 shed", without the city or the SEO title. */
+export function shortCrumb(input: Pick<EstimateInput, "projectType" | "lengthFt" | "widthFt" | "heightFt" | "variant">): string {
+  if (input.projectType === "vanity") return input.variant === "double" ? "Double vanity" : "Vanity"
+  const name = projectMetaName(input.projectType)
+  if (input.projectType === "fence" || input.projectType === "retaining" || input.projectType === "closet") {
+    return `${trimNum(input.lengthFt)} ft ${name}`
+  }
+  if (input.projectType === "gutters") return `${Math.round(gutterLinearFeet(input as EstimateInput))} ft gutters`
+  if (input.projectType === "windows") return `${windowUnits(input as EstimateInput)} windows`
+  return `${trimNum(input.lengthFt)}×${trimNum(input.widthFt)} ${name}`
+}
+
 /** Short page heading. The long SEO title stays in the document title. */
 export function shortHeadline(input: Pick<EstimateInput, "projectType" | "lengthFt" | "widthFt" | "heightFt" | "variant" | "city" | "state">): string {
   const place = input.city && input.state ? ` in ${input.city}, ${input.state}` : ""

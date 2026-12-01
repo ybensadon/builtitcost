@@ -27,17 +27,17 @@ export function QuickStart({ places }: { places: PlanningPlace[] }) {
         router.push(listHref(input))
       }}
     >
-      <div className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-2.5 shadow-sm md:flex-row md:items-stretch">
-        <label className="flex-1 rounded-xl px-4 py-2.5">
+      <div className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-2.5 shadow-sm md:flex-row md:flex-wrap md:items-stretch">
+        <label className="min-w-[8.5rem] shrink-0 rounded-xl px-4 py-2.5 md:w-[11rem]">
           <span className="block text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">Project</span>
           <select value={type} onChange={(event) => { setType(event.target.value as ProjectType); setSizeIndex(1) }} className="mt-0.5 h-11 w-full bg-transparent text-[17px] font-semibold">
             {projectList.map((item) => <option key={item.type} value={item.type}>{item.name}</option>)}
           </select>
         </label>
-        <label className="rounded-xl px-4 py-2.5 md:w-[150px]">
+        <label className="shrink-0 rounded-xl px-4 py-2.5 md:w-[9.5rem]">
           <span className="block text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">Size</span>
-          <select value={sizeIndex} onChange={(event) => setSizeIndex(Number(event.target.value))} className="mono mt-0.5 h-11 w-full bg-transparent text-[17px] font-semibold">
-            {project.typical.map((item, index) => <option key={item.label} value={index}>{item.label}</option>)}
+          <select value={sizeIndex} onChange={(event) => setSizeIndex(Number(event.target.value))} className="mono mt-0.5 h-11 w-full bg-transparent text-[17px] font-semibold whitespace-nowrap">
+            {project.typical.map((item, index) => <option key={item.label} value={index}>{sizeOption(type, item.length, item.width)}</option>)}
           </select>
           <span className="sr-only">{preview}</span>
         </label>
@@ -57,4 +57,12 @@ export function QuickStart({ places }: { places: PlanningPlace[] }) {
 
 function trim(value: number): string {
   return Number.isInteger(value) ? String(value) : String(value)
+}
+
+function sizeOption(type: ProjectType, length: number, width: number): string {
+  if (type === "fence" || type === "retaining" || type === "closet") return `${trim(length)} ft`
+  if (type === "gutters") return `${trim(length * 2)} ft`
+  if (type === "windows") return `${Math.max(1, Math.round(length / 4))} windows`
+  if (type === "vanity") return width >= 2 ? "Double" : "Single"
+  return `${trim(length)}×${trim(width)} ft`
 }

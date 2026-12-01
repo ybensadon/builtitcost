@@ -1,20 +1,24 @@
 "use client"
 
 import Link from "next/link"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { difficulty } from "@/data/difficulty"
 import { planFor } from "@/data/plans"
 import { PRICE_AS_OF } from "@/data/prices"
 import { projectMeta, tierLabel } from "@/data/projects"
 import { photoForProject } from "@/data/photos"
+import { BuildChecklist } from "@/components/build-checklist"
 import { DimensionSketch } from "@/components/dimension-sketch"
+import { DiyPanel } from "@/components/diy-panel"
 import { IsoPreview } from "@/components/iso-preview"
 import { SharePanel } from "@/components/share-panel"
 import { ShoppingList } from "@/components/shopping-list"
+import { TierPreview } from "@/components/tier-preview"
 import { UnsplashPhoto } from "@/components/unsplash-photo"
 import { estimateToCsv } from "@/lib/csv"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
+import { adjustedTotal } from "@/lib/owned-qty"
 import { workspaceHref } from "@/lib/planning"
 import { shortHeadline } from "@/lib/size-label"
 import type { EstimateInput, FaqItem } from "@/lib/types"
@@ -33,13 +37,31 @@ export function ResultView({
   const [input, setInput] = useState(initialInput)
   const [tab, setTab] = useState<"sketch" | "preview" | "photos">("sketch")
   const [shareOpen, setShareOpen] = useState(false)
+  const [permitOpen, setPermitOpen] = useState(false)
+  const [groupBy, setGroupBy] = useState<"category" | "aisle">("category")
+  const [showOwned, setShowOwned] = useState(false)
+  const [owned, setOwned] = useState<Record<string, number>>({})
+  const [ownedTools, setOwnedTools] = useState<Record<string, boolean>>({})
   const estimate = useMemo(() => computeEstimate(input), [input])
   const project = projectMeta(input.projectType)
   const plan = planFor(input.projectType)
   const hard = difficulty[input.projectType]
   const timeline = plan.timeline(estimate.floorArea, input.tier)
   const photo = photoForProject(input.projectType)
+  const storageKey = slug || `${input.projectType}-${input.lengthFt}-${input.widthFt}`
+  useEffect(() => {
+    try {
+      const ownedRaw = localStorage.getItem(`builditcost.owned.${storageKey}`)
+      const toolsRaw = localStorage.getItem(`builditcost.tools.${storageKey}`)
+      if (ownedRaw) setOwned(JSON.parse(ownedRaw) as Record<string, number>)
+      if (toolsRaw) setOwnedTools(JSON.parse(toolsRaw) as Record<string, boolean>)
+    } catch {
+      setOwned({})
+    }
+  }, [storageKey])
   const headline = shortHeadline(input)
+  const materialsTotal = adjustedTotal(estimate.lines, owned)
+  const durationDetail = timeline.detail.replace(hard.note, "").replace(/^[\s.]+/, "").trim() || timeline.detail
   const paragraphs = narrative?.split(/\n\n/).filter(Boolean) ?? []
   const subject = {
     projectType: input.projectType,
@@ -66,7 +88,7 @@ export function ResultView({
         <div className="flex items-center gap-5">
           {photo ? (
             <div className="relative hidden size-[92px] shrink-0 overflow-hidden rounded-2xl shadow-sm sm:block">
-              <UnsplashPhoto photo={photo} width={300} height={300} className="size-full object-cover" alt="" />
+              <UnsplashPhoto photo={photo} width={300} height={300} className="size-full object-cover" alt="" linked />
             </div>
           ) : null}
           <div>
@@ -85,10 +107,10 @@ export function ResultView({
       </div>
 
       <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <Cue icon="time" label="How long" title={timeline.label.replace(" on site", "")} detail={timeline.detail.startsWith(hard.note) ? timeline.detail.slice(hard.note.length).replace(/^[\s.]+/, "") || timeline.detail : timeline.detail} />
-        <Cue icon="hard" label="How hard" title={hard.level} detail={hard.note} dots={hard.dots} proposed />
+        <Cue icon="time" label="How long" title={timeline.label.replace(" on site", "")} detail={durationDetail} />
+        <Cue icon="hard" label="How hard" title={hard.level} detail={`${plan.tools.slice(0, 3).join(", ")}. ${hard.note}`} dots={hard.dots} proposed />
         <Cue icon="tools" label="Tools" title={`${plan.tools.length} tools`} detail={`${plan.tools.slice(0, 3).join(", ")} and ${Math.max(0, plan.tools.length - 3)} more.`} href="#tools" />
-        <Cue icon="permit" label="Permit" title={plan.permits[0]?.title ?? "Check locally"} detail={plan.permits[0]?.detail ?? "Ask your building department."} />
+        <Cue icon="permit" label="Permit" title={plan.permits[0]?.title ?? "Check locally"} detail={plan.permits[0]?.detail ?? "Ask your building department."} clamp={!permitOpen} onMore={() => setPermitOpen(true)} href="#permits" />
       </div>
 
       <div className="mt-9 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_468px] xl:gap-12">
@@ -104,13 +126,13 @@ export function ResultView({
               </div>
             </div>
             <div className="m-4 overflow-hidden rounded-2xl border border-line">
-              {tab === "sketch" ? <DimensionSketch subject={subject} /> : null}
+              {tab === "sketch" ? <DimensionSketch subject={subject} compact /> : null}
               {tab === "preview" ? <IsoPreview input={input} /> : null}
               {tab === "photos" ? (
-                photo ? <UnsplashPhoto photo={photo} width={1400} height={900} className="aspect-[16/10] w-full object-cover" /> : <p className="p-6 text-sm text-ink-soft">No photo for this project type yet.</p>
+                photo ? <UnsplashPhoto photo={photo} width={1400} height={900} className="aspect-[16/10] w-full object-cover" linked /> : <p className="p-6 text-sm text-ink-soft">No photo for this project type yet.</p>
               ) : null}
             </div>
-            <p className="px-5 pb-4 text-[12.5px] text-ink-mute">Planning sketch, not a survey.</p>
+            {tab === "sketch" ? <p className="px-5 pb-4 text-[12.5px] text-ink-mute">Planning sketch, not a survey.</p> : <div className="pb-4" />}
           </section>
 
           <section className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm lg:p-7">
@@ -141,33 +163,37 @@ export function ResultView({
             </div>
           </section>
 
-          <section>
-            <h2 className="font-display text-[34px] leading-tight font-extrabold">How the build goes</h2>
-            <ol className="mt-6 space-y-3">
-              {plan.steps.map((step, index) => (
-                <li key={step.id} className="flex items-start gap-5 rounded-2xl border border-line bg-white p-5 shadow-sm lg:p-6">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink font-display text-[22px] font-bold text-white">{index + 1}</span>
-                  <div>
-                    <h3 className="font-display text-[22px] font-bold">{step.title}</h3>
-                    <p className="mt-1 max-w-[560px] text-[15.5px] leading-relaxed text-ink-soft">{step.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <BuildChecklist steps={plan.steps} lines={estimate.lines} storageKey={storageKey} />
 
           <section id="tools" className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm lg:p-7">
             <h2 className="font-display text-[26px] font-bold">Tools you’ll need</h2>
-            <p className="mt-1 text-[14.5px] text-ink-soft">None of these are in the materials total.</p>
+            <p className="mt-1 text-[14.5px] text-ink-soft">Tick what you already own. The rest is to buy or rent, and none of it is in the materials total.</p>
             <ul className="mt-4 grid grid-cols-2 gap-2.5 text-[15px] font-medium md:grid-cols-3">
               {plan.tools.map((tool) => (
-                <li key={tool} className="rounded-xl border border-line bg-paper px-3.5 py-3">{tool}</li>
+                <li key={tool}>
+                  <label className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-paper px-3.5 py-3">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(ownedTools[tool])}
+                      onChange={() => {
+                        setOwnedTools((current) => {
+                          const next = { ...current, [tool]: !current[tool] }
+                          localStorage.setItem(`builditcost.tools.${storageKey}`, JSON.stringify(next))
+                          return next
+                        })
+                      }}
+                      className="size-5 accent-sage"
+                    />
+                    <span className={ownedTools[tool] ? "text-ink-mute line-through" : ""}>{tool}</span>
+                  </label>
+                </li>
               ))}
             </ul>
+            <p className="mt-3 text-[14px] text-ink-soft">To buy or rent: {plan.tools.filter((tool) => !ownedTools[tool]).join(", ") || "nothing else"}.</p>
           </section>
 
           <section className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-[1.75rem] border border-line bg-sand p-6">
+            <div id="permits" className="rounded-[1.75rem] border border-line bg-sand p-6">
               <h3 className="font-display text-[20px] font-bold">Check before you build</h3>
               <ul className="mt-3 space-y-3 text-[14.5px] leading-relaxed text-ink-soft">
                 {plan.permits.map((item) => (
@@ -204,6 +230,9 @@ export function ResultView({
             </section>
           ) : null}
 
+          <DiyPanel type={input.projectType} />
+          <TierPreview input={input} />
+
           <section className="grid gap-4 sm:grid-cols-3">
             <NextCard kicker="Got a quote?" href="/quote-checker" title="Check a contractor’s total against this list" />
             <NextCard kicker="Paying over time?" href="/tools/financing-calculator" title="Try the payment calculator" />
@@ -214,13 +243,24 @@ export function ResultView({
         <aside className="self-start lg:sticky lg:top-[88px]">
           <ShoppingList
             lines={estimate.lines}
-            materialTotal={estimate.materialTotal}
             laborLow={estimate.laborLow}
             laborHigh={estimate.laborHigh}
             regionLabel={estimate.regionLabel}
             multiplier={estimate.multiplier}
             priceAsOf={PRICE_AS_OF}
-            storageKey={slug || headline}
+            storageKey={storageKey}
+            groupBy={groupBy}
+            onGroupBy={setGroupBy}
+            owned={owned}
+            showOwned={showOwned}
+            onToggleOwned={() => setShowOwned((value) => !value)}
+            onOwned={(id, quantity) => {
+              setOwned((current) => {
+                const next = { ...current, [id]: quantity }
+                localStorage.setItem(`builditcost.owned.${storageKey}`, JSON.stringify(next))
+                return next
+              })
+            }}
             onPrint={() => window.print()}
             onShare={() => setShareOpen(true)}
             onCsv={downloadCsv}
@@ -231,7 +271,7 @@ export function ResultView({
       <div className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between bg-night px-5 py-3 text-white lg:hidden">
         <div>
           <div className="text-[11px] tracking-wider text-white/60 uppercase">Materials total</div>
-          <div className="mono font-display text-[26px] leading-none font-extrabold">{formatMoney(estimate.materialTotal)}</div>
+          <div className="mono font-display text-[26px] leading-none font-extrabold">{formatMoney(materialsTotal)}</div>
         </div>
         <a href="#shopping-list" className="inline-flex min-h-11 items-center rounded-full bg-tape px-5 py-3 text-[15px] font-semibold text-ink">View list</a>
       </div>
@@ -267,6 +307,8 @@ function Cue({
   dots,
   proposed,
   href,
+  clamp,
+  onMore,
 }: {
   icon: string
   label: string
@@ -275,6 +317,8 @@ function Cue({
   dots?: number
   proposed?: boolean
   href?: string
+  clamp?: boolean
+  onMore?: () => void
 }) {
   return (
     <div className={`relative flex flex-col items-start gap-3 rounded-2xl border bg-white p-4 lg:flex-row lg:p-5 ${proposed ? "border-dashed border-tape" : "border-line"}`}>
@@ -289,10 +333,11 @@ function Cue({
             </span>
           ) : null}
         </div>
-        <p className="mt-0.5 text-[13px] leading-snug text-ink-soft">
+        <p className={`mt-0.5 text-[13px] leading-snug text-ink-soft ${clamp ? "line-clamp-2" : ""}`}>
           {detail}{" "}
-          {href ? <a href={href} className="font-medium text-brick underline underline-offset-2">See list</a> : null}
+          {href && !clamp ? <a href={href} className="font-medium text-brick underline underline-offset-2">See list</a> : null}
         </p>
+        {clamp && onMore ? <button type="button" onClick={onMore} className="mt-1 text-[13px] font-semibold text-brick">More</button> : null}
       </div>
     </div>
   )
