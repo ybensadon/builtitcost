@@ -327,7 +327,7 @@ function kitchenScene(subject: SketchSubject) {
       <text x="430" y="210" textAnchor="middle" fontSize="22" fill={INK} fontFamily="Georgia, serif">
         {subject.projectType === "backsplash" ? "Backsplash along the run" : subject.projectType === "cabinets" ? "Door fronts on this run" : `${counter} sq ft of counter`}
       </text>
-      <text x="400" y="48" textAnchor="middle" fontSize="20" fill={MARK} fontFamily="Georgia, serif">About {num(run)} lin ft of cabinets</text>
+      <text x="400" y="48" textAnchor="middle" fontSize="20" fill={MARK} fontFamily="Georgia, serif">About {num(run)} linear ft of cabinets</text>
     </g>
   )
 }

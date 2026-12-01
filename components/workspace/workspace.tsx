@@ -294,7 +294,7 @@ export function Workspace({
                 <FloorPlan sketch={input.sketch} interactive onChange={(sketch) => dispatch({ type: "setSketch", sketch })} />
                 <p className="mt-3 text-sm text-muted-foreground">
                   {estimate.measured.source === "sketch"
-                    ? `Sketch measurements: ${formatQty(estimate.floorArea)} sq ft of floor, ${formatQty(estimate.measured.faceLength)} lin ft of finish wall, ${formatQty(estimate.measured.openingArea)} sq ft of openings.`
+                    ? `Sketch measurements: ${formatQty(estimate.floorArea)} sq ft of floor, ${formatQty(estimate.measured.faceLength)} linear ft of finish wall, ${formatQty(estimate.measured.openingArea)} sq ft of openings.`
                     : "Sketch measurements are off. The length and width fields are driving the materials list."}
                 </p>
               </TabsContent>

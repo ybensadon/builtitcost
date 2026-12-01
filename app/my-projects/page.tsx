@@ -1,0 +1,52 @@
+"use client"
+
+import Link from "next/link"
+import { useEffect, useState } from "react"
+import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { formatMoney } from "@/lib/format"
+import { listHref, readSavedProjects, removeSavedProject, type SavedProject } from "@/lib/saved-projects"
+
+export default function MyProjectsPage() {
+  const [projects, setProjects] = useState<SavedProject[]>([])
+  useEffect(() => {
+    setProjects(readSavedProjects())
+  }, [])
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto max-w-[1280px] px-5 py-10 lg:px-10">
+        <h1 className="font-display text-4xl font-extrabold">My projects</h1>
+        <p className="mt-3 max-w-xl text-ink-soft">Saved on this device only. Nothing here is an account, and nothing is sent to a server.</p>
+        {projects.length === 0 ? (
+          <p className="mt-8">
+            No saved lists yet. <Link href="/start" className="font-semibold text-brick">Start a project</Link>.
+          </p>
+        ) : (
+          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+            {projects.map((project) => (
+              <li key={project.id} className="rounded-2xl border border-line bg-white p-5">
+                <h2 className="font-display text-2xl font-bold">{project.name}</h2>
+                <p className="mono mt-1 text-lg">{formatMoney(project.materialTotal)} materials</p>
+                <p className="mt-1 text-sm text-ink-mute">{new Date(project.savedAt).toLocaleString()}</p>
+                <div className="mt-4 flex gap-3">
+                  <Link href={listHref(project.input)} className="inline-flex min-h-11 items-center font-semibold text-brick">Open</Link>
+                  <button
+                    type="button"
+                    className="inline-flex min-h-11 items-center text-sm"
+                    onClick={() => {
+                      removeSavedProject(project.id)
+                      setProjects(readSavedProjects())
+                    }}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

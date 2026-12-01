@@ -1,16 +1,23 @@
 import type { Metadata, Viewport } from "next"
-import { Fraunces, Source_Sans_3 } from "next/font/google"
+import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
 import { SITE_NAME, siteUrl } from "@/lib/site"
 
-const sans = Source_Sans_3({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 })
 
-const display = Fraunces({
+const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display",
+  weight: ["500", "600", "700", "800"],
+})
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-plex",
+  weight: ["400", "500", "600"],
 })
 
 export const viewport: Viewport = {
@@ -30,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable} h-full antialiased`}>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable} h-full antialiased`}>
       <body className="flex min-h-full max-w-full flex-col overflow-x-clip bg-background text-foreground">{children}</body>
     </html>
   )

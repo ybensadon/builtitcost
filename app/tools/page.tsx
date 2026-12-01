@@ -46,7 +46,7 @@ export default function ToolsPage() {
             </Link>
           </li>
         </ul>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {toolList.map((tool) => (
             <li key={tool.slug}>
               <Link href={`/tools/${tool.slug}`} className="flex h-full min-h-11 flex-col rounded-2xl border border-border bg-card p-4 hover:border-primary/40">

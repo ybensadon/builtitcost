@@ -28,9 +28,9 @@ export function homeFaqs(): FaqItem[] {
         "A draft of the project stays in this browser until you publish it. Publishing creates a public page with the quantities, the plan, and a link someone else can open. Publishing again creates a new page and leaves the old one as it was.",
     },
     {
-      question: "Do you share my contact information with contractors?",
+      question: "Do you collect my contact information?",
       answer:
-        "The quick estimate and the quote checker do not ask for your name, email, or phone, and they do not send anything. On a published estimate, the form labeled Get quotes from local pros saves your name, email, phone, and message in this app's database, attached to that estimate. Those details are not shown on the public page, and BuildItCost does not email them to contractors. Nothing in the app currently reads those saved requests to contact a pro. The form notes that a connected directory could use stored requests later.",
+        "No. The quick estimate, the quote checker, and a published shopping list do not ask for your name, email, or phone, and they do not send anything. A list you save stays in this browser. A share link only encodes the measurements.",
     },
   ]
 }

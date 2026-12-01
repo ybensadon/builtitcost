@@ -4,6 +4,8 @@ import { notFound } from "next/navigation"
 import { getGuide, guideList } from "@/data/resources"
 import { sourceById } from "@/data/resources/sources"
 import { getTool } from "@/data/resources/tools"
+import { unsplashPhotos } from "@/data/photos"
+import { UnsplashPhoto } from "@/components/unsplash-photo"
 import { Disclaimer } from "@/components/disclaimer"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { RelatedProjects } from "@/components/resources/related-projects"
@@ -69,11 +71,26 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
       <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ResourceCrumbs items={crumbs} />
+        {guide.slug === "plan-a-wood-fence" ? (
+          <div className="relative min-h-[400px] overflow-hidden rounded-[1.75rem]">
+            <UnsplashPhoto photo={unsplashPhotos.fencefield} width={1800} height={900} className="absolute inset-0 size-full object-cover" alt="A long wooden fence across a green field" priority />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+            <div className="relative flex min-h-[400px] max-w-[820px] items-end p-7 text-white lg:p-12">
+              <div>
+                <div className="inline-flex rounded-full bg-tape px-3 py-1 text-[12.5px] font-semibold tracking-[.1em] text-ink uppercase">Plan it · Fence</div>
+                <h1 className="mt-4 font-display text-[40px] leading-[1.02] font-extrabold text-white lg:text-[64px]">{guide.title}</h1>
+                <p className="mt-4 max-w-[640px] text-[18px] leading-relaxed text-white/90">{guide.dek}</p>
+                <p className="mt-5 text-[14px] text-white/80">Updated {guide.updated}</p>
+              </div>
+            </div>
+          </div>
+        ) : null}
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <article className="max-w-3xl">
           <header>
-            <h1 className="text-4xl">{guide.title}</h1>
-            <p className="mt-3 text-lg leading-8 text-muted-foreground">{guide.dek}</p>
-            <p className="mt-2 text-base text-muted-foreground">Updated {guide.updated}</p>
+            {guide.slug === "plan-a-wood-fence" ? null : <h1 className="text-4xl">{guide.title}</h1>}
+            {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-3 text-lg leading-8 text-muted-foreground">{guide.dek}</p>}
+            {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-2 text-base text-muted-foreground">Updated {guide.updated}</p>}
             {guide.slug === "how-to-read-a-quote" ? (
               <p className="mt-4 rounded-xl border border-border bg-card px-4 py-3 text-base leading-7">
                 Compare a number you already have with a materials list on the{" "}
@@ -90,6 +107,30 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             ))}
           </div>
         </article>
+        <aside className="space-y-4 lg:sticky lg:top-24">
+          {tools[0] ? (
+            <div className="rounded-2xl border border-line bg-white p-5 shadow-sm">
+              <div className="text-[11.5px] font-semibold tracking-[.09em] text-brick uppercase">Calculate it</div>
+              <h2 className="mt-1 font-display text-[22px] font-bold">{tools[0].name}</h2>
+              <p className="mt-1 text-[14px] text-ink-soft">{tools[0].summary}</p>
+              <Link href={`/tools/${tools[0].slug}`} className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brick font-semibold text-white">Open the calculator →</Link>
+              {tools.slice(1).map((tool) => (
+                <Link key={tool.slug} href={`/tools/${tool.slug}`} className="mt-2 block text-center text-[14px] font-semibold text-brick">{tool.name}</Link>
+              ))}
+            </div>
+          ) : null}
+          {related.length > 0 ? (
+            <div className="rounded-2xl border border-line bg-sand p-5">
+              <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">More guides</div>
+              <ul className="mt-3 space-y-2 text-[15px] font-medium">
+                {related.map((item) => (
+                  <li key={item.slug}><Link href={`/guides/${item.slug}`} className="hover:text-brick">{item.title} →</Link></li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </aside>
+        </div>
         {guide.faq.length > 0 ? (
           <section className="max-w-3xl">
             <h2 className="text-2xl">Questions</h2>
@@ -101,34 +142,6 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
                 </article>
               ))}
             </div>
-          </section>
-        ) : null}
-        {tools.length > 0 ? (
-          <section>
-            <h2 className="text-2xl">Calculators</h2>
-            <ul className="mt-3 flex flex-wrap gap-3">
-              {tools.map((tool) => (
-                <li key={tool.slug}>
-                  <Link href={`/tools/${tool.slug}`} className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-4 text-base font-medium">
-                    {tool.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-        {related.length > 0 ? (
-          <section>
-            <h2 className="text-2xl">More guides</h2>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {related.map((item) => (
-                <li key={item.slug}>
-                  <Link href={`/guides/${item.slug}`} className="inline-flex min-h-11 items-center text-base underline-offset-4 hover:underline">
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </section>
         ) : null}
         <RelatedProjects types={guide.projectTypes} />

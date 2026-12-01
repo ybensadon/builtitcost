@@ -95,8 +95,8 @@ export function QuickTakeoff() {
 }
 
 function sizedAs(type: ProjectType, input: { lengthFt: number; widthFt: number }, size: number, unit: string): string {
-  if (type === "gutters") return `${formatQty(size)} lin ft of gutter`
+  if (type === "gutters") return `${formatQty(size)} linear ft of gutter`
   if (type === "windows" || type === "vanity") return `${formatQty(size)} ${unit}`
-  if (unit === "lin ft") return `${formatQty(input.lengthFt)} lin ft`
+  if (unit === "lin ft") return `${formatQty(input.lengthFt)} linear ft`
   return `${input.lengthFt}×${input.widthFt} ft`
 }
