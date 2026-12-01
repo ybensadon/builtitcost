@@ -43,6 +43,8 @@ export function sketchAlt(subject: SketchSubject): string {
       return `Kitchen layout ${length} by ${width} feet with the counter run called out`
     case "windows":
       return `Wall elevation ${length} feet long with ${windowUnits(subject as EstimateInput)} window or door units`
+    case "shed":
+      return `Plan of an ${length} by ${width} foot shed floor`
     default:
       return `Dimensioned plan, ${length} feet by ${width} feet`
   }
@@ -348,14 +350,20 @@ function vanityScene(subject: SketchSubject) {
 }
 
 function shedScene(subject: SketchSubject) {
+  const length = Math.max(subject.lengthFt, 1)
+  const width = Math.max(subject.widthFt, 1)
+  const scale = Math.min(480 / length, 280 / width)
+  const w = length * scale
+  const h = width * scale
+  const x = (800 - w) / 2
+  const y = 70 + (280 - h) / 2
   return (
     <g>
-      <polygon points="200,180 400,80 600,180" fill="#c4a574" stroke={INK} strokeWidth="2" />
-      <rect x="200" y="180" width="400" height="170" fill="#e6d3b0" stroke={INK} strokeWidth="3" />
-      <rect x="360" y="240" width="80" height="110" fill="#8d6a43" stroke={INK} strokeWidth="2" />
-      {hDim(200, 600, 400, `${num(subject.lengthFt)} ft`)}
-      {vDim(180, 350, 120, `${num(subject.widthFt)} ft`)}
-      <text x="400" y="48" textAnchor="middle" fontSize="22" fill={INK} fontFamily="Georgia, serif">Shed plan and front</text>
+      <rect x={x} y={y} width={w} height={h} fill="#e6d3b0" stroke={INK} strokeWidth="3" />
+      {hDim(x, x + w, y + h + 48, `${num(subject.lengthFt)} ft`)}
+      {vDim(y, y + h, x - 56, `${num(subject.widthFt)} ft`)}
+      <text x={x + w / 2} y={y + h / 2 - 8} textAnchor="middle" fontSize="22" fill={INK} fontFamily="Georgia, serif">Shed floor</text>
+      <text x={x + w / 2} y={y + h / 2 + 22} textAnchor="middle" fontSize="18" fill={MARK} fontFamily="Georgia, serif">{num(subject.lengthFt)}×{num(subject.widthFt)} ft plan</text>
     </g>
   )
 }

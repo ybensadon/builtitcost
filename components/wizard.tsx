@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { useMemo, useState } from "react"
 import { unsplashPhotos, type ProjectPhotoCredit } from "@/data/photos"
 import { projectList, projectMeta, tierLabel } from "@/data/projects"
+import { PhotoStart } from "@/components/photo-start"
 import { UnsplashPhoto } from "@/components/unsplash-photo"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
@@ -102,6 +103,15 @@ export function Wizard() {
                     </button>
                   )
                 })}
+              </div>
+              <div className="mt-6">
+                <PhotoStart onUse={(result) => {
+                  setType(result.type)
+                  setLengthFt(result.lengthFt)
+                  setWidthFt(result.widthFt)
+                  const search = new URLSearchParams({ step: "2", type: result.type, length: String(result.lengthFt), width: String(result.widthFt), place: placeId, tier })
+                  router.push(`/start?${search.toString()}`)
+                }} />
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 <span className="mr-1 text-[14px] text-ink-mute">Or something else:</span>

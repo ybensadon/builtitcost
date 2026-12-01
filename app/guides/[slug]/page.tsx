@@ -73,7 +73,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         <ResourceCrumbs items={crumbs} />
         {guide.slug === "plan-a-wood-fence" ? (
           <div className="relative min-h-[400px] overflow-hidden rounded-[1.75rem]">
-            <UnsplashPhoto photo={unsplashPhotos.fencefield} width={1800} height={900} className="absolute inset-0 size-full object-cover" alt="A long wooden fence across a green field" priority />
+            <UnsplashPhoto photo={unsplashPhotos.fencefield} width={1800} height={900} className="absolute inset-0 size-full object-cover" alt="A long wooden fence across a green field" priority linked />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
             <div className="relative flex min-h-[400px] max-w-[820px] items-end p-7 text-white lg:p-12">
               <div>

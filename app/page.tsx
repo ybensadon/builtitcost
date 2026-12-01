@@ -4,12 +4,13 @@ import { PRICE_AS_OF } from "@/data/prices"
 import { unsplashPhotos } from "@/data/photos"
 import { projectList, projectMeta } from "@/data/projects"
 import { FaqSection } from "@/components/faq-section"
+import { PhotoStartEntry } from "@/components/photo-start"
 import { QuickStart } from "@/components/quick-start"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { UnsplashPhoto } from "@/components/unsplash-photo"
 import { computeEstimate, createInput } from "@/lib/estimate"
 import { homeFaqs } from "@/lib/home-faq"
-import { formatMoney } from "@/lib/format"
+import { formatMoney, formatQty } from "@/lib/format"
 import { getEstimate } from "@/lib/estimates-store"
 import { planningPlaces } from "@/lib/planning"
 import type { ProjectType } from "@/lib/types"
@@ -80,12 +81,15 @@ export default async function HomePage() {
                 ))}
                 <Link href="#projects" className="inline-flex min-h-11 items-center px-3.5 font-semibold text-brick">All 26 projects →</Link>
               </div>
+              <div className="mt-6 max-w-[680px]">
+                <PhotoStartEntry />
+              </div>
             </div>
             <div className="relative">
               <div className="relative aspect-[5/6] max-h-[640px] w-full overflow-hidden rounded-[1.75rem] shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)] lg:aspect-[4/5]">
-                <UnsplashPhoto photo={unsplashPhotos.shed2} width={1100} height={1300} className="size-full object-cover" priority alt="A small blue backyard shed" />
+                <UnsplashPhoto photo={unsplashPhotos.shed2} width={1100} height={1300} className="size-full object-cover" priority linked alt="A small blue backyard shed" />
               </div>
-              <div className="absolute -left-2 bottom-8 w-[300px] -rotate-2 lg:-left-14 lg:w-[330px]">
+              <div className="absolute -left-2 bottom-8 w-[320px] -rotate-2 lg:-left-10 lg:w-[390px]">
                 <div className="receipt mt-[9px] rounded-b-md px-5 pt-5 pb-4 shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)]">
                   <div className="flex items-center justify-between">
                     <div className="font-display text-[15px] font-bold">Your shopping list</div>
@@ -94,9 +98,9 @@ export default async function HomePage() {
                   <ul className="mt-3 space-y-2 text-[13.5px]">
                     {shed.lines.slice(0, 4).map((line) => (
                       <li key={line.id} className="flex items-baseline gap-2">
-                        <span className="max-w-[150px] truncate">{line.name.split(",")[0]}</span>
+                        <span className="min-w-0 leading-snug">{line.name.replace(/,.*$/, "")}</span>
                         <span className="leader" />
-                        <span className="mono shrink-0 text-[12px] whitespace-nowrap text-ink-soft">{line.packages ? `${line.packages} ${line.packageLabel}` : `${line.billedQuantity} ${line.unit === "lin ft" ? "linear ft" : line.unit}`}</span>
+                        <span className="mono shrink-0 text-[12px] whitespace-nowrap text-ink-soft">{line.packages ? `${line.packages} ${line.packageLabel}` : `${formatQty(line.billedQuantity)} ${line.unit === "lin ft" ? "lin. ft" : line.unit}`}</span>
                       </li>
                     ))}
                   </ul>

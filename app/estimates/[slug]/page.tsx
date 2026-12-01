@@ -10,7 +10,7 @@ import { EstimateCards } from "@/components/estimate-cards"
 import { ResultView } from "@/components/result-view"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { getEstimate, listRelated } from "@/lib/estimates-store"
-import { shortHeadline } from "@/lib/size-label"
+import { shortCrumb } from "@/lib/size-label"
 import { SITE_NAME, siteUrl } from "@/lib/site"
 
 export async function generateStaticParams() {
@@ -86,7 +86,7 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
     ...(estimate.locationSlug
       ? [{ href: `/locations/${estimate.locationSlug}`, label: `${estimate.city}, ${estimate.state}` }]
       : []),
-    { label: shortHeadline(estimate.input) },
+    { label: shortCrumb(estimate.input) },
   ]
   const jsonLd = {
     "@context": "https://schema.org",
