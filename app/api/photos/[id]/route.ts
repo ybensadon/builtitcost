@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/db"
+import { removeOwnedPhoto } from "@/lib/photos/remove"
+import { photoSessionToken } from "@/lib/photos/session"
 import { photoStorage } from "@/lib/photos/storage"
 
 export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
@@ -15,4 +17,11 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
       "X-Content-Type-Options": "nosniff",
     },
   })
+}
+
+export async function DELETE(_request: Request, context: { params: Promise<{ id: string }> }) {
+  const { id } = await context.params
+  const token = await photoSessionToken()
+  const result = await removeOwnedPhoto(id, token)
+  return Response.json(result.body, { status: result.status })
 }

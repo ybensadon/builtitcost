@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/db"
+import { photoOwnerHash } from "@/lib/photos/owner"
 import { assertPhotoFile, MAX_PHOTOS, processPhoto } from "@/lib/photos/process"
+import { ensurePhotoSession } from "@/lib/photos/session"
 import { photoStorage } from "@/lib/photos/storage"
 
 const KINDS = new Set(["photo", "sketch", "tape", "plan"])
@@ -18,6 +20,8 @@ export async function POST(request: Request) {
 
   const saved: { id: string; kind: string; width: number; height: number }[] = []
   try {
+    const session = await ensurePhotoSession()
+    const ownerTokenHash = photoOwnerHash(session)
     for (const file of files) {
       assertPhotoFile(file.type || "application/octet-stream", file.size)
       const processed = await processPhoto(Buffer.from(await file.arrayBuffer()))
@@ -29,6 +33,7 @@ export async function POST(request: Request) {
           width: processed.width,
           height: processed.height,
           kind,
+          ownerTokenHash,
         },
       })
       const storageKey = `${row.id}.jpg`

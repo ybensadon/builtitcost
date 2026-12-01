@@ -42,14 +42,16 @@ model Estimate {
 }
 
 model ProjectPhoto {
-  id          String   @id @default(cuid())
-  storageKey  String   @unique
-  contentType String
-  byteSize    Int
-  width       Int
-  height      Int
-  kind        String   @default("photo")
-  createdAt   DateTime @default(now())
+  id             String   @id @default(cuid())
+  storageKey     String   @unique
+  contentType    String
+  byteSize       Int
+  width          Int
+  height         Int
+  kind           String   @default("photo")
+  /** SHA-256 of the uploader's session cookie. Null only for photos saved before sessions existed. */
+  ownerTokenHash String?
+  createdAt      DateTime @default(now())
 }
 
 model QuoteRequest {

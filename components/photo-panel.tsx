@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { DeletePhotoButton } from "@/components/delete-photo-button"
 import { applyAnalysis, type AnalysisAcceptance } from "@/lib/vision/apply"
 import { sampleKitchenAnalysis } from "@/lib/vision/sample"
 import { confidenceLabel, type PhotoAnalysis } from "@/lib/vision/schema"
@@ -169,9 +170,10 @@ export function PhotoPanel({
       {photos.length > 0 ? (
         <ul className="mt-3 flex flex-wrap gap-2">
           {photos.map((id) => (
-            <li key={id}>
+            <li key={id} className="grid gap-1">
               {/* Workspace preview only. Public pages omit these unless sharePhotos is on. */}
               <Image src={`/api/photos/${id}`} alt="Uploaded project photo" width={112} height={80} unoptimized className="h-20 w-28 rounded-md border border-border object-cover" />
+              <DeletePhotoButton id={id} onDeleted={() => onPatch({ photoIds: photos.filter((item) => item !== id) })} />
             </li>
           ))}
         </ul>
