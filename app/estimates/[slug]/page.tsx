@@ -4,14 +4,13 @@ import { notFound } from "next/navigation"
 import { cacheLife, cacheTag } from "next/cache"
 import type { Metadata } from "next"
 import { guidePath, projectMeta } from "@/data/projects"
-import { BuildItForMe } from "@/components/build-it-for-me"
 import { PlanYourself } from "@/components/resources/plan-yourself"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { EstimateCards } from "@/components/estimate-cards"
-import { EstimateDocument } from "@/components/estimate-document"
+import { ResultView } from "@/components/result-view"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { getContractors } from "@/lib/contractors"
 import { getEstimate, listRelated } from "@/lib/estimates-store"
+import { shortHeadline } from "@/lib/size-label"
 import { SITE_NAME, siteUrl } from "@/lib/site"
 
 export async function generateStaticParams() {
@@ -80,12 +79,6 @@ async function EstimateBody({ params }: { params: Promise<{ slug: string }> }) {
 async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getEstimate>>>) {
   const project = projectMeta(estimate.projectType)
   const related = await listRelated(estimate).catch(() => [])
-  const contractors = await getContractors({
-    projectType: estimate.projectType,
-    zip: estimate.zip,
-    city: estimate.city,
-    state: estimate.state,
-  })
   const crumbs = [
     { href: "/", label: "Home" },
     { href: "/estimates", label: "Estimates" },
@@ -93,7 +86,7 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
     ...(estimate.locationSlug
       ? [{ href: `/locations/${estimate.locationSlug}`, label: `${estimate.city}, ${estimate.state}` }]
       : []),
-    { label: estimate.title },
+    { label: shortHeadline(estimate.input) },
   ]
   const jsonLd = {
     "@context": "https://schema.org",
@@ -132,35 +125,21 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
   }
 
   return (
-    <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-8">
+    <main className="mx-auto grid min-w-0 max-w-[1280px] gap-8 px-5 py-8 pb-28 lg:px-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="no-print">
         <Breadcrumbs items={crumbs} />
       </div>
-      <EstimateDocument
-        title={estimate.title}
-        input={estimate.input}
-        lines={estimate.lines}
-        materialTotal={estimate.materialTotal}
-        laborLow={estimate.laborLow}
-        laborHigh={estimate.laborHigh}
-        laborBasis={estimate.laborBasis}
-        floorArea={estimate.floorArea}
-        regionLabel={estimate.regionLabel}
-        multiplier={estimate.multiplier}
+      {!estimate.indexable ? (
+        <p className="rounded-lg border border-border bg-accent px-3 py-2 text-sm">
+          This page is marked noindex. {estimate.noindexReason}
+        </p>
+      ) : null}
+      <ResultView
+        initialInput={estimate.input}
         narrative={estimate.narrative}
         faq={estimate.faq}
         slug={estimate.slug}
-        indexable={estimate.indexable}
-        noindexReason={estimate.noindexReason}
-      />
-      <BuildItForMe
-        result={contractors}
-        estimateSlug={estimate.slug}
-        projectType={estimate.projectType}
-        zip={estimate.zip}
-        city={estimate.city}
-        state={estimate.state}
       />
       <section className="no-print rounded-2xl bg-primary px-5 py-5 text-primary-foreground">
         <h2 className="text-2xl text-primary-foreground">Use this as a starting point</h2>

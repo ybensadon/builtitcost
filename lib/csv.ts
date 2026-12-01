@@ -10,10 +10,10 @@ export function estimateToCsv(lines: EstimateLine[], materialTotal: number): str
   const headers = [
     "Category",
     "Item",
-    "Net quantity",
+    "You need",
     "Unit",
     "Waste fraction",
-    "Order quantity",
+    "Buy",
     "Packages",
     "Package",
     "Billed quantity",

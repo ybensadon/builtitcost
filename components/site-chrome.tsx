@@ -1,28 +1,28 @@
 import Link from "next/link"
-import { projectList } from "@/data/projects"
+import { unsplashPhotos, creditHref, creditName } from "@/data/photos"
 import { SiteNav } from "@/components/site-nav"
 import { SITE_NAME } from "@/lib/site"
 
+function LogoMark() {
+  return (
+    <span className="inline-grid size-9 place-items-center rounded-[10px] bg-brick text-white shadow-[inset_0_-3px_0_rgba(0,0,0,.18)]" aria-hidden>
+      <svg viewBox="0 0 24 24" className="size-[19px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 3v16h16" />
+        <path d="M5 8h3M5 13h3M10 19v-3M15 19v-3" />
+        <path d="M11 11l7-7" stroke="#F4B73D" />
+      </svg>
+    </span>
+  )
+}
+
 export function SiteHeader() {
   return (
-    <header className="no-print sticky top-0 z-40 min-w-0 max-w-full border-b border-border bg-[#fcfaf5]">
-      <div className="mx-auto min-w-0 max-w-6xl px-4">
-        <div className="flex min-h-14 items-center justify-between gap-3 py-2">
-          <Link href="/" className="flex min-w-0 items-center gap-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground" aria-hidden>
-              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7">
-                <path d="M4 18h16M6 18V8h3.5v10M13 18V6h3.5v12" />
-              </svg>
-            </span>
-            <span className="truncate font-display text-xl leading-none tracking-tight">{SITE_NAME}</span>
-          </Link>
-          <Link
-            href="/workspace"
-            className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-primary px-3 text-base font-medium text-primary-foreground sm:px-4"
-          >
-            New Project
-          </Link>
-        </div>
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-md">
+      <div className="relative mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-4 px-5 lg:px-10">
+        <Link href="/" className="flex items-center gap-2.5 font-display text-[21px] font-bold tracking-tight text-ink">
+          <LogoMark />
+          {SITE_NAME}
+        </Link>
         <SiteNav />
       </div>
     </header>
@@ -30,41 +30,77 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const photos = Object.values(unsplashPhotos)
   return (
-    <footer className="no-print mt-auto min-w-0 max-w-full border-t border-border bg-[#f3eee4]">
-      <div className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+    <footer className="no-print mt-24 bg-night text-white">
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-10">
         <div>
-          <p className="font-display text-lg">{SITE_NAME}</p>
-          <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
-            Sketch the work, count the materials, and publish a page you can share.
+          <div className="flex items-center gap-2.5 font-display text-[21px] font-bold">
+            <LogoMark />
+            {SITE_NAME}
+          </div>
+          <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/65">
+            Sketch the work, count the materials, and take a shopping list to the store. Free, and no account.
+          </p>
+          <p className="mt-4 max-w-[320px] text-[12px] text-white/45">
+            Material prices are planning averages from a dated price file, not supplier or contractor quotes. Labor is a separate range.
           </p>
         </div>
-        <div>
-          <p className="text-sm font-medium">Plan</p>
-          <ul className="mt-2 grid gap-1 text-sm">
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/tools">Calculators</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/tools/financing-calculator">Financing calculator</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/tools/remodel-roi">Resale value</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/guides">Guides</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/guides/glossary">Glossary</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/guides/checklists">Checklists</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/quote-checker">Quote check</Link></li>
-            <li><Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="/methodology">How we estimate</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="text-sm font-medium">Project guides</p>
-          <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-            {projectList.map((project) => (
-              <li key={project.type}>
-                <Link className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href={`/${project.guideSlug}`}>
-                  {project.guideTitle.replace(" material cost", "").replace(" cost", "")}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <FooterCol title="Plan" links={[
+          ["/tools", "Calculators"],
+          ["/tools/financing-calculator", "Financing calculator"],
+          ["/tools/remodel-roi", "Resale value"],
+          ["/quote-checker", "Check a quote"],
+          ["/methodology", "How we estimate"],
+        ]} />
+        <FooterCol title="Learn" links={[
+          ["/guides", "Guides"],
+          ["/guides/glossary", "Glossary"],
+          ["/guides/checklists", "Checklists"],
+          ["/guides/permit-basics", "Permit basics"],
+          ["/guides/how-to-read-a-quote", "How to read a quote"],
+          ["/my-projects", "My projects"],
+        ]} />
+        <FooterCol title="Popular projects" links={[
+          ["/deck-building-cost", "Deck"],
+          ["/fence-cost", "Fence"],
+          ["/shed-cost", "Shed"],
+          ["/kitchen-remodel-cost", "Kitchen remodel"],
+          ["/bathroom-remodel-cost", "Bathroom remodel"],
+          ["/flooring-cost", "Flooring"],
+        ]} />
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap justify-between gap-2 px-5 py-5 text-[12.5px] text-white/45 lg:px-10">
+          <span>© 2026 {SITE_NAME} · Price file dated November 2026</span>
+          <span>Labor stays off the materials total</span>
         </div>
       </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-[1280px] px-5 py-4 text-[11.5px] leading-relaxed text-white/40 lg:px-10">
+          Photos from Unsplash (Unsplash License):{" "}
+          {photos.map((photo, index) => (
+            <span key={photo.id}>
+              {index > 0 ? " · " : null}
+              <a className="underline decoration-white/25" href={creditHref(photo)}>{creditName(photo)}</a>
+            </span>
+          ))}
+          .
+        </p>
+      </div>
     </footer>
+  )
+}
+
+function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
+  return (
+    <div>
+      <div className="mb-3 font-display font-semibold">{title}</div>
+      <ul className="space-y-2 text-[14px] text-white/65">
+        {links.map(([href, label]) => (
+          <li key={href}><Link className="hover:text-white" href={href}>{label}</Link></li>
+        ))}
+      </ul>
+    </div>
   )
 }

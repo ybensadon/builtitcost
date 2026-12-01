@@ -1,6 +1,8 @@
 import Link from "next/link"
 import { PRICE_AS_OF } from "@/data/prices"
 import { defaultVariant, projectMeta } from "@/data/projects"
+import { photoForProject } from "@/data/photos"
+import { UnsplashPhoto } from "@/components/unsplash-photo"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { Disclaimer } from "@/components/disclaimer"
 import { FaqSection } from "@/components/faq-section"
@@ -89,11 +91,24 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           }}
         />
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: project.guideTitle }]} />
-        <header className="max-w-3xl">
-          <h1 className="text-4xl leading-tight">{project.guideTitle}</h1>
-          <p className="mt-3 text-lg leading-8 text-muted-foreground">{project.lede}</p>
-          <p className="mt-3 text-sm leading-6">{project.dimensionHint}</p>
-        </header>
+        {photoForProject(type) ? (
+          <div className="relative min-h-[280px] overflow-hidden rounded-[1.75rem]">
+            <UnsplashPhoto photo={photoForProject(type)!} width={1600} height={800} className="absolute inset-0 size-full object-cover" alt="" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="relative flex min-h-[280px] items-end p-7 text-white lg:p-12">
+              <div>
+                <h1 className="font-display text-[40px] leading-[1.02] font-extrabold text-white lg:text-[56px]">{project.guideTitle}</h1>
+                <p className="mt-3 max-w-xl text-[18px] text-white/90">{project.lede}</p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <header className="max-w-3xl">
+            <h1 className="text-4xl leading-tight">{project.guideTitle}</h1>
+            <p className="mt-3 text-lg leading-8 text-muted-foreground">{project.lede}</p>
+            <p className="mt-3 text-sm leading-6">{project.dimensionHint}</p>
+          </header>
+        )}
         <section>
           <h2 className="text-2xl">What the materials list includes</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">

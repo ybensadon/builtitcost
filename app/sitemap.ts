@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/guides/checklists",
     "/methodology",
     "/quote-checker",
+    "/start",
     ...toolList.map((tool) => `/tools/${tool.slug}`),
     ...guideList.map((guide) => `/guides/${guide.slug}`),
     ...projectList.map((project) => `/${project.guideSlug}`),

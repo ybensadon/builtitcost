@@ -8,11 +8,11 @@ export function projectSizeLabel(input: Pick<EstimateInput, "projectType" | "len
   const area = Math.round(floorArea ?? input.lengthFt * input.widthFt).toLocaleString("en-US")
   switch (input.projectType) {
     case "fence":
-      return `${length} lin ft × ${trimNum(fenceHeightFt(input as EstimateInput))} ft tall`
+      return `${length} linear ft × ${trimNum(fenceHeightFt(input as EstimateInput))} ft tall`
     case "retaining":
-      return `${length} lin ft × ${trimNum(retainingHeightFt(input as EstimateInput))} ft tall`
+      return `${length} linear ft × ${trimNum(retainingHeightFt(input as EstimateInput))} ft tall`
     case "gutters":
-      return `${Math.round(gutterLinearFeet(input as EstimateInput))} lin ft of gutter`
+      return `${Math.round(gutterLinearFeet(input as EstimateInput))} linear ft of gutter`
     case "windows":
       return `${windowUnits(input as EstimateInput)} units on a ${length} ft wall`
     case "concrete":
@@ -24,6 +24,39 @@ export function projectSizeLabel(input: Pick<EstimateInput, "projectType" | "len
       return `${length}×${width} ft (${area} sq ft)`
     default:
       return `${area} sq ft`
+  }
+}
+
+/** Short page heading. The long SEO title stays in the document title. */
+export function shortHeadline(input: Pick<EstimateInput, "projectType" | "lengthFt" | "widthFt" | "heightFt" | "variant" | "city" | "state">): string {
+  const place = input.city && input.state ? ` in ${input.city}, ${input.state}` : ""
+  if (input.projectType === "vanity") {
+    return `${input.variant === "double" ? "Double vanity" : "Vanity"}${place}`
+  }
+  const name = projectMetaName(input.projectType)
+  return `${compactSize(input)} ${name}${place}`
+}
+
+function projectMetaName(type: EstimateInput["projectType"]): string {
+  return jobLabel(type, undefined).replace(/ remodel| install| build| replacement| system/g, "").trim().toLowerCase()
+}
+
+function compactSize(input: Pick<EstimateInput, "projectType" | "lengthFt" | "widthFt" | "heightFt" | "variant">): string {
+  const length = trimNum(input.lengthFt)
+  const width = trimNum(input.widthFt)
+  switch (input.projectType) {
+    case "fence":
+    case "retaining":
+    case "closet":
+      return `${length} ft`
+    case "gutters":
+      return `${Math.round(gutterLinearFeet(input as EstimateInput))} ft`
+    case "windows":
+      return `${windowUnits(input as EstimateInput)} windows`
+    case "vanity":
+      return input.variant === "double" ? "Double vanity" : "Vanity"
+    default:
+      return `${length}×${width} ft`
   }
 }
 
