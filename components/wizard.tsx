@@ -3,10 +3,10 @@
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useMemo, useState } from "react"
-import { unsplashPhotos, type ProjectPhotoCredit } from "@/data/photos"
+import { unsplashPhotos, unsplashSrc, type ProjectPhotoCredit } from "@/data/photos"
 import { projectList, projectMeta, tierLabel } from "@/data/projects"
 import { PhotoStart } from "@/components/photo-start"
-import { UnsplashPhoto } from "@/components/unsplash-photo"
+import { PhotoCredit } from "@/components/unsplash-photo"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
 import { planningInput, planningPlaces, placeById, isProjectType } from "@/lib/planning"
@@ -97,10 +97,14 @@ export function Wizard() {
                   if (!photo) return null
                   const selected = item === type
                   return (
-                    <button key={item} type="button" onClick={() => choose(item)} className={`relative aspect-square overflow-hidden rounded-2xl ${selected ? "ring-4 ring-brick ring-offset-4 ring-offset-paper" : ""}`}>
-                      <UnsplashPhoto photo={photo} width={560} height={560} className="size-full object-cover" />
-                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 p-4 text-left font-display text-[24px] font-bold text-white">{projectMeta(item).name}</span>
-                    </button>
+                    <div key={item} className={`relative aspect-square overflow-hidden rounded-2xl ${selected ? "ring-4 ring-brick ring-offset-4 ring-offset-paper" : ""}`}>
+                      <button type="button" onClick={() => choose(item)} className="block size-full text-left">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={unsplashSrc(photo, 560, 560)} alt="" className="size-full object-cover" />
+                        <span className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-3 pt-12 pb-3 text-left font-display text-[22px] leading-none font-bold text-white sm:text-[24px]">{projectMeta(item).name}</span>
+                      </button>
+                      <PhotoCredit photo={photo} className="absolute top-2 right-2" />
+                    </div>
                   )
                 })}
               </div>

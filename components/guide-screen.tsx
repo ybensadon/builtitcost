@@ -94,8 +94,8 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
         {photoForProject(type) ? (
           <div className="relative min-h-[280px] overflow-hidden rounded-[1.75rem]">
             <UnsplashPhoto photo={photoForProject(type)!} width={1600} height={800} className="absolute inset-0 size-full object-cover" alt="" linked />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            <div className="relative flex min-h-[280px] items-end p-7 text-white lg:p-12">
+            <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="relative z-20 flex min-h-[280px] items-end p-7 text-white lg:p-12">
               <div>
                 <h1 className="font-display text-[40px] leading-[1.02] font-extrabold text-white lg:text-[56px]">{project.guideTitle}</h1>
                 <p className="mt-3 max-w-xl text-[18px] text-white/90">{project.lede}</p>
