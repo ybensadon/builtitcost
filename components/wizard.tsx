@@ -6,7 +6,7 @@ import { useMemo, useState } from "react"
 import { unsplashPhotos, unsplashSrc, type ProjectPhotoCredit } from "@/data/photos"
 import { projectList, projectMeta, tierLabel } from "@/data/projects"
 import { PhotoStart } from "@/components/photo-start"
-import { PhotoCredit } from "@/components/unsplash-photo"
+import { PhotoCredit, PhotoScrim } from "@/components/unsplash-photo"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
 import { planningInput, planningPlaces, placeById, isProjectType } from "@/lib/planning"
@@ -101,9 +101,10 @@ export function Wizard() {
                       <button type="button" onClick={() => choose(item)} className="block size-full text-left">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={unsplashSrc(photo, 560, 560)} alt="" className="size-full object-cover" />
+                        <PhotoScrim />
                         <span className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-3 pt-12 pb-3 text-left font-display text-[22px] leading-none font-bold text-white sm:text-[24px]">{projectMeta(item).name}</span>
                       </button>
-                      <PhotoCredit photo={photo} className="absolute top-2 right-2" />
+                      <PhotoCredit photo={photo} className="absolute top-0 right-0" />
                     </div>
                   )
                 })}

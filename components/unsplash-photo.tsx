@@ -1,19 +1,30 @@
-import { creditHref, creditLabel, creditPillName, unsplashSrc, type ProjectPhotoCredit } from "@/data/photos"
+import { creditHref, creditLabel, creditPillName, unsplashHref, unsplashSrc, type ProjectPhotoCredit } from "@/data/photos"
 
-export function PhotoCredit({ photo, className = "" }: { photo: ProjectPhotoCredit; className?: string }) {
-  const label = creditLabel(photo)
+/** Faint corner wash so the credit stays readable on bright photos. Not a box behind the name. */
+export function PhotoScrim({ corner = "end" }: { corner?: "end" | "start" }) {
+  const at = corner === "start" ? "0% 0%" : "100% 0%"
   return (
-    <a
-      href={creditHref(photo)}
-      title={label}
-      aria-label={label}
-      className={`z-30 inline-flex max-w-[calc(100%-1.25rem)] items-center gap-1 rounded-full bg-black/55 py-1 pr-2 pl-1.5 text-[11px] leading-none text-white/95 backdrop-blur ${className}`}
-    >
-      <svg viewBox="0 0 32 32" aria-hidden="true" className="size-3 shrink-0" fill="currentColor">
-        <path fillRule="evenodd" d="M20.8 18.1c0 2.7-2.2 4.8-4.8 4.8s-4.8-2.1-4.8-4.8c0-2.7 2.2-4.8 4.8-4.8 2.7.1 4.8 2.2 4.8 4.8zM32 10.7v14.9c0 2.3-1.9 4.3-4.3 4.3H4.3C1.9 29.9 0 28 0 25.6v-15c0-2.3 1.9-4.3 4.3-4.3H8L8.8 4c.4-1.1 1.7-2 2.9-2h8.6c1.2 0 2.5.9 2.9 2l.8 2.4h3.7c2.4 0 4.3 1.9 4.3 4.3zm-8.6 7.5c0-4.1-3.3-7.5-7.5-7.5-4.1 0-7.5 3.4-7.5 7.5s3.3 7.5 7.5 7.5c4.2-.1 7.5-3.4 7.5-7.5z" />
-      </svg>
-      <span className="min-w-0 truncate">{creditPillName(photo)}</span>
-    </a>
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0"
+      style={{ background: `radial-gradient(ellipse at ${at}, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0.22) 34%, transparent 66%)` }}
+    />
+  )
+}
+
+export function PhotoCredit({ photo, className = "", corner = "end" }: { photo: ProjectPhotoCredit; className?: string; corner?: "end" | "start" }) {
+  const label = creditLabel(photo)
+  const edge = corner === "start" ? "pl-2" : "pr-2"
+  return (
+    <span className={`z-30 flex h-8 max-w-full items-stretch text-[10px] leading-none font-medium text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)] ${className}`}>
+      <a href={creditHref(photo)} title={label} className={`flex min-w-0 items-start pt-2 ${corner === "start" ? edge : "pl-2"}`}>
+        <span className="min-w-0 truncate">{creditPillName(photo)}</span>
+      </a>
+      <span aria-hidden="true" className="flex shrink-0 items-start px-[3px] pt-2">/</span>
+      <a href={unsplashHref()} title="Unsplash" className={`flex shrink-0 items-start pt-2 ${corner === "start" ? "pr-2" : edge}`}>
+        Unsplash
+      </a>
+    </span>
   )
 }
 
@@ -38,10 +49,10 @@ export function UnsplashPhoto({
   /** end is the top-right corner. start is the top-left, used when the top-right is already taken. */
   corner?: "end" | "start"
 }) {
-  const place = corner === "start" ? "top-2 left-2" : "top-2 right-2"
+  const place = corner === "start" ? "top-0 left-0" : "top-0 right-0"
   return (
     <span className="relative block h-full w-full">
-      {/* Hotlinked under the Unsplash License. The pill is a real link unless it would sit inside another link. */}
+      {/* Hotlinked under the Unsplash License. The credit is a real link unless it would sit inside another link. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={unsplashSrc(photo, width, height)}
@@ -49,7 +60,8 @@ export function UnsplashPhoto({
         className={className}
         loading={priority ? "eager" : "lazy"}
       />
-      {linked ? <PhotoCredit photo={photo} className={`absolute ${place}`} /> : null}
+      <PhotoScrim corner={corner} />
+      {linked ? <PhotoCredit photo={photo} corner={corner} className={`absolute ${place}`} /> : null}
     </span>
   )
 }
