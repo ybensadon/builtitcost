@@ -133,6 +133,8 @@ Estimates are anonymous. Quote requests are the only rows with a name and email,
 
 Canonical URLs, the sitemap, and Open Graph URLs use `NEXT_PUBLIC_SITE_URL` with no trailing slash. Requests to `www.builditcost.com` redirect to `https://builditcost.com`.
 
+Production pages load the standard gtag.js snippet from the root layout when a GA4 measurement ID is available. Client-side navigations send a follow-up page view. The tag is omitted in local development unless `GA_MEASUREMENT_ID` is set.
+
 ## Deploy on Render
 
 `render.yaml` describes a Node web service and a Render Managed Postgres database. Connect the repo in the Render dashboard and apply the Blueprint. This repository does not create those resources for you.
@@ -151,6 +153,7 @@ Set these in Render. The Blueprint fills the first two. Leave the optional keys 
 | --- | --- | --- |
 | `DATABASE_URL` | yes | From the Blueprint database (`connectionString`) |
 | `NEXT_PUBLIC_SITE_URL` | yes | `https://builditcost.com` |
+| `GA_MEASUREMENT_ID` | no | GA4 stream `G-8PXNMHVNCM`. Production already defaults to this ID when unset. Set to `off` to disable. Leave unset locally. |
 | `NODE_VERSION` | set by Blueprint | `22` |
 | `AI_VISION_PROVIDER` | no | `openai` or `anthropic` when both keys exist |
 | `OPENAI_API_KEY` | no | Photo analysis |

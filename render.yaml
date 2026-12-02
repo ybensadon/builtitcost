@@ -32,6 +32,8 @@ services:
           property: connectionString
       - key: NEXT_PUBLIC_SITE_URL
         value: https://builditcost.com
+      - key: GA_MEASUREMENT_ID
+        value: G-8PXNMHVNCM
       - key: AI_VISION_PROVIDER
         sync: false
       - key: OPENAI_API_KEY
