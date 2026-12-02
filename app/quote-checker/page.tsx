@@ -9,6 +9,7 @@ import { QuoteChecker } from "@/components/quote-checker"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { QUOTE_CHECKLIST, QUOTE_RED_FLAGS } from "@/lib/quote-check"
 import { quoteCheckerFaqs } from "@/lib/quote-faq"
+import { defaultShareImages } from "@/lib/share-image"
 
 const description =
   "Compare a contractor's quote with a materials subtotal and a separate labor range from the dated price file. A planning check, not an appraisal. Nothing you type is stored."
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/quote-checker" },
   robots: { index: true, follow: true },
-  openGraph: { title: "Quote checker", description, url: "/quote-checker" },
+  openGraph: { title: "Quote checker", description, url: "/quote-checker", images: defaultShareImages },
 }
 
 export default function QuoteCheckerPage(props: {

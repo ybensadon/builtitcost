@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { checklists } from "@/data/resources"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { guidesShareImages } from "@/lib/share-image"
 
 const description =
   "Checklists for ordering materials, gathering a permit packet, and reading a contractor quote, with no contact form and no invented prices here."
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Planning checklists",
   description,
   alternates: { canonical: "/guides/checklists" },
-  openGraph: { title: "Planning checklists", description, url: "/guides/checklists" },
+  openGraph: { title: "Planning checklists", description, url: "/guides/checklists", images: guidesShareImages },
 }
 
 export default function ChecklistsPage() {

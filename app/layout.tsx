@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
 import { GoogleAnalytics } from "@/components/google-analytics"
 import { gaMeasurementId } from "@/lib/ga"
+import { organizationLd } from "@/lib/jsonld"
 import { SITE_NAME, siteUrl } from "@/lib/site"
 
 const sans = Inter({
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
   },
   description:
     "Sketch a remodel, count the materials with waste, price them at three quality levels, and publish a shareable estimate.",
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -42,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable} h-full antialiased`}>
       <body className="flex min-h-full max-w-full flex-col overflow-x-clip bg-background text-foreground">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd()) }} />
         {children}
         {measurementId ? <GoogleAnalytics measurementId={measurementId} /> : null}
       </body>

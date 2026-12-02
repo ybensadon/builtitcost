@@ -11,6 +11,7 @@ import { formatRoiPercent } from "@/lib/remodel-roi"
 import { faqPageLd } from "@/lib/jsonld"
 import { TOOLS_UPDATED } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
+import { toolsShareImages } from "@/lib/share-image"
 
 const title = "Remodel resale value"
 const description =
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/tools/remodel-roi" },
-  openGraph: { title, description, url: "/tools/remodel-roi" },
+  openGraph: { title, description, url: "/tools/remodel-roi", images: toolsShareImages },
 }
 
 export default function RemodelRoiPage() {

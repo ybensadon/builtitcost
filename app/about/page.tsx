@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { InfoPage, MailLink } from "@/components/info-page"
 import { CONTACT_EMAIL, OWNER_NAME, SITE_NAME } from "@/lib/site"
+import { defaultShareImages } from "@/lib/share-image"
 
 const description =
   "Who runs BuildItCost, how its AI-assisted material lists and planning prices are made, and where the numbers come from. Corrections go to info@builditcost.com."
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "About BuildItCost",
   description,
   alternates: { canonical: "/about" },
-  openGraph: { title: "About BuildItCost", description, url: "/about" },
+  openGraph: { title: "About BuildItCost", description, url: "/about", images: defaultShareImages },
 }
 
 export default function AboutPage() {

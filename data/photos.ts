@@ -50,6 +50,7 @@ export const unsplashPhotos: Record<string, ProjectPhotoCredit> = {
     page: "https://unsplash.com/photos/a-long-wooden-fence-in-a-grassy-field-Fn0SU9QsLs0",
     title: "A long wooden fence in a grassy field",
   },
+  // Also the site-wide share image (app/opengraph-image.png). Credit is listed in the site footer.
   shed2: {
     id: "shed2",
     unsplashId: "1668638406942-5f2790c306ba",
