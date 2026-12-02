@@ -111,6 +111,24 @@ export function creditName(photo: ProjectPhotoCredit): string {
   return photo.handle === "skstrannik" ? "@skstrannik" : photo.name
 }
 
+const genericTail = /^(commercial|imaging|photography|photo|photos|studio|design|designs|print|media|images|productions|creative|visuals|n|&|and)$/i
+
+/** Visible pill text. Drops a legal suffix and a trailing run of generic business words so a long credit can fit. */
+export function creditPillName(photo: ProjectPhotoCredit): string {
+  const words = creditName(photo)
+    .replace(/\s*,?\s*\b(ltd|limited|inc|incorporated|llc|co|corp|company)\b\.?$/i, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+  while (words.length > 1 && genericTail.test(words[words.length - 1].replace(/[.,]$/, ""))) words.pop()
+  const shortened = words.join(" ")
+  return shortened || creditName(photo)
+}
+
+export function creditLabel(photo: ProjectPhotoCredit): string {
+  return `Photo by ${photo.name} on Unsplash`
+}
+
 export function creditHref(photo: ProjectPhotoCredit): string {
   return `https://unsplash.com/@${photo.handle}?utm_source=builditcost&utm_medium=referral`
 }
