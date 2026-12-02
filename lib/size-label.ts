@@ -45,8 +45,19 @@ export function shortHeadline(input: Pick<EstimateInput, "projectType" | "length
   if (input.projectType === "vanity") {
     return `${input.variant === "double" ? "Double vanity" : "Vanity"}${place}`
   }
+  if (input.projectType === "windows") {
+    const units = windowUnits(input as EstimateInput)
+    return `${windowNoun(input.variant, units)}${place}`
+  }
   const name = projectMetaName(input.projectType)
   return `${compactSize(input)} ${name}${place}`
+}
+
+/** "2 patio doors", "4 double-hung windows": the unit count plus what the variant actually is. */
+function windowNoun(variant: string | undefined, units: number): string {
+  const noun = jobLabel("windows", variant).replace(/ replacement$/, "")
+  const base = noun.endsWith("window") || noun.endsWith("door") ? noun : `${noun} window`
+  return `${units} ${units === 1 ? base : `${base}s`}`
 }
 
 function projectMetaName(type: EstimateInput["projectType"]): string {

@@ -2,52 +2,85 @@ import type { MetadataRoute } from "next"
 import { projectList } from "@/data/projects"
 import { guideList } from "@/data/resources"
 import { toolList } from "@/data/resources/tools"
-import { listLocations, listSitemapEstimates } from "@/lib/estimates-store"
+import { PROJECT_PAGES_UPDATED, SITE_PAGES_UPDATED, TOOLS_UPDATED, toIsoDate } from "@/lib/dates"
+import { listLocations, listSitemapEstimates, MIN_INDEXED_LOCATION_ESTIMATES } from "@/lib/estimates-store"
 import { siteUrl } from "@/lib/site"
 
+type Entry = MetadataRoute.Sitemap[number]
+
+/**
+ * Every lastModified is the date that page's content last really changed.
+ * Nothing here uses the deploy date. /start is left out: it is an interactive
+ * wizard with no server-rendered intro.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl()
-  const staticRoutes = [
-    "",
-    "/estimates",
-    "/locations",
-    "/tools",
-    "/tools/financing-calculator",
-    "/tools/remodel-roi",
-    "/guides",
-    "/guides/glossary",
-    "/guides/checklists",
-    "/methodology",
-    "/quote-checker",
-    "/start",
-    ...toolList.map((tool) => `/tools/${tool.slug}`),
-    ...guideList.map((guide) => `/guides/${guide.slug}`),
-    ...projectList.map((project) => `/${project.guideSlug}`),
+  const url = (path: string) => `${base}${path || "/"}`
+  const staticPages: { path: string; date: string; priority: number }[] = [
+    { path: "", date: PROJECT_PAGES_UPDATED, priority: 1 },
+    { path: "/estimates", date: PROJECT_PAGES_UPDATED, priority: 0.7 },
+    { path: "/locations", date: PROJECT_PAGES_UPDATED, priority: 0.5 },
+    { path: "/tools", date: TOOLS_UPDATED, priority: 0.7 },
+    { path: "/tools/financing-calculator", date: TOOLS_UPDATED, priority: 0.7 },
+    { path: "/tools/remodel-roi", date: TOOLS_UPDATED, priority: 0.7 },
+    { path: "/guides", date: TOOLS_UPDATED, priority: 0.7 },
+    { path: "/guides/glossary", date: TOOLS_UPDATED, priority: 0.7 },
+    { path: "/guides/checklists", date: TOOLS_UPDATED, priority: 0.7 },
+    { path: "/methodology", date: SITE_PAGES_UPDATED, priority: 0.7 },
+    { path: "/about", date: SITE_PAGES_UPDATED, priority: 0.5 },
+    { path: "/contact", date: SITE_PAGES_UPDATED, priority: 0.3 },
+    { path: "/privacy", date: SITE_PAGES_UPDATED, priority: 0.3 },
+    { path: "/terms", date: SITE_PAGES_UPDATED, priority: 0.3 },
+    { path: "/quote-checker", date: TOOLS_UPDATED, priority: 0.7 },
   ]
   let estimates: { slug: string; updatedAt: string }[] = []
-  let locations: { slug: string }[] = []
+  let locations: { slug: string; count: number; updatedAt: string }[] = []
   try {
     ;[estimates, locations] = await Promise.all([listSitemapEstimates(), listLocations()])
   } catch {
     estimates = []
     locations = []
   }
-  return [
-    ...staticRoutes.map((path) => ({
-      url: `${base}${path || "/"}`,
+  const entries: Entry[] = [
+    ...staticPages.map((page) => ({
+      url: url(page.path),
+      lastModified: toIsoDate(page.date),
       changeFrequency: "weekly" as const,
-      priority: path === "" ? 1 : 0.7,
+      priority: page.priority,
     })),
-    ...locations.map((location) => ({
-      url: `${base}/locations/${location.slug}`,
+    ...toolList.map((tool) => ({
+      url: url(`/tools/${tool.slug}`),
+      lastModified: toIsoDate(TOOLS_UPDATED),
       changeFrequency: "weekly" as const,
-      priority: 0.5,
+      priority: 0.7,
     })),
+    ...guideList.map((guide) => ({
+      url: url(`/guides/${guide.slug}`),
+      lastModified: toIsoDate(guide.updated),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+    ...projectList.map((project) => ({
+      url: url(`/${project.guideSlug}`),
+      lastModified: toIsoDate(PROJECT_PAGES_UPDATED),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+    // Locations with fewer than three public estimates are noindex, so they stay out of the sitemap.
+    ...locations
+      .filter((location) => location.count >= MIN_INDEXED_LOCATION_ESTIMATES)
+      .map((location) => ({
+        url: url(`/locations/${location.slug}`),
+        lastModified: location.updatedAt,
+        changeFrequency: "weekly" as const,
+        priority: 0.5,
+      })),
     ...estimates.map((estimate) => ({
-      url: `${base}/estimates/${estimate.slug}`,
+      url: url(`/estimates/${estimate.slug}`),
       lastModified: estimate.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
   ]
+  return entries
 }

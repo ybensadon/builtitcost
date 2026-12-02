@@ -73,7 +73,12 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1280px] flex-wrap justify-between gap-2 px-5 py-5 text-[12.5px] text-white/45 lg:px-10">
           <span>© 2026 {SITE_NAME} · Price file dated November 2026</span>
-          <span>Labor stays off the materials total</span>
+          <nav aria-label="Site information" className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link className="hover:text-white" href="/about">About</Link>
+            <Link className="hover:text-white" href="/contact">Contact</Link>
+            <Link className="hover:text-white" href="/privacy">Privacy</Link>
+            <Link className="hover:text-white" href="/terms">Terms</Link>
+          </nav>
         </div>
       </div>
       <div className="border-t border-white/10">

@@ -6,6 +6,7 @@ import { FinancingCalculator } from "@/components/financing-calculator"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { faqPageLd } from "@/lib/jsonld"
+import { TOOLS_UPDATED } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
 
 const title = "Financing calculator"
@@ -37,6 +38,7 @@ export default function FinancingCalculatorPage() {
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
             Turn a project cost into a monthly payment. You type the rate. The page does not assume one, and it does not send you to a lender.
           </p>
+          <p className="mt-2 text-base text-muted-foreground">Updated {TOOLS_UPDATED}</p>
         </header>
         <FinancingCalculator mode="page" />
         <section className="max-w-3xl">

@@ -108,7 +108,7 @@ export function ResultView({
 
       <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Cue icon="time" label="How long" title={timeline.label.replace(" on site", "")} detail={durationDetail} />
-        <Cue icon="hard" label="How hard" title={hard.level} detail={`${plan.tools.slice(0, 3).join(", ")}. ${hard.note}`} dots={hard.dots} proposed />
+        <Cue icon="hard" label="How hard" title={hard.level} detail={`${plan.tools.slice(0, 3).join(", ")}. ${hard.note}`} dots={hard.dots} />
         <Cue icon="tools" label="Tools" title={`${plan.tools.length} tools`} detail={`${plan.tools.slice(0, 3).join(", ")} and ${Math.max(0, plan.tools.length - 3)} more.`} href="#tools" />
         <Cue icon="permit" label="Permit" title={plan.permits[0]?.title ?? "Check locally"} detail={plan.permits[0]?.detail ?? "Ask your building department."} clamp={!permitOpen} onMore={() => setPermitOpen(true)} href="#permits" />
       </div>
@@ -305,7 +305,6 @@ function Cue({
   title,
   detail,
   dots,
-  proposed,
   href,
   clamp,
   onMore,
@@ -315,14 +314,12 @@ function Cue({
   title: string
   detail: string
   dots?: number
-  proposed?: boolean
   href?: string
   clamp?: boolean
   onMore?: () => void
 }) {
   return (
-    <div className={`relative flex flex-col items-start gap-3 rounded-2xl border bg-white p-4 lg:flex-row lg:p-5 ${proposed ? "border-dashed border-tape" : "border-line"}`}>
-      {proposed ? <span className="absolute -top-2.5 right-3 rounded-full bg-tape px-2 py-0.5 text-[10px] font-semibold tracking-wider text-ink uppercase">Proposed</span> : null}
+    <div className="relative flex flex-col items-start gap-3 rounded-2xl border border-line bg-white p-4 lg:flex-row lg:p-5">
       <div>
         <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">{label}</div>
         <div className="mt-0.5 flex flex-wrap items-center gap-2 font-display text-[22px] leading-tight font-bold">

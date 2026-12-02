@@ -33,12 +33,58 @@ model Estimate {
   inputJson       String
   linesJson       String
   faqJson         String
+  /** "library" for the seeded set, "visitor" for anything published from the workspace. */
+  source          String   @default("visitor")
+  /** "public" is indexed and featured. "private" is saved for its creator with noindex. Kept in sync with indexable. */
+  visibility      String   @default("private")
+  /** HMAC of the submitter's IP, never the raw address. */
+  ipHash          String?
+  /** HMAC of the submitter's session cookie. */
+  sessionHash     String?
+  /** Milliseconds between first form input and publish, when the client sent it. */
+  formEngagedMs   Int?
+  reviewedAt      DateTime?
+  reviewedBy      String?
+  /** Set when an admin unpublishes the page. The slug stays reserved and answers 410. */
+  unpublishedAt   DateTime?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
   @@index([projectType, indexable])
   @@index([locationSlug, indexable])
+  @@index([visibility, projectType])
+  @@index([source, visibility])
   @@index([createdAt])
+}
+
+/** Hashed-IP counters for rate limits. Rows older than a day are pruned. */
+model RateEvent {
+  id        String   @id @default(cuid())
+  kind      String
+  ipHash    String
+  createdAt DateTime @default(now())
+
+  @@index([kind, ipHash, createdAt])
+  @@index([createdAt])
+}
+
+/** Publishes that were refused. Hashes only, plus the machine-readable reasons. */
+model AbuseLog {
+  id          String   @id @default(cuid())
+  ipHash      String
+  sessionHash String?
+  reason      String
+  createdAt   DateTime @default(now())
+
+  @@index([ipHash, createdAt])
+  @@index([createdAt])
+}
+
+/** Slugs an admin deleted. They answer 410 Gone and are never reused. */
+model RemovedSlug {
+  slug      String   @id
+  reason    String   @default("")
+  createdAt DateTime @default(now())
 }
 
 model ProjectPhoto {

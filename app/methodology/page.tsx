@@ -5,7 +5,8 @@ import { PRICE_AS_OF } from "@/data/prices"
 import { Disclaimer } from "@/components/disclaimer"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { SITE_NAME } from "@/lib/site"
+import { regions } from "@/lib/regions"
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site"
 
 const description =
   "How BuildItCost turns a measurement into yards, bags, and a material price, and which public pages the guide ranges were read from on November 30, 2026."
@@ -26,7 +27,7 @@ export default function MethodologyPage() {
         <header>
           <h1 className="text-4xl">How {SITE_NAME} estimates</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            A published page is a materials list: measured quantities, a waste factor, packages rounded up, and a labor range that is never folded into the material total.
+            An estimate page is a materials list: measured quantities, a waste factor, packages rounded up, and a labor range that is never folded into the material total.
           </p>
         </header>
         <section className="grid gap-3 text-base leading-7">
@@ -37,8 +38,22 @@ export default function MethodologyPage() {
           <h2 className="text-2xl">Packages</h2>
           <p>Tile boxes, drywall sheets, and paint gallons round up the same way. Thinset and grout follow Custom’s coverage charts. Joint compound follows USG’s 10 gallons per 1,000 square feet. Paint coverage starts from Sherwin-Williams SuperPaint’s 350–400 square feet per gallon. Where a chart prints a range, the tool shows both ends.</p>
           <h2 className="text-2xl">Prices</h2>
-          <p>The material file is a national planning average dated {PRICE_AS_OF}. It is not a quote, and a guide does not treat it as a market survey. Dollar ranges in the guides are copied from public pages that were fetched while those articles were written. If two of those pages disagree, the article prints both and names them. A figure that could not be checked was left out.</p>
-          <p>Regional multipliers on a full estimate scale the material file. They are not homemade state prices, and this section does not publish a state-by-state table.</p>
+          <p>The material file, the labor ranges, and the regional factors are AI-assisted planning figures dated {PRICE_AS_OF}. They are generated with AI tools and checked against the published sources a page cites. They are not a contractor bid, a supplier quote, or a live market survey.</p>
+          <p>Dollar ranges in the guides are copied from public pages fetched while those articles were written. If two of those pages disagree, the article prints both and names them. A figure that could not be checked was left out.</p>
+          <p>Unit prices are shown rounded to the nearest dollar, or the nearest 50 cents on cheaper items, because cents would suggest precision the file does not have. Line totals are calculated from the unrounded price. Treat every figure as a planning number, and confirm materials and labor with a local supplier or contractor before you buy or sign.</p>
+          <h2 className="text-2xl">Labor</h2>
+          <p>Labor is a per-unit planning range for each project type and quality level, kept off the materials total. Where a guide cites a published labor range, the estimator should not silently disagree with it. Mid-range wood fence labor is $15 to $22 per linear foot, which overlaps the $15 to $20 per foot that the wood fence guide cites from HomeGuide (published December 22, 2025, read November 30, 2026) for privacy fencing up to 6 feet. If a range ever differs from a cited figure, the page says so and names the figure.</p>
+          <h2 className="text-2xl">Quartz countertops</h2>
+          <p>Two price lines cover quartz. Kitchen remodels use a countertop allowance of $78 per square foot at mid-range. The countertop-replacement project uses shop-fabricated quartz at $92, and its line includes standard fabrication and a sink cutout, with installation labor kept separate. Premium quartz is capped at $125 per square foot on both lines, so that even with the highest regional factor (1.34×) the unit price stays under $170, the top of HomeGuide&apos;s materials range for quartz (read December 1, 2026).</p>
+          <h2 className="text-2xl">Regional factors</h2>
+          <p>Regional factors scale the whole material file for one of nine broad regions, from 0.90× to 1.34× the national price. These factors are AI-assisted planning figures, not a published cost index and not a local price. A city page is a regional planning figure, not a quote for that city.</p>
+          <ul className="grid gap-1 pl-5">
+            {regions.map((region) => (
+              <li key={region.id} className="list-disc">{region.label}: {region.multiplier.toFixed(2)}×</li>
+            ))}
+          </ul>
+          <h2 className="text-2xl">The library</h2>
+          <p>The estimates in the library were generated with these same tools from the sizes and cities shown on each page. Projects visitors publish are kept for other visitors only when they pass a quality check; thin, duplicate, or test projects stay private and are not listed or indexed. Corrections go to <a className="underline-offset-4 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
           <h2 className="text-2xl">What a page will not do</h2>
           <p>There is no form here that sends your name, email, or phone to a contractor marketplace. Contractor names, when a published estimate shows them, use the directory already built into the site.</p>
           <p>The framing rules (joists at 16 inches, a 25 inch counter, an 8 foot fence bay) are planning assumptions. They are not an engineered design and they are not a permit drawing. Local frost depth, height limits, and setbacks win.</p>

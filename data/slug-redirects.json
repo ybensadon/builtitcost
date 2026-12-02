@@ -1,0 +1,94 @@
+[
+ {
+  "source": "/estimates/cabinet-doors-120-sq-ft-budget-milwaukee-wi-b5e01",
+  "destination": "/estimates/cabinet-doors-21-doors-budget-milwaukee-wi-b5e01"
+ },
+ {
+  "source": "/estimates/cabinet-doors-143-sq-ft-mid-range-louisville-ky-b5e04",
+  "destination": "/estimates/cabinet-doors-23-doors-mid-range-louisville-ky-b5e04"
+ },
+ {
+  "source": "/estimates/cabinet-doors-168-sq-ft-mid-range-raleigh-nc-b5e02",
+  "destination": "/estimates/cabinet-doors-26-doors-mid-range-raleigh-nc-b5e02"
+ },
+ {
+  "source": "/estimates/cabinet-doors-195-sq-ft-mid-range-phoenix-az-b5e05",
+  "destination": "/estimates/cabinet-doors-27-doors-mid-range-phoenix-az-b5e05"
+ },
+ {
+  "source": "/estimates/cabinet-doors-224-sq-ft-mid-range-burlington-vt-b5e03",
+  "destination": "/estimates/cabinet-doors-29-doors-mid-range-burlington-vt-b5e03"
+ },
+ {
+  "source": "/estimates/cabinet-doors-240-sq-ft-premium-oakland-ca-b5e06",
+  "destination": "/estimates/cabinet-doors-30-doors-premium-oakland-ca-b5e06"
+ },
+ {
+  "source": "/estimates/countertop-replacement-120-sq-ft-budget-cleveland-oh-r4d01",
+  "destination": "/estimates/countertop-replacement-39-sq-ft-budget-cleveland-oh-r4d01"
+ },
+ {
+  "source": "/estimates/countertop-replacement-143-sq-ft-mid-range-providence-ri-r4d03",
+  "destination": "/estimates/countertop-replacement-42-sq-ft-mid-range-providence-ri-r4d03"
+ },
+ {
+  "source": "/estimates/countertop-replacement-168-sq-ft-mid-range-albuquerque-nm-r4d02",
+  "destination": "/estimates/countertop-replacement-46-sq-ft-mid-range-albuquerque-nm-r4d02"
+ },
+ {
+  "source": "/estimates/countertop-replacement-168-sq-ft-mid-range-austin-tx-r4d05",
+  "destination": "/estimates/countertop-replacement-46-sq-ft-mid-range-austin-tx-r4d05"
+ },
+ {
+  "source": "/estimates/countertop-replacement-168-sq-ft-premium-portland-me-r4d04",
+  "destination": "/estimates/countertop-replacement-46-sq-ft-premium-portland-me-r4d04"
+ },
+ {
+  "source": "/estimates/countertop-replacement-224-sq-ft-premium-boston-ma-r4d07",
+  "destination": "/estimates/countertop-replacement-71-sq-ft-premium-boston-ma-r4d07"
+ },
+ {
+  "source": "/estimates/countertop-replacement-224-sq-ft-premium-seattle-wa-r4d06",
+  "destination": "/estimates/countertop-replacement-53-sq-ft-premium-seattle-wa-r4d06"
+ },
+ {
+  "source": "/estimates/tile-backsplash-120-sq-ft-mid-range-philadelphia-pa-s6f04",
+  "destination": "/estimates/tile-backsplash-102-sq-ft-mid-range-philadelphia-pa-s6f04"
+ },
+ {
+  "source": "/estimates/tile-backsplash-168-sq-ft-mid-range-houston-tx-s6f02",
+  "destination": "/estimates/tile-backsplash-33-sq-ft-mid-range-houston-tx-s6f02"
+ },
+ {
+  "source": "/estimates/tile-backsplash-192-sq-ft-premium-los-angeles-ca-s6f05",
+  "destination": "/estimates/tile-backsplash-129-sq-ft-premium-los-angeles-ca-s6f05"
+ },
+ {
+  "source": "/estimates/tile-backsplash-224-sq-ft-budget-detroit-mi-s6f01",
+  "destination": "/estimates/tile-backsplash-38-sq-ft-budget-detroit-mi-s6f01"
+ },
+ {
+  "source": "/estimates/tile-backsplash-224-sq-ft-mid-range-chicago-il-s6f03",
+  "destination": "/estimates/tile-backsplash-38-sq-ft-mid-range-chicago-il-s6f03"
+ },
+ {
+  "source": "/estimates/vanity-replacement-100-sq-ft-mid-range-scottsdale-az-v7g04",
+  "destination": "/estimates/vanity-replacement-mid-range-scottsdale-az-v7g04"
+ },
+ {
+  "source": "/estimates/vanity-replacement-120-sq-ft-premium-miami-fl-v7g05",
+  "destination": "/estimates/vanity-replacement-premium-miami-fl-v7g05"
+ },
+ {
+  "source": "/estimates/vanity-replacement-40-sq-ft-budget-memphis-tn-v7g01",
+  "destination": "/estimates/vanity-replacement-budget-memphis-tn-v7g01"
+ },
+ {
+  "source": "/estimates/vanity-replacement-48-sq-ft-mid-range-cincinnati-oh-v7g02",
+  "destination": "/estimates/vanity-replacement-mid-range-cincinnati-oh-v7g02"
+ },
+ {
+  "source": "/estimates/vanity-replacement-64-sq-ft-mid-range-hartford-ct-v7g03",
+  "destination": "/estimates/vanity-replacement-mid-range-hartford-ct-v7g03"
+ }
+]

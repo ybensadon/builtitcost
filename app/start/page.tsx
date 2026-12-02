@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Start a project",
   description: "Four questions: the project, the size, the city, and the finish. Then a shopping list. No account.",
   alternates: { canonical: "/start" },
+  robots: { index: false, follow: true },
 }
 
 export default function StartPage() {

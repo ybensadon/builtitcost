@@ -4,8 +4,11 @@ import type { Metadata } from "next"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { listEstimates, listLocations } from "@/lib/estimates-store"
+import { listEstimates, listLocations, MIN_INDEXED_LOCATION_ESTIMATES } from "@/lib/estimates-store"
+import { formatMoney } from "@/lib/format"
+import { regionById, regions } from "@/lib/regions"
 import { siteUrl } from "@/lib/site"
+import { locationMeta } from "@/lib/location-meta"
 
 export async function generateStaticParams() {
   try {
@@ -21,12 +24,16 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const locations = await listLocations().catch(() => [])
   const location = locations.find((item) => item.slug === slug)
   if (!location) return { title: "Location" }
-  const title = `Remodel material estimates in ${location.city}, ${location.state}`
-  const description = `Published materials lists for remodels in ${location.city}, ${location.state}. Quantities, waste, and a separate labor range.`
+  const title = `Remodel estimates in ${location.city}, ${location.state}`
+  const regionId = (await listEstimates({ locationSlug: slug, indexableOnly: true, take: 1 }).catch(() => []))[0]?.regionId
+  const description = locationMeta(location.city, location.state, regionById(regionId).multiplier)
+  const indexed = location.count >= MIN_INDEXED_LOCATION_ESTIMATES
   return {
     title,
     description,
     alternates: { canonical: `/locations/${slug}` },
+    // Thin location hubs stay out of the index (but links still count) until they hold enough public estimates.
+    robots: indexed ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: { title, description, url: `/locations/${slug}` },
   }
 }
@@ -38,11 +45,12 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
   if (!location) notFound()
   let estimates: Awaited<ReturnType<typeof listEstimates>> = []
   try {
-    estimates = await listEstimates({ locationSlug: slug, indexableOnly: true, take: 40 })
+    estimates = await listEstimates({ locationSlug: slug, indexableOnly: true, caps: "location", take: 40 })
   } catch {
     estimates = []
   }
   const crumbName = `${location.city}, ${location.state}`
+  const region = regionById(estimates[0]?.regionId)
   return (
     <>
       <SiteHeader />
@@ -70,11 +78,18 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
         />
         <h1 className="mt-4 text-4xl">Remodel estimates in {location.city}, {location.state}</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          These pages use a regional price multiplier chosen by the person who published them. They are planning averages, not local quotes.
+          Prices here use BuildItCost&apos;s {region.label} factor of {region.multiplier.toFixed(2)}× on the national price file. That factor is an AI-assisted planning figure, not a quote for {location.city}.
         </p>
+        <p className="mt-1 text-sm text-muted-foreground">Updated {formatUpdated(location.updatedAt)}</p>
         <div className="mt-6">
           <EstimateCards estimates={estimates} />
         </div>
+        <RegionNotes
+          city={location.city}
+          regionLabel={region.label}
+          multiplier={region.multiplier}
+          example={estimates[0] ? { title: estimates[0].title, total: estimates[0].materialTotal } : null}
+        />
         <p className="mt-8">
           <Link href="/workspace" className="inline-flex h-11 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">
             Start your own estimate
@@ -83,5 +98,42 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
       </main>
       <SiteFooter />
     </>
+  )
+}
+
+function formatUpdated(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
+}
+
+/** Content that already exists in the repo: the factor, where it sits among the nine, and one list priced at the two ends. */
+function RegionNotes(props: {
+  city: string
+  regionLabel: string
+  multiplier: number
+  example: { title: string; total: number } | null
+}) {
+  const sorted = [...regions].sort((a, b) => a.multiplier - b.multiplier)
+  const low = sorted[0]
+  const high = sorted[sorted.length - 1]
+  const rank = sorted.findIndex((region) => region.multiplier === props.multiplier) + 1
+  const national = props.example ? props.example.total / props.multiplier : 0
+  return (
+    <section className="mt-10 max-w-3xl">
+      <h2 className="text-2xl">How the {props.regionLabel} factor works</h2>
+      <p className="mt-3 text-base leading-7">
+        Regional factors scale the whole material file for one of nine broad regions, from {low.multiplier.toFixed(2)}× to {high.multiplier.toFixed(2)}× the national price. {props.regionLabel} uses {props.multiplier.toFixed(2)}×, which puts it {rank <= 3 ? "near the low end" : rank >= 7 ? "near the high end" : "in the middle"} of the nine. A city page is a regional planning figure, not a quote for {props.city}.
+      </p>
+      {props.example ? (
+        <p className="mt-3 text-base leading-7">
+          Take the list for {props.example.title}: {formatMoney(props.example.total)} in materials here. The same list is about {formatMoney(national)} at the national file price,
+          about {formatMoney(national * low.multiplier)} at the {low.label} factor ({low.multiplier.toFixed(2)}×), and about {formatMoney(national * high.multiplier)} at the {high.label} factor ({high.multiplier.toFixed(2)}×).
+        </p>
+      ) : null}
+      <p className="mt-3 text-sm">
+        <Link className="font-medium text-primary underline-offset-4 hover:underline" href="/methodology">How we estimate</Link>
+        {" · "}
+        <Link className="font-medium text-primary underline-offset-4 hover:underline" href="/tools/remodel-roi">Resale figures by region</Link>
+      </p>
+    </section>
   )
 }

@@ -36,6 +36,9 @@ function toPublished(row: Estimate): PublishedEstimate {
     multiplier: row.multiplier,
     indexable: row.indexable,
     noindexReason: row.noindexReason,
+    source: row.source === "library" ? "library" : "visitor",
+    visibility: row.visibility === "public" ? "public" : "private",
+    unpublishedAt: row.unpublishedAt ? row.unpublishedAt.toISOString() : null,
     input: normalizeStoredInput(JSON.parse(row.inputJson) as EstimateInput),
     lines: JSON.parse(row.linesJson) as EstimateLine[],
     faq: JSON.parse(row.faqJson) as FaqItem[],
@@ -64,8 +67,12 @@ export interface EstimateSummary {
   laborLow: number
   laborHigh: number
   indexable: boolean
+  source: string
   createdAt: string
 }
+
+/** Rows that may appear on the site and in the sitemap. Private, unpublished, and removed rows never do. */
+export const PUBLIC_WHERE = { visibility: "public", indexable: true, unpublishedAt: null } as const
 
 const summarySelect = {
   slug: true,
@@ -81,6 +88,7 @@ const summarySelect = {
   laborLow: true,
   laborHigh: true,
   indexable: true,
+  source: true,
   createdAt: true,
   inputJson: true,
 } as const
@@ -99,6 +107,7 @@ function toSummary(row: {
   laborLow: number
   laborHigh: number
   indexable: boolean
+  source: string
   createdAt: Date
   inputJson: string
 }): EstimateSummary {
@@ -123,6 +132,7 @@ function toSummary(row: {
     laborLow: row.laborLow,
     laborHigh: row.laborHigh,
     indexable: row.indexable,
+    source: row.source,
     createdAt: row.createdAt.toISOString(),
   }
 }
@@ -146,10 +156,60 @@ export async function getEstimate(slug: string): Promise<PublishedEstimate | nul
   return row ? toPublished(row) : null
 }
 
+/** Visitor projects shown per project type in the first slots of /estimates and home modules. */
+export const HUB_VISITOR_PER_TYPE = 3
+export const HUB_FIRST_SLOTS = 24
+/** Visitor projects on one location page. */
+export const LOCATION_VISITOR_PER_TYPE = 2
+export const LOCATION_VISITOR_TOTAL = 8
+
+export type FeatureCaps = "hub" | "location" | "none"
+
+/**
+ * Library projects are never capped. Visitor projects over the cap are not dropped on the hub:
+ * they move behind the first slots, still public and indexed, and stay reachable from the type filter.
+ * On a location page they are left out.
+ */
+export function applyFeatureCaps<T extends { projectType: string; source: string }>(rows: T[], caps: FeatureCaps): T[] {
+  if (caps === "none") return rows
+  const perType = new Map<string, number>()
+  if (caps === "location") {
+    let visitors = 0
+    return rows.filter((row) => {
+      if (row.source !== "visitor") return true
+      const used = perType.get(row.projectType) ?? 0
+      if (used >= LOCATION_VISITOR_PER_TYPE || visitors >= LOCATION_VISITOR_TOTAL) return false
+      perType.set(row.projectType, used + 1)
+      visitors += 1
+      return true
+    })
+  }
+  const first: T[] = []
+  const later: T[] = []
+  for (const row of rows) {
+    if (first.length >= HUB_FIRST_SLOTS) {
+      later.push(row)
+      continue
+    }
+    if (row.source === "visitor") {
+      const used = perType.get(row.projectType) ?? 0
+      if (used >= HUB_VISITOR_PER_TYPE) {
+        later.push(row)
+        continue
+      }
+      perType.set(row.projectType, used + 1)
+    }
+    first.push(row)
+  }
+  return [...first, ...later]
+}
+
 export async function listEstimates(filter: {
   projectType?: ProjectType
   locationSlug?: string
+  /** Only public rows. Every public-facing list passes true. */
   indexableOnly?: boolean
+  caps?: FeatureCaps
   take?: number
 } = {}): Promise<EstimateSummary[]> {
   "use cache"
@@ -160,14 +220,15 @@ export async function listEstimates(filter: {
       where: {
         ...(filter.projectType ? { projectType: filter.projectType } : {}),
         ...(filter.locationSlug ? { locationSlug: filter.locationSlug } : {}),
-        ...(filter.indexableOnly ? { indexable: true } : {}),
+        ...(filter.indexableOnly ? PUBLIC_WHERE : {}),
       },
       orderBy: { createdAt: "desc" },
-      take: filter.take ?? 200,
+      take: Math.max(filter.take ?? 200, 1) * (filter.caps && filter.caps !== "none" ? 3 : 1),
       select: summarySelect,
     }),
   )
-  return rows.map(toSummary)
+  const capped = applyFeatureCaps(rows, filter.caps ?? "none")
+  return capped.slice(0, filter.take ?? 200).map(toSummary)
 }
 
 export async function listRelated(current: PublishedEstimate): Promise<EstimateSummary[]> {
@@ -176,7 +237,7 @@ export async function listRelated(current: PublishedEstimate): Promise<EstimateS
   cacheLife("hours")
   const rows = await readDb(() =>
     prisma.estimate.findMany({
-      where: { indexable: true },
+      where: PUBLIC_WHERE,
       select: summarySelect,
     }),
   )
@@ -211,25 +272,41 @@ function summaryFromPublished(current: PublishedEstimate): EstimateSummary {
     laborLow: current.laborLow,
     laborHigh: current.laborHigh,
     indexable: current.indexable,
+    source: current.source,
     createdAt: current.createdAt,
   }
 }
 
-export async function listLocations(): Promise<{ slug: string; city: string; state: string; count: number }[]> {
+export interface LocationSummary {
+  slug: string
+  city: string
+  state: string
+  /** Public estimates only. */
+  count: number
+  updatedAt: string
+}
+
+/** A location page is indexed and in the sitemap only once it holds this many public estimates. */
+export const MIN_INDEXED_LOCATION_ESTIMATES = 3
+
+export async function listLocations(): Promise<LocationSummary[]> {
   "use cache"
   cacheTag("estimates")
   cacheLife("hours")
   const rows = await readDb(() =>
     prisma.estimate.findMany({
-      where: { indexable: true, locationSlug: { not: "" } },
-      select: { locationSlug: true, city: true, state: true },
+      where: { ...PUBLIC_WHERE, locationSlug: { not: "" } },
+      select: { locationSlug: true, city: true, state: true, updatedAt: true },
     }),
   )
-  const map = new Map<string, { slug: string; city: string; state: string; count: number }>()
+  const map = new Map<string, LocationSummary>()
   for (const row of rows) {
     const existing = map.get(row.locationSlug)
-    if (existing) existing.count += 1
-    else map.set(row.locationSlug, { slug: row.locationSlug, city: row.city, state: row.state, count: 1 })
+    const updated = row.updatedAt.toISOString()
+    if (existing) {
+      existing.count += 1
+      if (updated > existing.updatedAt) existing.updatedAt = updated
+    } else map.set(row.locationSlug, { slug: row.locationSlug, city: row.city, state: row.state, count: 1, updatedAt: updated })
   }
   return [...map.values()].sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city))
 }
@@ -240,7 +317,7 @@ export async function listSitemapEstimates(): Promise<{ slug: string; updatedAt:
   cacheLife("hours")
   const rows = await readDb(() =>
     prisma.estimate.findMany({
-      where: { indexable: true },
+      where: PUBLIC_WHERE,
       select: { slug: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
     }),

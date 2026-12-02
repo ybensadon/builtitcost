@@ -118,7 +118,7 @@ const LABOR: Record<ProjectType, Record<Tier, { low: number; high: number; basis
   },
   fence: {
     budget: { low: 12, high: 20, basis: "lin ft of fence" },
-    midrange: { low: 18, high: 32, basis: "lin ft of fence" },
+    midrange: { low: 15, high: 22, basis: "lin ft of fence" },
     premium: { low: 28, high: 48, basis: "lin ft of fence" },
   },
   concrete: {

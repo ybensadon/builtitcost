@@ -32,21 +32,21 @@ export function buyLabel(line: EstimateLine): string {
   return `${formatQty(line.billedQuantity)} ${displayUnit(line.unit)}`
 }
 
-const singular: Record<string, string> = {
-  pieces: "piece",
-  boxes: "box",
-  bags: "bag",
-  rolls: "roll",
-  sticks: "stick",
-  sinks: "sink",
-  sheets: "sheet",
-  bundles: "bundle",
-  doors: "door",
-  gallons: "gallon",
+/** "1 sets" becomes "1 set"; "2 sets" stays. Handles -ies, -es and "12-ft boards". */
+export function singularize(label: string): string {
+  if (/\b(lb|sq ft|ft)$/.test(label)) return label
+  if (/ies$/.test(label)) return label.replace(/ies$/, "y")
+  if (/(ches|shes|xes|sses)$/.test(label)) return label.replace(/es$/, "")
+  if (/s$/.test(label)) return label.replace(/s$/, "")
+  return label
 }
 
-function packageNoun(label: string, count: number): string {
+export function packageNoun(label: string, count: number): string {
   const one = Math.abs(count - 1) < 0.05
-  if (one && singular[label]) return singular[label]
-  return label
+  return one ? singularize(label) : label
+}
+
+/** "Buy 1 set" / "Buy 2 sets". */
+export function buyPackages(count: number, label: string): string {
+  return `${formatQty(count)} ${packageNoun(label, count)}`
 }

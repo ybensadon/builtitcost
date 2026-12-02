@@ -22,7 +22,8 @@ import { downloadCsv, estimateToCsv } from "@/lib/csv"
 import { clearDraft, loadDraft, saveDraft } from "@/lib/drafts"
 import { computeEstimate, createInput, parseChoice } from "@/lib/estimate"
 import { cabinetFinishes, counterFinishes, floorFinishes, roofFinishes, wallFinishes } from "@/lib/finishes"
-import { formatMoney, formatPercent, formatQty } from "@/lib/format"
+import { formatMoney, formatPercent, formatQty, formatUnitPrice } from "@/lib/format"
+import { buyPackages } from "@/lib/waste-copy"
 import { regionById, regionFromZip, regions } from "@/lib/regions"
 import { buildSlug, buildTitle } from "@/lib/content"
 import { workspaceReducer } from "@/lib/workspace-state"
@@ -62,10 +63,15 @@ export function Workspace({
   const estimate = useMemo(() => computeEstimate(input), [input])
   const plan = planFor(input.projectType)
   const draftPhase = useRef<"init" | "ready">("init")
+  // When the visitor first touched the form, so the server can tell a considered publish from a click-through.
+  const engagedSince = useRef<number | null>(null)
+  const touched = useRef(false)
+  const lastInput = useRef(input)
 
   useEffect(() => {
     if (draftPhase.current === "init") {
       draftPhase.current = "ready"
+      engagedSince.current = Date.now()
       if (!initial) {
         const draft = loadDraft()
         if (draft?.projectType) {
@@ -75,6 +81,11 @@ export function Workspace({
       }
     }
     if (!source) saveDraft(input)
+    if (!touched.current && lastInput.current !== input && draftPhase.current === "ready") {
+      touched.current = true
+      engagedSince.current = Date.now()
+    }
+    lastInput.current = input
   }, [input, initial, source])
 
   function setDimension(key: "lengthFt" | "widthFt", value: string) {
@@ -103,7 +114,7 @@ export function Workspace({
   async function onPublish() {
     setPublishing(true)
     setError("")
-    const result = await publishEstimate(input)
+    const result = await publishEstimate(input, { formEngagedMs: engagedSince.current == null ? undefined : Date.now() - engagedSince.current })
     setPublishing(false)
     if (!result.ok) {
       setError(result.error)
@@ -113,8 +124,8 @@ export function Workspace({
     router.push(`/estimates/${result.slug}`)
   }
 
-  const title = buildTitle(input, estimate.floorArea)
-  const slugPreview = buildSlug(input, estimate.floorArea, "•••••")
+  const title = buildTitle(input, estimate)
+  const slugPreview = buildSlug(input, estimate, "•••••")
 
   return (
     <div>
@@ -586,10 +597,10 @@ function Takeoff({
                   </label>
                   <p className="text-xs text-muted-foreground">
                     {line.packages && line.packageLabel
-                      ? `Buy ${formatQty(line.packages)} ${line.packageLabel} (${formatQty(line.billedQuantity)} ${line.unit} billed)`
+                      ? `Buy ${buyPackages(line.packages, line.packageLabel)} (${formatQty(line.billedQuantity)} ${line.unit} billed)`
                       : `Billed ${formatQty(line.billedQuantity)} ${line.unit}`}
                     <br />
-                    {formatMoney(line.unitPrice, 2)} / {line.unit}
+                    {formatUnitPrice(line.unitPrice)} / {line.unit}
                   </p>
                 </div>
                 {line.alternatives.length > 1 ? (
@@ -606,7 +617,7 @@ function Takeoff({
                     >
                       {line.alternatives.map((alt) => (
                         <option key={alt.key} value={alt.key}>
-                          {alt.name} · {tierLabel[alt.tier]} · {formatMoney(alt.unitPrice, 2)}
+                          {alt.name} · {tierLabel[alt.tier]} · {formatUnitPrice(alt.unitPrice)}
                         </option>
                       ))}
                     </select>

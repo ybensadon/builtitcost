@@ -1,6 +1,8 @@
 import { z } from "zod"
 import { prisma } from "@/lib/db"
 import { photoStorage } from "@/lib/photos/storage"
+import { RATE_LIMIT_MESSAGE, takeRate } from "@/lib/rate-limit"
+import { identityFromHeaders } from "@/lib/request-identity"
 import { analyzeWithProvider, visionStatus, type VisionImage } from "@/lib/vision/provider"
 
 const bodySchema = z.object({
@@ -20,6 +22,15 @@ export async function POST(request: Request) {
     payload = bodySchema.parse(await request.json())
   } catch {
     return Response.json({ error: "Choose the photos to analyze." }, { status: 400 })
+  }
+
+  const identity = identityFromHeaders(request.headers)
+  const rate = await takeRate("photoAnalyze", [identity.ipHash])
+  if (!rate.ok) {
+    return Response.json(
+      { error: RATE_LIMIT_MESSAGE },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } },
+    )
   }
 
   const images: VisionImage[] = []

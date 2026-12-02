@@ -7,9 +7,9 @@ import { listEstimates } from "@/lib/estimates-store"
 import type { ProjectType } from "@/lib/types"
 
 export const metadata = {
-  title: "Published remodel estimates",
+  title: "Remodel estimate library",
   description:
-    "Browse anonymous remodel material estimates by project type and city. Each page is an itemized materials list with quantities, waste, and a labor range kept separate.",
+    "Browse remodel material estimates by project type and city. Each page is an itemized materials list with quantities, waste, and a labor range kept separate.",
   alternates: { canonical: "/estimates" },
 }
 
@@ -20,9 +20,9 @@ export default function EstimatesPage(props: {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-4 py-10">
-        <h1 className="text-4xl">Published estimates</h1>
+        <h1 className="text-4xl">Estimate library</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Every published project gets its own page. Start from one that is close to your job, or open a blank workspace.
+          Every project BuildItCost generates with its AI tools gets its own page, and projects visitors create are kept for others to use. Start from one close to your job, or open a blank workspace.
         </p>
         <Suspense fallback={<p className="mt-6 text-sm">Loading the library…</p>}>
           <Library searchParams={props.searchParams} />
@@ -43,7 +43,7 @@ async function Library({
   const projectType = projectList.some((project) => project.type === type) ? (type as ProjectType) : undefined
   let estimates: Awaited<ReturnType<typeof listEstimates>> = []
   try {
-    estimates = await listEstimates({ projectType, indexableOnly: true, take: 200 })
+    estimates = await listEstimates({ projectType, indexableOnly: true, caps: "hub", take: 200 })
   } catch {
     return <p className="mt-6 text-sm">The library is unavailable. Run npm run db:setup and refresh.</p>
   }

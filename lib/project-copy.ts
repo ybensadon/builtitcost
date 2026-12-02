@@ -1,9 +1,10 @@
 import { planFor } from "@/data/plans"
 import { tierLabel } from "@/data/projects"
-import { formatMoney, formatPercent, formatQty } from "@/lib/format"
+import { formatMoney, formatPercent, formatQty, formatUnitPrice, lowerName } from "@/lib/format"
 import { pickVariant } from "@/lib/hash"
 import type { ComputedEstimate, EstimateInput, FaqItem } from "@/lib/types"
 import { projectJobLabel, projectSizeLabel } from "@/lib/size-label"
+import { buyPackages } from "@/lib/waste-copy"
 
 const CLASSIC = new Set<EstimateInput["projectType"]>([
   "kitchen",
@@ -125,7 +126,7 @@ function scopeParagraph(
   tier: string,
   salt: string,
 ): string {
-  const names = estimate.lines.slice(0, 4).map((line) => line.name.toLowerCase())
+  const names = estimate.lines.slice(0, 4).map((line) => lowerName(line.name))
   const lead = names.length ? `The ordering list starts with ${names.join(", ")}.` : ""
   const openers = [
     `Scope of work. This page is a materials list for a ${tier} ${job}, ${size}, planned in ${where}. Every quantity is computed from those dimensions by the same estimator the workspace uses, so the dollar totals match the line quantities.`,
@@ -154,9 +155,9 @@ function takeoffParagraph(estimate: ComputedEstimate, salt: string): string {
     .map((line) => {
       const pack =
         line.packages && line.packageLabel
-          ? ` Buy ${formatQty(line.packages)} ${line.packageLabel} (${formatQty(line.billedQuantity)} ${line.unit} billed).`
+          ? ` Buy ${buyPackages(line.packages, line.packageLabel)} (${formatQty(line.billedQuantity)} ${line.unit} billed).`
           : ""
-      return `${line.name} is ${formatQty(line.netQuantity)} ${line.unit} net, plus ${formatPercent(line.wasteFactor)} waste, at ${formatMoney(line.unitPrice)} per ${line.unit}, which comes to ${formatMoney(line.lineTotal)}.${pack} ${line.notes}`
+      return `${line.name} is ${formatQty(line.netQuantity)} ${line.unit} net, plus ${formatPercent(line.wasteFactor)} waste, at ${formatUnitPrice(line.unitPrice)} per ${line.unit}, which comes to ${formatMoney(line.lineTotal)}.${pack} ${line.notes}`
     })
     .join(" ")
   return `${intro} ${body}`
@@ -172,8 +173,8 @@ function moneyParagraph(
   const top = estimate.categories[0]
   const region =
     estimate.multiplier === 1
-      ? `Prices sit on the national average, with no regional multiplier, even though the project is described in ${where}.`
-      : `Unit prices include a ${estimate.multiplier}× ${estimate.regionLabel.toLowerCase()} adjustment for ${where}. The same list at the national file price would land near ${formatMoney(estimate.materialTotal / estimate.multiplier)} before cents rounding.`
+      ? `Prices sit on the national average, with a regional factor of 1.00, even though the project is described in ${where}.`
+      : `Unit prices include a ${estimate.multiplier}× ${estimate.regionLabel.toLowerCase()} factor, an AI-assisted planning figure, for ${where}. The same list at the national file price would land near ${formatMoney(estimate.materialTotal / estimate.multiplier)} before cents rounding.`
   const group = top ? `${top.name} is the largest group at ${formatMoney(top.total)}.` : ""
   const labor = `Labor is not in that subtotal. A separate typical range for this ${job} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, figured per ${estimate.laborBasis}. Adding labor to materials is a planning band of about ${formatMoney(estimate.materialTotal + estimate.laborLow)} to ${formatMoney(estimate.materialTotal + estimate.laborHigh)}, and it is still not a quote.`
   const tierNote = pickVariant(
@@ -194,7 +195,7 @@ function stepsParagraph(input: EstimateInput, estimate: ComputedEstimate, job: s
     .join(" ")
   const first = estimate.lines[0]
   const hook = first
-    ? `On this ${job}, step one is only useful after you trust the ${first.name.toLowerCase()} quantity of ${formatQty(first.orderQuantity)} ${first.unit}.`
+    ? `On this ${job}, step one is only useful after you trust the ${lowerName(first.name)} quantity of ${formatQty(first.orderQuantity)} ${first.unit}.`
     : ""
   const lead = pickVariant(
     [
@@ -252,7 +253,7 @@ function pitfallParagraph(input: EstimateInput, estimate: ComputedEstimate, salt
   const extra = [
     "Measure twice against the sketch before you convert a package count into a store order. A one-foot error scales every area line.",
     "Waste is per material. Do not add another ten percent on top of a line that already has waste and then rounds up to a full box.",
-    "Regional multipliers move every unit price together. They are not a substitute for a local supplier's quote.",
+    "A regional factor moves every unit price together. They are not a substitute for a local supplier's quote.",
     "If you delete a line in the workspace, the subtotal drops and the published page you are reading does not. Publish again to save a new page.",
   ]
   const pool = [...watch, ...extra]
@@ -268,7 +269,7 @@ function pitfallParagraph(input: EstimateInput, estimate: ComputedEstimate, salt
   )
   const packaged = estimate.lines.find((line) => line.packages && line.packages > 1 && line.packageLabel)
   const packNote = packaged
-    ? ` One example from this page: ${packaged.name.toLowerCase()} bills ${formatQty(packaged.packages ?? 0)} ${packaged.packageLabel}, not the raw net of ${formatQty(packaged.netQuantity)} ${packaged.unit}.`
+    ? ` One example from this page: ${lowerName(packaged.name)} bills ${formatQty(packaged.packages ?? 0)} ${packaged.packageLabel}, not the raw net of ${formatQty(packaged.netQuantity)} ${packaged.unit}.`
     : ""
   return `${lead} ${unique.join(" ")}${packNote}`
 }

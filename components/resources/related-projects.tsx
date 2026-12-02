@@ -7,7 +7,7 @@ export async function RelatedProjects({ types }: { types: ProjectType[] }) {
   const estimates: EstimateSummary[] = []
   try {
     for (const projectType of types) {
-      const rows = await listEstimates({ projectType, indexableOnly: true, take: 4 })
+      const rows = await listEstimates({ projectType, indexableOnly: true, caps: "hub", take: 4 })
       for (const row of rows) {
         if (seen.has(row.slug)) continue
         seen.add(row.slug)
@@ -24,7 +24,7 @@ export async function RelatedProjects({ types }: { types: ProjectType[] }) {
     <section>
       <h2 className="text-2xl">Related project pages</h2>
       <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
-        Published estimates use the same quantity rules as these tools, then price the materials and keep labor separate.
+        Estimates in the library use the same quantity rules as these tools, then price the materials and keep labor separate.
       </p>
       <div className="mt-4">
         <EstimateCards estimates={estimates} featured />
