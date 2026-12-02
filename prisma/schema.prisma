@@ -97,7 +97,34 @@ model ProjectPhoto {
   kind           String   @default("photo")
   /** SHA-256 of the uploader's session cookie. Null only for photos saved before sessions existed. */
   ownerTokenHash String?
+  /** "pending" (default, visible only to its uploader and admins), "approved" (may show on public pages), or "flagged" (moderation hit, deletable only). */
+  status         String   @default("pending")
+  reviewedAt     DateTime?
+  /** "moderation", "api" or "ui". */
+  reviewedBy     String?
   createdAt      DateTime @default(now())
+
+  @@index([status])
+}
+
+/** Audit trail of every review decision, applied or refused. Keyed by slug / photo id so it outlives deleted rows. */
+model ReviewDecision {
+  id         String   @id @default(cuid())
+  /** "project" or "photo". */
+  targetType String
+  /** Estimate slug or photo id. */
+  targetId   String
+  /** project: publish | keep_private | unpublish | delete. photo: approve | delete. */
+  decision   String
+  /** "api" or "ui". */
+  actor      String
+  /** "applied" or "refused". */
+  outcome    String
+  note       String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@index([targetType, targetId])
+  @@index([createdAt])
 }
 
 model QuoteRequest {
