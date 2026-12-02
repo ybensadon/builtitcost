@@ -257,6 +257,10 @@ export interface PublishedEstimate {
   multiplier: number
   indexable: boolean
   noindexReason: string
+  /** "library" for generated library pages, "visitor" for anything published from the workspace. */
+  source: "library" | "visitor"
+  visibility: "public" | "private"
+  unpublishedAt: string | null
   input: EstimateInput
   lines: EstimateLine[]
   faq: FaqItem[]

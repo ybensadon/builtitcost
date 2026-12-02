@@ -4,13 +4,14 @@ import { planFor } from "@/data/plans"
 import { PRICE_AS_OF } from "@/data/prices"
 import { floorMaterialLabel, projectMeta, tierLabel } from "@/data/projects"
 import { projectSizeLabel } from "@/lib/size-label"
+import { buyPackages } from "@/lib/waste-copy"
 import { Disclaimer } from "@/components/disclaimer"
 import { DimensionSketch } from "@/components/dimension-sketch"
 import { FinancingCalculator } from "@/components/financing-calculator"
 import { PrintButton } from "@/components/print-button"
 import { ProjectPhoto } from "@/components/project-photo"
 import { RemodelRoiPanel } from "@/components/remodel-roi-panel"
-import { formatMoney, formatPercent, formatQty } from "@/lib/format"
+import { formatMoney, formatPercent, formatQty, formatUnitPrice } from "@/lib/format"
 import { pickProjectPhoto } from "@/lib/project-photo"
 import { siteUrl } from "@/lib/site"
 import type { EstimateInput, EstimateLine, FaqItem } from "@/lib/types"
@@ -169,14 +170,14 @@ export function EstimateDocument({
                             <p className="font-medium">{line.name}</p>
                             <p className="mt-1 max-w-sm text-xs leading-5 text-muted-foreground">{line.notes}</p>
                             {line.packages && line.packageLabel ? (
-                              <p className="mt-1 text-xs">Buy {formatQty(line.packages)} {line.packageLabel}</p>
+                              <p className="mt-1 text-xs">Buy {buyPackages(line.packages, line.packageLabel)}</p>
                             ) : null}
                           </td>
                           <td className="px-3 py-3 whitespace-nowrap">{formatQty(line.netQuantity)}</td>
                           <td className="px-3 py-3">{formatPercent(line.wasteFactor)}</td>
                           <td className="px-3 py-3 whitespace-nowrap">{formatQty(line.orderQuantity)}</td>
                           <td className="px-3 py-3 whitespace-nowrap">{line.unit}</td>
-                          <td className="px-3 py-3 whitespace-nowrap">{formatMoney(line.unitPrice, 2)}</td>
+                          <td className="px-3 py-3 whitespace-nowrap">{formatUnitPrice(line.unitPrice)}</td>
                           <td className="px-3 py-3 text-right font-medium whitespace-nowrap">{formatMoney(line.lineTotal)}</td>
                         </tr>
                       ))}

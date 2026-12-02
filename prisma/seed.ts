@@ -1,59 +1,43 @@
 import { PrismaClient } from "@prisma/client"
-import { samples, type SampleSpec } from "../data/samples"
+import { samples } from "../data/samples"
 import { buildFaq, buildMetaDescription, buildNarrative, buildSlug, buildTitle, locationSlug } from "../lib/content"
-import { computeEstimate, createInput } from "../lib/estimate"
-import type { EstimateInput } from "../lib/types"
+import { computeEstimate } from "../lib/estimate"
+import { sampleInput } from "../lib/library-spec"
 
 const prisma = new PrismaClient()
 
-function sampleInput(sample: SampleSpec): EstimateInput {
-  return createInput(sample.projectType, {
-    tier: sample.tier,
-    lengthFt: sample.lengthFt,
-    widthFt: sample.widthFt,
-    heightFt: sample.heightFt,
-    city: sample.city,
-    state: sample.state,
-    regionId: sample.regionId,
-    zip: sample.zip,
-    floorMaterial: sample.floorMaterial,
-    fixtureSet: sample.fixtureSet,
-    includeIsland: sample.includeIsland,
-    includeRailing: sample.includeRailing,
-    pitchRise: sample.pitchRise,
-    includeEgress: sample.includeEgress,
-    tearOff: sample.tearOff,
-    variant: sample.variant,
-    includeCeiling: sample.includeCeiling,
-    useSketch: true,
-  })
+interface Comparable {
+  slug: string
+  title: string
+  metaDescription: string
+  narrative: string
+  materialTotal: number
+  laborLow: number
+  laborHigh: number
+  indexable: boolean
+  source: string
+  visibility: string
+  linesJson: string
+  faqJson: string
+  inputJson: string
 }
 
-function sameEnough(row: {
-  slug: string
-  title: string
-  narrative: string
-  materialTotal: number
-  linesJson: string
-  faqJson: string
-  inputJson: string
-}, next: {
-  slug: string
-  title: string
-  narrative: string
-  materialTotal: number
-  linesJson: string
-  faqJson: string
-  inputJson: string
-}): boolean {
+/** True when nothing a visitor can see or a crawler can read would change. */
+function sameContent(row: Comparable, next: Comparable): boolean {
   return (
     row.slug === next.slug &&
     row.title === next.title &&
+    row.metaDescription === next.metaDescription &&
     row.narrative === next.narrative &&
     row.linesJson === next.linesJson &&
     row.faqJson === next.faqJson &&
     row.inputJson === next.inputJson &&
-    Math.abs(row.materialTotal - next.materialTotal) < 0.02
+    row.indexable === next.indexable &&
+    row.source === next.source &&
+    row.visibility === next.visibility &&
+    Math.abs(row.materialTotal - next.materialTotal) < 0.02 &&
+    Math.abs(row.laborLow - next.laborLow) < 0.02 &&
+    Math.abs(row.laborHigh - next.laborHigh) < 0.02
   )
 }
 
@@ -67,13 +51,13 @@ async function main() {
   for (const sample of samples) {
     const input = sampleInput(sample)
     const estimate = computeEstimate(input)
-    const slug = buildSlug(input, estimate.floorArea, sample.shortId)
+    const slug = buildSlug(input, estimate, sample.shortId)
     const data = {
       shortId: sample.shortId,
       slug,
       projectType: input.projectType,
       tier: input.tier,
-      title: buildTitle(input, estimate.floorArea),
+      title: buildTitle(input, estimate),
       metaDescription: buildMetaDescription(input, estimate),
       narrative: buildNarrative(input, estimate, sample.shortId),
       city: input.city,
@@ -90,6 +74,8 @@ async function main() {
       multiplier: estimate.multiplier,
       indexable: estimate.indexable,
       noindexReason: estimate.noindexReason,
+      source: "library",
+      visibility: estimate.indexable ? "public" : "private",
       inputJson: JSON.stringify(input),
       linesJson: JSON.stringify(estimate.lines.map((line) => ({ ...line, alternatives: [] }))),
       faqJson: JSON.stringify(buildFaq(input, estimate)),
@@ -97,13 +83,18 @@ async function main() {
 
     const byShort = await prisma.estimate.findUnique({ where: { shortId: sample.shortId } })
     if (byShort) {
-      if (sameEnough(byShort, data)) {
+      const createdAt = new Date(sample.createdAt)
+      const contentSame = sameContent(byShort, data)
+      if (contentSame && byShort.createdAt.getTime() === createdAt.getTime()) {
         unchanged += 1
         continue
       }
+      // Library rows were first written on LIBRARY_CREATED_AT. Rows that predate the fix carry
+      // invented July to October dates, so the date is corrected here. updatedAt only moves
+      // when the page content really changed; a date-only correction keeps the old updatedAt.
       await prisma.estimate.update({
         where: { shortId: sample.shortId },
-        data: { ...data, createdAt: byShort.createdAt },
+        data: { ...data, createdAt, ...(contentSame ? { updatedAt: byShort.updatedAt } : {}) },
       })
       updated += 1
       console.log(`update ${slug}`)

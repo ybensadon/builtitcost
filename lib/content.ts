@@ -1,9 +1,9 @@
 import type { Tier } from "@/data/prices"
 import { jobLabel, projectMeta, tierLabel } from "@/data/projects"
-import { formatMoney, formatPercent, formatQty } from "@/lib/format"
+import { formatMoney, formatPercent, formatQty, lowerName } from "@/lib/format"
 import { gutterLinearFeet, windowUnits } from "@/lib/job-metrics"
 import { composeNarrative, extraExcluded, extraFaq } from "@/lib/project-copy"
-import { projectSizeLabel } from "@/lib/size-label"
+import { packageNoun } from "@/lib/waste-copy"
 import type { ComputedEstimate, EstimateInput, FaqItem, ProjectType } from "@/lib/types"
 
 const PROJECT_SLUG: Record<ProjectType, string> = {
@@ -35,17 +35,6 @@ const PROJECT_SLUG: Record<ProjectType, string> = {
   addition: "room-addition",
 }
 
-const CLASSIC_TITLE = new Set<ProjectType>([
-  "kitchen",
-  "bathroom",
-  "flooring",
-  "painting",
-  "drywall",
-  "deck",
-  "roofing",
-  "basement",
-])
-
 export function slugify(value: string): string {
   return value
     .normalize("NFKD")
@@ -63,11 +52,21 @@ export function locationSlug(city: string, state: string): string {
 
 export { hashString } from "@/lib/hash"
 
-export function buildSlug(input: EstimateInput, floorArea: number, shortId: string): string {
+export type ContentEstimate = Pick<ComputedEstimate, "floorArea" | "laborQuantity" | "materialTotal" | "laborLow" | "laborHigh"> & {
+  lines?: ComputedEstimate["lines"]
+}
+
+export const TITLE_MAX = 60
+export const META_MIN = 140
+export const META_MAX = 155
+
+const TIER_TITLE: Record<Tier, string> = { budget: "Budget", midrange: "Mid-range", premium: "Premium" }
+
+export function buildSlug(input: EstimateInput, estimate: ContentEstimate, shortId: string): string {
   const place = input.city.trim() && input.state.trim() ? locationSlug(input.city, input.state) : ""
   return [
     PROJECT_SLUG[input.projectType],
-    sizeToken(input, floorArea),
+    sizeToken(input, estimate),
     input.tier === "midrange" ? "mid-range" : input.tier,
     place,
     shortId,
@@ -76,21 +75,145 @@ export function buildSlug(input: EstimateInput, floorArea: number, shortId: stri
     .join("-")
 }
 
-export function buildTitle(input: EstimateInput, floorArea: number): string {
-  const area = Math.round(floorArea).toLocaleString("en-US")
-  const place = placePhrase(input)
-  const job = jobLabel(input.projectType, input.variant)
-  const size = CLASSIC_TITLE.has(input.projectType) ? `${area} sq ft` : projectSizeLabel(input, floorArea)
-  return `${size} ${tierLabel[input.tier].toLowerCase()} ${job} material estimate${place}`
+/**
+ * Item names for a title, richest first. The builder picks the first one that
+ * keeps the whole title within 60 characters.
+ */
+function titleItems(input: EstimateInput): string[] {
+  const noun = jobLabel(input.projectType, input.variant)
+  const stripped = noun.replace(/ replacement$/, "")
+  switch (input.projectType) {
+    case "concrete":
+      return [noun, "concrete slab"]
+    case "fence":
+      return [noun, "wood fence"]
+    case "gutters":
+    case "siding":
+    case "decking":
+    case "counters":
+      return [stripped, stripped.split(" ").slice(-2).join(" ")]
+    case "closet":
+      return [noun, "closet"]
+    case "office":
+      return [noun, "home office"]
+    case "backsplash":
+      return ["tile backsplash"]
+    case "patio":
+      return ["paver patio"]
+    default:
+      return [noun]
+  }
 }
 
-export function buildMetaDescription(input: EstimateInput, estimate: ComputedEstimate): string {
-  const project = projectMeta(input.projectType)
-  const place = placePhrase(input)
-  const top = [...estimate.lines].sort((a, b) => b.lineTotal - a.lineTotal)[0]
-  const topBit = top ? ` Largest line: ${top.name.toLowerCase()} at ${formatMoney(top.lineTotal)}.` : ""
-  const text = `Itemized ${tierLabel[input.tier].toLowerCase()} materials list for a ${Math.round(estimate.floorArea).toLocaleString("en-US")} sq ft ${project.noun}${place}. About ${formatMoney(estimate.materialTotal)} in materials before labor.${topBit} Approximate averages, not a quote.`
-  return text.length > 170 ? `${text.slice(0, 167)}...` : text
+function round(value: number): number {
+  return Math.round(value)
+}
+
+/** The quantity this page actually prices, as a short phrase. Empty when no size adds meaning. */
+function titleSize(input: EstimateInput, estimate: ContentEstimate): string {
+  switch (input.projectType) {
+    case "fence":
+    case "retaining":
+    case "closet":
+      return `${round(input.lengthFt)} ft`
+    case "gutters":
+      return `${round(gutterLinearFeet(input))} ft`
+    case "windows":
+      return `${windowUnits(input)} units`
+    case "vanity":
+      return ""
+    case "backsplash":
+      return `${round(estimate.laborQuantity)} sq ft of tile`
+    case "counters":
+      return `${round(estimate.laborQuantity)} sq ft`
+    case "cabinets":
+      return `${cabinetDoorCount(estimate)} doors`
+    default: {
+      const rect = round(input.lengthFt) * round(input.widthFt)
+      if (rect > 0 && Math.abs(rect - estimate.floorArea) <= Math.max(2, estimate.floorArea * 0.03)) {
+        return `${round(input.lengthFt)}×${round(input.widthFt)} ft`
+      }
+      return `${round(estimate.floorArea).toLocaleString("en-US")} sq ft`
+    }
+  }
+}
+
+/** Doors on the page's door line. Drawer fronts are a separate line and are not counted here. */
+function cabinetDoorCount(estimate: ContentEstimate): number {
+  const doors = estimate.lines?.find((line) => line.id === "doors")
+  return round(doors ? doors.netQuantity : estimate.laborQuantity)
+}
+
+function placeShort(input: EstimateInput): string {
+  return input.city.trim() && input.state.trim() ? `${input.city.trim()}, ${input.state.trim()}` : ""
+}
+
+export function buildTitle(input: EstimateInput, estimate: ContentEstimate): string {
+  const tier = TIER_TITLE[input.tier]
+  const size = titleSize(input, estimate)
+  const sizes = [size, size.replace(/ of tile$/, ""), ""].filter((value, index, all) => all.indexOf(value) === index)
+  const place = placeShort(input)
+  const items = titleItems(input)
+  const make = (item: string, shownSize: string) => [`${tier} ${item}`, shownSize, place].filter(Boolean).join(", ")
+  for (const shownSize of sizes) {
+    for (const item of items) {
+      const title = make(item, shownSize)
+      if (title.length <= TITLE_MAX) return title
+    }
+  }
+  const plain = `${tier} ${items[items.length - 1]}`
+  return plain.length <= TITLE_MAX ? plain : plain.slice(0, TITLE_MAX).replace(/\s+\S*$/, "")
+}
+
+/** Money for a meta line: whole dollars only. */
+function whole(n: number): string {
+  return formatMoney(Math.round(n), 0)
+}
+
+/**
+ * 140 to 155 characters, never cut mid-sentence and never ended with "...".
+ * Tries wordings from the most to the least detailed and keeps the first that fits.
+ */
+export function buildMetaDescription(input: EstimateInput, estimate: ContentEstimate & { lines?: ComputedEstimate["lines"] }): string {
+  const tier = TIER_TITLE[input.tier].toLowerCase()
+  const item = titleItems(input)[0]
+  const size = titleSize(input, estimate)
+  const place = placeShort(input)
+  const mat = whole(estimate.materialTotal)
+  const labor = `${whole(estimate.laborLow)}–${whole(estimate.laborHigh)}`
+  const top = estimate.lines ? [...estimate.lines].sort((a, b) => b.lineTotal - a.lineTotal)[0] : undefined
+  const leads = [
+    `${TIER_TITLE[input.tier]} ${item} materials list${size ? ` for ${size}` : ""}${place ? ` in ${place}` : ""}.`,
+    `${TIER_TITLE[input.tier]} ${item} materials list${place ? ` for ${place}` : ""}.`,
+    `Itemized ${tier} ${item} materials${size ? `, ${size}` : ""}${place ? `, ${place}` : ""}.`,
+    `${TIER_TITLE[input.tier]} ${item}${size ? `, ${size}` : ""}${place ? `, ${place}` : ""}.`,
+  ]
+  const tails = [
+    ` About ${mat} before labor, with waste and package rounding on every line. Labor ${labor} is separate. Not a quote.`,
+    ` About ${mat} before labor, with waste and package rounding on every line. Not a quote.`,
+    ` About ${mat} in materials, with waste counted per line. Labor, ${labor}, is a separate range. Not a quote.`,
+    ` About ${mat} in materials before labor, which is a separate ${labor} range. Planning averages, not a quote.`,
+    ` About ${mat} before labor, with waste counted on every line. Planning averages, not a quote.`,
+    ` About ${mat} in materials, with waste counted on every line and labor kept apart. Not a quote.`,
+    ` About ${mat} before labor, with waste counted per line and labor kept separate. Not a quote.`,
+    ` About ${mat} before labor. Waste is counted on every line, and labor is a separate range. Not a quote.`,
+    ` About ${mat} before labor, with waste counted per line. Not a quote.`,
+  ]
+  const pool: string[] = []
+  for (const lead of leads) for (const tail of tails) pool.push(`${lead}${tail}`)
+  const fits = (text: string) => text.length >= META_MIN && text.length <= META_MAX
+  const found = pool.find(fits)
+  if (found) return found
+  if (top) {
+    for (const base of pool) {
+      if (base.length > META_MAX) continue
+      const extra = ` Largest line: ${lowerName(top.name)}, ${whole(top.lineTotal)}.`
+      if (fits(base + extra)) return base + extra
+    }
+  }
+  const under = pool.filter((text) => text.length <= META_MAX).sort((a, b) => b.length - a.length)[0]
+  if (under) return under
+  return pool.map((text) => text.slice(0, text.lastIndexOf(". ", META_MAX - 1) + 1)).filter(Boolean).sort((a, b) => b.length - a.length)[0] ?? pool[0]
 }
 
 export function buildNarrative(input: EstimateInput, estimate: ComputedEstimate, shortId: string): string {
@@ -109,7 +232,7 @@ export function buildFaq(input: EstimateInput, estimate: ComputedEstimate): FaqI
   if (packaged?.packages && packaged.packageLabel) {
     questions.push({
       question: `How many ${packaged.packageLabel} does this ${project.noun} need?`,
-      answer: `About ${formatQty(packaged.packages)} ${packaged.packageLabel} of ${packaged.name.toLowerCase()}. That starts from ${formatQty(packaged.netQuantity)} ${packaged.unit} net, adds ${formatPercent(packaged.wasteFactor)} waste, and rounds up so you buy full ${packaged.packageLabel}. The billed quantity is ${formatQty(packaged.billedQuantity)} ${packaged.unit}.`,
+      answer: `About ${formatQty(packaged.packages)} ${packageNoun(packaged.packageLabel, packaged.packages)} of ${lowerName(packaged.name)}. That starts from ${formatQty(packaged.netQuantity)} ${packaged.unit} net, adds ${formatPercent(packaged.wasteFactor)} waste, and rounds up so you buy full ${packaged.packageLabel}. The billed quantity is ${formatQty(packaged.billedQuantity)} ${packaged.unit}.`,
     })
   }
   questions.push({
@@ -123,14 +246,14 @@ export function buildFaq(input: EstimateInput, estimate: ComputedEstimate): FaqI
   })
   questions.push({
     question: "Does this include labor?",
-    answer: `No. The ${formatMoney(estimate.materialTotal)} subtotal is materials only. Labor for this ${Math.round(estimate.floorArea).toLocaleString("en-US")} sq ft ${project.noun} is shown separately as ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, using a ${estimate.laborBasis} rate at the ${tierLabel[input.tier].toLowerCase()} tier. That range is a planning band, not a bid.`,
+    answer: `No. The ${formatMoney(estimate.materialTotal)} subtotal is materials only. Labor for this ${project.noun} is shown separately as ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, at the ${tierLabel[input.tier].toLowerCase()} rate per ${estimate.laborBasis}. That range is an AI-assisted planning band, not a bid.`,
   })
   questions.push({
-    question: `How does the ${estimate.regionLabel} adjustment change the price?`,
+    question: estimate.regionId === "national" || estimate.multiplier === 1 ? "How does the regional factor change the price?" : `How does the ${estimate.regionLabel} factor change the price?`,
     answer:
       estimate.multiplier === 1
-        ? "This estimate uses the national average, so the multiplier is 1.00. Choose another region if the project is in a market that usually prices above or below that average."
-        : `Every non-overridden unit price is multiplied by ${estimate.multiplier} for the ${estimate.regionLabel} region. The material subtotal is ${formatMoney(estimate.materialTotal)}. Dividing that multiplier back out is about ${formatMoney(estimate.materialTotal / estimate.multiplier)} at the national file price, before cents rounding.`,
+        ? "This estimate uses the national average, so the regional factor is 1.00. Choose another region if the project is in a market that usually prices above or below that average."
+        : `Every non-overridden unit price is multiplied by ${estimate.multiplier} for the ${estimate.regionLabel} region. That factor is an AI-assisted planning figure, not a local price. The material subtotal is ${formatMoney(estimate.materialTotal)}. Dividing the factor back out gives about ${formatMoney(estimate.materialTotal / estimate.multiplier)} at the national file price.`,
   })
   questions.push({
     question: "What is not included?",
@@ -139,23 +262,30 @@ export function buildFaq(input: EstimateInput, estimate: ComputedEstimate): FaqI
   questions.push({
     question: "Can I change the quantities?",
     answer:
-      "Yes. Open the estimate in the workspace, edit any order quantity, swap a material or tier on a line, delete a line, or add one. The subtotal recalculates from the edited list. Publishing again creates a new page and leaves this one as it was.",
+      "Yes. Open the estimate in the workspace, edit any order quantity, swap a material or tier on a line, delete a line, or add one. The subtotal recalculates from the edited list. Publishing a changed version creates a new page and leaves this one as it was.",
   })
   return [...questions, ...extraFaq(input, estimate, input.city + input.zip + input.variant)]
 }
 
-function sizeToken(input: EstimateInput, floorArea: number): string {
-  if (input.projectType === "fence" || input.projectType === "retaining") {
-    return `${Math.round(input.lengthFt)}-lin-ft`
+function sizeToken(input: EstimateInput, estimate: ContentEstimate): string {
+  switch (input.projectType) {
+    case "fence":
+    case "retaining":
+      return `${Math.round(input.lengthFt)}-lin-ft`
+    case "gutters":
+      return `${Math.round(gutterLinearFeet(input))}-lin-ft`
+    case "windows":
+      return `${windowUnits(input)}-units`
+    case "counters":
+    case "backsplash":
+      return `${Math.round(estimate.laborQuantity)}-sq-ft`
+    case "cabinets":
+      return `${cabinetDoorCount(estimate)}-doors`
+    case "vanity":
+      return ""
+    default:
+      return `${Math.round(estimate.floorArea)}-sq-ft`
   }
-  if (input.projectType === "gutters") return `${Math.round(gutterLinearFeet(input))}-lin-ft`
-  if (input.projectType === "windows") return `${windowUnits(input)}-units`
-  return `${Math.round(floorArea)}-sq-ft`
-}
-
-function placePhrase(input: EstimateInput): string {
-  if (input.city.trim() && input.state.trim()) return ` in ${input.city.trim()}, ${input.state.trim()}`
-  return ""
 }
 
 function finishSentence(input: EstimateInput): string {

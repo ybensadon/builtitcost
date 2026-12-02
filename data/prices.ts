@@ -87,7 +87,7 @@ export const materials: Record<string, MaterialPrice> = {
       midrange: "Quartz countertop, standard color",
       premium: "Quartzite or high-end quartz countertop",
     },
-    prices: { budget: 32, midrange: 78, premium: 145 },
+    prices: { budget: 32, midrange: 78, premium: 125 },
     waste: 0.08,
   },
   "backsplash-tile": {
@@ -1329,7 +1329,7 @@ export const materials: Record<string, MaterialPrice> = {
       midrange: "Quartz, standard color, shop-fabricated",
       premium: "Full-height or premium quartz, shop-fabricated",
     },
-    prices: { budget: 64, midrange: 92, premium: 155 },
+    prices: { budget: 64, midrange: 92, premium: 125 },
     waste: 0.08,
   },
   "counter-seal": {

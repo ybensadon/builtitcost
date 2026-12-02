@@ -16,11 +16,12 @@ describe("published page copy", () => {
       includeIsland: true,
     })
     const estimate = computeEstimate(input)
-    expect(buildSlug(input, estimate.floorArea, "k7m2q")).toBe(
+    expect(buildSlug(input, estimate, "k7m2q")).toBe(
       "kitchen-remodel-168-sq-ft-mid-range-austin-tx-k7m2q",
     )
-    expect(buildTitle(input, estimate.floorArea)).toContain("168 sq ft")
-    expect(buildTitle(input, estimate.floorArea)).toContain("Austin, TX")
+    expect(buildTitle(input, estimate)).toContain("kitchen remodel")
+    expect(buildTitle(input, estimate).length).toBeLessThanOrEqual(60)
+    expect(buildTitle(input, estimate)).toContain("Austin, TX")
     const narrative = buildNarrative(input, estimate, "k7m2q")
     expect(narrative).toContain("168")
     expect(narrative).toContain("Austin")

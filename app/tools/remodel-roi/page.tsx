@@ -9,6 +9,7 @@ import { RoiBrowser } from "@/components/roi-browser"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { formatRoiPercent } from "@/lib/remodel-roi"
 import { faqPageLd } from "@/lib/jsonld"
+import { TOOLS_UPDATED } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
 
 const title = "Remodel resale value"
@@ -40,6 +41,7 @@ export default function RemodelRoiPage() {
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
             Every dollar and percent below is copied from a named report. Projects this site cannot match to a category are left off the estimate pages rather than given a made-up rate.
           </p>
+          <p className="mt-2 text-base text-muted-foreground">Updated {TOOLS_UPDATED}</p>
         </header>
         <section className="max-w-3xl text-base leading-7">
           <h2 className="text-2xl">2025 Cost vs. Value</h2>

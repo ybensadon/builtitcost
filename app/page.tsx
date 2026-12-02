@@ -15,7 +15,7 @@ import { getEstimate } from "@/lib/estimates-store"
 import { planningPlaces } from "@/lib/planning"
 import type { ProjectType } from "@/lib/types"
 
-const headline = "Count the materials before you spend a dime."
+const headline = "Remodel material lists with waste counted"
 const description =
   "Pick a project, tell us the size and your city, and get a shopping list with the waste already counted, plus a planning price."
 
@@ -207,10 +207,10 @@ export default async function HomePage() {
           <section className="mx-auto max-w-[1280px] px-5 pt-24 lg:px-10">
             <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <div className="text-[13px] font-semibold tracking-[.1em] text-brick uppercase">Real examples</div>
-                <h2 className="mt-1.5 font-display text-[38px] leading-[1.05] font-extrabold lg:text-[46px]">Start from a list someone already built</h2>
+                <div className="text-[13px] font-semibold tracking-[.1em] text-brick uppercase">From the library</div>
+                <h2 className="mt-1.5 font-display text-[38px] leading-[1.05] font-extrabold lg:text-[46px]">Start from a list that is already built</h2>
               </div>
-              <Link href="/estimates" className="font-semibold text-brick">Browse the examples →</Link>
+              <Link href="/estimates" className="font-semibold text-brick">Browse the library →</Link>
             </div>
             <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
               {published.map((item) => (

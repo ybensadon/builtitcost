@@ -11,6 +11,7 @@ import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { RelatedProjects } from "@/components/resources/related-projects"
 import { RichText } from "@/components/resources/rich-text"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { toIsoDate } from "@/lib/dates"
 import { SITE_NAME, siteUrl } from "@/lib/site"
 import type { Block } from "@/data/resources/types"
 
@@ -48,8 +49,8 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         "@type": "Article",
         headline: guide.title,
         description: guide.description,
-        datePublished: "2026-11-30",
-        dateModified: "2026-11-30",
+        datePublished: toIsoDate(guide.updated),
+        dateModified: toIsoDate(guide.updated),
         author: { "@type": "Organization", name: SITE_NAME },
         publisher: { "@type": "Organization", name: SITE_NAME },
         mainEntityOfPage: `${siteUrl()}/guides/${guide.slug}`,

@@ -12,6 +12,7 @@ import { RichText } from "@/components/resources/rich-text"
 import { ToolCalculator } from "@/components/resources/tool-calculator"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { runTool } from "@/lib/calculators"
+import { TOOLS_UPDATED } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
 
 export function generateStaticParams() {
@@ -60,6 +61,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         <header className="max-w-3xl">
           <h1 className="text-4xl">{tool.title}</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">{tool.summary}</p>
+          <p className="mt-2 text-base text-muted-foreground">Updated {TOOLS_UPDATED}</p>
         </header>
         <ToolDiagram kind={tool.diagram} />
         <ToolCalculator tool={tool} />

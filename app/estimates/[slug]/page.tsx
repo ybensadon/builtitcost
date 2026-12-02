@@ -11,7 +11,8 @@ import { ResultView } from "@/components/result-view"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { getEstimate, listRelated } from "@/lib/estimates-store"
 import { shortCrumb } from "@/lib/size-label"
-import { SITE_NAME, siteUrl } from "@/lib/site"
+import { formatDisplayDate } from "@/lib/dates"
+import { OWNER_NAME, SITE_NAME, siteUrl } from "@/lib/site"
 
 export async function generateStaticParams() {
   try {
@@ -30,12 +31,14 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   cacheTag("estimates", `estimate:${slug}`)
   try {
     const estimate = await getEstimate(slug)
-    if (!estimate) return { title: "Estimate not found" }
+    if (!estimate || estimate.unpublishedAt) return { title: "Estimate not found", robots: { index: false, follow: false } }
+    const listed = estimate.visibility === "public" && estimate.indexable
     return {
-      title: estimate.title,
+      // Titles are 60 characters or fewer already, so the " · BuildItCost" suffix is skipped.
+      title: { absolute: estimate.title },
       description: estimate.metaDescription,
       alternates: { canonical: `/estimates/${estimate.slug}` },
-      robots: estimate.indexable ? { index: true, follow: true } : { index: false, follow: true },
+      robots: listed ? { index: true, follow: true } : { index: false, follow: true },
       openGraph: {
         title: estimate.title,
         description: estimate.metaDescription,
@@ -68,7 +71,7 @@ async function EstimateBody({ params }: { params: Promise<{ slug: string }> }) {
   } catch {
     return <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library is unavailable. Run npm run db:setup.</p>
   }
-  if (!estimate) notFound()
+  if (!estimate || estimate.unpublishedAt) notFound()
   try {
     return await EstimateView(estimate)
   } catch {
@@ -106,7 +109,8 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
         description: estimate.metaDescription,
         datePublished: estimate.createdAt,
         dateModified: estimate.updatedAt,
-        author: { "@type": "Organization", name: SITE_NAME },
+        author: { "@type": "Person", name: OWNER_NAME, url: `${siteUrl()}/about` },
+        publisher: { "@type": "Organization", name: SITE_NAME, url: siteUrl() },
         mainEntityOfPage: `${siteUrl()}/estimates/${estimate.slug}`,
       },
       ...(estimate.faq.length
@@ -130,11 +134,12 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
       <div className="no-print">
         <Breadcrumbs items={crumbs} />
       </div>
-      {!estimate.indexable ? (
-        <p className="rounded-lg border border-border bg-accent px-3 py-2 text-sm">
-          This page is marked noindex. {estimate.noindexReason}
+      {estimate.visibility !== "public" || !estimate.indexable ? (
+        <p className="no-print rounded-lg border border-border bg-accent px-3 py-2 text-sm">
+          This estimate is private: anyone with the link can open it, but it is not listed on the site or in search results.
         </p>
       ) : null}
+      <p className="no-print -mt-4 text-sm text-muted-foreground">Updated {formatDisplayDate(estimate.updatedAt)}</p>
       <ResultView
         initialInput={estimate.input}
         narrative={estimate.narrative}

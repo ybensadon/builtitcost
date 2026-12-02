@@ -9,12 +9,16 @@ export interface Relatable {
   regionId: string
   state: string
   city: string
+  /** "visitor" projects are capped per type in a rail. Anything else is treated as library. */
+  source?: string
 }
 
 const SAME_CAP = 4
 const RELATED_CAP = 3
 export const RELATED_COUNT = 8
 const MIN_INCOMING = 3
+/** At most this many visitor projects of one type in a single rail. */
+export const VISITOR_RAIL_CAP = 2
 
 export function relatedSlugs<T extends Relatable>(items: T[], count = RELATED_COUNT): Map<string, string[]> {
   const lists = new Map<string, string[]>()
@@ -23,7 +27,22 @@ export function relatedSlugs<T extends Relatable>(items: T[], count = RELATED_CO
     lists.set(item.slug, pick(item, sorted, count).map((other) => other.slug))
   }
   repair(lists, sorted, count)
+  const bySlug = new Map(sorted.map((item) => [item.slug, item]))
+  for (const [slug, list] of lists) lists.set(slug, capVisitors(list, bySlug))
   return lists
+}
+
+/** Keep library items as they are and let each project type contribute at most VISITOR_RAIL_CAP visitor projects. */
+export function capVisitors<T extends Relatable>(list: string[], bySlug: Map<string, T>): string[] {
+  const seen = new Map<string, number>()
+  return list.filter((slug) => {
+    const item = bySlug.get(slug)
+    if (!item || item.source !== "visitor") return true
+    const used = seen.get(item.projectType) ?? 0
+    if (used >= VISITOR_RAIL_CAP) return false
+    seen.set(item.projectType, used + 1)
+    return true
+  })
 }
 
 export function scoreRelated(current: Relatable, other: Relatable): number {

@@ -36,7 +36,7 @@ describe("sample catalog", () => {
       useSketch: true,
     })
     const estimate = computeEstimate(input)
-    return { sample, input, estimate, slug: buildSlug(input, estimate.floorArea, sample.shortId), narrative: buildNarrative(input, estimate, sample.shortId) }
+    return { sample, input, estimate, slug: buildSlug(input, estimate, sample.shortId), narrative: buildNarrative(input, estimate, sample.shortId) }
   })
 
   it("publishes 100 indexable projects with unique slugs and 600-word pages", () => {

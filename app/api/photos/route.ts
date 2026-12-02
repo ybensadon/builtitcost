@@ -3,6 +3,8 @@ import { photoOwnerHash } from "@/lib/photos/owner"
 import { assertPhotoFile, MAX_PHOTOS, processPhoto } from "@/lib/photos/process"
 import { ensurePhotoSession } from "@/lib/photos/session"
 import { photoStorage } from "@/lib/photos/storage"
+import { RATE_LIMIT_MESSAGE, takeRate } from "@/lib/rate-limit"
+import { identityFromHeaders } from "@/lib/request-identity"
 
 const KINDS = new Set(["photo", "sketch", "tape", "plan"])
 
@@ -16,6 +18,15 @@ export async function POST(request: Request) {
   }
   if (files.length > MAX_PHOTOS) {
     return Response.json({ error: `Upload up to ${MAX_PHOTOS} photos at a time.` }, { status: 400 })
+  }
+
+  const identity = identityFromHeaders(request.headers)
+  const rate = await takeRate("photoUpload", [identity.ipHash], files.length)
+  if (!rate.ok) {
+    return Response.json(
+      { error: RATE_LIMIT_MESSAGE },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } },
+    )
   }
 
   const saved: { id: string; kind: string; width: number; height: number }[] = []
