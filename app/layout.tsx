@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next"
 import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
+import { GoogleAnalytics } from "@/components/google-analytics"
+import { gaMeasurementId } from "@/lib/ga"
 import { SITE_NAME, siteUrl } from "@/lib/site"
 
 const sans = Inter({
@@ -36,9 +38,13 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const measurementId = gaMeasurementId()
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable} h-full antialiased`}>
-      <body className="flex min-h-full max-w-full flex-col overflow-x-clip bg-background text-foreground">{children}</body>
+      <body className="flex min-h-full max-w-full flex-col overflow-x-clip bg-background text-foreground">
+        {children}
+        {measurementId ? <GoogleAnalytics measurementId={measurementId} /> : null}
+      </body>
     </html>
   )
 }
