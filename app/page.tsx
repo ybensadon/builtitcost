@@ -167,7 +167,7 @@ export default async function HomePage() {
                     </div>
                   </div>
                 </Link>
-                <PhotoCredit photo={unsplashPhotos[photo]} className="absolute top-2 right-2" />
+                <PhotoCredit photo={unsplashPhotos[photo]} className="absolute top-0 right-0" />
                 </div>
               )
             })}

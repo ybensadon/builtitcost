@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { unsplashPhotos, creditHref, creditName } from "@/data/photos"
+import { unsplashPhotos, creditHref, creditName, unsplashHref } from "@/data/photos"
 import { SiteNav } from "@/components/site-nav"
 import { SITE_NAME } from "@/lib/site"
 
@@ -78,7 +78,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-[1280px] px-5 py-4 text-[11.5px] leading-relaxed text-white/40 lg:px-10">
-          Photos from Unsplash (Unsplash License):{" "}
+          Photos from <a className="underline decoration-white/25" href={unsplashHref()}>Unsplash</a> (Unsplash License):{" "}
           {photos.map((photo, index) => (
             <span key={photo.id}>
               {index > 0 ? " · " : null}

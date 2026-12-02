@@ -129,6 +129,12 @@ export function creditLabel(photo: ProjectPhotoCredit): string {
   return `Photo by ${photo.name} on Unsplash`
 }
 
+const unsplashUtm = "utm_source=builditcost&utm_medium=referral"
+
 export function creditHref(photo: ProjectPhotoCredit): string {
-  return `https://unsplash.com/@${photo.handle}?utm_source=builditcost&utm_medium=referral`
+  return `https://unsplash.com/@${photo.handle}?${unsplashUtm}`
+}
+
+export function unsplashHref(): string {
+  return `https://unsplash.com/?${unsplashUtm}`
 }
