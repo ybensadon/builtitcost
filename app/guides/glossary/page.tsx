@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { glossary } from "@/data/resources"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { guidesShareImages } from "@/lib/share-image"
 
 const description =
   "Plain definitions for cubic yards, waste, short loads, bag yield, thinset, grout, refacing, and the other terms used on BuildItCost calculators."
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Construction glossary",
   description,
   alternates: { canonical: "/guides/glossary" },
-  openGraph: { title: "Construction glossary", description, url: "/guides/glossary" },
+  openGraph: { title: "Construction glossary", description, url: "/guides/glossary", images: guidesShareImages },
 }
 
 export default function GlossaryPage() {

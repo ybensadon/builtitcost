@@ -9,6 +9,7 @@ import { formatMoney } from "@/lib/format"
 import { regionById, regions } from "@/lib/regions"
 import { siteUrl } from "@/lib/site"
 import { locationMeta } from "@/lib/location-meta"
+import { defaultShareImages } from "@/lib/share-image"
 
 export async function generateStaticParams() {
   try {
@@ -34,7 +35,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     alternates: { canonical: `/locations/${slug}` },
     // Thin location hubs stay out of the index (but links still count) until they hold enough public estimates.
     robots: indexed ? { index: true, follow: true } : { index: false, follow: true },
-    openGraph: { title, description, url: `/locations/${slug}` },
+    openGraph: { title, description, url: `/locations/${slug}`, images: defaultShareImages },
   }
 }
 

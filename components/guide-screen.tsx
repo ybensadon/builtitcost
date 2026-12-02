@@ -20,6 +20,7 @@ import { PROJECT_PAGES_UPDATED } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
 import type { ProjectType } from "@/lib/types"
 import type { Metadata } from "next"
+import { defaultShareImages } from "@/lib/share-image"
 
 export function guideMetadata(type: ProjectType): Metadata {
   const project = projectMeta(type)
@@ -31,6 +32,7 @@ export function guideMetadata(type: ProjectType): Metadata {
       title: project.guideTitle,
       description: project.guideDescription,
       url: `/${project.guideSlug}`,
+      images: defaultShareImages,
     },
   }
 }

@@ -12,7 +12,8 @@ import { RelatedProjects } from "@/components/resources/related-projects"
 import { RichText } from "@/components/resources/rich-text"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { toIsoDate } from "@/lib/dates"
-import { SITE_NAME, siteUrl } from "@/lib/site"
+import { organizationNode } from "@/lib/jsonld"
+import { siteUrl } from "@/lib/site"
 import type { Block } from "@/data/resources/types"
 
 export function generateStaticParams() {
@@ -51,8 +52,8 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         description: guide.description,
         datePublished: toIsoDate(guide.updated),
         dateModified: toIsoDate(guide.updated),
-        author: { "@type": "Organization", name: SITE_NAME },
-        publisher: { "@type": "Organization", name: SITE_NAME },
+        author: organizationNode(),
+        publisher: organizationNode(),
         mainEntityOfPage: `${siteUrl()}/guides/${guide.slug}`,
       },
       {

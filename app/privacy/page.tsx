@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { InfoPage, MailLink } from "@/components/info-page"
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site"
+import { defaultShareImages } from "@/lib/share-image"
 
 const description =
   "What BuildItCost stores and shares: Google Analytics, drafts kept in your browser, photos you choose to upload, and the projects you publish. Contact: info@builditcost.com."
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: "Privacy",
   description,
   alternates: { canonical: "/privacy" },
-  openGraph: { title: "Privacy", description, url: "/privacy" },
+  openGraph: { title: "Privacy", description, url: "/privacy", images: defaultShareImages },
 }
 
 export default function PrivacyPage() {

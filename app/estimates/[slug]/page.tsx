@@ -12,7 +12,8 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { getEstimate, listRelated } from "@/lib/estimates-store"
 import { shortCrumb } from "@/lib/size-label"
 import { formatDisplayDate } from "@/lib/dates"
-import { OWNER_NAME, SITE_NAME, siteUrl } from "@/lib/site"
+import { organizationNode } from "@/lib/jsonld"
+import { OWNER_NAME, siteUrl } from "@/lib/site"
 
 export async function generateStaticParams() {
   try {
@@ -110,7 +111,7 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
         datePublished: estimate.createdAt,
         dateModified: estimate.updatedAt,
         author: { "@type": "Person", name: OWNER_NAME, url: `${siteUrl()}/about` },
-        publisher: { "@type": "Organization", name: SITE_NAME, url: siteUrl() },
+        publisher: organizationNode(),
         mainEntityOfPage: `${siteUrl()}/estimates/${estimate.slug}`,
       },
       ...(estimate.faq.length

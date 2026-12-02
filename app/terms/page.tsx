@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { InfoPage, MailLink } from "@/components/info-page"
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site"
+import { defaultShareImages } from "@/lib/share-image"
 
 const description =
   "The BuildItCost lists are planning estimates, not bids or quotes. Confirm costs, codes, and permits locally. Terms of use and contact: info@builditcost.com."
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Terms of use",
   description,
   alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms of use", description, url: "/terms" },
+  openGraph: { title: "Terms of use", description, url: "/terms", images: defaultShareImages },
 }
 
 export default function TermsPage() {

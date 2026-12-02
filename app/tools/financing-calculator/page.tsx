@@ -8,6 +8,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { faqPageLd } from "@/lib/jsonld"
 import { TOOLS_UPDATED } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
+import { toolsShareImages } from "@/lib/share-image"
 
 const title = "Financing calculator"
 const description =
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/tools/financing-calculator" },
-  openGraph: { title, description, url: "/tools/financing-calculator" },
+  openGraph: { title, description, url: "/tools/financing-calculator", images: toolsShareImages },
 }
 
 export default function FinancingCalculatorPage() {
