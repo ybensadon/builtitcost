@@ -26,6 +26,16 @@ export const LIMITS = {
     { windowMs: 10 * MIN, max: 8 },
     { windowMs: HOUR, max: 20 },
   ],
+  /** Every request to /api/admin/*, per address. Generous: a weekly review makes a few hundred calls. */
+  adminApi: [
+    { windowMs: 10 * MIN, max: 300 },
+    { windowMs: HOUR, max: 1500 },
+  ],
+  /** Wrong or missing bearer tokens, per address. Once spent, even a correct token is refused until it clears. */
+  adminApiFail: [
+    { windowMs: 10 * MIN, max: 8 },
+    { windowMs: HOUR, max: 20 },
+  ],
 } satisfies Record<string, RateRule[]>
 
 export type RateKind = keyof typeof LIMITS
@@ -74,6 +84,26 @@ export async function takeRate(kind: RateKind, keys: (string | null | undefined)
   // Counters are kept for a day at most. The createdAt index keeps this cheap.
   await prisma.rateEvent.deleteMany({ where: { createdAt: { lt: new Date(now.getTime() - 24 * HOUR) } } }).catch(() => undefined)
   return { ok, retryAfterSec: Math.max(1, Math.ceil(retryAfterMs / 1000)), recent }
+}
+
+/** Seconds until `key` is under every `kind` limit again, or 0. Reads only: records nothing. */
+export async function lockoutSeconds(kind: RateKind, key: string, now = new Date()): Promise<number> {
+  const rules: RateRule[] = LIMITS[kind]
+  const oldest = Math.max(...rules.map((rule) => rule.windowMs))
+  const rows = await prisma.rateEvent.findMany({
+    where: { kind, ipHash: key, createdAt: { gte: new Date(now.getTime() - oldest) } },
+    select: { createdAt: true },
+  })
+  const times = rows.map((row) => row.createdAt.getTime())
+  let retryAfterMs = 0
+  for (const rule of rules) {
+    const inWindow = times.filter((time) => time > now.getTime() - rule.windowMs).sort((a, b) => a - b)
+    if (inWindow.length >= rule.max) {
+      const free = inWindow[inWindow.length - rule.max]
+      retryAfterMs = Math.max(retryAfterMs, free + rule.windowMs - now.getTime())
+    }
+  }
+  return retryAfterMs === 0 ? 0 : Math.max(1, Math.ceil(retryAfterMs / 1000))
 }
 
 export async function logAbuse(ipHash: string, sessionHash: string | null, reasons: string[]): Promise<void> {

@@ -6,7 +6,7 @@ import { adminEnabled, isAdmin } from "@/lib/admin-auth"
 import { listLibraryFlags, listReviewQueue, type ReviewRow } from "@/lib/admin-store"
 import { reasonLabel } from "@/lib/quality"
 import { formatMoney } from "@/lib/format"
-import { adminLogin, adminLogout, reviewAction } from "./actions"
+import { adminLogin, adminLogout, photoReviewAction, reviewAction } from "./actions"
 
 export const metadata: Metadata = {
   title: "Review queue",
@@ -52,7 +52,7 @@ async function Queue({ searchParams }: { searchParams: Params }) {
       <div className="flex flex-wrap items-center gap-3 text-sm">
         {(["attention", "private", "recent", "all"] as const).map((value) => (
           <Link key={value} href={`/admin/reviews?scope=${value}`} className={value === scope ? "font-semibold underline" : "underline-offset-4 hover:underline"}>
-            {value === "attention" ? "Private + last 14 days" : value === "private" ? "Private" : value === "recent" ? "Last 14 days" : "All visitor projects"}
+            {value === "attention" ? "Private + last 14 days + unapproved photos" : value === "private" ? "Private" : value === "recent" ? "Last 14 days" : "All visitor projects"}
           </Link>
         ))}
         <form action={adminLogout} className="ml-auto">
@@ -119,6 +119,36 @@ function ReviewItem({ row, back }: { row: ReviewRow; back: string }) {
           <Link key={reason} href={`/admin/reviews?reason=${reason}`} className="mr-2 rounded-full border border-border px-2 py-0.5 text-xs">{reasonLabel(reason)}</Link>
         ))}
       </p>
+      {row.photos.length > 0 ? (
+        <ul className="mt-3 flex flex-wrap gap-4">
+          {row.photos.map((photo) => (
+            <li key={photo.id} className="w-44 text-xs">
+              {/* eslint-disable-next-line @next/next/no-img-element -- admin-only preview served by /admin/photos */}
+              <img src={`/admin/photos/${photo.id}`} alt="Visitor upload awaiting review" width={176} height={128} className="h-32 w-44 rounded-md border border-border object-cover" />
+              <p className="mt-1 text-muted-foreground">
+                {photo.status}
+                {photo.shareRequested ? " · visitor chose to share" : " · not shared"}
+              </p>
+              <div className="mt-1 flex gap-2">
+                {photo.status !== "approved" && photo.status !== "flagged" ? (
+                  <form action={photoReviewAction}>
+                    <input type="hidden" name="id" value={photo.id} />
+                    <input type="hidden" name="action" value="approve" />
+                    <input type="hidden" name="back" value={back} />
+                    <button type="submit" className="h-8 rounded-lg border border-border px-2 hover:border-primary/50">Approve photo</button>
+                  </form>
+                ) : null}
+                <form action={photoReviewAction}>
+                  <input type="hidden" name="id" value={photo.id} />
+                  <input type="hidden" name="action" value="delete" />
+                  <input type="hidden" name="back" value={back} />
+                  <button type="submit" className="h-8 rounded-lg border border-border px-2 hover:border-primary/50">Delete photo</button>
+                </form>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <div className="mt-2 flex flex-wrap gap-2">
         {buttons.map(([action, label]) => (
           <form key={action} action={reviewAction}>

@@ -6,6 +6,7 @@ const db = vi.hoisted(() => ({
   rateEvents: [] as { kind: string; ipHash: string; createdAt: Date }[],
   abuse: [] as Row[],
   removed: [] as Row[],
+  audit: [] as Row[],
 }))
 
 vi.mock("next/cache", () => ({ updateTag: vi.fn(), revalidateTag: vi.fn() }))
@@ -44,6 +45,11 @@ vi.mock("@/lib/db", () => ({
         db.abuse.push(data)
       },
     },
+    reviewDecision: {
+      create: async ({ data }: { data: Row }) => {
+        db.audit.push(data)
+      },
+    },
     removedSlug: {
       upsert: async ({ create }: { create: Row }) => {
         db.removed.push(create)
@@ -77,6 +83,7 @@ beforeEach(() => {
   db.rateEvents = []
   db.abuse = []
   db.removed = []
+  db.audit = []
 })
 
 describe("publishEstimate", () => {
@@ -126,7 +133,7 @@ describe("admin review actions", () => {
 
   it("unpublishes: private, not indexed, and marked gone", async () => {
     const slug = await publishedSlug()
-    const outcome = await applyReview(slug, "unpublish", "admin")
+    const outcome = await applyReview(slug, "unpublish", "ui")
     expect(outcome.ok).toBe(true)
     expect(db.estimates[0]).toMatchObject({ visibility: "private", indexable: false })
     expect(db.estimates[0].unpublishedAt).toBeInstanceOf(Date)
@@ -135,31 +142,31 @@ describe("admin review actions", () => {
   it("lets an admin publish a private project past a soft reason", async () => {
     const slug = await publishedSlug({ state: "" })
     expect(db.estimates[0].visibility).toBe("private")
-    const outcome = await applyReview(slug, "make-public", "admin")
+    const outcome = await applyReview(slug, "make-public", "ui")
     expect(outcome.ok).toBe(true)
-    expect(db.estimates[0]).toMatchObject({ visibility: "public", indexable: true, reviewedBy: "admin" })
+    expect(db.estimates[0]).toMatchObject({ visibility: "public", indexable: true, reviewedBy: "ui" })
   })
 
   it("never publishes something that would be rejected", async () => {
     const slug = await publishedSlug()
     db.estimates[0].inputJson = JSON.stringify({ ...JSON.parse(String(db.estimates[0].inputJson)), city: "Denver http://spam.example" })
     db.estimates[0].visibility = "private"
-    const outcome = await applyReview(slug, "make-public", "admin")
+    const outcome = await applyReview(slug, "make-public", "ui")
     expect(outcome.ok).toBe(false)
     expect(db.estimates[0].visibility).toBe("private")
   })
 
   it("deletes by reserving the slug so it answers 410", async () => {
     const slug = await publishedSlug()
-    await applyReview(slug, "delete", "admin")
+    await applyReview(slug, "delete", "api")
     expect(db.estimates).toHaveLength(0)
     expect(db.removed).toEqual([expect.objectContaining({ slug })])
   })
 
   it("does not remove library pages", async () => {
     db.estimates.push({ slug: "lib", source: "library", visibility: "public" })
-    expect((await applyReview("lib", "delete")).ok).toBe(false)
-    expect((await applyReview("lib", "unpublish")).ok).toBe(false)
+    expect((await applyReview("lib", "delete", "api")).ok).toBe(false)
+    expect((await applyReview("lib", "unpublish", "api")).ok).toBe(false)
     expect(db.estimates).toHaveLength(1)
   })
 })

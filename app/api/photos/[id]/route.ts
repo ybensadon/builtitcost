@@ -1,22 +1,22 @@
-import { prisma } from "@/lib/db"
+import { guardAdminApi } from "@/lib/admin-api"
 import { removeOwnedPhoto } from "@/lib/photos/remove"
+import { servePhoto } from "@/lib/photos/access"
 import { photoSessionToken } from "@/lib/photos/session"
-import { photoStorage } from "@/lib/photos/storage"
 
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+/**
+ * Approved photos load for anyone (they are on public pages). Unapproved photos load only for the session
+ * that uploaded them, or for an admin with `Authorization: Bearer <ADMIN_SECRET>`. Everyone else gets 404.
+ * A request that carries an Authorization header goes through the admin API guard (rate limit, lockout).
+ */
+export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params
-  if (!/^[a-z0-9]+$/i.test(id)) return new Response("Not found", { status: 404 })
-  const row = await prisma.projectPhoto.findUnique({ where: { id } })
-  if (!row) return new Response("Not found", { status: 404 })
-  const stored = await photoStorage().get(row.storageKey)
-  if (!stored) return new Response("Not found", { status: 404 })
-  return new Response(new Uint8Array(stored.body), {
-    headers: {
-      "Content-Type": row.contentType,
-      "Cache-Control": "private, max-age=3600",
-      "X-Content-Type-Options": "nosniff",
-    },
-  })
+  let admin = false
+  if (request.headers.get("authorization")) {
+    const blocked = await guardAdminApi(request)
+    if (blocked) return blocked
+    admin = true
+  }
+  return servePhoto(id, { admin, ownerToken: await photoSessionToken() })
 }
 
 export async function DELETE(_request: Request, context: { params: Promise<{ id: string }> }) {

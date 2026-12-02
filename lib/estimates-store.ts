@@ -153,7 +153,16 @@ export async function getEstimate(slug: string): Promise<PublishedEstimate | nul
   cacheTag("estimates", `estimate:${slug}`)
   cacheLife("hours")
   const row = await readDb(() => prisma.estimate.findUnique({ where: { slug } }))
-  return row ? toPublished(row) : null
+  if (!row) return null
+  const published = toPublished(row)
+  // Public pages show only approved photos. Anything pending or flagged stays out until a reviewer approves it.
+  const ids = published.input.photoIds
+  if (ids.length > 0) {
+    const approved = await readDb(() => prisma.projectPhoto.findMany({ where: { id: { in: ids }, status: "approved" }, select: { id: true } }))
+    const ok = new Set(approved.map((photo) => photo.id))
+    published.input = { ...published.input, photoIds: ids.filter((id) => ok.has(id)) }
+  }
+  return published
 }
 
 /** Visitor projects shown per project type in the first slots of /estimates and home modules. */

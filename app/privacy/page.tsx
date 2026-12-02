@@ -40,7 +40,7 @@ export default function PrivacyPage() {
 
       <h2>Photos</h2>
       <ul>
-        <li>Photos you upload are private. They are not on your project page and not on its share link unless you choose to share them, and sharing is held back until the photos pass a moderation check.</li>
+        <li>Photos you upload are private. They are not on your project page and not on its share link unless you choose to share them, and sharing is held back until the photos pass a moderation check or are approved in review.</li>
         <li>Uploads are resized, and location data and other metadata are removed before the file is stored. A photo is stored under a long random address that is not listed anywhere, and search engines are asked not to crawl it.</li>
         <li>If you press Analyze, the photos are sent to the AI provider the site is set up with, OpenAI or Anthropic, to read the room. They are not sent for any other purpose.</li>
         <li>Stored photos are kept until they are deleted. There is no automatic expiry yet. You can delete a photo you uploaded, from the same browser, in the workspace. To have one removed otherwise, write to <MailLink email={CONTACT_EMAIL} />.</li>

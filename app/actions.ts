@@ -4,7 +4,7 @@ import { updateTag } from "next/cache"
 import { buildFaq, buildMetaDescription, buildNarrative, buildSlug, buildTitle, locationSlug } from "@/lib/content"
 import { computeEstimate } from "@/lib/estimate"
 import { prisma } from "@/lib/db"
-import { moderatePhotoIds } from "@/lib/photos/moderation"
+import { moderatePhotoIds, recordPhotoVerdict } from "@/lib/photos/moderation"
 import { ensurePhotoSession } from "@/lib/photos/session"
 import {
   classifySubmission,
@@ -113,12 +113,13 @@ export async function publishEstimate(raw: unknown, meta?: { formEngagedMs?: num
       ? Math.max(0, Math.min(86_400_000, Math.round(meta.formEngagedMs)))
       : null
 
-  // Photos are public only when a moderation check passed. Without a provider they stay private.
+  // Photos are public only when approved: by a passing moderation check here, or later by a reviewer.
+  // The visitor's choice to share stays on the project; public pages show only approved photos.
   let photoFlagged = false
   if (input.sharePhotos || input.photoIds.length > 0) {
     const verdict = await moderatePhotoIds(input.photoIds)
     photoFlagged = verdict.flagged
-    if (input.sharePhotos && !verdict.allowPublic) input.sharePhotos = false
+    await recordPhotoVerdict(verdict, input.sharePhotos).catch(() => undefined)
   }
 
   const narrativeProbe = buildNarrative(input, estimate, "xxxxx")

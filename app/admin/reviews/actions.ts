@@ -4,7 +4,7 @@ import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { updateTag } from "next/cache"
 import { ADMIN_COOKIE, adminCookieValue, isAdmin, secretMatches } from "@/lib/admin-auth"
-import { applyReview, type ReviewAction } from "@/lib/admin-store"
+import { applyPhotoReview, applyReview, type PhotoReviewAction, type ReviewAction } from "@/lib/admin-store"
 import { RATE_LIMIT_MESSAGE, takeRate } from "@/lib/rate-limit"
 import { requestIdentity } from "@/lib/request-identity"
 import { clearGoneCache } from "@/lib/gone"
@@ -42,10 +42,25 @@ export async function reviewAction(formData: FormData): Promise<void> {
   const back = String(formData.get("back") ?? "/admin/reviews")
   const target = back.startsWith("/admin/reviews") ? back : "/admin/reviews"
   if (!slug || !ACTIONS.has(action)) redirect(target)
-  const outcome = await applyReview(slug, action)
+  const outcome = await applyReview(slug, action, "ui")
   updateTag("estimates")
   updateTag(`estimate:${slug}`)
   clearGoneCache()
   const join = target.includes("?") ? "&" : "?"
   redirect(`${target}${join}${outcome.ok ? "done" : "error"}=${encodeURIComponent(`${slug}: ${outcome.message}`)}`)
+}
+
+const PHOTO_ACTIONS = new Set<PhotoReviewAction>(["approve", "delete"])
+
+export async function photoReviewAction(formData: FormData): Promise<void> {
+  if (!(await isAdmin())) redirect("/admin/reviews")
+  const id = String(formData.get("id") ?? "")
+  const action = String(formData.get("action") ?? "") as PhotoReviewAction
+  const back = String(formData.get("back") ?? "/admin/reviews")
+  const target = back.startsWith("/admin/reviews") ? back : "/admin/reviews"
+  if (!id || !PHOTO_ACTIONS.has(action)) redirect(target)
+  const outcome = await applyPhotoReview(id, action, "ui")
+  updateTag("estimates")
+  const join = target.includes("?") ? "&" : "?"
+  redirect(`${target}${join}${outcome.ok ? "done" : "error"}=${encodeURIComponent(`photo ${id}: ${outcome.message}`)}`)
 }

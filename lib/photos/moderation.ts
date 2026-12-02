@@ -51,24 +51,52 @@ export interface PhotoVerdict {
   allowPublic: boolean
   flagged: boolean
   note: string
+  /** Photos that passed the check. */
+  passedIds: string[]
+  /** Photos the check flagged. */
+  flaggedIds: string[]
 }
 
 /** Decide whether the photos attached to a publish may be shared. Any doubt keeps them private. */
 export async function moderatePhotoIds(ids: string[]): Promise<PhotoVerdict> {
-  if (ids.length === 0) return { allowPublic: false, flagged: false, note: "no_photos" }
-  if (!moderationConfigured()) return { allowPublic: false, flagged: false, note: "no_provider" }
-  let flagged = false
+  const passedIds: string[] = []
+  const flaggedIds: string[] = []
+  if (ids.length === 0) return { allowPublic: false, flagged: false, note: "no_photos", passedIds, flaggedIds }
+  if (!moderationConfigured()) return { allowPublic: false, flagged: false, note: "no_provider", passedIds, flaggedIds }
   for (const id of ids) {
     const row = await prisma.projectPhoto.findUnique({ where: { id } })
     const stored = row ? await photoStorage().get(row.storageKey) : null
-    if (!row || !stored) return { allowPublic: false, flagged, note: "unreadable" }
+    if (!row || !stored) return { allowPublic: false, flagged: flaggedIds.length > 0, note: "unreadable", passedIds, flaggedIds }
     const outcome = await moderateImage(stored.body, row.contentType)
     if (outcome.status === "flagged") {
-      flagged = true
+      flaggedIds.push(id)
       console.warn(`photo ${id} flagged by moderation: ${outcome.categories.join(",") || "unspecified"}`)
     } else if (outcome.status !== "passed") {
-      return { allowPublic: false, flagged, note: "moderation_unavailable" }
+      return { allowPublic: false, flagged: flaggedIds.length > 0, note: "moderation_unavailable", passedIds, flaggedIds }
+    } else {
+      passedIds.push(id)
     }
   }
-  return { allowPublic: !flagged, flagged, note: flagged ? "flagged" : "passed" }
+  const flagged = flaggedIds.length > 0
+  return { allowPublic: !flagged, flagged, note: flagged ? "flagged" : "passed", passedIds, flaggedIds }
+}
+
+/**
+ * Records a verdict on the photo rows. Flagged photos become "flagged" (deletable only). When every photo
+ * passed and the visitor chose to share them, they become "approved" so public pages may show them.
+ * Anything else stays "pending" for a reviewer.
+ */
+export async function recordPhotoVerdict(verdict: PhotoVerdict, visitorShares: boolean, now = new Date()): Promise<void> {
+  if (verdict.flaggedIds.length > 0) {
+    await prisma.projectPhoto.updateMany({
+      where: { id: { in: verdict.flaggedIds } },
+      data: { status: "flagged", reviewedAt: now, reviewedBy: "moderation" },
+    })
+  }
+  if (verdict.allowPublic && visitorShares && verdict.passedIds.length > 0) {
+    await prisma.projectPhoto.updateMany({
+      where: { id: { in: verdict.passedIds }, status: "pending" },
+      data: { status: "approved", reviewedAt: now, reviewedBy: "moderation" },
+    })
+  }
 }
