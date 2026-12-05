@@ -981,7 +981,9 @@ export const materials: Record<string, MaterialPrice> = {
       midrange: "Vinyl egress casement",
       premium: "Clad-wood egress casement",
     },
-    prices: { budget: 380, midrange: 680, premium: 1100 },
+    // HomeGuide window replacement guide, February 5, 2026: egress unit only $1,000–$3,500.
+    // Mid-range is the midpoint of that published range. This line is the unit, not the installed job.
+    prices: { budget: 1000, midrange: 2250, premium: 3500 },
     waste: 0,
     packageCoverage: 1,
     packageLabel: "windows",

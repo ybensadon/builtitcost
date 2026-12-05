@@ -159,6 +159,28 @@ describe("quantity takeoffs", () => {
     expect(steep.laborBasis).toContain("square")
     expect(steep.laborQuantity).toBeCloseTo(section.area / 100, 2)
   })
+
+  it("prices an optional basement egress window as the unit only, using HomeGuide's published range", () => {
+    const omitted = computeEstimate(
+      createInput("basement", { useSketch: false, includeEgress: false, tier: "midrange", regionId: "national" }),
+    )
+    expect(omitted.lines.some((item) => item.id === "egress")).toBe(false)
+
+    const budget = computeEstimate(
+      createInput("basement", { useSketch: false, includeEgress: true, tier: "budget", regionId: "national" }),
+    )
+    const mid = computeEstimate(
+      createInput("basement", { useSketch: false, includeEgress: true, tier: "midrange", regionId: "national" }),
+    )
+    const premium = computeEstimate(
+      createInput("basement", { useSketch: false, includeEgress: true, tier: "premium", regionId: "national" }),
+    )
+    expect(line(budget, "egress").notes).toMatch(/window unit only/i)
+    expect(line(budget, "egress").billedQuantity).toBe(1)
+    expect(line(budget, "egress").lineTotal).toBe(1000)
+    expect(line(mid, "egress").lineTotal).toBe(2250)
+    expect(line(premium, "egress").lineTotal).toBe(3500)
+  })
 })
 
 describe("pricing edits", () => {
