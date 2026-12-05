@@ -116,10 +116,10 @@ export const planningGuides: GuideDef[] = [
     description:
       "Fence, patio, deck, and drywall permits are local. Portland and Nashville do not share a fence rule, and published fee notes are only ranges.",
     dek: "A national cost site can tell you a permit often costs tens or hundreds of dollars. Only the city can tell you whether you need one. Two public handouts show how far apart that answer is.",
-    updated,
+    updated: "December 5, 2026",
     projectTypes: ["fence", "deck", "concrete", "patio", "drywall", "addition"],
     toolSlugs: ["fence-calculator", "concrete-slab"],
-    related: ["plan-a-wood-fence", "plan-a-concrete-slab", "how-to-read-a-quote"],
+    related: ["plan-a-wood-fence", "wood-fence-cost-per-foot", "basement-egress-window-cost", "plan-a-concrete-slab", "how-to-read-a-quote"],
     sources: ["portland-fence", "nashville-fence", "homeguide-fence", "homeguide-deck", "homeguide-patio", "homeguide-drywall", "homeguide-concrete-patio"],
     faq: [
       {
@@ -153,10 +153,10 @@ export const planningGuides: GuideDef[] = [
     description:
       "Read a contractor quote by separating materials, labor, waste, permits, and exclusions. The checkpoint ranges come from HomeGuide pages cited here.",
     dek: "A useful quote names the same scope as the estimate you already counted. If it does not, the cheaper number is often a thinner job.",
-    updated,
+    updated: "December 5, 2026",
     projectTypes: ["kitchen", "fence", "deck", "concrete", "flooring"],
     toolSlugs: ["fence-calculator", "concrete-slab", "deck-board-calculator"],
-    related: ["permit-basics", "wood-fence-cost-per-foot", "wood-vs-composite-deck"],
+    related: ["permit-basics", "wood-fence-cost-per-foot", "wood-vs-composite-deck", "basement-egress-window-cost"],
     sources: ["homeguide-fence", "homeguide-deck", "homeguide-concrete", "homeguide-flooring", "homeguide-paint"],
     faq: [
       {
@@ -191,10 +191,10 @@ export const planningGuides: GuideDef[] = [
     description:
       "Drywall at $1.50–$3.50 per square foot installed, sheets at 32 square feet, and mud at 10 gallons per 1,000 square feet from USG’s J1969 submittal.",
     dek: "The dollar range is HomeGuide’s. The sheet and the mud rate are a brand submittal plus the same guide’s matching rule of thumb. Tape is a range, not a single roll.",
-    updated,
+    updated: "December 5, 2026",
     projectTypes: ["drywall", "basement"],
     toolSlugs: ["drywall-calculator", "paint-calculator"],
-    related: ["interior-paint-planning", "permit-basics"],
+    related: ["interior-paint-planning", "permit-basics", "basement-egress-window-cost"],
     sources: ["homeguide-drywall", "usg-compound"],
     faq: [
       {

@@ -455,10 +455,10 @@ export const costGuides: GuideDef[] = [
     description:
       "HomeGuide’s February 2026 deck page: pressure-treated pine at $25–$50 per square foot installed, composite at $40–$80, and cedar at $30–$47.",
     dek: "The installed ranges overlap. Pine can cost as much as an entry composite deck, and a ground-level deck is a different row from a second-story one.",
-    updated,
+    updated: "December 5, 2026",
     projectTypes: ["deck", "decking"],
     toolSlugs: ["deck-board-calculator"],
-    related: ["deck-boards-joists-and-cost", "concrete-vs-pavers", "permit-basics"],
+    related: ["deck-boards-joists-and-cost", "concrete-vs-pavers", "permit-basics", "wood-fence-cost-per-foot"],
     sources: ["homeguide-deck"],
     faq: [
       {
