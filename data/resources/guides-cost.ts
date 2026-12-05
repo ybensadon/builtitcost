@@ -504,7 +504,7 @@ export const costGuides: GuideDef[] = [
     description:
       "HomeGuide puts a basement egress window at $6,000–$8,000 installed. The well, ladder, grate, permit, and the 5.7 sq ft code math, priced line by line.",
     dek: "The egress line in a basement estimate is the window. The job is a hole in the foundation, a well outside it, a ladder if it is deep, and a permit. This page prices the parts that have a public price and says which ones do not.",
-    updated: "December 3, 2026",
+    updated: "December 5, 2026",
     projectTypes: ["basement", "windows"],
     toolSlugs: ["drywall-calculator", "paint-calculator"],
     related: ["permit-basics", "how-to-read-a-quote", "drywall-cost-and-quantities"],
@@ -593,7 +593,7 @@ export const costGuides: GuideDef[] = [
         "Crete, Nebraska: $65 per window. The form says plan review is included in that fee.",
       ] },
       { type: "p", text: "These four are all lower than HomeGuide’s $200 to $500 or more. The difference shows that permit fees are set city by city, so call your own building department. HomeGuide says most cities require a permit because the job changes the foundation. [[maplewood-fees-2026]] [[harrison-fees-2026]] [[salina-fees-2026]] [[crete-permit]] [[homeguide-egress]]" },
-      { type: "note", text: "The optional egress line in a BuildItCost basement estimate is the window unit only. The price file has it at $380 budget, $680 mid-range, and $1,100 premium, which are AI-assisted planning figures. HomeGuide’s unit-only egress range starts at $1,000. Treat the estimate line as a low bound until a supplier quotes the actual unit, and add the well, ladder, permit, and labor from this page." },
+      { type: "note", text: "The optional egress line in a BuildItCost basement estimate is the window unit only. The price file uses HomeGuide’s unit-only range of $1,000–$3,500: $1,000 budget, $2,250 mid-range (the midpoint of that range), and $3,500 premium. Treat those as planning figures until a supplier quotes the actual unit, and add the well, ladder, permit, and labor from this page." },
     ],
   },
 ]
