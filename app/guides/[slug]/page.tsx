@@ -14,6 +14,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { toIsoDate } from "@/lib/dates"
 import { organizationNode, reportDatasetNode } from "@/lib/jsonld"
 import { siteUrl } from "@/lib/site"
+import { guidesShareImages } from "@/lib/share-image"
 import type { Block } from "@/data/resources/types"
 
 const REPORT_SLUG = "home-project-cost-report"
@@ -30,7 +31,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     title: guide.title,
     description: guide.description,
     alternates: { canonical: `/guides/${guide.slug}` },
-    openGraph: { title: guide.title, description: guide.description, url: `/guides/${guide.slug}`, type: "article" },
+    openGraph: { title: guide.title, description: guide.description, url: `/guides/${guide.slug}`, type: "article", images: guidesShareImages },
   }
 }
 

@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
     ]
   },
   cacheComponents: true,
+  // Short-lived data-cache profile for per-slug reads. The built-in
+  // "hours" profile expires after a day, which let crawled estimate
+  // pages accumulate in the in-process cache on a 512 MiB instance.
+  cacheLife: {
+    brief: { stale: 60, revalidate: 60, expire: 300 },
+  },
+  // Serve source images as-is so next/image does not run sharp on the
+  // 512 MiB instance. User photo uploads still go through processPhoto.
+  images: { unoptimized: true },
   partialPrefetching: true,
   turbopack: {
     rules: {

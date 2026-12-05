@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest"
 import { organizationLd, organizationNode } from "@/lib/jsonld"
-import { defaultShareImages, SHARE_IMAGE_ALT } from "@/lib/share-image"
+import {
+  defaultShareImages,
+  estimatesShareImages,
+  guidesShareImages,
+  methodologyShareImages,
+  SHARE_IMAGE_ALT,
+  toolsShareImages,
+} from "@/lib/share-image"
 import { SITE_NAME, siteUrl } from "@/lib/site"
 
 describe("Organization JSON-LD", () => {
@@ -30,5 +37,21 @@ describe("default share image", () => {
     expect(defaultShareImages).toEqual([
       { url: "/opengraph-image.png", width: 1200, height: 630, alt: SHARE_IMAGE_ALT },
     ])
+  })
+})
+
+describe("section share images", () => {
+  it("points each section at a static 1200x630 PNG", () => {
+    const sections = [
+      ["/guides/opengraph-image.png", guidesShareImages],
+      ["/tools/opengraph-image.png", toolsShareImages],
+      ["/estimates/opengraph-image.png", estimatesShareImages],
+      ["/methodology/opengraph-image.png", methodologyShareImages],
+    ] as const
+    for (const [url, images] of sections) {
+      expect(images).toHaveLength(1)
+      expect(images[0]).toMatchObject({ url, width: 1200, height: 630 })
+      expect(images[0].alt.length).toBeGreaterThan(20)
+    }
   })
 })

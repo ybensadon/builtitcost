@@ -14,6 +14,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { runTool } from "@/lib/calculators"
 import { TOOLS_UPDATED } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
+import { toolsShareImages } from "@/lib/share-image"
 
 export function generateStaticParams() {
   return toolList.map((tool) => ({ slug: tool.slug }))
@@ -27,7 +28,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     title: tool.title,
     description: tool.description,
     alternates: { canonical: `/tools/${tool.slug}` },
-    openGraph: { title: tool.title, description: tool.description, url: `/tools/${tool.slug}` },
+    openGraph: { title: tool.title, description: tool.description, url: `/tools/${tool.slug}`, images: toolsShareImages },
   }
 }
 

@@ -3,6 +3,7 @@ import Link from "next/link"
 import { toolList } from "@/data/resources/tools"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { toolsShareImages } from "@/lib/share-image"
 
 const description =
   "Quantity calculators for concrete, gravel, pavers, fence, decks, tile, drywall, paint, and countertops, plus a financing calculator and published resale figures."
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Calculators",
   description,
   alternates: { canonical: "/tools" },
-  openGraph: { title: "Calculators", description, url: "/tools" },
+  openGraph: { title: "Calculators", description, url: "/tools", images: toolsShareImages },
 }
 
 export default function ToolsPage() {

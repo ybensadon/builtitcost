@@ -148,10 +148,16 @@ async function readDb<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
+/**
+ * Cached so pages that call this during prerender stay compatible with
+ * cacheComponents. cacheLife("brief") expires entries after five minutes
+ * so a sitemap crawl cannot hold a unique entry for every slug for a day
+ * the way cacheLife("hours") did.
+ */
 export async function getEstimate(slug: string): Promise<PublishedEstimate | null> {
   "use cache"
   cacheTag("estimates", `estimate:${slug}`)
-  cacheLife("hours")
+  cacheLife("brief")
   const row = await readDb(() => prisma.estimate.findUnique({ where: { slug } }))
   if (!row) return null
   const published = toPublished(row)
@@ -213,6 +219,7 @@ export function applyFeatureCaps<T extends { projectType: string; source: string
   return [...first, ...later]
 }
 
+/** Hub and filter lists. cacheLife("minutes") bounds how long a result stays in the in-process data cache; revalidateTag("estimates") still clears it on publish. */
 export async function listEstimates(filter: {
   projectType?: ProjectType
   locationSlug?: string
@@ -223,7 +230,7 @@ export async function listEstimates(filter: {
 } = {}): Promise<EstimateSummary[]> {
   "use cache"
   cacheTag("estimates")
-  cacheLife("hours")
+  cacheLife("minutes")
   const rows = await readDb(() =>
     prisma.estimate.findMany({
       where: {
@@ -240,17 +247,26 @@ export async function listEstimates(filter: {
   return capped.slice(0, filter.take ?? 200).map(toSummary)
 }
 
-export async function listRelated(current: PublishedEstimate): Promise<EstimateSummary[]> {
+/**
+ * One cached public list, shared by related-project picks. Computing the
+ * per-slug related set is done uncached on top of this so the cache cannot
+ * grow with each unique URL.
+ */
+async function listPublicSummaries(): Promise<EstimateSummary[]> {
   "use cache"
   cacheTag("estimates")
-  cacheLife("hours")
+  cacheLife("minutes")
   const rows = await readDb(() =>
     prisma.estimate.findMany({
       where: PUBLIC_WHERE,
       select: summarySelect,
     }),
   )
-  const summaries = rows.map(toSummary)
+  return rows.map(toSummary)
+}
+
+export async function listRelated(current: PublishedEstimate): Promise<EstimateSummary[]> {
+  const summaries = await listPublicSummaries()
   const pool = summaries.some((item) => item.slug === current.slug) ? summaries : [...summaries, summaryFromPublished(current)]
   const lists = relatedSlugs(pool, RELATED_COUNT)
   const bySlug = new Map(pool.map((item) => [item.slug, item]))
@@ -301,7 +317,7 @@ export const MIN_INDEXED_LOCATION_ESTIMATES = 3
 export async function listLocations(): Promise<LocationSummary[]> {
   "use cache"
   cacheTag("estimates")
-  cacheLife("hours")
+  cacheLife("minutes")
   const rows = await readDb(() =>
     prisma.estimate.findMany({
       where: { ...PUBLIC_WHERE, locationSlug: { not: "" } },
@@ -323,7 +339,7 @@ export async function listLocations(): Promise<LocationSummary[]> {
 export async function listSitemapEstimates(): Promise<{ slug: string; updatedAt: string }[]> {
   "use cache"
   cacheTag("estimates")
-  cacheLife("hours")
+  cacheLife("minutes")
   const rows = await readDb(() =>
     prisma.estimate.findMany({
       where: PUBLIC_WHERE,
