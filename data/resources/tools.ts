@@ -521,7 +521,7 @@ export const toolList: ToolDef[] = [
       },
     ],
     projectTypes: ["drywall", "basement", "addition"],
-    guideSlugs: ["drywall-cost-and-quantities", "interior-paint-planning"],
+    guideSlugs: ["drywall-cost-and-quantities", "interior-paint-planning", "basement-egress-window-cost"],
     workspaceType: "drywall",
     sources: ["usg-compound", "homeguide-drywall"],
   },

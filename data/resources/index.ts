@@ -92,5 +92,5 @@ export const projectResources: Record<ProjectType, { tools: string[]; guides: st
   closet: { tools: ["drywall-calculator", "paint-calculator"], guides: ["drywall-cost-and-quantities", "interior-paint-planning"] },
   laundry: { tools: ["tile-flooring-calculator", "paint-calculator"], guides: ["lvp-vs-laminate-vs-hardwood", "interior-paint-planning"] },
   office: { tools: ["paint-calculator", "drywall-calculator"], guides: ["interior-paint-planning", "drywall-cost-and-quantities"] },
-  addition: { tools: ["concrete-footing", "drywall-calculator"], guides: ["permit-basics", "drywall-cost-and-quantities", "how-to-read-a-quote"] },
+  addition: { tools: ["concrete-footing", "drywall-calculator"], guides: ["permit-basics", "drywall-cost-and-quantities", "how-to-read-a-quote", "basement-egress-window-cost"] },
 }
