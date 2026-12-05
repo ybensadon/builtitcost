@@ -12,9 +12,11 @@ import { RelatedProjects } from "@/components/resources/related-projects"
 import { RichText } from "@/components/resources/rich-text"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { toIsoDate } from "@/lib/dates"
-import { organizationNode } from "@/lib/jsonld"
+import { organizationNode, reportDatasetNode } from "@/lib/jsonld"
 import { siteUrl } from "@/lib/site"
 import type { Block } from "@/data/resources/types"
+
+const REPORT_SLUG = "home-project-cost-report"
 
 export function generateStaticParams() {
   return guideList.map((guide) => ({ slug: guide.slug }))
@@ -65,6 +67,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
           acceptedAnswer: { "@type": "Answer", text: item.answer },
         })),
       },
+      ...(guide.slug === REPORT_SLUG ? [reportDatasetNode(guide)] : []),
     ],
   }
 
