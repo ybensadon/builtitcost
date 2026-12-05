@@ -59,7 +59,7 @@ describe("sitemap lastmod", () => {
     expect(woodFence).toBeTruthy()
     expect(egress).toBeTruthy()
     expect(toIsoDate(woodFence!.updated)).toBe("2026-11-30")
-    expect(toIsoDate(egress!.updated)).toBe("2026-12-03")
+    expect(toIsoDate(egress!.updated)).toBe("2026-12-05")
   })
 })
 
