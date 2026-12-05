@@ -628,9 +628,9 @@ export const costGuides: GuideDef[] = [
     slug: "cabinet-refacing-vs-new-doors",
     title: "Cabinet refacing versus new doors",
     description:
-      "HomeGuide’s cabinet page: refacing $5,000–$13,000, refinishing $1,500–$4,500, and new stock or semi-custom boxes at $4,500–$15,000 for an average kitchen.",
+      "HomeGuide (Sep 19, 2023): refacing $5,000–$13,000, refinishing $1,500–$4,500, and new stock or semi-custom boxes at $4,500–$15,000 for an average kitchen.",
     dek: "Refacing keeps the boxes and replaces the doors, the drawer fronts, and the visible skin. New boxes are a different scope. The published totals overlap, which is the useful part.",
-    updated,
+    updated: "December 5, 2026",
     projectTypes: ["cabinets", "kitchen"],
     toolSlugs: ["countertop-calculator"],
     related: ["countertop-cost-by-material", "plan-a-countertop-swap", "how-to-read-a-quote"],
@@ -638,18 +638,18 @@ export const costGuides: GuideDef[] = [
     faq: [
       {
         question: "Is refacing always cheaper than new cabinets?",
-        answer: "Not on these ranges. HomeGuide lists refacing at $5,000–$13,000 for an average kitchen and new stock or semi-custom cabinets at $4,500–$15,000 for the same size kitchen. The low end of new boxes can undercut refacing. Custom boxes are a different band: $15,000–$30,000.",
+        answer: "Not on these ranges. HomeGuide (Sep 19, 2023) lists refacing at $5,000–$13,000 for an average kitchen and new stock or semi-custom cabinets at $4,500–$15,000 for the same size kitchen. These figures come from 2023. The low end of new boxes can undercut refacing. Custom boxes are a different band: $15,000–$30,000.",
       },
       {
         question: "What is the per-foot version?",
-        answer: "The same page, including installation: stock $100–$400 per linear foot, semi-custom $150–$700, custom $500–$1,200. Refacing is given as a kitchen total, not a foot price.",
+        answer: "HomeGuide (Sep 19, 2023), including installation: stock $100–$400 per linear foot, semi-custom $150–$700, custom $500–$1,200. Refacing is given as a kitchen total, not a foot price.",
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s cabinet and countertop guide (the byline is September 19, 2023; the page was fetched as a 2026 cost article) separates three ways to change the look of a kitchen without pretending they are the same job. Materials lists are on [[hub:cabinet-refacing-cost]] and [[hub:kitchen-remodel-cost]]. [[homeguide-cabinets]]" },
+      { type: "p", text: "HomeGuide (Sep 19, 2023) separates three ways to change the look of a kitchen without pretending they are the same job. These cabinet figures come from 2023. Materials lists are on [[hub:cabinet-refacing-cost]] and [[hub:kitchen-remodel-cost]]. [[homeguide-cabinets]]" },
       {
         type: "table",
-        caption: "Average kitchen, HomeGuide cabinet guide",
+        caption: "Average kitchen, HomeGuide (Sep 19, 2023)",
         headers: ["Scope", "Published total"],
         rows: [
           ["Paint the cabinets", "$2,000–$6,500"],
@@ -661,7 +661,7 @@ export const costGuides: GuideDef[] = [
       },
       { type: "p", text: "Refacing, in that article’s words, replaces the doors and drawer fronts and covers the box exteriors with veneer or laminate. Refinishing strips and recolors what you already have. New boxes throw out the carcase. If the layout changes, refacing does not move a sink or a corner, and the page says keeping the old counters only works when the new boxes match the old footprint. Stone is easy to crack during that swap. [[homeguide-cabinets]]" },
       { type: "h2", text: "Count doors before you pick a path" },
-      { type: "p", text: "The BuildItCost cabinet materials list counts doors from the base run (about 0.65 per foot) and the wall run (about 0.7 per foot), plus about 0.4 drawer fronts per foot of base. A reface variant adds veneer for the frames and ends. That count is what you hand a door shop. The HomeGuide totals above are installed kitchen prices, not a price per door. [[homeguide-cabinets]]" },
+      { type: "p", text: "The BuildItCost cabinet materials list counts doors from the base run (about 0.65 per foot) and the wall run (about 0.7 per foot), plus about 0.4 drawer fronts per foot of base. A reface variant adds veneer for the frames and ends. That count is what you hand a door shop. The HomeGuide totals above are installed kitchen prices from 2023, not a price per door. [[homeguide-cabinets]]" },
       { type: "p", text: "IKEA boxes, as a separate line on the same page, are $3,000–$6,500 installed for an average 10×10 kitchen. That is a product-line total, not a species of wood. [[homeguide-cabinets]]" },
     ],
   },
