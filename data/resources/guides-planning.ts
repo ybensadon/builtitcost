@@ -97,7 +97,7 @@ export const planningGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "A counter swap fails in the measuring, not in the showroom. Record the base run in feet, the depth in inches, every inside corner, and the sink and cooktop cutouts. The calculator turns run and depth into square feet and can add 18 square feet for an island, which is the allowance on a full estimate. [[homeguide-cabinets]]" },
+      { type: "p", text: "A counter swap fails in the measuring, not in the showroom. Record the base run in feet, the depth in inches, every inside corner, and the sink and cooktop cutouts. The calculator turns run and depth into square feet and can add 18 square feet for an island, which is the allowance on a full estimate. A top-only materials list is on [[hub:countertop-replacement-cost]]. [[homeguide-cabinets]]" },
       { type: "h2", text: "Pick a row before you multiply" },
       { type: "p", text: "HomeGuide’s material table, installed: laminate $20–$80, butcher block $50–$150, quartz $50–$200, granite $80–$150. The same page’s average counter replacement is $1,500–$6,000 for a 100–200 square foot kitchen. A small quartz job can sit inside that total. A large one, or a $200 quartz, will not. Multiply your square feet by one row and write the row’s name on the quote. [[homeguide-cabinets]]" },
       { type: "h2", text: "What has to move with the top" },
@@ -207,7 +207,7 @@ export const planningGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s drywall guide, September 8, 2025, prices installation at $1.50–$3.50 per square foot of wall, or $30–$70 per sheet including hang, tape, and finish. Materials alone are $0.50–$0.80 per square foot. Labor and finishing are $1.00–$2.70. A ceiling is $1.50–$3.80. A 12×12 bedroom is $580–$1,800. [[homeguide-drywall]]" },
+      { type: "p", text: "HomeGuide’s drywall guide, September 8, 2025, prices installation at $1.50–$3.50 per square foot of wall, or $30–$70 per sheet including hang, tape, and finish. Materials alone are $0.50–$0.80 per square foot. Labor and finishing are $1.00–$2.70. A ceiling is $1.50–$3.80. A 12×12 bedroom is $580–$1,800. A drywall materials list is on [[hub:drywall-cost]]. [[homeguide-drywall]]" },
       { type: "h2", text: "Sheets" },
       { type: "p", text: "The same page lists common panels as 4×8, 4×10, and 4×12, which are 32, 40, and 48 square feet, and common thicknesses of 1/2 or 5/8 inch. Sheet prices alone are $10–$20, or $12–$20 for Sheetrock specifically. Their counting steps say not to subtract doors and windows; the calculator lets you set the opening deduction to zero if you want to follow that, or leave a doorway out if you would rather not buy board for it. The full drywall estimate subtracts openings and then adds 10 percent waste before rounding up to a sheet. [[homeguide-drywall]]" },
       { type: "h2", text: "Mud and tape" },
@@ -237,7 +237,7 @@ export const planningGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "Sherwin-Williams SuperPaint Interior Latex, product data sheet dated August 2026, covers 350–400 square feet per gallon at 4 mils wet and 1.5 mils dry. Recoat is 4 hours at 77°F and 50 percent humidity. The sheet says two coats help when you are hiding a previous color or coating new drywall. [[sw-superpaint]]" },
+      { type: "p", text: "Sherwin-Williams SuperPaint Interior Latex, product data sheet dated August 2026, covers 350–400 square feet per gallon at 4 mils wet and 1.5 mils dry. Recoat is 4 hours at 77°F and 50 percent humidity. The sheet says two coats help when you are hiding a previous color or coating new drywall. A paint materials list is on [[hub:interior-painting-cost]]. [[sw-superpaint]]" },
       { type: "p", text: "HomeGuide’s painting guide, February 6, 2026, uses a wider 300–400 square feet per gallon and a measuring method you can do with a tape: perimeter times height, minus 21 square feet per door and 16 per window. Their worked example is a 10×12 room with 8 foot ceilings: 44 feet of perimeter, 352 square feet of wall before openings. The calculator uses that opening deduction and starts coverage at 350, the low end of the SuperPaint sheet, so the gallons do not depend on perfect hide. [[homeguide-paint]] [[sw-superpaint]]" },
       { type: "h2", text: "Primer is a second can" },
       { type: "p", text: "Sherwin-Williams’ paint-calculator FAQ says a gallon of primer covers about 200–300 square feet. HomeGuide prices primer at $15–$30 a gallon and wall paint at $15–$50. The calculator plans primer at 250 square feet per gallon, the middle of the Sherwin-Williams range, and only if you turn it on. New drywall is the case the SuperPaint sheet tells you to prime, or to use two finish coats. [[sw-calculator]] [[homeguide-paint]] [[sw-superpaint]]" },
@@ -268,7 +268,7 @@ export const planningGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s December 23, 2025 patio guide prices brick or concrete pavers at $10–$17 per square foot installed, with materials at $4–$7 and labor at $6–$10. The July 10, 2025 concrete patio guide’s comparison row is wider: $10–$30. Permeable pavers on the December page are $8–$30. Use the row that matches the product, and say which page you used. [[homeguide-patio]] [[homeguide-concrete-patio]]" },
+      { type: "p", text: "HomeGuide’s December 23, 2025 patio guide prices brick or concrete pavers at $10–$17 per square foot installed, with materials at $4–$7 and labor at $6–$10. The July 10, 2025 concrete patio guide’s comparison row is wider: $10–$30. Permeable pavers on the December page are $8–$30. Use the row that matches the product, and say which page you used. The installed ranges and a materials list also live on [[guide:concrete-vs-pavers]] and [[hub:paver-patio-cost]]. [[homeguide-patio]] [[homeguide-concrete-patio]]" },
       { type: "h2", text: "Base, bedding, edge" },
       { type: "ul", items: [
         "Compacted gravel, 4–10 inches: $2–$5 per square foot installed.",
@@ -291,7 +291,7 @@ export const planningGuides: GuideDef[] = [
     updated,
     projectTypes: ["deck", "decking"],
     toolSlugs: ["deck-board-calculator"],
-    related: ["wood-vs-composite-deck", "permit-basics", "bags-vs-ready-mix"],
+    related: ["wood-vs-composite-deck", "permit-basics"],
     sources: ["homeguide-deck", "quikrete-1101"],
     faq: [
       {
@@ -304,7 +304,7 @@ export const planningGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "The deck calculator and the published deck estimate share one framing function. Joists are 16 inches on center along the length, plus the end joist. Beams are doubled, one row if the joist span is 8 feet or less and two rows if it is wider. Posts sit about every 6 feet under those beams. Footings are 12 inch rounds, and the bags use QUIKRETE’s 0.60 cubic foot yield. None of that is an engineered span table. [[quikrete-1101]]" },
+      { type: "p", text: "The deck calculator and the published deck estimate share one framing function. Joists are 16 inches on center along the length, plus the end joist. Beams are doubled, one row if the joist span is 8 feet or less and two rows if it is wider. Posts sit about every 6 feet under those beams. Footings are 12 inch rounds, and the bags use QUIKRETE’s 0.60 cubic foot yield. None of that is an engineered span table. A new-deck materials list is on [[hub:deck-building-cost]]; board replacement on an existing frame is on [[hub:deck-board-cost]]. [[quikrete-1101]]" },
       { type: "h2", text: "Boards are the line you can change" },
       { type: "p", text: "Coverage is the face width in feet times the board length. The materials list’s 5.5 inch face is what a nominal 6 inch board actually shows. Composite and some hardwoods are sold in other widths, so the field is editable and the count rounds up after waste. Hidden clips and screws are on the full estimate, not in this count. [[homeguide-deck]]" },
       { type: "h2", text: "Price the height, not only the board" },
@@ -348,19 +348,27 @@ export const planningGuides: GuideDef[] = [
   },
   {
     slug: "concrete-vs-asphalt-driveway",
-    title: "Concrete versus asphalt driveways",
+    title: "Asphalt vs. concrete driveway cost",
     description:
-      "Asphalt at $5–$12+ per square foot and concrete driveways at $6–$15, from HomeGuide. Gravel on that table is $1–$3, not the $4–$10 driveway page.",
-    dek: "The comparison table is one page. The gravel driveway article is another, and it does not agree. Thickness and the base are part of the asphalt description, not an extra invented layer.",
-    updated,
+      "HomeGuide puts asphalt driveways at $5–$12+ per sq ft and concrete at $6–$15. A 20×20 comparison, thickness, and why gravel is both $1–$3 and $4–$10.",
+    dek: "Asphalt is the cheaper installed surface on HomeGuide’s comparison table, at $5–$12+ per square foot against concrete at $6–$15. Lifespan and the gravel disagreement still belong on the same page.",
+    updated: "December 5, 2026",
     projectTypes: ["driveway", "concrete"],
     toolSlugs: ["concrete-slab", "gravel-calculator"],
     related: ["gravel-driveway-cost", "concrete-cost-per-yard", "concrete-patio-cost"],
     sources: ["homeguide-asphalt", "homeguide-gravel", "homeguide-concrete"],
     faq: [
       {
+        question: "Is asphalt cheaper than concrete?",
+        answer: "On HomeGuide’s May 28, 2025 comparison table, yes: asphalt is $5–$12+ per square foot installed and a concrete driveway is $6–$15. Asphalt labor on that page is $3–$6+ and materials are $2–$6+. Concrete still has the longer life on that table, 30–40 years against 15–30 for asphalt. Gravel is a third option, but that table’s $1–$3 does not match the gravel driveway guide’s $4–$10.",
+      },
+      {
         question: "What does a 20×20 driveway cost on this page?",
-        answer: "HomeGuide’s May 28, 2025 asphalt guide says $2,000–$4,800 for a 20×20, which is 400 square feet at $5–$12. Some contractors, that page notes, have a minimum around $2,000, which is why the small-driveway rows are marked.",
+        answer: "HomeGuide’s May 28, 2025 asphalt guide says $2,000–$4,800 for a 20×20, which is 400 square feet at $5–$12. Some contractors, that page notes, have a minimum around $2,000, which is why the small-driveway rows are marked. The same 400 square feet at the concrete row of $6–$15 is $2,400–$6,000; that concrete total is the table’s rate times the area, not a separate size line on the asphalt page.",
+      },
+      {
+        question: "What does a concrete vs. asphalt driveway cost for 20×20?",
+        answer: "For 400 square feet, the asphalt guide’s own 20×20 line is $2,000–$4,800. Concrete at $6–$15 per square foot on the same table is $2,400–$6,000. Recycled asphalt on that page is $4–$9 per square foot, and porous asphalt is $7–$15.",
       },
       {
         question: "How thick is the asphalt?",
@@ -368,7 +376,8 @@ export const planningGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s asphalt driveway guide, May 28, 2025, prices a standard hot-mix driveway at $5–$12+ per square foot installed. Labor is $3–$6+ and materials are $2–$6+. A 20×20 is $2,000–$4,800. Recycled asphalt is $4–$9. Porous asphalt is $7–$15. The comparison table on that page puts a concrete driveway at $6–$15 per square foot and a life of 30–40 years, against 15–30 for asphalt. [[homeguide-asphalt]]" },
+      { type: "h2", text: "Which is cheaper?" },
+      { type: "p", text: "Asphalt is cheaper on HomeGuide’s May 28, 2025 driveway comparison: $5–$12+ per square foot installed, against $6–$15 for concrete. A 20×20 asphalt drive on that page is $2,000–$4,800. Labor is $3–$6+ and materials are $2–$6+. Recycled asphalt is $4–$9. Porous asphalt is $7–$15, which overlaps the concrete band. [[homeguide-asphalt]]" },
       {
         type: "table",
         caption: "Driveway surfaces, HomeGuide asphalt guide, May 28, 2025",
@@ -380,9 +389,20 @@ export const planningGuides: GuideDef[] = [
           ["Pavers", "$10–$30", "25–75 years"],
         ],
       },
-      { type: "p", text: "The gravel cell is the one to treat carefully. HomeGuide’s own gravel driveway guide, December 18, 2025, says $4–$10 per square foot installed. A quote at $6 is “high” against the asphalt page’s comparison and “in range” against the gravel article. Name the source when you use either number. [[homeguide-gravel]] [[homeguide-asphalt]]" },
+      {
+        type: "table",
+        caption: "The 20×20 asphalt total is HomeGuide’s size line. The other totals apply that page’s per-square-foot rows to the footprint, including the driveway hub’s 16×50 wide / two-car example.",
+        headers: ["Footprint", "Asphalt at $5–$12", "Concrete at $6–$15"],
+        rows: [
+          ["20×20 (400 sq ft)", "$2,000–$4,800", "$2,400–$6,000"],
+          ["16×50 wide drive (800 sq ft)", "$4,000–$9,600", "$4,800–$12,000"],
+        ],
+      },
+      { type: "p", text: "The gravel cell is the one to treat carefully. HomeGuide’s own gravel driveway guide, December 18, 2025, says $4–$10 per square foot installed. A quote at $6 is “high” against the asphalt page’s comparison and “in range” against the gravel article. Name the source when you use either number. The longer gravel write-up is on [[guide:gravel-driveway-cost]]. [[homeguide-gravel]] [[homeguide-asphalt]]" },
+      { type: "h2", text: "When concrete still wins" },
+      { type: "p", text: "The same comparison table gives concrete a 30–40 year life against 15–30 for asphalt. Sealing an asphalt drive is $1–$2 per square foot every few years on that guide, and resurfacing is $3–$7. Those maintenance rows are part of why a higher first cost can still be the cheaper surface over the life on the table. Concrete also matches a house with a concrete patio or walk; patio ranges are on [[guide:concrete-patio-cost]]. [[homeguide-asphalt]]" },
       { type: "h2", text: "Concrete yards are still the truck’s unit" },
-      { type: "p", text: "The January 2026 concrete page lists a 20×24 driveway, 8.88 yards, at $1,060–$1,270 for concrete plus delivery. That volume is a 6 inch slab (480 square feet × 0.5 ÷ 27). It is not the installed $6–$15. Sealing an asphalt drive, for the maintenance side, is $1–$2 per square foot every few years on the asphalt guide, and resurfacing is $3–$7. [[homeguide-concrete]] [[homeguide-asphalt]]" },
+      { type: "p", text: "The January 2026 concrete page lists a 20×24 driveway, 8.88 yards, at $1,060–$1,270 for concrete plus delivery. That volume is a 6 inch slab (480 square feet × 0.5 ÷ 27). It is not the installed $6–$15. A materials list for the rectangle is on [[hub:driveway-cost]]; the slab list is on [[hub:concrete-slab-cost]]. Yard prices are on [[guide:concrete-cost-per-yard]]. [[homeguide-concrete]] [[homeguide-asphalt]]" },
       { type: "p", text: "Use the slab calculator for the concrete yards and the gravel calculator for the base either surface sits on. The asphalt page’s 6–8 inch gravel base is deeper than the 4 inch default, so change the depth before you order. [[homeguide-asphalt]]" },
     ],
   },

@@ -1,9 +1,23 @@
 import type { ProjectType } from "@/lib/types"
+import { projectMeta, type ProjectMeta } from "@/data/projects"
 import { costGuides } from "@/data/resources/guides-cost"
 import { planningGuides } from "@/data/resources/guides-planning"
 import type { Checklist, GlossaryEntry, GuideDef } from "@/data/resources/types"
 
 export const guideList: GuideDef[] = [...costGuides, ...planningGuides]
+
+export function costHubsForGuide(guide: GuideDef): ProjectMeta[] {
+  const seen = new Set<string>()
+  const hubs: ProjectMeta[] = []
+  for (const type of guide.projectTypes) {
+    const project = projectMeta(type)
+    if (seen.has(project.guideSlug)) continue
+    seen.add(project.guideSlug)
+    hubs.push(project)
+  }
+  return hubs
+}
+
 
 export function getGuide(slug: string): GuideDef | undefined {
   return guideList.find((guide) => guide.slug === slug)
@@ -76,7 +90,7 @@ export const projectResources: Record<ProjectType, { tools: string[]; guides: st
   roofing: { tools: ["cubic-yard-converter"], guides: ["how-to-read-a-quote", "permit-basics"] },
   basement: { tools: ["drywall-calculator", "paint-calculator"], guides: ["drywall-cost-and-quantities", "permit-basics", "basement-egress-window-cost"] },
   fence: { tools: ["fence-calculator", "concrete-post-holes"], guides: ["wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"] },
-  concrete: { tools: ["concrete-slab", "concrete-footing"], guides: ["concrete-slab-and-gazebo-pad", "concrete-cost-per-yard", "bags-vs-ready-mix"] },
+  concrete: { tools: ["concrete-slab", "concrete-footing"], guides: ["concrete-slab-and-gazebo-pad", "concrete-cost-per-yard", "bags-vs-ready-mix", "concrete-patio-cost"] },
   patio: { tools: ["paver-calculator", "concrete-slab"], guides: ["concrete-vs-pavers", "concrete-patio-cost", "paver-base-sand-and-cost"] },
   counters: { tools: ["countertop-calculator"], guides: ["countertop-cost-by-material", "plan-a-countertop-swap"] },
   cabinets: { tools: ["countertop-calculator"], guides: ["cabinet-refacing-vs-new-doors", "plan-a-countertop-swap"] },
@@ -86,7 +100,7 @@ export const projectResources: Record<ProjectType, { tools: string[]; guides: st
   gutters: { tools: ["cubic-yard-converter"], guides: ["how-to-read-a-quote", "permit-basics"] },
   siding: { tools: ["paint-calculator"], guides: ["how-to-read-a-quote", "permit-basics"] },
   windows: { tools: ["paint-calculator"], guides: ["interior-paint-planning", "how-to-read-a-quote", "basement-egress-window-cost"] },
-  driveway: { tools: ["gravel-calculator", "concrete-slab"], guides: ["gravel-driveway-cost", "concrete-vs-asphalt-driveway", "concrete-cost-per-yard"] },
+  driveway: { tools: ["gravel-calculator", "concrete-slab"], guides: ["gravel-driveway-cost", "concrete-vs-asphalt-driveway", "concrete-cost-per-yard", "concrete-patio-cost"] },
   retaining: { tools: ["concrete-footing", "gravel-calculator"], guides: ["concrete-cost-per-yard", "permit-basics"] },
   shed: { tools: ["concrete-slab", "concrete-column"], guides: ["concrete-slab-and-gazebo-pad", "bags-vs-ready-mix"] },
   closet: { tools: ["drywall-calculator", "paint-calculator"], guides: ["drywall-cost-and-quantities", "interior-paint-planning"] },

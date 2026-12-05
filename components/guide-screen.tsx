@@ -2,6 +2,7 @@ import Link from "next/link"
 import { PRICE_AS_OF } from "@/data/prices"
 import { defaultVariant, guidePath, projectMeta } from "@/data/projects"
 import { RELATED_TYPES } from "@/data/related-types"
+import { hubCopy } from "@/data/hub-copy"
 import { photoForProject } from "@/data/photos"
 import { UnsplashPhoto } from "@/components/unsplash-photo"
 import { Breadcrumbs } from "@/components/breadcrumbs"
@@ -9,6 +10,7 @@ import { Disclaimer } from "@/components/disclaimer"
 import { FaqSection } from "@/components/faq-section"
 import { FinancingCalculator } from "@/components/financing-calculator"
 import { PlanYourself } from "@/components/resources/plan-yourself"
+import { RichText } from "@/components/resources/rich-text"
 import { RemodelRoiPanel } from "@/components/remodel-roi-panel"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
@@ -76,6 +78,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
 
   const faqs = guideFaqs(type)
   const middle = project.typical[Math.min(1, project.typical.length - 1)]
+  const copy = hubCopy[type]
 
   return (
     <>
@@ -115,6 +118,16 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             <p className="mt-3 text-sm leading-6">{project.dimensionHint}</p>
           </header>
         )}
+        {copy ? (
+          <section>
+            <h2 className="text-2xl">{copy.heading}</h2>
+            {copy.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-3 max-w-3xl text-base leading-7">
+                <RichText text={paragraph} />
+              </p>
+            ))}
+          </section>
+        ) : null}
         <section>
           <h2 className="text-2xl">What the materials list includes</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">

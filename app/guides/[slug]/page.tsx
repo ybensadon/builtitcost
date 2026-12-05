@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { getGuide, guideList } from "@/data/resources"
+import { costHubsForGuide, getGuide, guideList } from "@/data/resources"
 import { sourceById } from "@/data/resources/sources"
 import { getTool } from "@/data/resources/tools"
 import { unsplashPhotos } from "@/data/photos"
@@ -38,6 +38,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
   if (!guide) notFound()
   const tools = guide.toolSlugs.map((item) => getTool(item)).filter((tool) => tool != null)
   const related = guide.related.map((item) => getGuide(item)).filter((item) => item != null)
+  const hubs = costHubsForGuide(guide)
   const crumbs = [
     { href: "/", label: "Home" },
     { href: "/guides", label: "Guides" },
@@ -119,6 +120,16 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
               {tools.slice(1).map((tool) => (
                 <Link key={tool.slug} href={`/tools/${tool.slug}`} className="mt-2 block text-center text-[14px] font-semibold text-brick">{tool.name}</Link>
               ))}
+            </div>
+          ) : null}
+          {hubs.length > 0 ? (
+            <div className="rounded-2xl border border-line bg-sand p-5">
+              <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">Cost estimates</div>
+              <ul className="mt-3 space-y-2 text-[15px] font-medium">
+                {hubs.map((item) => (
+                  <li key={item.guideSlug}><Link href={`/${item.guideSlug}`} className="hover:text-brick">{item.guideTitle} →</Link></li>
+                ))}
+              </ul>
             </div>
           ) : null}
           {related.length > 0 ? (
@@ -211,7 +222,7 @@ function BlockView({ block }: { block: Block }) {
               {block.rows.map((row) => (
                 <tr key={row.join("|")} className="border-t border-border">
                   {row.map((cell, index) => (
-                    <td key={`${cell}-${index}`} className="px-3 py-3 align-top">{cell}</td>
+                    <td key={`${cell}-${index}`} className="px-3 py-3 align-top"><RichText text={cell} /></td>
                   ))}
                 </tr>
               ))}

@@ -1,4 +1,5 @@
 import { projectMeta } from "@/data/projects"
+import { hubCopy } from "@/data/hub-copy"
 import { buildFaq } from "@/lib/content"
 import { computeEstimate, createInput } from "@/lib/estimate"
 import type { ComputedEstimate, EstimateInput, FaqItem, ProjectType } from "@/lib/types"
@@ -18,8 +19,10 @@ export function typicalGuideEstimate(type: ProjectType): { input: EstimateInput;
   return { input, estimate: computeEstimate(input) }
 }
 
-/** Four to six questions from the same FAQ builder published estimates use. */
+/** Four to six questions: optional hub FAQs first, then the shared estimate FAQ builder. */
 export function guideFaqs(type: ProjectType): FaqItem[] {
   const { input, estimate } = typicalGuideEstimate(type)
-  return buildFaq(input, estimate).slice(0, 6)
+  const extra = hubCopy[type]?.faqs ?? []
+  const remaining = Math.max(0, 6 - extra.length)
+  return [...extra, ...buildFaq(input, estimate).slice(0, remaining)]
 }

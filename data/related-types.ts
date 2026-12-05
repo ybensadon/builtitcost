@@ -12,7 +12,7 @@ export const RELATED_TYPES: Record<ProjectType, ProjectType[]> = {
   basement: ["drywall", "flooring", "painting", "bathroom", "addition", "office", "laundry"],
   fence: ["deck", "decking", "patio", "concrete", "retaining"],
   concrete: ["patio", "shed", "driveway", "fence", "deck"],
-  patio: ["concrete", "deck", "decking", "fence", "retaining"],
+  patio: ["concrete", "driveway", "deck", "decking", "fence", "retaining"],
   counters: ["kitchen", "cabinets", "backsplash", "flooring"],
   cabinets: ["kitchen", "counters", "backsplash", "painting"],
   backsplash: ["kitchen", "counters", "cabinets", "vanity"],
