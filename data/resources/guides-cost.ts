@@ -137,17 +137,29 @@ export const costGuides: GuideDef[] = [
     slug: "concrete-patio-cost",
     title: "Concrete patio cost",
     description:
-      "Plain concrete patios at $4–$12 or $5–$15 per square foot, depending on the HomeGuide page. Stamped and broom finishes stay in their own rows.",
-    dek: "Two HomeGuide patio pages, five months apart, do not print the same plain-concrete range. Both are shown. Finish type moves the number more than the rectangle does.",
-    updated,
+      "Plain concrete patios cost $4–$12 or $5–$15 per sq ft installed, depending on the HomeGuide page. A 12×12 example, finishes, and the truck ticket.",
+    dek: "Plain concrete is $4–$12 per square foot installed on HomeGuide’s July patio guide and $5–$15 on its December patio guide. Finish type moves the number more than the rectangle does.",
+    updated: "December 5, 2026",
     projectTypes: ["concrete", "patio"],
     toolSlugs: ["concrete-slab", "paver-calculator"],
-    related: ["concrete-vs-pavers", "concrete-cost-per-yard", "concrete-slab-and-gazebo-pad"],
+    related: ["concrete-vs-pavers", "concrete-cost-per-yard", "paver-base-sand-and-cost", "concrete-slab-and-gazebo-pad"],
     sources: ["homeguide-concrete-patio", "homeguide-patio", "homeguide-concrete"],
     faq: [
       {
+        question: "How much does a concrete patio cost per square foot?",
+        answer: "HomeGuide’s July 10, 2025 concrete patio guide prices plain concrete at $4–$12 per square foot installed. Its December 23, 2025 patio guide prices poured concrete at $5–$15. Broom, stamped, and other finishes have their own rows on the July table, from $6–$13 for broom to $9–$30 for stamped. The two plain/poured ranges are not averaged here.",
+      },
+      {
         question: "What does a 12×12 plain patio cost?",
         answer: "HomeGuide’s July 10, 2025 table lists $600–$1,700 for a 12×12 of plain concrete. That is 144 square feet at $4–$12. The December 23, 2025 size table, which mixes materials, lists $720–$5,000 for the same footprint.",
+      },
+      {
+        question: "What is the average cost of a 10×10 or 12×12 patio?",
+        answer: "There is no single average on these pages. A 10×10 (100 square feet) at the July plain row of $4–$12 is $400–$1,200, and at the December poured row of $5–$15 is $500–$1,500. A 12×12 of plain concrete is $600–$1,700 on the July size table. The December size table’s $720–$5,000 for 12×12 mixes materials, so it is not a plain-concrete average.",
+      },
+      {
+        question: "What does it cost to pour a concrete patio?",
+        answer: "The truck ticket and the installed patio are different numbers. HomeGuide’s January 2026 concrete page lists a 12×12 patio at 2.66 yards and $460 for concrete plus delivery. The July patio table’s installed 12×12 of plain concrete is $600–$1,700. The ticket does not include forms, gravel, finish, or labor for the rest of the job.",
       },
       {
         question: "How long before you walk on it?",
@@ -155,24 +167,39 @@ export const costGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s July 10, 2025 concrete patio guide prices plain concrete at $4–$12 per square foot installed and stained or stamped work at $8–$30. A basic 20×20 is $1,600–$4,800 on that page. Labor is described as roughly half to 60 percent of the job. [[homeguide-concrete-patio]]" },
-      { type: "p", text: "The December 23, 2025 patio guide, which covers every surface, prices poured concrete at $5–$15 per square foot and stamped concrete at $8–$19. In the same article’s prose, a basic concrete patio is still described as $4–$12, and decorative work as $8–$30. The table and the paragraph on one page already span $4 to $15 for “plain.” [[homeguide-patio]]" },
+      { type: "p", text: "A plain concrete patio costs $4–$12 per square foot installed on HomeGuide’s July 10, 2025 concrete patio guide, or $5–$15 per square foot on its December 23, 2025 patio guide. A 12×12 of plain concrete is $600–$1,700 on the July size table. Those are the two published ranges this page uses. They are not averaged. [[homeguide-concrete-patio]] [[homeguide-patio]]" },
+      { type: "p", text: "The July guide also prices a basic 20×20 at $1,600–$4,800 and describes labor as roughly half to 60 percent of the job. The December guide covers every patio surface; its table lists poured concrete at $5–$15 and stamped at $8–$19, while its prose still describes basic concrete as $4–$12 and decorative work as $8–$30. The table and the paragraph on that one page already span $4 to $15 for “plain.” [[homeguide-concrete-patio]] [[homeguide-patio]]" },
       {
         type: "table",
-        caption: "Finish ranges, HomeGuide concrete patio guide, July 10, 2025",
-        headers: ["Finish", "Per square foot installed"],
+        caption: "Cost per square foot installed, two HomeGuide patio pages",
+        headers: ["Finish", "July 10, 2025 concrete patio guide", "December 23, 2025 patio guide"],
         rows: [
-          ["Plain / smooth", "$4–$12"],
-          ["Broom", "$6–$13"],
-          ["Exposed aggregate", "$7–$18"],
-          ["Stained", "$8–$25"],
-          ["Stamped", "$9–$30"],
-          ["Epoxy coated, new slab", "$7–$22"],
+          ["Plain / poured", "$4–$12", "$5–$15"],
+          ["Broom", "$6–$13", "Not listed"],
+          ["Exposed aggregate", "$7–$18", "Not listed"],
+          ["Stained", "$8–$25", "Not listed"],
+          ["Stamped", "$9–$30", "$8–$19"],
+          ["Epoxy coated, new slab", "$7–$22", "Not listed"],
         ],
       },
+      { type: "h2", text: "Cost to pour vs. cost to install" },
+      { type: "p", text: "A pour, on the January 2026 concrete page, is the truck ticket: yards plus delivery. That page lists a 12×12 patio at 2.66 yards and $460 for concrete plus delivery, and a 10×10 shed slab at 1.85 yards and $320. Those figures are not forms, gravel, or a finished patio. The July installed 12×12 of plain concrete is $600–$1,700. Use the [[hub:concrete-slab-cost]] materials list or the slab calculator when you want the ticket and the accessories on separate lines. [[homeguide-concrete]] [[homeguide-concrete-patio]]" },
+      {
+        type: "table",
+        caption: "Published per-square-foot rows applied to common footprints. The 12×12 July total is HomeGuide’s size table; the others are that row times the area.",
+        headers: ["Size", "July plain, $4–$12", "December poured, $5–$15"],
+        rows: [
+          ["10×10 (100 sq ft)", "$400–$1,200", "$500–$1,500"],
+          ["12×12 (144 sq ft)", "$600–$1,700", "$720–$2,160"],
+          ["12×20 (240 sq ft)", "$960–$2,880", "$1,200–$3,600"],
+          ["20×20 (400 sq ft)", "$1,600–$4,800", "$2,000–$6,000"],
+        ],
+      },
+      { type: "note", text: "The December size table lists $720–$5,000 for a 12×12 patio because it mixes materials, not because poured concrete on that page reaches $5,000 for 144 square feet. The $720–$2,160 row above is the $5–$15 poured line times 144." },
       { type: "h2", text: "Thickness, mesh, and the permit line" },
       { type: "p", text: "The July guide calls 4 inches standard and 6 inches the heavier section, and puts reinforcement at $1–$3 per square foot. Permits on that page are $50–$400. The January 2026 concrete page’s installed line for a typical 6 inch slab is $5–$10 plain and $8–$18 decorative, which sits inside the wider patio ranges rather than replacing them. [[homeguide-concrete-patio]] [[homeguide-concrete]]" },
-      { type: "p", text: "A 20×20 plain patio at $4–$12 is $1,600–$4,800. The same footprint at the December poured-concrete row of $5–$15 is $2,000–$6,000. Quote both if you are explaining a bid that landed in the middle. [[homeguide-concrete-patio]] [[homeguide-patio]]" },
+      { type: "h2", text: "How a concrete patio compares with pavers" },
+      { type: "p", text: "On the same two HomeGuide pages, a paver patio is $10–$30 per square foot on the July guide and $10–$17 on the December guide, so concrete holds the low end of the published tables. The side-by-side, including a 12×14 example, is on [[guide:concrete-vs-pavers]]. The [[hub:paver-patio-cost]] page itemizes pavers, base, and sand as a materials list. The base itself is on [[guide:paver-base-sand-and-cost]]. [[homeguide-concrete-patio]] [[homeguide-patio]]" },
     ],
   },
   {
@@ -184,7 +211,7 @@ export const costGuides: GuideDef[] = [
     updated,
     projectTypes: ["driveway"],
     toolSlugs: ["gravel-calculator"],
-    related: ["concrete-vs-asphalt-driveway", "paver-base-sand-and-cost"],
+    related: ["concrete-vs-asphalt-driveway", "paver-base-sand-and-cost", "concrete-patio-cost"],
     sources: ["homeguide-gravel", "homeguide-asphalt", "homeguide-patio"],
     faq: [
       {
@@ -197,7 +224,7 @@ export const costGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s gravel driveway guide, written December 18, 2025, says $4–$10 per square foot installed, or about $4,000–$10,000 for a driveway 100 feet long and 10 feet wide. Delivered stone on that page runs $25–$50 a ton for crusher run, $30–$60 for crushed stone, $50–$100 for pea gravel, and $60–$150 for river rock. [[homeguide-gravel]]" },
+      { type: "p", text: "HomeGuide’s gravel driveway guide, written December 18, 2025, says $4–$10 per square foot installed, or about $4,000–$10,000 for a driveway 100 feet long and 10 feet wide. Delivered stone on that page runs $25–$50 a ton for crusher run, $30–$60 for crushed stone, $50–$100 for pea gravel, and $60–$150 for river rock. A materials list for the rectangle is on [[hub:driveway-cost]]. [[homeguide-gravel]]" },
       { type: "p", text: "Five months earlier, HomeGuide’s asphalt guide compared surfaces and listed a gravel driveway at $1–$3 per square foot installed. That is not a small rounding difference. The December driveway article is the one written as a gravel page; the May table is a comparison row. Show both when a quote looks “high” against the comparison and “normal” against the gravel article. [[homeguide-asphalt]] [[homeguide-gravel]]" },
       { type: "h2", text: "Depth and the extra you should order" },
       { type: "p", text: "The driveway guide wants 5–6 inches for a passenger car, in layers, and 8–12 inches under trucks or RVs. It says to order 10–15 percent extra for compaction and spillage. One ton covers about 60–80 square feet at 4 inches, and about 30 square feet if you double the depth to 8 inches. The calculator turns that coverage into a ton range per cubic yard: about 1.01–1.35. [[homeguide-gravel]]" },
@@ -233,7 +260,7 @@ export const costGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s cabinet and countertop guide (the byline is September 19, 2023; the page was fetched as a 2026 cost article) separates three ways to change the look of a kitchen without pretending they are the same job. [[homeguide-cabinets]]" },
+      { type: "p", text: "HomeGuide’s cabinet and countertop guide (the byline is September 19, 2023; the page was fetched as a 2026 cost article) separates three ways to change the look of a kitchen without pretending they are the same job. Materials lists are on [[hub:cabinet-refacing-cost]] and [[hub:kitchen-remodel-cost]]. [[homeguide-cabinets]]" },
       {
         type: "table",
         caption: "Average kitchen, HomeGuide cabinet guide",
@@ -282,7 +309,7 @@ export const costGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s countertop installation guide, dated November 28, 2023, puts kitchen countertop replacement at $50–$150 per square foot installed on average. Its quartz guide, dated March 27, 2026, has a newer comparison table that moves several materials up or down. Neither page is wrong. They are two snapshots taken more than two years apart, so this page shows both. [[homeguide-countertops]] [[homeguide-quartz]]" },
+      { type: "p", text: "HomeGuide’s countertop installation guide, dated November 28, 2023, puts kitchen countertop replacement at $50–$150 per square foot installed on average. Its quartz guide, dated March 27, 2026, has a newer comparison table that moves several materials up or down. Neither page is wrong. They are two snapshots taken more than two years apart, so this page shows both. Start a top-only materials list on [[hub:countertop-replacement-cost]], or a whole kitchen on [[hub:kitchen-remodel-cost]]. [[homeguide-countertops]] [[homeguide-quartz]]" },
       { type: "h2", text: "Two HomeGuide tables, side by side" },
       {
         type: "table",
@@ -355,7 +382,7 @@ export const costGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s flooring installation guide, February 5, 2026, is the wider survey. Luxury vinyl plank is $2–$10 in material and $4–$16 installed. Laminate is $1–$6 and $4–$14. Solid hardwood is $4–$15 and $11–$25. Engineered wood is $2–$9 and $7–$20. [[homeguide-flooring]]" },
+      { type: "p", text: "HomeGuide’s flooring installation guide, February 5, 2026, is the wider survey. Luxury vinyl plank is $2–$10 in material and $4–$16 installed. Laminate is $1–$6 and $4–$14. Solid hardwood is $4–$15 and $11–$25. Engineered wood is $2–$9 and $7–$20. A flooring materials list is on [[hub:flooring-cost]]. [[homeguide-flooring]]" },
       { type: "p", text: "The luxury vinyl guide, June 3, 2025, agrees on LVP: $2–$10 material, $2–$6 labor, $4–$16 installed. Its comparison table does not agree on the neighbors. Laminate there is $3–$8 installed, and hardwood is $6–$15. A bid at $9 a foot for laminate is inside the 2025 row and inside the 2026 row. A bid at $13 is inside only the 2026 row. [[homeguide-lvp]]" },
       {
         type: "table",
@@ -418,7 +445,7 @@ export const costGuides: GuideDef[] = [
     updated,
     projectTypes: ["patio", "concrete"],
     toolSlugs: ["concrete-slab", "paver-calculator"],
-    related: ["concrete-patio-cost", "paver-base-sand-and-cost", "wood-vs-composite-deck"],
+    related: ["concrete-patio-cost", "paver-base-sand-and-cost", "concrete-vs-asphalt-driveway"],
     sources: ["homeguide-concrete-patio", "homeguide-patio"],
     faq: [
       {
@@ -431,7 +458,7 @@ export const costGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "Put the two HomeGuide patio pages side by side and the concrete side is the wider, cheaper band. July 10, 2025: plain concrete $4–$12, pavers $10–$30, with a stated life of 30–50 years for concrete and 25–75 for pavers. December 23, 2025: poured concrete $5–$15, brick or concrete pavers $10–$17, natural stone $16–$35. [[homeguide-concrete-patio]] [[homeguide-patio]]" },
+      { type: "p", text: "Put the two HomeGuide patio pages side by side and the concrete side is the wider, cheaper band. July 10, 2025: plain concrete $4–$12, pavers $10–$30, with a stated life of 30–50 years for concrete and 25–75 for pavers. December 23, 2025: poured concrete $5–$15, brick or concrete pavers $10–$17, natural stone $16–$35. For the itemized paver list, see [[hub:paver-patio-cost]]. The poured-concrete ranges are also on [[guide:concrete-patio-cost]]. [[homeguide-concrete-patio]] [[homeguide-patio]]" },
       {
         type: "table",
         caption: "Installed patio prices, two HomeGuide pages",
@@ -471,7 +498,7 @@ export const costGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s deck guide, written February 10, 2026, prices a new deck at $25–$50 per square foot and a replacement at $30–$55. Pressure-treated pine, the row those totals describe, is $25–$50 installed. Cedar is $30–$47. Composite is $40–$80, and the Trex row on the same table is $45–$70. A 12×12 of pine is $3,600–$7,200. A 20×20 is $10,000–$20,000. [[homeguide-deck]]" },
+      { type: "p", text: "HomeGuide’s deck guide, written February 10, 2026, prices a new deck at $25–$50 per square foot and a replacement at $30–$55. Pressure-treated pine, the row those totals describe, is $25–$50 installed. Cedar is $30–$47. Composite is $40–$80, and the Trex row on the same table is $45–$70. A 12×12 of pine is $3,600–$7,200. A 20×20 is $10,000–$20,000. Start a new-deck materials list on [[hub:deck-building-cost]], or a board-replacement list on [[hub:deck-board-cost]]. [[homeguide-deck]]" },
       {
         type: "table",
         caption: "Installed deck, HomeGuide, February 10, 2026",
@@ -543,7 +570,7 @@ export const costGuides: GuideDef[] = [
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s egress window guide, written October 22, 2025, puts a basement egress window at $6,000–$8,000 installed, with a $7,000 national average, a $4,000 low, and a $12,000 high. That price includes the window, the well, digging, the foundation work, and labor. Complex jobs can go over $10,000. [[homeguide-egress]]" },
+      { type: "p", text: "HomeGuide’s egress window guide, written October 22, 2025, puts a basement egress window at $6,000–$8,000 installed, with a $7,000 national average, a $4,000 low, and a $12,000 high. That price includes the window, the well, digging, the foundation work, and labor. Complex jobs can go over $10,000. A basement finish materials list is on [[hub:basement-finishing-cost]]. [[homeguide-egress]]" },
       { type: "h2", text: "The opening has to pass three numbers at once" },
       { type: "p", text: "Boulder County’s handout quotes 2021 IRC section R310. The opening needs at least 5.7 square feet of net clear area (5 square feet at grade floor level), at least 24 inches of clear height, at least 20 inches of clear width, and a sill no more than 44 inches above the floor. “Net clear” means the opening you get by working the window normally. It is not the size of the frame or the rough opening. [[boulder-egress]]" },
       { type: "p", text: "The minimums do not add up to each other. A 20 inch by 24 inch opening is 480 square inches, which is only 3.3 square feet. At the 24 inch minimum height, the opening has to be 34.2 inches wide to reach 5.7 square feet (820.8 square inches). At the 20 inch minimum width, it has to be 41 inches tall. Ask the window supplier for the net clear width and height of the exact unit, then multiply them yourself." },

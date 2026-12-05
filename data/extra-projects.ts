@@ -54,9 +54,10 @@ export const extraProjects: ProjectMeta[] = [
     name: "Patio",
     noun: "paver patio",
     guideSlug: "paver-patio-cost",
-    guideTitle: "Paver patio material cost",
-    guideDescription: "Pavers, gravel base, bedding sand, polymeric sand, and edge restraint for a rectangular patio.",
-    lede: "Bundles of pavers, a gravel base, and the sand that locks the joints.",
+    guideTitle: "Paver patio cost per square foot",
+    guideDescription:
+      "Materials for a rectangular paver patio — pavers, gravel base, bedding sand, and joint sand — plus the published installed ranges of $10–$17 or $10–$30 per sq ft, depending on the source page.",
+    lede: "Bundles of pavers, a gravel base, and the sand that locks the joints. Installed prices on the linked guide are $10–$17 or $10–$30 per square foot.",
     blurb: "Field pavers, base, bedding sand, and edge restraint.",
     includes: ["Pavers with waste", "4 or 6 inches of gravel", "1 inch of bedding sand", "Polymeric sand", "Edge restraint"],
     typical: [

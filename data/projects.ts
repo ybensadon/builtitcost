@@ -236,6 +236,10 @@ export function projectMeta(type: ProjectType): ProjectMeta {
   return projects[type]
 }
 
+export function projectByGuideSlug(slug: string): ProjectMeta | undefined {
+  return projectList.find((project) => project.guideSlug === slug)
+}
+
 export const tierLabel: Record<Tier, string> = {
   budget: "Budget",
   midrange: "Mid-range",

@@ -37,6 +37,51 @@ export default function GuidesPage() {
           <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
             Cost ranges and planning notes. When two sources disagree, both ranges stay on the page.
           </p>
+          <nav aria-label="Guide topics" className="mt-4 grid gap-3 text-base leading-7">
+            <p>
+              <span className="font-medium">Concrete, patios, and driveways. </span>
+              <Link href="/guides/concrete-patio-cost" className="font-medium text-primary underline-offset-4 hover:underline">Concrete patio cost</Link>
+              {", "}
+              <Link href="/guides/concrete-vs-pavers" className="font-medium text-primary underline-offset-4 hover:underline">Concrete versus pavers</Link>
+              {", "}
+              <Link href="/guides/concrete-vs-asphalt-driveway" className="font-medium text-primary underline-offset-4 hover:underline">Asphalt vs. concrete driveway cost</Link>
+              {", "}
+              <Link href="/paver-patio-cost" className="font-medium text-primary underline-offset-4 hover:underline">Paver patio cost per square foot</Link>
+              {", "}
+              <Link href="/driveway-cost" className="font-medium text-primary underline-offset-4 hover:underline">Driveway material cost</Link>
+              {", and "}
+              <Link href="/concrete-slab-cost" className="font-medium text-primary underline-offset-4 hover:underline">Concrete slab material cost</Link>
+              .
+            </p>
+            <p>
+              <span className="font-medium">Decks. </span>
+              <Link href="/deck-building-cost" className="font-medium text-primary underline-offset-4 hover:underline">Deck building materials</Link>
+              {", "}
+              <Link href="/deck-board-cost" className="font-medium text-primary underline-offset-4 hover:underline">Deck board replacement</Link>
+              {", "}
+              <Link href="/guides/wood-vs-composite-deck" className="font-medium text-primary underline-offset-4 hover:underline">Wood versus composite</Link>
+              {", and "}
+              <Link href="/guides/deck-boards-joists-and-cost" className="font-medium text-primary underline-offset-4 hover:underline">Boards, joists, and cost</Link>
+              .
+            </p>
+            <p>
+              <span className="font-medium">Interior. </span>
+              <Link href="/kitchen-remodel-cost" className="font-medium text-primary underline-offset-4 hover:underline">Kitchen remodel</Link>
+              {", "}
+              <Link href="/guides/countertop-cost-by-material" className="font-medium text-primary underline-offset-4 hover:underline">Countertop cost by material</Link>
+              {", "}
+              <Link href="/bathroom-remodel-cost" className="font-medium text-primary underline-offset-4 hover:underline">Bathroom remodel</Link>
+              {", "}
+              <Link href="/guides/lvp-vs-laminate-vs-hardwood" className="font-medium text-primary underline-offset-4 hover:underline">LVP, laminate, and hardwood</Link>
+              {", "}
+              <Link href="/guides/interior-paint-planning" className="font-medium text-primary underline-offset-4 hover:underline">Interior paint planning</Link>
+              {", "}
+              <Link href="/guides/drywall-cost-and-quantities" className="font-medium text-primary underline-offset-4 hover:underline">Drywall cost</Link>
+              {", and "}
+              <Link href="/guides/basement-egress-window-cost" className="font-medium text-primary underline-offset-4 hover:underline">Basement egress windows</Link>
+              .
+            </p>
+          </nav>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {guideList.map((guide) => (
               <li key={guide.slug}>
