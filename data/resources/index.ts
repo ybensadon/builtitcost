@@ -101,7 +101,7 @@ export const projectResources: Record<ProjectType, { tools: string[]; guides: st
   siding: { tools: ["paint-calculator"], guides: ["how-to-read-a-quote", "permit-basics"] },
   windows: { tools: ["paint-calculator"], guides: ["interior-paint-planning", "how-to-read-a-quote", "basement-egress-window-cost"] },
   driveway: { tools: ["gravel-calculator", "concrete-slab"], guides: ["gravel-driveway-cost", "concrete-vs-asphalt-driveway", "concrete-cost-per-yard", "concrete-patio-cost"] },
-  retaining: { tools: ["concrete-footing", "gravel-calculator"], guides: ["concrete-cost-per-yard", "permit-basics"] },
+  retaining: { tools: ["concrete-footing", "gravel-calculator"], guides: ["retaining-wall-cost-by-material", "concrete-cost-per-yard", "permit-basics"] },
   shed: { tools: ["concrete-slab", "concrete-column"], guides: ["concrete-slab-and-gazebo-pad", "bags-vs-ready-mix"] },
   closet: { tools: ["drywall-calculator", "paint-calculator"], guides: ["drywall-cost-and-quantities", "interior-paint-planning"] },
   laundry: { tools: ["tile-flooring-calculator", "paint-calculator"], guides: ["lvp-vs-laminate-vs-hardwood", "interior-paint-planning"] },
