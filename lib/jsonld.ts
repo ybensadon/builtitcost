@@ -1,3 +1,6 @@
+import { sourceById } from "@/data/resources/sources"
+import type { GuideDef } from "@/data/resources/types"
+import { toIsoDate } from "@/lib/dates"
 import { SITE_NAME, siteUrl } from "@/lib/site"
 
 export interface FaqEntry {
@@ -32,5 +35,35 @@ export function organizationLd() {
   return {
     "@context": "https://schema.org",
     ...organizationNode(),
+  }
+}
+
+/**
+ * Dataset node for the stats report guide only. It describes the tables the page shows, so it stays
+ * in step with the visible content. No distribution or license is claimed: the ranges belong to the
+ * publishers named in each row.
+ */
+export function reportDatasetNode(guide: GuideDef) {
+  const modified = toIsoDate(guide.updated)
+  return {
+    "@type": "Dataset" as const,
+    name: "Home project cost ranges compiled from public sources, 2027 planning edition",
+    description:
+      "Installed cost ranges for common home projects, Cost vs. Value average job cost and resale value, regional averages, and BLS trade wages, each with the source and date it was published.",
+    url: `${siteUrl()}/guides/${guide.slug}`,
+    dateModified: modified,
+    temporalCoverage: `2023-09/${modified.slice(0, 7)}`,
+    spatialCoverage: { "@type": "Country" as const, name: "United States" },
+    creator: { "@type": "Organization" as const, name: SITE_NAME, url: siteUrl() },
+    isAccessibleForFree: true,
+    isBasedOn: guide.sources.map((id) => sourceById(id).url),
+    variableMeasured: [
+      "Installed cost per square foot",
+      "Installed project total",
+      "Average job cost",
+      "Resale value",
+      "Cost recouped (percent)",
+      "Hourly wage (10th percentile, median, 90th percentile)",
+    ],
   }
 }

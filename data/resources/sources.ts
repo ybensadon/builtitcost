@@ -312,6 +312,34 @@ export const sources: Source[] = [
     published: "Retail listing; price changes",
     accessed: "December 3, 2026",
   },
+  {
+    id: "cvv-2025",
+    name: "Zonda and Journal of Light Construction, 2025 Cost vs. Value Report, national averages",
+    url: "https://www.jlconline.com/cost-vs-value/2025/",
+    published: "September 2025",
+    accessed: "December 5, 2026",
+  },
+  {
+    id: "cvv-2025-middle-atlantic",
+    name: "2025 Cost vs. Value Report, Middle Atlantic region page",
+    url: "https://www.jlconline.com/cost-vs-value/2025/middle-atlantic/",
+    published: "September 2025",
+    accessed: "December 5, 2026",
+  },
+  {
+    id: "cvv-2025-west-south-central",
+    name: "2025 Cost vs. Value Report, West South Central region page",
+    url: "https://www.jlconline.com/cost-vs-value/2025/west-south-central/",
+    published: "September 2025",
+    accessed: "December 5, 2026",
+  },
+  {
+    id: "cvv-2025-east-south-central",
+    name: "2025 Cost vs. Value Report, East South Central region page",
+    url: "https://www.jlconline.com/cost-vs-value/2025/east-south-central/",
+    published: "September 2025",
+    accessed: "December 5, 2026",
+  },
 ]
 
 const byId = new Map(sources.map((source) => [source.id, source]))
