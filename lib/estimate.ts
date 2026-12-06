@@ -73,6 +73,7 @@ interface RawSpec {
   net: number
   waste?: number
   note: string
+  tier?: Tier
 }
 
 const LABOR: Record<ProjectType, Record<Tier, { low: number; high: number; basis: string }>> = {
@@ -412,7 +413,7 @@ function materialize(specItem: RawSpec, input: EstimateInput, multiplier: number
   const edit: LineEdit = input.edits[specItem.id] ?? {}
   if (edit.removed) return null
   const materialId = edit.materialId || specItem.materialId
-  const tier = edit.tier || input.tier
+  const tier = edit.tier || specItem.tier || input.tier
   const material = getMaterial(materialId)
   const waste = specItem.waste ?? material.waste
   const net = positive(specItem.net)

@@ -496,7 +496,7 @@ export const costGuides: GuideDef[] = [
       },
       {
         question: "Can I bag a 10×10 pad?",
-        answer: "A 4 inch, 10×10 pad is 1.23 cubic yards, or about 33.3 cubic feet. At 0.60 cubic feet per 80 lb bag that is 56 bags before waste. HomeGuide treats under a full truck as a short load. The full estimate bags pads under about 2 yards and prices larger ones as ready-mix.",
+        answer: "A 4 inch, 10×10 pad is 1.23 cubic yards, or about 33.3 cubic feet. At 0.60 cubic feet per 80 lb bag that is 56 bags before waste. HomeGuide treats under a full truck as a short load. The full estimate prices that pad both ways and lists the cheaper one. At mid-range prices that is about $398 in bags (59 bags with 5 percent waste). A 1.5 yard short load is about $457 once the $53 per yard adder and the $110 mixing fee are in, so the list uses bags.",
       },
     ],
     blocks: [
@@ -814,11 +814,11 @@ export const costGuides: GuideDef[] = [
       { type: "p", text: "HomeGuide’s January 2026 concrete page prices the yard at $119–$147 with delivery inside 20 miles, then adds $53 per yard under 10 yards and calls the result about $172. A 1.23 yard, 4 inch, 10×10 pad is a short load on that definition. The concrete-plus-delivery line for their 1.85 yard shed slab is $320, which is about $173 a yard and lines up with the short-load description rather than the $119 base. [[homeguide-concrete]]" },
       { type: "p", text: "The same page says the driver has about 90 minutes, or 300 revolutions, before the load starts to set. Bags do not have that clock. They do have a mixing limit: the data sheet wants at least 1 cubic foot of mixer capacity per 80 lb bag, and about 6 to 9 pints of water for that bag. [[homeguide-concrete]] [[quikrete-1101]]" },
       { type: "h2", text: "How the estimate chooses" },
-      { type: "p", text: "The slab materials list prices pads under about 2 cubic yards as 80 lb bags and larger pads as ready-mix. Two yards is 90 bags before waste, which is the point where a short-load fee is usually less painful than a mixer marathon. Fence posts stay in bags either way: the holes are too small and too scattered for a truck. [[homeguide-concrete]]" },
+      { type: "p", text: "The slab materials list prices every pad both ways and lists the cheaper one, so a bigger pad never prices below a smaller one. Small pads are cheaper in bags. Past about 2 yards the short load wins, because 90 bags is a lot of mixing for one afternoon. Fence posts stay in bags either way: the holes are too small and too scattered for a truck. [[homeguide-concrete]]" },
       { type: "ul", items: [
-        "Under 1 yard: bags, unless a supplier will mix a quarter-yard and you can place it before it sets.",
-        "About 1–2 yards: price both. A short load plus the $60–$110 mixing fee can still beat 50-plus bags.",
-        "Over 2 yards: the materials list uses ready-mix. Add 5–10 percent, which is the waste HomeGuide tells you to order.",
+        "Under about 2 yards: the materials list uses bags. HomeGuide delivers short loads from 1 yard, in quarter-yard steps, and the mixing fee is $110 at that size.",
+        "About 2 yards and up: the list uses a ready-mix short load, with the $53 per yard adder and the $60–$110 mixing fee on their own lines.",
+        "Near a full truck: the adder stops at 10 yards, so from a pour of about 7 yards the list prices a full 10 yard truck, which costs less than a short load that size. Add 5–10 percent for waste, which is what HomeGuide tells you to order.",
       ] },
     ],
   },

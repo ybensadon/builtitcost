@@ -69,7 +69,7 @@ export const planningGuides: GuideDef[] = [
         "6 inches: a 10×10 is 1.85 yards, matching HomeGuide’s shed line.",
         "QUIKRETE Concrete Mix is specified for pours 2 inches thick or more. Do not use the bag yield for a skim coat.",
       ] },
-      { type: "p", text: "Under about 2 yards, the full estimate stays with 80 lb bags at 0.60 cubic feet each. Over that, it prices ready-mix and you should ask the plant about the $53 per yard short-load adder HomeGuide prints for loads under 10 yards. [[quikrete-1101]] [[homeguide-concrete]]" },
+      { type: "p", text: "The full estimate prices both 80 lb bags at 0.60 cubic feet each and a ready-mix short load, and lists the cheaper one. A short load carries the $53 per yard adder HomeGuide prints for loads under 10 yards, plus its on-site mixing fee. Small pads are cheaper in bags, and from about 2 yards up the truck is. [[quikrete-1101]] [[homeguide-concrete]]" },
       { type: "h2", text: "The morning of the pour" },
       { type: "p", text: "QUIKRETE’s sheet says to dampen the subgrade without leaving puddles, place the concrete full depth in one pass, and cut control joints 1 inch deep every 6–8 feet. Cure for 5 days in warm weather or 7 days when it is 50–70°F, and protect the slab from freezing for the first 48 hours. HomeGuide’s patio guide says you can walk at 24–48 hours and should expect about 30 days for a full cure. Those clocks measure different things. [[quikrete-1101]] [[homeguide-concrete-patio]]" },
       { type: "p", text: "Budget a permit if the pad is a patio: $50–$400 on the July 2025 patio guide, $200–$300 for most patios up to 400 square feet on the December 2025 patio guide. The two figures are both HomeGuide. [[homeguide-concrete-patio]] [[homeguide-patio]]" },

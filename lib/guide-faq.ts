@@ -13,6 +13,7 @@ export function typicalGuideEstimate(type: ProjectType): { input: EstimateInput;
     lengthFt: row.length,
     widthFt: row.width,
     heightFt: meta.heightFromWidth ? row.width : undefined,
+    variant: row.variant,
     tier: "midrange",
     regionId: "national",
   })
