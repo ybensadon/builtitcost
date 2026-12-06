@@ -12,7 +12,7 @@ export function QuickStart({ places }: { places: PlanningPlace[] }) {
   const [type, setType] = useState<ProjectType>("shed")
   const project = projectMeta(type)
   const [sizeIndex, setSizeIndex] = useState(1)
-  const [placeId, setPlaceId] = useState(places.find((place) => place.city === "Missoula")?.id ?? places[0]?.id ?? "national")
+  const [placeId, setPlaceId] = useState("national")
   const size = project.typical[Math.min(sizeIndex, project.typical.length - 1)]
   const preview = useMemo(() => `${trim(size.length)} × ${trim(size.width)} ft`, [size])
 
@@ -46,6 +46,7 @@ export function QuickStart({ places }: { places: PlanningPlace[] }) {
         <label className="rounded-xl px-4 py-2.5 md:w-[180px]">
           <span className="block text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">City</span>
           <select value={placeId} onChange={(event) => setPlaceId(event.target.value)} className="mt-0.5 h-11 w-full bg-transparent text-[17px] font-semibold">
+            <option value="national">National average</option>
             {places.map((place) => <option key={place.id} value={place.id}>{place.label}</option>)}
           </select>
         </label>
