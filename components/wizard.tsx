@@ -9,7 +9,7 @@ import { PhotoStart } from "@/components/photo-start"
 import { PhotoCredit, PhotoScrim } from "@/components/unsplash-photo"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
-import { planningInput, planningPlaces, placeById, isProjectType } from "@/lib/planning"
+import { isProjectType, isTier, placeById, planningPlaces, startHref, startInput, startStepFromSearchParams, typicalSizeRow } from "@/lib/planning"
 import { listHref } from "@/lib/saved-projects"
 import type { ProjectType, Tier } from "@/lib/types"
 
@@ -33,38 +33,38 @@ const tiers: { id: Tier; copy: string }[] = [
 export function Wizard() {
   const router = useRouter()
   const params = useSearchParams()
-  const step = Math.min(4, Math.max(1, Number(params.get("step") || "1")))
   const initialType = params.get("type")
+  const hasType = Boolean(initialType && isProjectType(initialType))
+  const step = startStepFromSearchParams(params.get("step"), initialType)
   const [type, setType] = useState<ProjectType>(initialType && isProjectType(initialType) ? initialType : "shed")
   const project = projectMeta(type)
   const [lengthFt, setLengthFt] = useState(Number(params.get("length")) || project.typical[1]?.length || project.typical[0].length)
   const [widthFt, setWidthFt] = useState(Number(params.get("width")) || project.typical[1]?.width || project.typical[0].width)
   const places = useMemo(() => planningPlaces(), [])
-  const [placeId, setPlaceId] = useState(params.get("place") || places.find((place) => place.city === "Missoula")?.id || places[0]?.id || "national")
+  const [placeId, setPlaceId] = useState(
+    params.get("place") || (hasType ? "national" : (places.find((place) => place.city === "Missoula")?.id || places[0]?.id || "national")),
+  )
   const [query, setQuery] = useState("")
-  const [tier, setTier] = useState<Tier>("midrange")
+  const initialTier = params.get("tier")
+  const [tier, setTier] = useState<Tier>(initialTier && isTier(initialTier) ? initialTier : "midrange")
 
-  const input = useMemo(() => {
-    const next = planningInput({ type, size: lengthFt * widthFt, placeId, tier })
-    next.lengthFt = lengthFt
-    next.widthFt = widthFt
-    return next
-  }, [type, lengthFt, widthFt, placeId, tier])
+  const input = useMemo(
+    () => startInput({ type, lengthFt, widthFt, placeId, tier }),
+    [type, lengthFt, widthFt, placeId, tier],
+  )
   const estimate = useMemo(() => computeEstimate(input), [input])
   const filtered = places.filter((place) => place.label.toLowerCase().includes(query.toLowerCase())).slice(0, 8)
 
   function choose(nextType: ProjectType) {
-    const row = projectMeta(nextType).typical[1] ?? projectMeta(nextType).typical[0]
+    const row = typicalSizeRow(nextType)
     setType(nextType)
     setLengthFt(row.length)
     setWidthFt(row.width)
-    const search = new URLSearchParams({ step: "2", type: nextType, length: String(row.length), width: String(row.width), place: placeId, tier })
-    router.push(`/start?${search.toString()}`)
+    router.push(startHref({ type: nextType, step: 2, lengthFt: row.length, widthFt: row.width, placeId, tier }))
   }
 
   function go(next: number) {
-    const search = new URLSearchParams({ step: String(next), type, length: String(lengthFt), width: String(widthFt), place: placeId, tier })
-    router.push(`/start?${search.toString()}`)
+    router.push(startHref({ type, step: next, lengthFt, widthFt, placeId, tier }))
   }
 
   return (
@@ -114,8 +114,7 @@ export function Wizard() {
                   setType(result.type)
                   setLengthFt(result.lengthFt)
                   setWidthFt(result.widthFt)
-                  const search = new URLSearchParams({ step: "2", type: result.type, length: String(result.lengthFt), width: String(result.widthFt), place: placeId, tier })
-                  router.push(`/start?${search.toString()}`)
+                  router.push(startHref({ type: result.type, step: 2, lengthFt: result.lengthFt, widthFt: result.widthFt, placeId, tier }))
                 }} />
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-2">

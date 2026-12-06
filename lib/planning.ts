@@ -25,9 +25,14 @@ export interface PlanningPlace {
 
 const TIERS: Tier[] = ["budget", "midrange", "premium"]
 
-function basisSize(type: ProjectType) {
+/** Middle typical size row from the project guide. Same row the homepage cards use. */
+export function typicalSizeRow(type: ProjectType) {
   const typical = projectMeta(type).typical
   return typical[Math.min(1, typical.length - 1)]
+}
+
+function basisSize(type: ProjectType) {
+  return typicalSizeRow(type)
 }
 
 function round2(value: number): number {
@@ -154,6 +159,61 @@ export function planningInput(options: {
     state: place.state,
     zip: place.zip,
   })
+}
+
+/** Inputs the homepage cards price: typical middle size, mid-range, national average unless overridden. */
+export function startInput(options: {
+  type: ProjectType
+  lengthFt?: number
+  widthFt?: number
+  placeId?: string
+  tier?: Tier
+}): EstimateInput {
+  const row = typicalSizeRow(options.type)
+  const lengthFt = options.lengthFt ?? row.length
+  const widthFt = options.widthFt ?? row.width
+  const place = placeById(options.placeId ?? "national")
+  return createInput(options.type, {
+    useSketch: false,
+    lengthFt,
+    widthFt,
+    heightFt: projectMeta(options.type).heightFromWidth ? widthFt : undefined,
+    tier: options.tier ?? "midrange",
+    regionId: place.regionId,
+    city: place.city,
+    state: place.state,
+    zip: place.zip,
+  })
+}
+
+/** Deep link into the four-question start flow. Card taps use step 2 with the card defaults. */
+export function startHref(options: {
+  type: ProjectType
+  step?: number
+  lengthFt?: number
+  widthFt?: number
+  placeId?: string
+  tier?: Tier
+}): string {
+  const row = typicalSizeRow(options.type)
+  const params = new URLSearchParams({
+    step: String(options.step ?? 2),
+    type: options.type,
+    length: String(options.lengthFt ?? row.length),
+    width: String(options.widthFt ?? row.width),
+    place: options.placeId ?? "national",
+    tier: options.tier ?? "midrange",
+  })
+  return `/start?${params.toString()}`
+}
+
+/** Step 1 unless a valid project type is already in the URL, in which case skip to question 2. An explicit step always wins, so Back still works. */
+export function startStepFromSearchParams(step: string | null | undefined, type: string | null | undefined): number {
+  const hasType = typeof type === "string" && isProjectType(type)
+  if (step == null || step === "") return hasType ? 2 : 1
+  const value = Number(step)
+  if (!Number.isFinite(value)) return hasType ? 2 : 1
+  return Math.min(4, Math.max(1, Math.trunc(value)))
 }
 
 export function workspaceHref(input: EstimateInput): string {
