@@ -3,6 +3,7 @@ import Link from "next/link"
 import { checklists, glossary, guideList } from "@/data/resources"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { guidesShareImages } from "@/lib/share-image"
 
 const description =
   "Cost guides, a glossary, and checklists for planning a remodel. Dollar figures in the articles name the public source and the date they were read."
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Guides",
   description,
   alternates: { canonical: "/guides" },
-  openGraph: { title: "Guides", description, url: "/guides" },
+  openGraph: { title: "Guides", description, url: "/guides", images: guidesShareImages },
 }
 
 export default function GuidesPage() {

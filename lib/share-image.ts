@@ -6,7 +6,6 @@ export const SHARE_IMAGE_ALT =
  * Default Open Graph / Twitter image for pages that set `openGraph` without
  * their own image file. Next does not merge a parent `opengraph-image` file
  * into a child `openGraph` object, so those pages must set `images` explicitly.
- * Routes with their own `opengraph-image.tsx` should not use this.
  */
 export const defaultShareImages = [
   {
@@ -17,22 +16,42 @@ export const defaultShareImages = [
   },
 ]
 
-/** Parent `/guides` opengraph-image, for glossary and checklists. */
+/** Parent `/guides` opengraph-image, for glossary, checklists, and guide articles. */
 export const guidesShareImages = [
   {
-    url: "/guides/opengraph-image",
+    url: "/guides/opengraph-image.png",
     width: 1200,
     height: 630,
-    alt: "BuildItCost cost guides",
+    alt: "BuildItCost cost guides with the source named. Quantities you can check. Dollar figures only with a source.",
   },
 ]
 
-/** Parent `/tools` opengraph-image, for financing and resale-value pages. */
+/** Parent `/tools` opengraph-image, for calculators, financing, and resale pages. */
 export const toolsShareImages = [
   {
-    url: "/tools/opengraph-image",
+    url: "/tools/opengraph-image.png",
     width: 1200,
     height: 630,
-    alt: "BuildItCost calculators",
+    alt: "BuildItCost calculators. Count yards, bags, boards, and boxes.",
+  },
+]
+
+/** `/estimates` opengraph-image, for the library and individual estimate pages. */
+export const estimatesShareImages = [
+  {
+    url: "/estimates/opengraph-image.png",
+    width: 1200,
+    height: 630,
+    alt: "BuildItCost estimate library. A material list with the waste already counted.",
+  },
+]
+
+/** `/methodology` opengraph-image. */
+export const methodologyShareImages = [
+  {
+    url: "/methodology/opengraph-image.png",
+    width: 1200,
+    height: 630,
+    alt: "How BuildItCost estimates. How a measurement becomes a material list.",
   },
 ]

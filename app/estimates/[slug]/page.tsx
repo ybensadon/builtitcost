@@ -10,6 +10,7 @@ import { EstimateCards } from "@/components/estimate-cards"
 import { ResultView } from "@/components/result-view"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { getEstimate, listRelated } from "@/lib/estimates-store"
+import { estimatesShareImages } from "@/lib/share-image"
 import { shortCrumb } from "@/lib/size-label"
 import { formatDisplayDate } from "@/lib/dates"
 import { organizationNode } from "@/lib/jsonld"
@@ -27,7 +28,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   "use cache"
-  cacheLife("hours")
+  cacheLife("brief")
   const { slug } = await props.params
   cacheTag("estimates", `estimate:${slug}`)
   try {
@@ -45,6 +46,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
         description: estimate.metaDescription,
         url: `/estimates/${estimate.slug}`,
         type: "article",
+        images: estimatesShareImages,
       },
     }
   } catch {

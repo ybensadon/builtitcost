@@ -1,5 +1,10 @@
 import sharp from "sharp"
 
+// Keep native buffers small on the 512 MiB Render instance. Upload
+// processing still needs sharp; next/image optimization does not.
+sharp.cache(false)
+sharp.concurrency(1)
+
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp"])
 export const MAX_PHOTO_BYTES = 8 * 1024 * 1024
 export const MAX_PHOTOS = 6

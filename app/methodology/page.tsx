@@ -7,6 +7,7 @@ import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { regions } from "@/lib/regions"
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site"
+import { methodologyShareImages } from "@/lib/share-image"
 
 const description =
   "How BuildItCost turns a measurement into yards, bags, and a material price, and which public pages the guide ranges were read from on November 30, 2026."
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: "How we estimate",
   description,
   alternates: { canonical: "/methodology" },
-  openGraph: { title: "How we estimate", description, url: "/methodology" },
+  openGraph: { title: "How we estimate", description, url: "/methodology", images: methodologyShareImages },
 }
 
 export default function MethodologyPage() {
