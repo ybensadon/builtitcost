@@ -23,6 +23,9 @@ export interface PlanningPlace {
   label: string
 }
 
+/** Tallest wall or ceiling height a shared link may carry. */
+const MAX_HEIGHT_FT = 30
+
 const TIERS: Tier[] = ["budget", "midrange", "premium"]
 
 /** Middle typical size row from the project guide. Same row the homepage cards use. */
@@ -109,6 +112,189 @@ export function dimensionsForSize(
   return { lengthFt: round2(length), widthFt: round2(width) }
 }
 
+/** One size control in the start flow. Values on screen are `stored / scale`; the estimate keeps `stored` feet. */
+export interface SizeField {
+  /** Which stored dimension the control edits. */
+  dim: "length" | "width"
+  label: string
+  unit: "ft" | "windows"
+  /** stored = shown * scale. Gutters show both eaves (scale 0.5), windows show a count (scale 4 ft of wall each). */
+  scale: number
+  min: number
+  max: number
+  step: number
+  hint?: string
+}
+
+export interface SizeModel {
+  /** Step-2 heading, with the right grammar for the project. */
+  heading: string
+  subheading: string
+  fields: SizeField[]
+  /** Single or double sinks instead of a size (vanity). */
+  sinks?: boolean
+}
+
+type AreaBounds = [lengthMin: number, lengthMax: number, widthMin: number, widthMax: number]
+
+const AREA_BOUNDS: Partial<Record<ProjectType, AreaBounds>> = {
+  kitchen: [4, 40, 4, 40],
+  bathroom: [3, 30, 3, 30],
+  flooring: [2, 100, 2, 100],
+  painting: [4, 60, 4, 60],
+  drywall: [4, 60, 4, 60],
+  deck: [4, 60, 4, 40],
+  roofing: [10, 100, 10, 80],
+  basement: [8, 80, 8, 60],
+  concrete: [2, 60, 2, 60],
+  patio: [4, 60, 4, 60],
+  counters: [4, 40, 4, 40],
+  cabinets: [4, 40, 4, 40],
+  backsplash: [4, 40, 4, 40],
+  decking: [4, 60, 4, 40],
+  siding: [10, 100, 10, 60],
+  driveway: [8, 150, 8, 40],
+  shed: [4, 30, 4, 30],
+  laundry: [4, 20, 4, 20],
+  office: [6, 30, 6, 30],
+  addition: [6, 50, 6, 50],
+}
+
+const STEP_HEADINGS: Record<ProjectType, string> = {
+  kitchen: "How big is the kitchen?",
+  bathroom: "How big is the bathroom?",
+  flooring: "How big is the floor?",
+  painting: "How big is the room?",
+  drywall: "How big is the room?",
+  deck: "How big is the deck?",
+  roofing: "How big is the house footprint?",
+  basement: "How big is the basement?",
+  fence: "How long is the fence?",
+  concrete: "How big is the slab?",
+  patio: "How big is the patio?",
+  counters: "How big is the kitchen?",
+  cabinets: "How big is the kitchen?",
+  backsplash: "How big is the kitchen?",
+  vanity: "Single or double vanity?",
+  decking: "How big is the deck?",
+  gutters: "How much gutter do you need?",
+  siding: "How big is the house footprint?",
+  windows: "How many windows?",
+  driveway: "How big is the driveway?",
+  retaining: "How long is the wall?",
+  shed: "How big is the shed?",
+  closet: "How big is the closet?",
+  laundry: "How big is the laundry room?",
+  office: "How big is the office?",
+  addition: "How big is the addition?",
+}
+
+const ROOM_NOTE = "Length and width of the room, not just the cabinet run."
+
+function areaStep(max: number): number {
+  return max > 40 ? 2 : 1
+}
+
+/** The size controls the start flow shows for a project, in the same units the hero quick-start uses. */
+export function sizeModel(type: ProjectType): SizeModel {
+  const heading = STEP_HEADINGS[type]
+  const subheading = "Rough is fine. You can fine-tune it on the next page."
+  if (type === "fence") {
+    return {
+      heading,
+      subheading,
+      fields: [
+        { dim: "length", label: "Fence length", unit: "ft", scale: 1, min: 10, max: 1000, step: 10 },
+        { dim: "width", label: "Fence height", unit: "ft", scale: 1, min: 3, max: 8, step: 1 },
+      ],
+    }
+  }
+  if (type === "retaining") {
+    return {
+      heading,
+      subheading: "Walls over about 4 ft often need an engineer and a permit. This is a garden-wall list.",
+      fields: [
+        { dim: "length", label: "Wall length", unit: "ft", scale: 1, min: 4, max: 200, step: 5 },
+        { dim: "width", label: "Wall height", unit: "ft", scale: 1, min: 1, max: 6, step: 1 },
+      ],
+    }
+  }
+  if (type === "closet") {
+    return {
+      heading,
+      subheading: "A closet 6 ft deep or more is treated as a walk-in.",
+      fields: [
+        { dim: "length", label: "Shelf run", unit: "ft", scale: 1, min: 2, max: 30, step: 1 },
+        { dim: "width", label: "Closet depth", unit: "ft", scale: 1, min: 2, max: 12, step: 1 },
+      ],
+    }
+  }
+  if (type === "gutters") {
+    return {
+      heading,
+      subheading: "Total length of gutter, both eaves counted. A typical house is about 100 ft.",
+      fields: [{ dim: "length", label: "Gutter, both eaves", unit: "ft", scale: 0.5, min: 20, max: 400, step: 10 }],
+    }
+  }
+  if (type === "windows") {
+    return {
+      heading,
+      subheading: "Count each window opening. Patio doors count too.",
+      fields: [{ dim: "length", label: "Windows", unit: "windows", scale: 4, min: 1, max: 30, step: 1 }],
+    }
+  }
+  if (type === "vanity") {
+    return { heading, subheading: "Just the vanity swap. The shower and the rest of the bathroom stay as they are.", fields: [], sinks: true }
+  }
+  const [lengthMin, lengthMax, widthMin, widthMax] = AREA_BOUNDS[type] ?? [2, 100, 2, 100]
+  const note = type === "counters" || type === "cabinets" || type === "backsplash" ? ROOM_NOTE : subheading
+  return {
+    heading,
+    subheading: note,
+    fields: [
+      { dim: "length", label: "Length", unit: "ft", scale: 1, min: lengthMin, max: lengthMax, step: areaStep(lengthMax) },
+      { dim: "width", label: "Width", unit: "ft", scale: 1, min: widthMin, max: widthMax, step: areaStep(widthMax) },
+    ],
+  }
+}
+
+/** Allowed stored length and width in feet for a project. The start flow and shared links both use these. */
+export function sizeBounds(type: ProjectType): { length: [number, number]; width: [number, number] } {
+  const fields = sizeModel(type).fields
+  const length = fields.find((field) => field.dim === "length")
+  const width = fields.find((field) => field.dim === "width")
+  return {
+    length: length ? [length.min * length.scale, length.max * length.scale] : [3, 30],
+    width: width ? [width.min * width.scale, width.max * width.scale] : type === "windows" ? [4, 20] : type === "gutters" ? [10, 80] : [3, 30],
+  }
+}
+
+/** Clamp one stored dimension into the project's range. Not a number falls back to the typical size. */
+export function clampDimension(type: ProjectType, dim: "length" | "width", value: number): number {
+  const row = typicalSizeRow(type)
+  const [min, max] = sizeBounds(type)[dim]
+  const fallback = dim === "length" ? row.length : row.width
+  const base = Number.isFinite(value) && value > 0 ? value : fallback
+  return round2(Math.min(max, Math.max(min, base)))
+}
+
+/** What the control shows for a stored dimension. */
+export function displayValue(field: SizeField, stored: number): number {
+  const shown = stored / field.scale
+  return field.unit === "windows" ? Math.max(1, Math.round(shown)) : Math.round(shown * 10) / 10
+}
+
+/** The stored dimension for a value typed or stepped on the control, clamped to the control's range. */
+export function storedValue(field: SizeField, shown: number): number {
+  const clamped = Math.min(field.max, Math.max(field.min, Number.isFinite(shown) ? shown : field.min))
+  const whole = field.unit === "windows" ? Math.round(clamped) : Math.round(clamped * 10) / 10
+  return round2(whole * field.scale)
+}
+
+export function regionLabel(regionId: string): string {
+  return regions.find((region) => region.id === regionId)?.label ?? regionId
+}
+
 /** Cities already used on published samples, each tied to that sample's region. */
 export function planningPlaces(): PlanningPlace[] {
   const seen = new Set<string>()
@@ -168,6 +354,7 @@ export function startInput(options: {
   widthFt?: number
   placeId?: string
   tier?: Tier
+  variant?: string
 }): EstimateInput {
   const row = typicalSizeRow(options.type)
   const lengthFt = options.lengthFt ?? row.length
@@ -179,6 +366,7 @@ export function startInput(options: {
     widthFt,
     heightFt: projectMeta(options.type).heightFromWidth ? widthFt : undefined,
     tier: options.tier ?? "midrange",
+    variant: options.variant,
     regionId: place.regionId,
     city: place.city,
     state: place.state,
@@ -194,6 +382,7 @@ export function startHref(options: {
   widthFt?: number
   placeId?: string
   tier?: Tier
+  variant?: string
 }): string {
   const row = typicalSizeRow(options.type)
   const params = new URLSearchParams({
@@ -204,6 +393,7 @@ export function startHref(options: {
     place: options.placeId ?? "national",
     tier: options.tier ?? "midrange",
   })
+  if (options.variant) params.set("variant", options.variant)
   return `/start?${params.toString()}`
 }
 
@@ -244,7 +434,7 @@ function paramNumber(value: string | string[] | undefined): number | undefined {
   return Number.isFinite(number) ? number : undefined
 }
 
-/** Build a workspace input from query params. Null unless type, length, and width are present. */
+/** Build a workspace input from query params. Null unless type, length, and width are present and above zero. Sizes outside the project's range are clamped. */
 export function inputFromSearchParams(
   params: Record<string, string | string[] | undefined>,
 ): EstimateInput | null {
@@ -252,7 +442,8 @@ export function inputFromSearchParams(
   if (!isProjectType(type)) return null
   const lengthFt = paramNumber(params.length)
   const widthFt = paramNumber(params.width)
-  if (lengthFt == null || widthFt == null) return null
+  if (lengthFt == null || widthFt == null || lengthFt <= 0 || widthFt <= 0) return null
+  const heightValue = paramNumber(params.height)
   const tierValue = param(params.tier)
   const regionValue = param(params.region)
   const region = regions.find((item) => item.id === regionValue)
@@ -261,9 +452,9 @@ export function inputFromSearchParams(
   const variant = variants.some((item) => item.id === variantValue) ? variantValue : undefined
   return createInput(type, {
     useSketch: param(params.sketch) === "1",
-    lengthFt,
-    widthFt,
-    heightFt: paramNumber(params.height),
+    lengthFt: clampDimension(type, "length", lengthFt),
+    widthFt: clampDimension(type, "width", widthFt),
+    heightFt: heightValue != null && heightValue >= 0 ? Math.min(MAX_HEIGHT_FT, heightValue) : undefined,
     tier: isTier(tierValue) ? tierValue : undefined,
     regionId: region?.id,
     city: param(params.city).slice(0, 60),
