@@ -19,7 +19,7 @@ export default function ListPage(props: { searchParams: Promise<Record<string, s
           <ListBody searchParams={props.searchParams} />
         </Suspense>
       </main>
-      <SiteFooter />
+      <SiteFooter leaveBarRoom />
     </>
   )
 }

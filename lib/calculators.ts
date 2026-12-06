@@ -59,9 +59,10 @@ export function round2(n: number): number {
 
 export function formatQty(n: number, digits = 2): string {
   if (!Number.isFinite(n)) return "0"
+  const value = Math.min(Math.abs(n), 1_000_000_000) * Math.sign(n || 0)
   const max = Math.max(0, Math.min(20, digits))
-  const min = Math.abs(n) > 0 && Math.abs(n) < 20 ? Math.min(2, max) : 0
-  return n.toLocaleString("en-US", { maximumFractionDigits: max, minimumFractionDigits: min })
+  const min = Math.abs(value) > 0 && Math.abs(value) < 20 ? Math.min(2, max) : 0
+  return value.toLocaleString("en-US", { maximumFractionDigits: max, minimumFractionDigits: min, useGrouping: true })
 }
 
 export interface CalcRow {
@@ -73,6 +74,36 @@ export interface CalcRow {
 export interface CalcResult {
   rows: CalcRow[]
   steps: string[]
+  prompt?: string
+}
+
+/** Dimensions of zero or a blank field should not silently compute a zero result. */
+const ALLOW_ZERO = new Set(["waste", "openings", "doors", "windows", "bagCuFt", "base", "sand"])
+
+/** Hard cap so a typed 999999999 cannot produce scientific notation or 30-digit totals. */
+export const TOOL_INPUT_MAX = 100_000
+
+const EMPTY_PROMPT = "Enter a size in each field to see a result."
+const NEGATIVE_PROMPT = "Amounts can't be negative. Enter a positive number to see a result."
+
+export function normalizeToolInputs(inputs: ToolInputs): { inputs: ToolInputs; prompt?: string } {
+  const next: ToolInputs = { ...inputs }
+  for (const [key, value] of Object.entries(inputs)) {
+    if (typeof value === "string" && value.trim() === "") {
+      if (ALLOW_ZERO.has(key)) {
+        next[key] = 0
+        continue
+      }
+      return { inputs: next, prompt: EMPTY_PROMPT }
+    }
+    if (typeof value !== "number" && typeof value !== "string") continue
+    const parsed = typeof value === "number" ? value : Number(value)
+    if (!Number.isFinite(parsed)) continue
+    if (parsed < 0) return { inputs: next, prompt: NEGATIVE_PROMPT }
+    if (parsed === 0 && !ALLOW_ZERO.has(key)) return { inputs: next, prompt: EMPTY_PROMPT }
+    next[key] = Math.min(parsed, TOOL_INPUT_MAX)
+  }
+  return { inputs: next }
 }
 
 export type ToolInputs = Record<string, number | string>
@@ -139,6 +170,9 @@ function cylinderCuFt(diameterIn: number, depthIn: number, count: number): numbe
 }
 
 export function runTool(kind: string, inputs: ToolInputs): CalcResult {
+  const normalized = normalizeToolInputs(inputs)
+  if (normalized.prompt) return { rows: [], steps: [], prompt: normalized.prompt }
+  inputs = normalized.inputs
   switch (kind) {
     case "concrete-slab":
       return slab(inputs)

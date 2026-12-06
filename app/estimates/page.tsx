@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Suspense, type ReactNode } from "react"
-import { projectList } from "@/data/projects"
+import { projectList, projectMeta } from "@/data/projects"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { listEstimates } from "@/lib/estimates-store"
@@ -57,6 +57,15 @@ async function Library({
           </Filter>
         ))}
       </div>
+      {projectType ? (
+        <p className="mt-4 text-sm">
+          Showing {projectMeta(projectType).name.toLowerCase()} estimates,{" "}
+          <Link href="/estimates" className="font-medium text-primary underline-offset-4 hover:underline">
+            clear filter
+          </Link>
+          .
+        </p>
+      ) : null}
       <div className="mt-6">
         {estimates.length === 0 ? (
           <p className="text-sm text-muted-foreground">No estimates in this view yet.</p>

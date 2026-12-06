@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import type { ToolDef } from "@/data/resources/types"
-import { runTool, type ToolInputs } from "@/lib/calculators"
+import { runTool, TOOL_INPUT_MAX, type ToolInputs } from "@/lib/calculators"
 
 export function ToolCalculator({ tool }: { tool: ToolDef }) {
   const [values, setValues] = useState<ToolInputs>(tool.defaults)
@@ -36,10 +36,19 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
                 inputMode="decimal"
                 type="number"
                 min={field.min}
-                max={field.max}
+                max={field.max ?? TOOL_INPUT_MAX}
                 step={field.step ?? 1}
-                value={String(values[field.id] ?? "")}
-                onChange={(event) => setValues((current) => ({ ...current, [field.id]: event.target.value === "" ? 0 : Number(event.target.value) }))}
+                value={values[field.id] === "" ? "" : String(values[field.id] ?? "")}
+                onChange={(event) => {
+                  const raw = event.target.value
+                  if (raw === "") {
+                    setValues((current) => ({ ...current, [field.id]: "" }))
+                    return
+                  }
+                  const next = Number(raw)
+                  const cap = field.max ?? TOOL_INPUT_MAX
+                  setValues((current) => ({ ...current, [field.id]: Number.isFinite(next) ? Math.min(next, cap) : raw }))
+                }}
               />
             )}
           </label>
@@ -47,23 +56,29 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
       </form>
       <div className="rounded-2xl border border-border bg-card p-4">
         <h2 className="text-2xl">Result</h2>
-        <dl className="mt-3 divide-y divide-border">
-          {result.rows.map((row) => (
-            <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:items-baseline">
-              <dt className="text-base">{row.label}</dt>
-              <dd className="text-base font-medium sm:text-right">
-                {row.value}
-                {row.detail ? <span className="mt-0.5 block font-normal text-muted-foreground sm:max-w-xs">{row.detail}</span> : null}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <h3 className="mt-4 text-xl">With these numbers</h3>
-        <ol className="mt-2 grid list-decimal gap-2 pl-5 text-base leading-7">
-          {result.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
+        {result.prompt ? (
+          <p className="mt-3 text-base leading-7 text-muted-foreground">{result.prompt}</p>
+        ) : (
+          <>
+            <dl className="mt-3 divide-y divide-border">
+              {result.rows.map((row) => (
+                <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:items-baseline">
+                  <dt className="text-base">{row.label}</dt>
+                  <dd className="text-base font-medium sm:text-right">
+                    {row.value}
+                    {row.detail ? <span className="mt-0.5 block font-normal text-muted-foreground sm:max-w-xs">{row.detail}</span> : null}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <h3 className="mt-4 text-xl">With these numbers</h3>
+            <ol className="mt-2 grid list-decimal gap-2 pl-5 text-base leading-7">
+              {result.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </>
+        )}
       </div>
     </div>
   )

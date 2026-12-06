@@ -23,10 +23,11 @@ export function generateStaticParams() {
   return guideList.map((guide) => ({ slug: guide.slug }))
 }
 
+
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await props.params
   const guide = getGuide(slug)
-  if (!guide) return { title: "Guide" }
+  if (!guide) notFound()
   return {
     title: guide.title,
     description: guide.description,

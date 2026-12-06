@@ -1,7 +1,5 @@
 import Link from "next/link"
-import { Suspense } from "react"
 import { notFound } from "next/navigation"
-import { cacheLife, cacheTag } from "next/cache"
 import type { Metadata } from "next"
 import { guidePath, projectMeta } from "@/data/projects"
 import { PlanYourself } from "@/components/resources/plan-yourself"
@@ -27,13 +25,10 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  "use cache"
-  cacheLife("brief")
   const { slug } = await props.params
-  cacheTag("estimates", `estimate:${slug}`)
   try {
     const estimate = await getEstimate(slug)
-    if (!estimate || estimate.unpublishedAt) return { title: "Estimate not found", robots: { index: false, follow: false } }
+    if (!estimate || estimate.unpublishedAt) notFound()
     const listed = estimate.visibility === "public" && estimate.indexable
     return {
       // Titles are 60 characters or fewer already, so the " · BuildItCost" suffix is skipped.
@@ -54,31 +49,38 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   }
 }
 
-export default function EstimatePage(props: { params: Promise<{ slug: string }> }) {
-  return (
-    <>
-      <SiteHeader />
-      <Suspense fallback={<p className="px-4 py-10 text-sm">Loading this estimate…</p>}>
-        <EstimateBody params={props.params} />
-      </Suspense>
-      <SiteFooter />
-    </>
-  )
-}
-
-async function EstimateBody({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
+export default async function EstimatePage(props: { params: Promise<{ slug: string }> }) {
+  const { slug } = await props.params
   let estimate: Awaited<ReturnType<typeof getEstimate>>
   try {
     estimate = await getEstimate(slug)
   } catch {
-    return <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library is unavailable. Run npm run db:setup.</p>
+    return (
+      <>
+        <SiteHeader />
+        <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library is unavailable. Run npm run db:setup.</p>
+        <SiteFooter />
+      </>
+    )
   }
   if (!estimate || estimate.unpublishedAt) notFound()
   try {
-    return await EstimateView(estimate)
+    const view = await EstimateView(estimate)
+    return (
+      <>
+        <SiteHeader />
+        {view}
+        <SiteFooter leaveBarRoom />
+      </>
+    )
   } catch {
-    return <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library is unavailable. Run npm run db:setup.</p>
+    return (
+      <>
+        <SiteHeader />
+        <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library is unavailable. Run npm run db:setup.</p>
+        <SiteFooter />
+      </>
+    )
   }
 }
 

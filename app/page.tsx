@@ -87,7 +87,7 @@ export default async function HomePage() {
             </div>
             <div className="relative">
               <div className="relative aspect-[5/6] max-h-[640px] w-full overflow-hidden rounded-[1.75rem] shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)] lg:aspect-[4/5]">
-                <UnsplashPhoto photo={unsplashPhotos.shed2} width={1100} height={1300} className="size-full object-cover" priority linked corner="start" alt="A small blue backyard shed" />
+                <UnsplashPhoto photo={unsplashPhotos.shed2} width={1100} height={1300} className="size-full object-cover" linked corner="start" alt="A small blue backyard shed" />
               </div>
               <div className="absolute -left-2 bottom-8 w-[320px] -rotate-2 lg:-left-10 lg:w-[390px]">
                 <div className="receipt mt-[9px] rounded-b-md px-5 pt-5 pb-4 shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)]">

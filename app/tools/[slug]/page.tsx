@@ -20,10 +20,11 @@ export function generateStaticParams() {
   return toolList.map((tool) => ({ slug: tool.slug }))
 }
 
+
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await props.params
   const tool = getTool(slug)
-  if (!tool) return { title: "Calculator" }
+  if (!tool) notFound()
   return {
     title: tool.title,
     description: tool.description,

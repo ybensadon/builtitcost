@@ -1,21 +1,70 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { isGone } from "@/lib/gone"
+import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } from "@/lib/known-pages"
 
 /**
  * Pages an admin unpublished or deleted answer 410 Gone, not a soft 404, so search engines drop them.
  * The list comes from /api/gone and is cached for a minute. If it cannot be read the request passes through.
+ *
+ * Unknown guide, tool, estimate, and location slugs are 404 here so the first hit is a real 404
+ * (not a 200 PPR shell) and is never cached as a year-long s-maxage 200.
  */
 export async function proxy(request: NextRequest) {
-  const slug = request.nextUrl.pathname.replace(/^\/estimates\//, "").split("/")[0]
-  if (slug && (await isGone(slug, request.nextUrl.origin))) {
-    return new NextResponse(
-      "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex\"><title>Removed</title></head><body><h1>This estimate was removed</h1><p><a href=\"/estimates\">Browse the estimate library</a></p></body></html>",
-      { status: 410, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } },
-    )
+  const { pathname } = request.nextUrl
+  const origin = request.nextUrl.origin
+
+  const estimateSlug = matchSlug(pathname, "/estimates/")
+  if (estimateSlug) {
+    if (await isGone(estimateSlug, origin)) {
+      return goneResponse()
+    }
+    const exists = await estimateExists(estimateSlug, origin)
+    if (exists === false) return notFoundResponse()
+    return NextResponse.next()
   }
+
+  const guideSlug = matchSlug(pathname, "/guides/")
+  if (guideSlug && !isKnownGuideSlug(guideSlug)) return notFoundResponse()
+
+  const toolSlug = matchSlug(pathname, "/tools/")
+  if (toolSlug && !isKnownToolSlug(toolSlug)) return notFoundResponse()
+
+  const locationSlug = matchSlug(pathname, "/locations/")
+  if (locationSlug) {
+    const exists = await locationExists(locationSlug, origin)
+    if (exists === false) return notFoundResponse()
+  }
+
   return NextResponse.next()
 }
 
 export const config = {
-  matcher: "/estimates/:slug",
+  matcher: ["/estimates/:slug", "/guides/:slug", "/tools/:slug", "/locations/:slug"],
+}
+
+function matchSlug(pathname: string, prefix: string): string | null {
+  if (!pathname.startsWith(prefix)) return null
+  const slug = pathname.slice(prefix.length).split("/")[0]
+  return slug || null
+}
+
+function goneResponse(): NextResponse {
+  return new NextResponse(
+    "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex\"><title>Removed</title></head><body><h1>This estimate was removed</h1><p><a href=\"/estimates\">Browse the estimate library</a></p></body></html>",
+    { status: 410, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate" } },
+  )
+}
+
+function notFoundResponse(): NextResponse {
+  return new NextResponse(
+    "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex\"><title>Page not found</title></head><body><h1>That page is not in the notebook.</h1><p>The estimate may have been removed, or the address is off by a character.</p><p><a href=\"/estimates\">Browse estimates</a> · <a href=\"/guides\">Guides</a></p></body></html>",
+    {
+      status: 404,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      },
+    },
+  )
 }

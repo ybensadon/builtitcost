@@ -30,6 +30,8 @@ export interface AmortizationResult {
   totalOfPayments: number
   totalInterest: number
   totalPaid: number
+  annualRatePercent: number
+  rateClamped: boolean
 }
 
 export class FinanceInputError extends Error {
@@ -66,27 +68,35 @@ export function monthlyPayment(principal: number, annualRatePercent: number, ter
 export function amortize(input: AmortizationInput): AmortizationResult {
   const projectCost = input.projectCost
   const termMonths = input.termMonths
-  const annualRatePercent = input.annualRatePercent
   if (!Number.isFinite(projectCost) || projectCost < 0) {
     throw new FinanceInputError("Project cost has to be a number that is zero or more.")
   }
   if (!Number.isFinite(input.downPayment) || input.downPayment < 0) {
     throw new FinanceInputError("Down payment has to be a number that is zero or more.")
   }
-  if (!Number.isFinite(annualRatePercent) || annualRatePercent < 0) {
+  if (!Number.isFinite(input.annualRatePercent) || input.annualRatePercent < 0) {
     throw new FinanceInputError("Enter an interest rate of zero or more.")
   }
   if (!Number.isFinite(termMonths) || termMonths <= 0 || !Number.isInteger(termMonths)) {
     throw new FinanceInputError("Term has to be a whole number of months.")
   }
 
+  const rateClamped = input.annualRatePercent > 36
+  const annualRatePercent = Math.min(36, input.annualRatePercent)
   const rawDown = input.downIsPercent ? projectCost * (input.downPayment / 100) : input.downPayment
+  if (rawDown > projectCost) {
+    throw new FinanceInputError("The down payment is larger than the project cost, so there is nothing left to finance.")
+  }
   const downPayment = Math.min(projectCost, Math.max(0, rawDown))
   const principal = roundCents(projectCost - downPayment)
   const unrounded = monthlyPayment(principal, annualRatePercent, termMonths)
   const payment = roundCents(unrounded)
-  const totalOfPayments = roundCents(payment * termMonths)
-  const totalInterest = roundCents(totalOfPayments - principal)
+  let totalOfPayments = roundCents(payment * termMonths)
+  let totalInterest = roundCents(totalOfPayments - principal)
+  if (annualRatePercent === 0 || totalInterest < 0) {
+    totalInterest = 0
+    totalOfPayments = principal
+  }
   return {
     projectCost: roundCents(projectCost),
     downPayment: roundCents(downPayment),
@@ -96,5 +106,7 @@ export function amortize(input: AmortizationInput): AmortizationResult {
     totalOfPayments,
     totalInterest,
     totalPaid: roundCents(totalOfPayments + downPayment),
+    annualRatePercent,
+    rateClamped,
   }
 }
