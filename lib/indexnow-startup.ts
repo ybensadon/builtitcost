@@ -10,8 +10,15 @@ import {
   type SitemapStamp,
 } from "@/lib/indexnow"
 
-/** Postgres advisory lock key (two int4 arguments). Released if the process exits. */
-export const INDEXNOW_LOCK_KEYS = [872198, 331204] as const
+/**
+ * Session advisory-lock id (signed int8).
+ * `pg_try_advisory_lock` / `pg_advisory_unlock` overload `(bigint)` and `(int, int)` only.
+ * Prisma binds JavaScript integers as bigint, so two arguments become
+ * `pg_try_advisory_lock(bigint, bigint)`, which Postgres does not have.
+ * One bigint parameter, cast in SQL, matches the single-key overload.
+ * The lock is released on unlock or when the session ends.
+ */
+export const INDEXNOW_LOCK_KEY = BigInt("872198331204")
 
 export const INDEXNOW_SNAPSHOT_ID = "current"
 
@@ -48,6 +55,14 @@ export function shouldAutoPing(env: NodeJS.ProcessEnv = process.env): boolean {
   return false
 }
 
+function lockFailureDetail(err: unknown): string {
+  const message = err instanceof Error ? err.message : String(err)
+  if (!err || typeof err !== "object" || !("code" in err)) return message
+  const code = err.code
+  if (typeof code !== "string" || code.length === 0 || message.includes(code)) return message
+  return `${message} (${code})`
+}
+
 function stampsFromSitemap(entries: Array<{ url: string; lastModified?: string | Date }>): SitemapStamp[] {
   const stamps: SitemapStamp[] = []
   for (const entry of entries) {
@@ -64,7 +79,15 @@ function stampsFromSitemap(entries: Array<{ url: string; lastModified?: string |
 
 export async function syncIndexNow(runtime: IndexNowRuntime): Promise<SyncIndexNowResult> {
   const log = runtime.log ?? ((message: string) => console.info(`[indexnow] ${message}`))
-  const locked = await runtime.tryLock()
+  let locked: boolean
+  try {
+    locked = await runtime.tryLock()
+  } catch (err) {
+    console.error(
+      `[indexnow] advisory lock query failed; skipping this boot with no ping and no snapshot write: ${lockFailureDetail(err)}`,
+    )
+    return { pinged: [], firstRun: false, skipped: "lock-error" }
+  }
   if (!locked) {
     log("another instance holds the advisory lock; skipping")
     return { pinged: [], firstRun: false, skipped: "lock" }
@@ -180,21 +203,17 @@ async function saveSnapshot(snapshot: Record<string, string>): Promise<void> {
 }
 
 async function tryLock(): Promise<boolean> {
-  try {
-    const rows = await prisma.$queryRaw<[{ acquired: boolean }]>`
-      SELECT pg_try_advisory_lock(${INDEXNOW_LOCK_KEYS[0]}, ${INDEXNOW_LOCK_KEYS[1]}) AS acquired
-    `
-    return Boolean(rows[0]?.acquired)
-  } catch (err) {
-    console.error("[indexnow] could not take advisory lock", err)
-    return false
-  }
+  const rows = await prisma.$queryRaw<Array<{ acquired: boolean }>>`
+    SELECT pg_try_advisory_lock(${INDEXNOW_LOCK_KEY}::bigint) AS acquired
+  `
+  const acquired = rows[0]?.acquired
+  return acquired === true
 }
 
 async function unlock(): Promise<void> {
   try {
     await prisma.$queryRaw`
-      SELECT pg_advisory_unlock(${INDEXNOW_LOCK_KEYS[0]}, ${INDEXNOW_LOCK_KEYS[1]})
+      SELECT pg_advisory_unlock(${INDEXNOW_LOCK_KEY}::bigint)
     `
   } catch (err) {
     console.error("[indexnow] could not release advisory lock", err)
