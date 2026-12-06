@@ -201,21 +201,19 @@ export function Wizard() {
               </div>
             </>
           ) : null}
-          {step === 2 && type && model ? (
+          {step === 2 && type && model && project ? (
             <>
               <h1 className="mt-2 font-display text-[44px] leading-[1.02] font-extrabold lg:text-[60px]">{model.heading}</h1>
               <p className="mt-3 text-[18px] text-ink-soft">{model.subheading}</p>
               {model.sinks ? (
-                <div className="mt-9 grid gap-4 sm:grid-cols-2">
-                  {[
-                    { id: "single", title: "Single vanity", copy: "One sink. The usual replacement." },
-                    { id: "double", title: "Double vanity", copy: "Two sinks, a longer top, and a second faucet." },
-                  ].map((item) => {
+                <div className="mt-9 grid gap-4 sm:grid-cols-3">
+                  {(project.variants ?? []).map((item) => {
+                    const choice = vanityChoice(item.id, item.label)
                     const selected = (variant ?? "single") === item.id
                     return (
                       <button key={item.id} type="button" aria-pressed={selected} onClick={() => setVariant(item.id)} className={`rounded-2xl bg-white p-6 text-left shadow-sm ${selected ? "border-[3px] border-brick" : "border border-line"}`}>
-                        <h3 className="font-display text-[26px] font-bold">{item.title}</h3>
-                        <p className="mt-2 text-[15.5px] leading-relaxed text-ink-soft">{item.copy}</p>
+                        <h3 className="font-display text-[26px] font-bold">{choice.title}</h3>
+                        <p className="mt-2 text-[15.5px] leading-relaxed text-ink-soft">{choice.copy}</p>
                       </button>
                     )
                   })}
@@ -327,6 +325,14 @@ export function Wizard() {
       </div>
     </div>
   )
+}
+
+/** Single or double sinks, plus the pinned 36 in cabinet. "single" stays the usual replacement. */
+function vanityChoice(id: string, label: string): { title: string; copy: string } {
+  if (id === "single-36") return { title: "36 in single", copy: "One 36 inch vanity, the smallest cabinet." }
+  if (id === "double") return { title: "Double vanity", copy: "Two sinks, a longer top, and a second faucet." }
+  if (id === "single") return { title: "Single vanity", copy: "One sink. The usual replacement." }
+  return { title: label, copy: "" }
 }
 
 function CityRow({ place, selected, onPick }: { place: PlanningPlace; selected: boolean; onPick: () => void }) {

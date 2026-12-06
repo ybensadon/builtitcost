@@ -123,6 +123,20 @@ describe("start flow size model", () => {
     expect(startHref({ type: "vanity", variant: "double" })).toContain("variant=double")
     expect(startHref({ type: "vanity" })).not.toContain("variant")
   })
+
+  it("keeps the 36 in single vanity distinct from the usual single", () => {
+    const pinned = computeEstimate(startInput({ type: "vanity", lengthFt: 5, widthFt: 8, variant: "single-36", tier: "midrange" }))
+    const usual = computeEstimate(startInput({ type: "vanity", lengthFt: 8, widthFt: 8, variant: "single", tier: "midrange" }))
+    expect(pinned.lines.find((line) => line.id === "vanity")?.unitPrice).toBe(280)
+    expect(usual.lines.find((line) => line.id === "vanity")?.unitPrice).toBe(720)
+    expect(pinned.materialTotal).toBeLessThan(usual.materialTotal)
+    expect(startHref({ type: "vanity", variant: "single-36" })).toContain("variant=single-36")
+    const fromLink = inputFromSearchParams({ type: "vanity", length: "5", width: "8", variant: "single-36" })
+    expect(fromLink?.variant).toBe("single-36")
+    expect(computeEstimate(fromLink!).materialTotal).toBe(pinned.materialTotal)
+    // No variant still prices the usual single, which is the homepage card and the middle row.
+    expect(startInput({ type: "vanity" }).variant).toBe("single")
+  })
 })
 
 describe("shared link validation", () => {
@@ -184,8 +198,14 @@ describe("wizard source", () => {
     expect(wizard).not.toContain("Missoula")
     expect(quick).not.toContain("Missoula")
     expect(quick).toContain('useState("national")')
+    expect(quick).toContain("size.variant")
+    expect(quick).toContain("heightFromWidth")
+    expect(quick).toContain('row.variant === "single-36" ? "36 in"')
     expect(wizard).not.toMatch(/useState<ProjectType>\(/)
     expect(wizard).toContain("useState<ProjectType | null>")
+    expect(wizard).toContain('id === "single-36"')
+    expect(wizard).toContain("Single vanity")
+    expect(wizard).toContain("Double vanity")
   })
 
   it("shows the city and 'materials only' on the mobile bar, and hides the duplicate in-page buttons below lg", () => {
