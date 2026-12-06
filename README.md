@@ -147,6 +147,14 @@ Production pages load the standard gtag.js snippet from the root layout when a G
 
 `npm run start` runs `next start` on `0.0.0.0` and `$PORT` (4317 if `PORT` is unset).
 
+IndexNow is enabled automatically on a Render production boot. The app compares the current sitemap URL set and `lastmod` values to a snapshot stored in Postgres, takes an advisory lock so a second instance or a restart cannot double-ping, and POSTs only the URLs that were added, changed, or removed to `https://api.indexnow.org/indexnow`. The first boot (no snapshot yet) does **not** submit all sitemap URLs; it pings only a short seed list (the four new cost guides) after `https://builditcost.com/<key>.txt` is live, then stores the full snapshot. Later boots with no sitemap changes ping nothing. This is used instead of a GitHub Action because Render has no post-deploy hook, the new sitemap already lives in the starting process, and waiting only on the key file from CI would fire too early on later deploys (the file is already live from the previous release). To ping specific URLs by hand after a deploy:
+
+```bash
+npm run indexnow -- --seed
+npm run indexnow -- /guides/interior-painting-cost-by-room
+npm run indexnow -- --dry-run --seed
+```
+
 Set these in Render. The Blueprint fills the first two. Leave the optional keys empty until you have them. `sync: false` means Render will not overwrite a value you type in the dashboard.
 
 | Variable | Required | Purpose |
@@ -169,6 +177,7 @@ Set these in Render. The Blueprint fills the first two. Leave the optional keys 
 | `S3_REGION` | with S3 | Region, for example `us-east-1` |
 | `S3_ACCESS_KEY_ID` | with S3 | Access key |
 | `S3_SECRET_ACCESS_KEY` | with S3 | Secret key |
+| `INDEXNOW_DISABLE` | no | Set to `1` to skip the production boot ping. The key file stays in `public/`. |
 
 `DATABASE_URL` must be present at build time so the sample pages can be prerendered. The Blueprint's `fromDatabase` link does that. The Blueprint attaches `builditcost.com`. Render then adds `www.builditcost.com` and redirects it to the apex. Point both DNS records at Render. The app also redirects `www` to `https://builditcost.com` if a www request reaches the service.
 

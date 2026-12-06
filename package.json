@@ -12,7 +12,8 @@
     "db:setup": "prisma migrate deploy && tsx prisma/seed.ts",
     "db:seed": "tsx prisma/seed.ts",
     "audit:flag-test": "tsx scripts/flag-test-estimates.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "indexnow": "tsx scripts/indexnow-ping.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

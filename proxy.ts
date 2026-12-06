@@ -11,8 +11,15 @@ import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } fro
  * Guide and tool slugs come from the in-repo catalogs. Estimate and location slugs come from a
  * short-lived in-process snapshot read from the database, so a valid page does not call this server.
  */
+export function shouldBypassSlugCheck(pathname: string): boolean {
+  // IndexNow and other root text files must never hit the slug 404 logic,
+  // even if the matcher is later widened.
+  return pathname.endsWith(".txt")
+}
+
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl
+  if (shouldBypassSlugCheck(pathname)) return NextResponse.next()
   const origin = request.nextUrl.origin
   const keepAlive = (promise: Promise<unknown>) => event.waitUntil(promise)
 
