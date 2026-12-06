@@ -14,6 +14,9 @@ import {
   planningInput,
   planningPlaces,
   sizeProfile,
+  startHref,
+  startInput,
+  startStepFromSearchParams,
   workspaceHref,
 } from "@/lib/planning"
 import { quoteCheck } from "@/lib/quote-check"
@@ -94,6 +97,81 @@ describe("quick takeoff planning", () => {
     expect(computeEstimate(again!).materialTotal).toBe(computeEstimate(input).materialTotal)
     expect(again!.useSketch).toBe(false)
     expect(again!.tier).toBe("budget")
+  })
+})
+
+describe("homepage card entry", () => {
+  const tiles = ["deck", "fence", "shed", "kitchen", "bathroom", "painting", "patio", "flooring"] as const
+
+  it("skips to question 2 when a valid type is in the URL, and keeps an explicit step", () => {
+    expect(startStepFromSearchParams(null, null)).toBe(1)
+    expect(startStepFromSearchParams(undefined, undefined)).toBe(1)
+    expect(startStepFromSearchParams("", "")).toBe(1)
+    expect(startStepFromSearchParams(null, "kitchen")).toBe(2)
+    expect(startStepFromSearchParams("", "kitchen")).toBe(2)
+    expect(startStepFromSearchParams("1", "kitchen")).toBe(1)
+    expect(startStepFromSearchParams("2", "kitchen")).toBe(2)
+    expect(startStepFromSearchParams("3", "deck")).toBe(3)
+    expect(startStepFromSearchParams("4", "shed")).toBe(4)
+    expect(startStepFromSearchParams("9", "kitchen")).toBe(4)
+    expect(startStepFromSearchParams("0", "kitchen")).toBe(1)
+    expect(startStepFromSearchParams("nope", "kitchen")).toBe(2)
+    expect(startStepFromSearchParams(null, "not-a-project")).toBe(1)
+    expect(startStepFromSearchParams("2", null)).toBe(2)
+  })
+
+  it("builds a step-2 deep link with the card's typical national mid-range defaults", () => {
+    expect(startHref({ type: "kitchen" })).toBe(
+      "/start?step=2&type=kitchen&length=12&width=14&place=national&tier=midrange",
+    )
+    const query = Object.fromEntries(new URL(startHref({ type: "kitchen" }), "http://localhost").searchParams)
+    expect(startStepFromSearchParams(query.step, query.type)).toBe(2)
+    expect(query.place).toBe("national")
+  })
+
+  it("matches the card materials total for every homepage project, and no longer uses the Missoula default", () => {
+    const missoula = planningPlaces().find((place) => place.city === "Missoula")
+    expect(missoula?.regionId).toBe("midwest")
+    expect(placeById(missoula!.id).regionId).toBe("midwest")
+
+    for (const type of tiles) {
+      const card = computeEstimate(startInput({ type }))
+      const launched = computeEstimate(startInput({
+        type,
+        lengthFt: Number(new URL(startHref({ type }), "http://localhost").searchParams.get("length")),
+        widthFt: Number(new URL(startHref({ type }), "http://localhost").searchParams.get("width")),
+        placeId: new URL(startHref({ type }), "http://localhost").searchParams.get("place") ?? undefined,
+        tier: "midrange",
+      }))
+      expect(launched.materialTotal).toBe(card.materialTotal)
+      expect(launched.multiplier).toBe(1)
+
+      const previousWizard = computeEstimate(startInput({ type, placeId: missoula!.id }))
+      expect(previousWizard.multiplier).toBe(0.93)
+      expect(previousWizard.materialTotal).not.toBe(card.materialTotal)
+    }
+
+    const kitchen = computeEstimate(startInput({ type: "kitchen" }))
+    const kitchenMissoula = computeEstimate(startInput({ type: "kitchen", placeId: missoula!.id }))
+    expect(formatMoney(kitchen.materialTotal)).toBe("$20,678.21")
+    expect(formatMoney(kitchenMissoula.materialTotal)).toBe("$19,230.82")
+  })
+
+  it("prices every catalog project the same way a typical-size national card would", () => {
+    for (const project of projectList) {
+      const row = project.typical[Math.min(1, project.typical.length - 1)]
+      const card = computeEstimate(
+        createInput(project.type, {
+          useSketch: false,
+          lengthFt: row.length,
+          widthFt: row.width,
+          heightFt: project.heightFromWidth ? row.width : undefined,
+          tier: "midrange",
+          regionId: "national",
+        }),
+      )
+      expect(computeEstimate(startInput({ type: project.type })).materialTotal).toBe(card.materialTotal)
+    }
   })
 })
 

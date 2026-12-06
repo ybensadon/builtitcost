@@ -12,7 +12,7 @@ import { computeEstimate, createInput } from "@/lib/estimate"
 import { homeFaqs } from "@/lib/home-faq"
 import { formatMoney, formatQty } from "@/lib/format"
 import { getEstimate } from "@/lib/estimates-store"
-import { planningPlaces } from "@/lib/planning"
+import { planningPlaces, startHref, startInput, typicalSizeRow } from "@/lib/planning"
 import type { ProjectType } from "@/lib/types"
 
 const headline = "Remodel material lists with waste counted"
@@ -77,7 +77,7 @@ export default async function HomePage() {
               <div className="mt-4 flex flex-wrap items-center gap-2 text-[14px]">
                 <span className="mr-1 text-ink-mute">Try:</span>
                 {(["deck", "fence", "shed", "kitchen", "bathroom"] as ProjectType[]).map((type) => (
-                  <Link key={type} href={`/start?type=${type}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3.5 font-medium">{projectMeta(type).name}</Link>
+                  <Link key={type} href={startHref({ type })} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3.5 font-medium">{projectMeta(type).name}</Link>
                 ))}
                 <Link href="#projects" className="inline-flex min-h-11 items-center px-3.5 font-semibold text-brick">All 26 projects →</Link>
               </div>
@@ -149,11 +149,11 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
             {tiles.map(({ type, photo }) => {
               const meta = projectMeta(type)
-              const row = meta.typical[Math.min(1, meta.typical.length - 1)]
-              const estimate = computeEstimate(createInput(type, { useSketch: false, lengthFt: row.length, widthFt: row.width, tier: "midrange", regionId: "national" }))
+              const row = typicalSizeRow(type)
+              const estimate = computeEstimate(startInput({ type }))
               return (
                 <div key={type} className="relative overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-sm">
-                <Link href={`/start?type=${type}`} className="block">
+                <Link href={startHref({ type })} className="block">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <UnsplashPhoto photo={unsplashPhotos[photo]} width={700} height={520} className="size-full object-cover" />
                   </div>
