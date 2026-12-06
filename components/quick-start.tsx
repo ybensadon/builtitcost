@@ -24,6 +24,8 @@ export function QuickStart({ places }: { places: PlanningPlace[] }) {
         const input = planningInput({ type, size: size.length * size.width, placeId, tier: "midrange" })
         input.lengthFt = size.length
         input.widthFt = size.width
+        if (size.variant) input.variant = size.variant
+        if (project.heightFromWidth) input.heightFt = size.width
         router.push(listHref(input))
       }}
     >
@@ -37,7 +39,7 @@ export function QuickStart({ places }: { places: PlanningPlace[] }) {
         <label className="shrink-0 rounded-xl px-4 py-2.5 md:w-[9.5rem]">
           <span className="block text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">Size</span>
           <select value={sizeIndex} onChange={(event) => setSizeIndex(Number(event.target.value))} className="mono mt-0.5 h-11 w-full bg-transparent text-[17px] font-semibold whitespace-nowrap">
-            {project.typical.map((item, index) => <option key={item.label} value={index}>{sizeOption(type, item.length, item.width)}</option>)}
+            {project.typical.map((item, index) => <option key={item.label} value={index}>{sizeOption(type, item)}</option>)}
           </select>
           <span className="sr-only">{preview}</span>
         </label>
@@ -59,10 +61,14 @@ function trim(value: number): string {
   return Number.isInteger(value) ? String(value) : String(value)
 }
 
-function sizeOption(type: ProjectType, length: number, width: number): string {
+function sizeOption(type: ProjectType, row: { length: number; width: number; variant?: string }): string {
+  const { length, width } = row
   if (type === "fence" || type === "retaining" || type === "closet") return `${trim(length)} ft`
   if (type === "gutters") return `${trim(length * 2)} ft`
-  if (type === "windows") return `${Math.max(1, Math.round(length / 4))} windows`
-  if (type === "vanity") return width >= 2 ? "Double" : "Single"
+  if (type === "windows") {
+    return row.variant === "slider" ? `${Math.max(1, Math.round(length / 6))} doors` : `${Math.max(1, Math.round(length / 4))} windows`
+  }
+  // Short labels: the select is narrow. The hero always prices mid-range, where a single vanity is the 48 in semi-custom cabinet, and a double is two of them.
+  if (type === "vanity") return row.variant === "double" ? "Double" : row.variant === "single-36" ? "36 in" : "48 in"
   return `${trim(length)}×${trim(width)} ft`
 }

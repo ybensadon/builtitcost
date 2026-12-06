@@ -1142,6 +1142,39 @@ export const materials: Record<string, MaterialPrice> = {
     prices: { budget: 155, midrange: 178, premium: 210 },
     waste: 0.08,
   },
+  // Short-load charges, all from HomeGuide's concrete prices page (January 6, 2026).
+  // "Add for less than 10 CY per load: +$53 per cubic yard."
+  "short-load-adder": {
+    label: "Short-load adder",
+    unit: "cu yd",
+    names: {
+      budget: "Short-load adder, under 10 cu yd",
+      midrange: "Short-load adder, under 10 cu yd",
+      premium: "Short-load adder, under 10 cu yd",
+    },
+    prices: { budget: 53, midrange: 53, premium: 53 },
+    waste: 0,
+  },
+  // On-site mixing fee table for short loads of 1 to 6.75 cu yd, same page.
+  // 1 to 1.75 yd: $110, 2 to 2.75: $100, 3 to 3.75: $90, 4 to 4.75: $80, 5 to 5.75: $70, 6 to 6.75: $60.
+  ...Object.fromEntries(
+    [110, 100, 90, 80, 70, 60].map((fee, index): [string, MaterialPrice] => [
+      `mix-fee-${index + 1}yd`,
+      {
+        label: "On-site mixing fee",
+        unit: "load",
+        names: {
+          budget: `On-site mixing fee, ${index + 1} to ${index + 1}.75 cu yd`,
+          midrange: `On-site mixing fee, ${index + 1} to ${index + 1}.75 cu yd`,
+          premium: `On-site mixing fee, ${index + 1} to ${index + 1}.75 cu yd`,
+        },
+        prices: { budget: fee, midrange: fee, premium: fee },
+        waste: 0,
+        packageCoverage: 1,
+        packageLabel: "loads",
+      },
+    ]),
+  ),
   gravel: {
     label: "Crushed gravel",
     unit: "cu yd",

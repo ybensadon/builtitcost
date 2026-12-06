@@ -44,7 +44,7 @@ export function extraExcluded(input: EstimateInput): string {
     case "concrete":
       return input.variant === "piers"
         ? "Pier counts and depths are a planning layout, not a soil report or a frost-depth design."
-        : "A short-load fee on a small ready-mix order is not in the unit price. Cure time is not labor."
+        : "When the list uses ready-mix, the short-load adder and mixing fee are included. Pump, Saturday delivery, and distance past 20 miles are not. Cure time is not labor."
     case "patio":
       return "Excavation spoils, the compactor rental, and a complicated border pattern are not in the paver quantity."
     case "counters":

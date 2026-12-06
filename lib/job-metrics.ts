@@ -8,9 +8,12 @@ export function variantOf(input: Pick<EstimateInput, "variant">): string {
   return typeof input.variant === "string" ? input.variant : ""
 }
 
+/** The most cabinet run the room-size estimate returns. It matches the 80 ft limit on a typed-in run (lib/schema.ts). */
+export const MAX_DERIVED_RUN_FT = 80
+
 export function cabinetRunFt(input: EstimateInput, perimeter: number): number {
   if (input.cabinetRunFt && input.cabinetRunFt > 0) return input.cabinetRunFt
-  return Math.min(36, Math.max(6, roundHalf(perimeter * 0.42)))
+  return Math.min(MAX_DERIVED_RUN_FT, Math.max(6, roundHalf(perimeter * 0.42)))
 }
 
 export function counterSquareFeet(input: EstimateInput, perimeter: number): number {

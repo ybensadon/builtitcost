@@ -24,7 +24,8 @@ export interface ProjectMeta {
   lede: string
   blurb: string
   includes: string[]
-  typical: { length: number; width: number; label: string }[]
+  /** A typical size row. `variant` is the project variant that row prices, when it is not the default. */
+  typical: { length: number; width: number; label: string; variant?: string }[]
   dimensionHint: string
   variants?: ProjectVariant[]
   dimensions?: DimensionLabels

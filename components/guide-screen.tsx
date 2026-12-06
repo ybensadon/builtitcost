@@ -51,7 +51,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
       heightFt: project.heightFromWidth ? sampleSize.width : undefined,
       tier: "midrange",
       regionId: "national",
-      variant: sampleVariant,
+      variant: sampleSize.variant ?? sampleVariant,
     }),
   )
   const ranges = project.typical.map((size) => {
@@ -62,6 +62,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           lengthFt: size.length,
           widthFt: size.width,
           heightFt: project.heightFromWidth ? size.width : undefined,
+          variant: size.variant,
           tier,
           regionId: "national",
         }),

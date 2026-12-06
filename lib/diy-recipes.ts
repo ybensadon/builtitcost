@@ -1,4 +1,6 @@
 import type { EstimateInput, Measured, ProjectType } from "@/lib/types"
+import type { Tier } from "@/data/prices"
+import { planConcretePour } from "@/lib/concrete-order"
 import {
   asphaltTons,
   backsplashSquareFeet,
@@ -25,6 +27,8 @@ export interface RecipeLine {
   waste?: number
   note: string
   swaps?: string[]
+  /** Prices this line from another tier's item. The vanity size rows use it. */
+  tier?: Tier
 }
 
 function line(
@@ -35,8 +39,52 @@ function line(
   note: string,
   swaps?: string[],
   waste?: number,
+  tier?: Tier,
 ): RecipeLine {
-  return { id, category, materialId, net, note, swaps, waste }
+  return { id, category, materialId, net, note, swaps, waste, tier }
+}
+
+/**
+ * The concrete lines for a pour of `yards`: the cheaper of 80 lb bags or a
+ * ready-mix short load, with the HomeGuide adder and mixing fee on their own
+ * lines. See lib/concrete-order.ts.
+ */
+function pourLines(input: EstimateInput, yards: number, area: number, inches: number, bagOnly: string): RecipeLine[] {
+  const plan = planConcretePour(yards, input.tier)
+  const pour = `${round1(area)} sq ft at ${inches} inches is ${round1(yards)} cubic yards.`
+  if (plan.method === "bags") {
+    return [
+      line(
+        "mix",
+        "Concrete",
+        "concrete-bag",
+        concreteBags(yards),
+        `80 lb bags. ${pour} An 80 lb bag yields about 0.6 cubic feet. ${bagOnly}`,
+      ),
+    ]
+  }
+  const lines: RecipeLine[] = [
+    line(
+      "mix",
+      "Concrete",
+      "ready-mix",
+      plan.orderYards,
+      plan.fullTruck
+        ? `Ready-mix delivery. ${pour} With 8% waste that is close to a full truck, so a full 10 cubic yard truck is priced because it costs less than a short load this size.`
+        : `Ready-mix delivery. ${pour} The order is ${round1(plan.orderYards)} cubic yards with 8% waste, rounded up to a quarter yard. It is cheaper than bagging this pour.`,
+      undefined,
+      0,
+    ),
+  ]
+  if (plan.shortLoad) {
+    lines.push(
+      line("short-load", "Concrete", "short-load-adder", plan.orderYards, "HomeGuide adds $53 per cubic yard to a delivery under a full 10 yard truck.", undefined, 0),
+    )
+  }
+  if (plan.mixFeeId) {
+    lines.push(line("mix-fee", "Concrete", plan.mixFeeId, 1, "HomeGuide's on-site mixing fee for a short load, which falls as the order grows.", undefined, 0))
+  }
+  return lines
 }
 
 const DIY: ProjectType[] = [
@@ -210,28 +258,7 @@ function concreteRecipe(input: EstimateInput, measured: Measured): RecipeLine[] 
   const yards = cubicYards(area, inches)
   const perimeter = measured.primary.perimeter || primaryPerimeter(input.lengthFt, input.widthFt)
   const gravelYards = cubicYards(area, 4)
-  const lines: RecipeLine[] = []
-  if (yards >= 2) {
-    lines.push(
-      line(
-        "mix",
-        "Concrete",
-        "ready-mix",
-        yards,
-        `${round1(area)} sq ft at ${inches} inches is ${round1(yards)} cubic yards. Waste is extra on the order. A pour under about 5 yards often has a short-load fee that is not in this unit price.`,
-      ),
-    )
-  } else {
-    lines.push(
-      line(
-        "mix",
-        "Concrete",
-        "concrete-bag",
-        concreteBags(yards),
-        `${round1(area)} sq ft at ${inches} inches is ${round1(yards)} cubic yards. An 80 lb bag yields about 0.6 cubic feet, so this small pad is bagged instead of a short ready-mix load.`,
-      ),
-    )
-  }
+  const lines: RecipeLine[] = pourLines(input, yards, area, inches, "A small pad is cheaper in bags than in a short ready-mix load.")
   lines.push(
     line("base", "Base", "gravel", gravelYards, "About 4 inches of compacted gravel under the slab."),
     line("mesh", "Reinforcing", "wire-mesh", area, "Welded wire in the slab. A roll is about 150 sq ft, and the order rounds up to a full roll."),
@@ -354,9 +381,25 @@ function backsplashRecipe(input: EstimateInput, measured: Measured): RecipeLine[
 }
 
 function vanityRecipe(input: EstimateInput): RecipeLine[] {
-  const count = variantOf(input) === "double" ? 2 : 1
+  const variant = variantOf(input)
+  const count = variant === "double" ? 2 : 1
+  // "single-36" pins the 36 in cabinet, which is the budget tier's vanity item. Other single and double jobs follow the tier: 36, 48 or 60 in.
+  const pinned: Tier | undefined = variant === "single-36" ? "budget" : undefined
   return [
-    line("vanity", "Vanity", "vanity", count, count === 2 ? "Two vanities. The tier changes the typical width." : "One vanity. The tier changes the typical width more than the count."),
+    line(
+      "vanity",
+      "Vanity",
+      "vanity",
+      count,
+      variant === "single-36"
+        ? "One 36 inch vanity, the smallest cabinet in the price list."
+        : count === 2
+          ? "Two vanities. The tier changes the typical width."
+          : "One vanity. The tier changes the typical width more than the count.",
+      undefined,
+      undefined,
+      pinned,
+    ),
     line("top", "Vanity", "vanity-top", count, count === 2 ? "Two tops." : "One top, with the faucet holes that match the faucet."),
     line("faucet", "Faucet", "faucet-bath", count, count === 2 ? "Two faucets." : "One lavatory faucet."),
     line("supply", "Plumbing", "supply-kit", count, "Supply lines and a trap per sink. The drain stays in the same wall in this list."),
@@ -462,12 +505,7 @@ function drivewayRecipe(input: EstimateInput, measured: Measured): RecipeLine[] 
     ]
   }
   const yards = cubicYards(area, 4)
-  const lines: RecipeLine[] = []
-  if (yards >= 2) {
-    lines.push(line("mix", "Concrete", "ready-mix", yards, `${round1(area)} sq ft at 4 inches is ${round1(yards)} cubic yards.`))
-  } else {
-    lines.push(line("mix", "Concrete", "concrete-bag", concreteBags(yards), "Bagged concrete because the pour is under 2 cubic yards."))
-  }
+  const lines: RecipeLine[] = pourLines(input, yards, area, 4, "A small drive is cheaper in bags than in a short ready-mix load.")
   lines.push(
     line("base", "Base", "gravel", cubicYards(area, 6), "About 6 inches of compacted gravel under a driveway, which is thicker than a patio pad."),
     line("mesh", "Reinforcing", "wire-mesh", area, "Wire mesh in the slab."),

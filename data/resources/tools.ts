@@ -22,7 +22,7 @@ export const toolList: ToolDef[] = [
     tips: [
       "A 4 inch pad is the usual residential patio thickness in the concrete patio guides. Use 6 inches when the pad will carry a hot tub, a vehicle, or a shed.",
       "QUIKRETE’s sheet is for pours 2 inches thick or more. Thinner repairs are a different product.",
-      "Under about 2 cubic yards, the full estimate switches to bags. Larger pads are priced as ready-mix because a short truck is still a truck.",
+      "The full estimate prices a pour both ways, in 80 lb bags and as a ready-mix short load, and lists the cheaper one. Small pads come out cheaper in bags. Around 2 yards and up, the short load wins, with HomeGuide’s $53 per yard adder and mixing fee on their own lines.",
     ],
     faq: [
       {

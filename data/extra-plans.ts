@@ -74,11 +74,11 @@ export const extraPlans: Pick<Record<ProjectType, ProjectPlan>,
     [
       ["co1", "Excavate and gravel", "Strip the sod, place the gravel, and compact it. The concrete line assumes that base is already the thickness in the note."],
       ["co2", "Forms and mesh", "Set the forms to the thickness you priced. Chair the mesh so it sits in the concrete, not under it."],
-      ["co3", "Pour", "Bags are realistic under about 2 cubic yards. Larger pads are priced as ready-mix. Have help the same day."],
+      ["co3", "Pour", "Bags are realistic for small pads, and the list switches to a ready-mix short load when that costs less, around 2 cubic yards. Have help the same day."],
       ["co4", "Finish and cure", "Screed, float, and edge. Keep the slab damp for several days. Do not set a gazebo on it the next morning."],
     ],
     [
-      "A short ready-mix load can cost more in fees than the concrete itself. This price is the material, not the short-load charge.",
+      "A short ready-mix load can cost more in fees than the concrete itself. When the list uses ready-mix, it includes HomeGuide’s $53 per yard short-load adder and on-site mixing fee. Pump, Saturday delivery, and distance past 20 miles are not included.",
       "Pier counts are a layout, not a soil report. A roofed structure needs a local footing depth.",
     ],
     (area) => day(area, [[120, "1–2 days"], [250, "2–3 days"], [9999, "3–5 days"]], "Cure time is extra. Wait several days before you point-load the slab."),
