@@ -63,7 +63,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         <header className="max-w-3xl">
           <h1 className="text-4xl">{tool.title}</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">{tool.summary}</p>
-          <p className="mt-2 text-base text-muted-foreground">Updated {TOOLS_UPDATED}</p>
+          <p className="mt-2 text-base text-muted-foreground">Updated {tool.updated ?? TOOLS_UPDATED}</p>
         </header>
         <ToolDiagram kind={tool.diagram} />
         <ToolCalculator tool={tool} />
@@ -103,6 +103,20 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
                 <li key={guide.slug}>
                   <Link href={`/guides/${guide.slug}`} className="inline-flex min-h-11 items-center text-base font-medium text-primary underline-offset-4 hover:underline">
                     {guide.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {tool.links && tool.links.length > 0 ? (
+          <section>
+            <h2 className="text-2xl">Cost pages and estimates</h2>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {tool.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="inline-flex min-h-11 items-center text-base font-medium text-primary underline-offset-4 hover:underline">
+                    {link.label}
                   </Link>
                 </li>
               ))}

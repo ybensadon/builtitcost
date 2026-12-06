@@ -1,5 +1,5 @@
-import { deckSection } from "@/lib/geometry"
-import { cubicYards } from "@/lib/job-metrics"
+import { deckSection, pitchFactor, roofSection } from "@/lib/geometry"
+import { ASPHALT_LB_PER_CUFT, asphaltTons, cubicYards, sidingOpeningAllowance, sidingTakeoff } from "@/lib/job-metrics"
 
 /**
  * Bag yields from QUIKRETE Concrete Mix No. 1101, data sheet revised October 2022.
@@ -78,7 +78,7 @@ export interface CalcResult {
 }
 
 /** Dimensions of zero or a blank field should not silently compute a zero result. */
-const ALLOW_ZERO = new Set(["waste", "openings", "doors", "windows", "bagCuFt", "base", "sand"])
+const ALLOW_ZERO = new Set(["waste", "openings", "doors", "windows", "bagCuFt", "base", "sand", "overhang", "headroom"])
 
 /** Hard cap so a typed 999999999 cannot produce scientific notation or 30-digit totals. */
 export const TOOL_INPUT_MAX = 100_000
@@ -202,6 +202,16 @@ export function runTool(kind: string, inputs: ToolInputs): CalcResult {
       return paint(inputs)
     case "countertop":
       return countertop(inputs)
+    case "lumber":
+      return lumber(inputs)
+    case "roofing":
+      return roofing(inputs)
+    case "stairs":
+      return stairs(inputs)
+    case "asphalt":
+      return asphalt(inputs)
+    case "siding":
+      return siding(inputs)
     default:
       return { rows: [], steps: ["Unknown calculator."] }
   }
@@ -572,6 +582,262 @@ function countertop(inputs: ToolInputs): CalcResult {
     steps: [
       `Square feet = run × (depth ÷ 12) + island. ${formatQty(run, 1)} × (${formatQty(depth, 1)} ÷ 12) = ${formatQty(run * (depth / 12))}.`,
       `The full countertop materials list uses about 25 inches of depth and adds 18 sq ft when an island is included. Fabrication waste is separate from install labor.`,
+    ],
+  }
+}
+
+/**
+ * Nominal sizes go into board measure (NLGA Standard Grading Rules, paras. 23–25).
+ * Dressed sizes are the actual kiln-dried, planed sizes from the AWC softwood
+ * lumber EPD, Table 1. The 6×6 dressed size (5½ in) is from the NLGA size table.
+ */
+export const LUMBER_SIZES: Record<string, { thick: number; wide: number; dressedThick: number; dressedWide: number }> = {
+  "1x4": { thick: 1, wide: 4, dressedThick: 0.75, dressedWide: 3.5 },
+  "1x6": { thick: 1, wide: 6, dressedThick: 0.75, dressedWide: 5.5 },
+  "2x4": { thick: 2, wide: 4, dressedThick: 1.5, dressedWide: 3.5 },
+  "2x6": { thick: 2, wide: 6, dressedThick: 1.5, dressedWide: 5.5 },
+  "2x8": { thick: 2, wide: 8, dressedThick: 1.5, dressedWide: 7.25 },
+  "2x10": { thick: 2, wide: 10, dressedThick: 1.5, dressedWide: 9.25 },
+  "2x12": { thick: 2, wide: 12, dressedThick: 1.5, dressedWide: 11.25 },
+  "4x4": { thick: 4, wide: 4, dressedThick: 3.5, dressedWide: 3.5 },
+  "6x6": { thick: 6, wide: 6, dressedThick: 5.5, dressedWide: 5.5 },
+}
+
+/** Board feet = nominal thickness (in) × nominal width (in) × length (ft) ÷ 12, per piece. */
+export function boardFeet(thickIn: number, wideIn: number, lengthFt: number, pieces = 1): number {
+  if (thickIn <= 0 || wideIn <= 0 || lengthFt <= 0 || pieces <= 0) return 0
+  return ((thickIn * wideIn * lengthFt) / 12) * pieces
+}
+
+function lumber(inputs: ToolInputs): CalcResult {
+  const size = str(inputs, "size", "2x4")
+  const preset = LUMBER_SIZES[size]
+  const thick = preset ? preset.thick : num(inputs, "thickness")
+  const wide = preset ? preset.wide : num(inputs, "width")
+  const length = num(inputs, "length")
+  const pieces = roundUp(num(inputs, "count"))
+  const waste = num(inputs, "waste") / 100
+  const each = boardFeet(thick, wide, length)
+  const net = each * pieces
+  const order = net * (1 + waste)
+  const orderPieces = roundUp(pieces * (1 + waste))
+  const label = `${formatQty(thick, 2)}×${formatQty(wide, 2)}`
+  return {
+    rows: [
+      { label: "Board feet", value: `${formatQty(net)} bd ft`, detail: `${pieces} × ${formatQty(each)} bd ft per ${label}, ${formatQty(length, 1)} ft long` },
+      { label: `Board feet with waste (${Math.round(waste * 100)}%)`, value: `${formatQty(order)} bd ft` },
+      { label: "Pieces to buy", value: `${orderPieces}`, detail: `${pieces} pieces plus waste, rounded up to whole boards` },
+      { label: "Linear feet", value: `${formatQty(pieces * length, 1)} lin ft`, detail: `${formatQty(orderPieces * length, 1)} lin ft at the rounded-up piece count` },
+      preset
+        ? { label: "Dressed (actual) size", value: `${formatQty(preset.dressedThick, 2)} × ${formatQty(preset.dressedWide, 2)} in`, detail: "Use this for fit and layout. Board feet still use the nominal size." }
+        : { label: "Dressed (actual) size", value: "Check at the yard", detail: "Custom sizes vary by mill. Board feet use the nominal size you typed." },
+    ],
+    steps: [
+      `Board feet per piece = nominal thickness × nominal width × length ÷ 12 = ${formatQty(thick, 2)} × ${formatQty(wide, 2)} × ${formatQty(length, 1)} ÷ 12 = ${formatQty(each)}.`,
+      `${pieces} pieces = ${formatQty(net)} bd ft. With ${Math.round(waste * 100)}% waste, ${formatQty(order)} bd ft, or ${orderPieces} whole pieces.`,
+      "NLGA's grading rules measure lumber on its nominal size, so a 2×4 counts as 2 × 4 even though AWC lists it at 1½ × 3½ inches dressed.",
+    ],
+  }
+}
+
+/**
+ * Coverage and waste for the roof accessories, copied from data/prices.ts so
+ * this client-side calculator does not ship the whole price file.
+ * tests/new-calculators.test.ts checks that they still match.
+ */
+export const ROOF_ACCESSORIES = {
+  underlayment: { materialId: "underlayment-roll", waste: 0.1, coverage: 1000 },
+  ice: { materialId: "ice-water", waste: 0.05, coverage: 200 },
+  drip: { materialId: "drip-edge", waste: 0.08, coverage: 10 },
+  starter: { materialId: "starter-strip", waste: 0, coverage: 100 },
+  ridge: { materialId: "ridge-cap", waste: 0, coverage: 25 },
+} as const
+
+/** Housewrap and siding waste from data/prices.ts (housewrap, siding-vinyl, siding-fiber). */
+export const HOUSEWRAP = { materialId: "housewrap", waste: 0.1, coverage: 900 } as const
+export const SIDING_WASTE = 0.1
+
+/** Asphalt waste from data/prices.ts ("asphalt"), so the tool matches the driveway estimate. */
+export const ASPHALT_WASTE = 0.08
+
+function packages(net: number, item: { waste: number; coverage: number }): number {
+  return roundUp((net * (1 + item.waste)) / item.coverage)
+}
+
+function roofing(inputs: ToolInputs): CalcResult {
+  const length = num(inputs, "length")
+  const width = num(inputs, "width")
+  const overhang = num(inputs, "overhang")
+  const rise = Math.min(18, Math.max(1, num(inputs, "pitch", 6)))
+  const bundlesPerSquare = num(inputs, "bundlesPerSquare", 3)
+  const run = (overhang / 12) * 2
+  const section = roofSection(length + run, width + run, rise)
+  const custom = str(inputs, "wasteMode", "pitch") === "custom"
+  const waste = custom ? num(inputs, "waste") / 100 : section.waste
+  const squares = section.area / 100
+  const orderSquares = squares * (1 + waste)
+  const bundles = roundUp(orderSquares * bundlesPerSquare)
+  const nails = Math.max(1, roundUp(orderSquares / 15))
+  const a = ROOF_ACCESSORIES
+  return {
+    rows: [
+      { label: "Footprint", value: `${formatQty(section.footprint, 1)} sq ft`, detail: overhang > 0 ? `Includes ${formatQty(overhang, 1)} in of overhang on every side` : "No overhang added" },
+      { label: "Pitch factor", value: formatQty(pitchFactor(rise), 3), detail: `${formatQty(rise, 1)}/12 pitch` },
+      { label: "Roof area", value: `${formatQty(section.area, 1)} sq ft`, detail: `${formatQty(squares)} squares before waste` },
+      { label: `Order squares (${Math.round(waste * 100)}% waste)`, value: formatQty(orderSquares), detail: custom ? "Waste you entered" : "Pitch-based waste, the same rule the roofing estimate uses" },
+      { label: "Shingle bundles", value: `${bundles}`, detail: `${formatQty(bundlesPerSquare, 1)} bundles per square, rounded up` },
+      { label: "Underlayment", value: `${packages(section.area, a.underlayment)} rolls`, detail: "About 1,000 sq ft per roll, plus 10%" },
+      { label: "Ice-and-water shield", value: `${packages(section.iceArea, a.ice)} rolls`, detail: `${formatQty(section.iceArea, 1)} sq ft, 3 ft up both eaves, about 200 sq ft per roll` },
+      { label: "Drip edge", value: `${packages(section.dripLf, a.drip)} sticks`, detail: `${formatQty(section.dripLf, 1)} lin ft of eaves and rakes, 10 ft sticks, plus 8%` },
+      { label: "Starter", value: `${packages(section.eaveLf, a.starter)} bundles`, detail: `${formatQty(section.eaveLf, 1)} lin ft of eave, about 100 lin ft per bundle` },
+      { label: "Ridge cap", value: `${packages(section.ridgeLf, a.ridge)} bundles`, detail: `${formatQty(section.ridgeLf, 1)} lin ft of ridge, about 25 lin ft per bundle` },
+      { label: "Roofing nails", value: `${nails} box${nails === 1 ? "" : "es"}`, detail: "About one box per 15 ordered squares" },
+    ],
+    steps: [
+      `Pitch factor = √(rise² + 144) ÷ 12 = √(${formatQty(rise, 1)}² + 144) ÷ 12 = ${formatQty(pitchFactor(rise), 3)}.`,
+      `Roof area = footprint × pitch factor = ${formatQty(section.footprint, 1)} × ${formatQty(section.factor, 3)} = ${formatQty(section.area, 1)} sq ft, or ${formatQty(squares)} squares.`,
+      custom
+        ? `With ${Math.round(waste * 100)}% waste, order ${formatQty(orderSquares)} squares.`
+        : `Waste = 12% + 1% for each inch of rise above 4 = ${Math.round(waste * 100)}%. Order ${formatQty(orderSquares)} squares.`,
+      `Bundles = ceil(${formatQty(orderSquares)} × ${formatQty(bundlesPerSquare, 1)}) = ${bundles}. GAF says most 3-tab and architectural shingles come 3 bundles to a square; check the wrapper.`,
+    ],
+  }
+}
+
+/** Common residential stair limits from 2021 IRC R311.7. A layout check, not a code review. */
+export const IRC_STAIR = {
+  maxRiserIn: 7.75,
+  minTreadIn: 10,
+  minWidthIn: 36,
+  minHeadroomIn: 80,
+  maxRiseBetweenLandingsIn: 151,
+} as const
+
+const STRINGER_STOCK_FT = [8, 10, 12, 14, 16, 18, 20]
+
+export function stairLayout(totalRiseIn: number, targetRiserIn: number, treadIn: number) {
+  if (totalRiseIn <= 0 || targetRiserIn <= 0) return { risers: 0, riserIn: 0, treads: 0, runIn: 0, stringerIn: 0 }
+  const risers = Math.max(1, roundUp(totalRiseIn / targetRiserIn))
+  const riserIn = totalRiseIn / risers
+  const treads = Math.max(0, risers - 1)
+  const runIn = treads * Math.max(0, treadIn)
+  return { risers, riserIn, treads, runIn, stringerIn: Math.hypot(totalRiseIn, runIn) }
+}
+
+/** 7.4375 → "7 7/16". Rounds to the nearest 1/16 inch. */
+export function inchesFraction(value: number): string {
+  if (!Number.isFinite(value) || value <= 0) return "0"
+  const sixteenths = Math.round(value * 16)
+  const whole = Math.floor(sixteenths / 16)
+  let rest = sixteenths % 16
+  if (rest === 0) return `${whole}`
+  let den = 16
+  while (rest % 2 === 0) {
+    rest /= 2
+    den /= 2
+  }
+  return whole > 0 ? `${whole} ${rest}/${den}` : `${rest}/${den}`
+}
+
+function stairs(inputs: ToolInputs): CalcResult {
+  const rise = num(inputs, "rise")
+  const target = num(inputs, "riser", IRC_STAIR.maxRiserIn)
+  const tread = num(inputs, "tread", IRC_STAIR.minTreadIn)
+  const width = num(inputs, "width", IRC_STAIR.minWidthIn)
+  const headroom = num(inputs, "headroom")
+  const stringers = roundUp(num(inputs, "stringers", 3))
+  const layout = stairLayout(rise, target, tread)
+  const stringerFt = layout.stringerIn / 12
+  const stock = STRINGER_STOCK_FT.find((ft) => ft >= stringerFt)
+  const flags: string[] = []
+  if (layout.riserIn > IRC_STAIR.maxRiserIn + 1e-9) flags.push(`Riser ${inchesFraction(layout.riserIn)} in is over the 7¾ in maximum. Lower the target riser.`)
+  if (tread < IRC_STAIR.minTreadIn) flags.push(`Tread ${formatQty(tread, 2)} in is under the 10 in minimum.`)
+  if (width < IRC_STAIR.minWidthIn) flags.push(`Width ${formatQty(width, 1)} in is under the 36 in minimum.`)
+  if (headroom > 0 && headroom < IRC_STAIR.minHeadroomIn) flags.push(`Headroom ${formatQty(headroom, 1)} in is under the 6 ft 8 in (80 in) minimum.`)
+  if (rise > IRC_STAIR.maxRiseBetweenLandingsIn) flags.push("Total rise is over 151 in (12 ft 7 in). The IRC calls for a landing, so this needs two flights.")
+  return {
+    rows: [
+      { label: "Risers", value: `${layout.risers}`, detail: "Every riser the same height, none taller than your target" },
+      { label: "Riser height", value: `${inchesFraction(layout.riserIn)} in`, detail: `${formatQty(layout.riserIn, 3)} in exactly` },
+      { label: "Treads", value: `${layout.treads}`, detail: "One fewer than the risers; the top floor or deck is the last step" },
+      { label: "Total run", value: `${formatQty(layout.runIn, 1)} in`, detail: `${formatQty(layout.runIn / 12, 2)} ft at ${formatQty(tread, 2)} in per tread` },
+      { label: "Stringer length", value: `${formatQty(stringerFt, 2)} ft`, detail: `√(rise² + run²) = ${formatQty(layout.stringerIn, 1)} in along the slope` },
+      {
+        label: "Stringers",
+        value: `${stringers}`,
+        detail: stock ? `Cut from 2×12 stock at least ${stock} ft long` : "Longer than 20 ft stock. Plan a landing or a different layout.",
+      },
+      {
+        label: "IRC R311.7 flags",
+        value: flags.length === 0 ? "None" : `${flags.length}`,
+        detail: flags.length === 0 ? `Inside the common limits you entered${headroom > 0 ? "" : " (headroom not checked)"}. Not a code check.` : flags.join(" "),
+      },
+    ],
+    steps: [
+      `Risers = ceil(total rise ÷ target) = ceil(${formatQty(rise, 2)} ÷ ${formatQty(target, 2)}) = ${layout.risers}. Riser height = ${formatQty(rise, 2)} ÷ ${layout.risers} = ${formatQty(layout.riserIn, 3)} in.`,
+      `Treads = risers − 1 = ${layout.treads}. Total run = ${layout.treads} × ${formatQty(tread, 2)} = ${formatQty(layout.runIn, 1)} in.`,
+      `Stringer = √(${formatQty(rise, 1)}² + ${formatQty(layout.runIn, 1)}²) = ${formatQty(layout.stringerIn, 1)} in = ${formatQty(stringerFt, 2)} ft.`,
+      "The 2021 IRC (R311.7) limits a residential riser to 7¾ in, sets a 10 in minimum tread, 36 in minimum width, and 6 ft 8 in minimum headroom. Local amendments and nosing rules apply.",
+    ],
+  }
+}
+
+function asphalt(inputs: ToolInputs): CalcResult {
+  const length = num(inputs, "length")
+  const width = num(inputs, "width")
+  const thick = num(inputs, "thickness")
+  const density = num(inputs, "density", ASPHALT_LB_PER_CUFT)
+  const waste = num(inputs, "waste") / 100
+  const base = num(inputs, "base")
+  const area = length * width
+  const cuFt = cubicFeetFromInches(area, thick)
+  const tons = asphaltTons(area, thick, density)
+  const order = tons * (1 + waste)
+  const baseYd = cubicYards(area, base)
+  return {
+    rows: [
+      { label: "Area", value: `${formatQty(area, 1)} sq ft`, detail: `${formatQty(area / 9, 1)} sq yd` },
+      { label: "Asphalt volume", value: `${formatQty(cuFt)} ft³`, detail: `${formatQty(cuFt / 27)} yd³ compacted` },
+      { label: "Asphalt", value: `${formatQty(tons)} tons`, detail: `${formatQty(density, 1)} lb per ft³, 2,000 lb tons` },
+      { label: `Order (${Math.round(waste * 100)}% waste)`, value: `${formatQty(order)} tons`, detail: "Plants sell by the ton and may have a minimum load" },
+      ...(base > 0 ? [{ label: "Gravel base", value: `${formatQty(baseYd)} yd³`, detail: `${formatQty(base, 1)} in, before compaction extra. The gravel calculator adds that and converts to tons.` }] : []),
+    ],
+    steps: [
+      `Cubic feet = ${formatQty(area, 1)} sq ft × (${formatQty(thick, 2)} in ÷ 12) = ${formatQty(cuFt)} ft³.`,
+      `Tons = ${formatQty(cuFt)} × ${formatQty(density, 1)} ÷ 2,000 = ${formatQty(tons)}. That is ${formatQty(density * 0.75, 1)} lb per square yard per inch.`,
+      `With ${Math.round(waste * 100)}% waste, order ${formatQty(order)} tons. The Iowa DOT manual puts compacted hot mix at about 145 lb per cubic foot; ask the plant for its mix weight.`,
+      ...(base > 0 ? [`Gravel base = ${formatQty(area, 1)} × (${formatQty(base, 1)} ÷ 12) ÷ 27 = ${formatQty(baseYd)} yd³.`] : []),
+    ],
+  }
+}
+
+function siding(inputs: ToolInputs): CalcResult {
+  const length = num(inputs, "length")
+  const width = num(inputs, "width")
+  const height = num(inputs, "height")
+  const openings = num(inputs, "openings")
+  const waste = num(inputs, "waste") / 100
+  const perimeter = 2 * (length + width)
+  const take = sidingTakeoff(perimeter, height, openings)
+  const suggested = sidingOpeningAllowance(perimeter)
+  const order = take.net * (1 + waste)
+  const wrapRolls = packages(take.wrap, HOUSEWRAP)
+  return {
+    rows: [
+      { label: "Gross wall", value: `${formatQty(take.gross, 1)} sq ft`, detail: `${formatQty(perimeter, 1)} ft of wall × ${formatQty(height, 1)} ft` },
+      { label: "Openings subtracted", value: `${formatQty(take.openings, 1)} sq ft`, detail: `The siding estimate would assume about ${suggested} sq ft for this wall` },
+      { label: "Net wall", value: `${formatQty(take.net, 1)} sq ft`, detail: `${formatQty(take.net / 100)} squares` },
+      { label: `Order siding (${Math.round(waste * 100)}% waste)`, value: `${formatQty(order, 1)} sq ft`, detail: `${formatQty(order / 100)} squares` },
+      { label: "Housewrap", value: `${formatQty(take.wrap, 1)} sq ft`, detail: `${wrapRolls} roll${wrapRolls === 1 ? "" : "s"} at 900 sq ft, plus 10%` },
+      { label: "Starter", value: `${formatQty(take.starter, 1)} lin ft`, detail: "Along the bottom of every wall" },
+      { label: "Trim and J-channel allowance", value: `${formatQty(take.trim, 1)} lin ft`, detail: "Perimeter for corners, plus a third of the opening area" },
+      { label: "Siding nails", value: `${take.nails} box${take.nails === 1 ? "" : "es"}`, detail: "About one 5 lb box per 400 sq ft of net siding" },
+    ],
+    steps: [
+      `Gross wall = perimeter × height = ${formatQty(perimeter, 1)} × ${formatQty(height, 1)} = ${formatQty(take.gross, 1)} sq ft.`,
+      `Net wall = ${formatQty(take.gross, 1)} − ${formatQty(take.openings, 1)} openings = ${formatQty(take.net, 1)} sq ft, or ${formatQty(take.net / 100)} squares (100 sq ft each).`,
+      `With ${Math.round(waste * 100)}% waste, order ${formatQty(order, 1)} sq ft. Housewrap covers the gross wall, behind the openings too.`,
+      "Rectangular walls only. Gable triangles, soffit, and frieze are not in this count.",
     ],
   }
 }

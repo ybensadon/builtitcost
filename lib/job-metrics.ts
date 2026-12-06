@@ -60,9 +60,53 @@ export function concreteBags(yards: number): number {
   return (yards * 27) / 0.6
 }
 
-export function asphaltTons(area: number, inches: number): number {
+/**
+ * Compacted hot-mix asphalt weighs about 145 lb per cubic foot (Iowa DOT HMA
+ * manual, chapter 2, "Mix Properties"). Plants sell by the 2,000 lb short ton.
+ */
+export const ASPHALT_LB_PER_CUFT = 145
+export const SHORT_TON_LB = 2000
+
+export function asphaltTons(area: number, inches: number, lbPerCuFt: number = ASPHALT_LB_PER_CUFT): number {
   const cubicFeet = area * (inches / 12)
-  return (cubicFeet * 145) / 2000
+  return (cubicFeet * lbPerCuFt) / SHORT_TON_LB
+}
+
+/**
+ * Door and window area the siding estimate subtracts when nobody has measured
+ * the openings: one 21 sq ft door plus a 15 sq ft window about every 18 ft of wall.
+ */
+export function sidingOpeningAllowance(perimeter: number): number {
+  return 21 + 15 * Math.max(1, Math.round(Math.max(0, perimeter) / 18))
+}
+
+export interface SidingTakeoff {
+  gross: number
+  openings: number
+  net: number
+  wrap: number
+  trim: number
+  starter: number
+  nails: number
+}
+
+/**
+ * Siding quantities for rectangular walls. Shared by the siding estimate
+ * (lib/diy-recipes.ts) and /tools/siding-calculator so the two cannot drift.
+ */
+export function sidingTakeoff(perimeter: number, height: number, openings: number, starterLf: number = perimeter): SidingTakeoff {
+  const gross = Math.max(0, perimeter * height)
+  const open = Math.max(0, openings)
+  const net = Math.max(0, gross - open)
+  return {
+    gross,
+    openings: open,
+    net,
+    wrap: gross,
+    trim: Math.max(0, perimeter) + open / 3,
+    starter: Math.max(0, starterLf),
+    nails: Math.max(1, Math.ceil(net / 400)),
+  }
 }
 
 export function pierCount(length: number, width: number): number {
