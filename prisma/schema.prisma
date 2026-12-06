@@ -143,3 +143,11 @@ model QuoteRequest {
   @@index([estimateSlug])
   @@index([createdAt])
 }
+
+/** Last sitemap URL set and lastmod values submitted to IndexNow. Singleton row id "current". */
+model IndexNowSnapshot {
+  id        String   @id
+  urlsJson  String
+  updatedAt DateTime @updatedAt
+}
+

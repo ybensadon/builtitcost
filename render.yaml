@@ -21,6 +21,12 @@ services:
     region: oregon
     branch: main
     healthCheckPath: /api/health
+    # IndexNow runs on production boot (instrumentation.ts): it diffs the
+    # sitemap against a Postgres snapshot and POSTs only new or changed URLs
+    # to api.indexnow.org. A first boot with no snapshot pings a small seed
+    # list, not the whole sitemap. The public key is public/<key>.txt.
+    # Set INDEXNOW_DISABLE=1 to turn this off. Render has no post-deploy hook,
+    # so this is used instead of a GitHub Action.
     buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy && npx tsx prisma/seed.ts && npm run build
     startCommand: npx prisma migrate deploy && npm run start
     envVars:
