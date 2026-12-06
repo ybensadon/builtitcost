@@ -1,6 +1,6 @@
 import { creditHref, creditLabel, creditPillName, unsplashHref, unsplashSrc, type ProjectPhotoCredit } from "@/data/photos"
 
-/** Faint corner wash so the credit stays readable on bright photos. Not a box behind the name. */
+/** Faint corner wash so the credit stays readable on bright photos. */
 export function PhotoScrim({ corner = "end" }: { corner?: "end" | "start" }) {
   const at = corner === "start" ? "0% 0%" : "100% 0%"
   return (
@@ -14,14 +14,14 @@ export function PhotoScrim({ corner = "end" }: { corner?: "end" | "start" }) {
 
 export function PhotoCredit({ photo, className = "", corner = "end" }: { photo: ProjectPhotoCredit; className?: string; corner?: "end" | "start" }) {
   const label = creditLabel(photo)
-  const edge = corner === "start" ? "pl-2" : "pr-2"
+  const edge = corner === "start" ? "ml-2 mt-2" : "mr-2 mt-2"
   return (
-    <span className={`z-30 flex h-8 max-w-full items-stretch text-[10px] leading-none font-medium text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)] ${className}`}>
-      <a href={creditHref(photo)} title={label} className={`flex min-w-0 items-start pt-2 ${corner === "start" ? edge : "pl-2"}`}>
+    <span className={`z-30 inline-flex max-w-[calc(100%-0.75rem)] items-center rounded-full bg-black/55 px-2 shadow-[0_1px_2px_rgba(0,0,0,0.45)] backdrop-blur-[2px] ${edge} ${className}`}>
+      <a href={creditHref(photo)} title={label} className="inline-flex min-h-6 min-w-0 items-center text-[11px] leading-none font-medium text-white">
         <span className="min-w-0 truncate">{creditPillName(photo)}</span>
       </a>
-      <span aria-hidden="true" className="flex shrink-0 items-start px-[3px] pt-2">/</span>
-      <a href={unsplashHref()} title="Unsplash" className={`flex shrink-0 items-start pt-2 ${corner === "start" ? "pr-2" : edge}`}>
+      <span aria-hidden="true" className="inline-flex min-h-6 shrink-0 items-center px-[3px] text-[11px] leading-none text-white/80">/</span>
+      <a href={unsplashHref()} title="Unsplash" className="inline-flex min-h-6 shrink-0 items-center text-[11px] leading-none font-medium text-white">
         Unsplash
       </a>
     </span>

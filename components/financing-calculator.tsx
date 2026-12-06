@@ -190,12 +190,17 @@ export function FinancingCalculator({
         <div className="min-w-0 rounded-2xl border border-border bg-card p-4">
           <h3 className="text-xl">Payment</h3>
           {parsed.result ? (
-            <dl className="mt-3 divide-y divide-border">
-              <Result label="Amount financed" value={formatMoney(parsed.result.principal, 2)} detail={`Down payment ${formatMoney(parsed.result.downPayment, 2)} on ${formatMoney(parsed.result.projectCost, 2)}.`} />
-              <Result label="Monthly payment" value={formatMoney(parsed.result.monthlyPayment, 2)} detail={`${term} fixed payments. Taxes, insurance, and fees are not included.`} />
-              <Result label="Total interest" value={formatMoney(parsed.result.totalInterest, 2)} detail="Sum of the payments, minus the amount financed." />
-              <Result label="Total paid" value={formatMoney(parsed.result.totalPaid, 2)} detail="Payments plus the down payment." />
-            </dl>
+            <>
+              {parsed.result.rateClamped ? (
+                <p className="mt-3 text-base leading-7">APR is capped at 36% for this estimate.</p>
+              ) : null}
+              <dl className="mt-3 divide-y divide-border">
+                <Result label="Amount financed" value={formatMoney(parsed.result.principal, 2)} detail={`Down payment ${formatMoney(parsed.result.downPayment, 2)} on ${formatMoney(parsed.result.projectCost, 2)}.`} />
+                <Result label="Monthly payment" value={formatMoney(parsed.result.monthlyPayment, 2)} detail={`${term} fixed payments. Taxes, insurance, and fees are not included.`} />
+                <Result label="Total interest" value={formatMoney(parsed.result.totalInterest, 2)} detail="Sum of the payments, minus the amount financed." />
+                <Result label="Total paid" value={formatMoney(parsed.result.totalPaid, 2)} detail="Payments plus the down payment." />
+              </dl>
+            </>
           ) : (
             <p className="mt-3 text-base leading-7">{parsed.error}</p>
           )}

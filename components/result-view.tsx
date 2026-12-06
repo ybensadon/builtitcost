@@ -268,7 +268,7 @@ export function ResultView({
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between bg-night px-5 py-3 text-white lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between bg-night px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-white lg:hidden">
         <div>
           <div className="text-[11px] tracking-wider text-white/60 uppercase">Materials total</div>
           <div className="mono font-display text-[26px] leading-none font-extrabold">{formatMoney(materialsTotal)}</div>

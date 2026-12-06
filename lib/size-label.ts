@@ -60,7 +60,16 @@ function windowNoun(variant: string | undefined, units: number): string {
   return `${units} ${units === 1 ? base : `${base}s`}`
 }
 
+const HEADLINE_NAME: Partial<Record<EstimateInput["projectType"], string>> = {
+  decking: "deck",
+  cabinets: "cabinet doors",
+  counters: "countertop",
+  gutters: "gutters",
+  windows: "windows",
+}
+
 function projectMetaName(type: EstimateInput["projectType"]): string {
+  if (HEADLINE_NAME[type]) return HEADLINE_NAME[type]!
   return jobLabel(type, undefined).replace(/ remodel| install| build| replacement| system/g, "").trim().toLowerCase()
 }
 
@@ -71,13 +80,19 @@ function compactSize(input: Pick<EstimateInput, "projectType" | "lengthFt" | "wi
     case "fence":
     case "retaining":
     case "closet":
-      return `${length} ft`
     case "gutters":
-      return `${Math.round(gutterLinearFeet(input as EstimateInput))} ft`
+      return input.projectType === "gutters"
+        ? `${Math.round(gutterLinearFeet(input as EstimateInput))} ft`
+        : `${length} ft`
     case "windows":
       return `${windowUnits(input as EstimateInput)} windows`
     case "vanity":
       return input.variant === "double" ? "Double vanity" : "Vanity"
+    case "cabinets":
+    case "counters":
+    case "backsplash":
+      if (Math.round(input.widthFt) <= 1) return `${length} ft`
+      return `${length}×${width} ft`
     default:
       return `${length}×${width} ft`
   }

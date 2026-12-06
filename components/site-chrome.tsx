@@ -29,10 +29,11 @@ export function SiteHeader() {
   )
 }
 
-export function SiteFooter() {
+/** leaveBarRoom adds bottom padding so the Unsplash credit can scroll above the mobile materials bar. */
+export function SiteFooter({ leaveBarRoom = false }: { leaveBarRoom?: boolean } = {}) {
   const photos = Object.values(unsplashPhotos)
   return (
-    <footer className="no-print mt-24 bg-night text-white">
+    <footer className={`no-print mt-24 bg-night text-white${leaveBarRoom ? " max-lg:pb-[calc(7rem+env(safe-area-inset-bottom))]" : ""}`}>
       <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-10">
         <div>
           <div className="flex items-center gap-2.5 font-display text-[21px] font-bold">
@@ -74,20 +75,20 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-[1280px] flex-wrap justify-between gap-2 px-5 py-5 text-[12.5px] text-white/45 lg:px-10">
           <span>© 2026 {SITE_NAME} · Price file dated November 2026</span>
           <nav aria-label="Site information" className="flex flex-wrap gap-x-5 gap-y-1">
-            <Link className="hover:text-white" href="/about">About</Link>
-            <Link className="hover:text-white" href="/contact">Contact</Link>
-            <Link className="hover:text-white" href="/privacy">Privacy</Link>
-            <Link className="hover:text-white" href="/terms">Terms</Link>
+            <Link className="inline-flex min-h-6 items-center hover:text-white" href="/about">About</Link>
+            <Link className="inline-flex min-h-6 items-center hover:text-white" href="/contact">Contact</Link>
+            <Link className="inline-flex min-h-6 items-center hover:text-white" href="/privacy">Privacy</Link>
+            <Link className="inline-flex min-h-6 items-center hover:text-white" href="/terms">Terms</Link>
           </nav>
         </div>
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-[1280px] px-5 py-4 text-[11.5px] leading-relaxed text-white/40 lg:px-10">
-          Photos from <a className="underline decoration-white/25" href={unsplashHref()}>Unsplash</a> (Unsplash License):{" "}
+          Photos from <a className="inline-flex min-h-6 items-center underline decoration-white/25" href={unsplashHref()}>Unsplash</a> (Unsplash License):{" "}
           {photos.map((photo, index) => (
             <span key={photo.id}>
               {index > 0 ? " · " : null}
-              <a className="underline decoration-white/25" href={creditHref(photo)}>{creditName(photo)}</a>
+              <a className="inline-flex min-h-6 items-center underline decoration-white/25" href={creditHref(photo)}>{creditName(photo)}</a>
             </span>
           ))}
           .
@@ -103,7 +104,7 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
       <div className="mb-3 font-display font-semibold">{title}</div>
       <ul className="space-y-2 text-[14px] text-white/65">
         {links.map(([href, label]) => (
-          <li key={href}><Link className="hover:text-white" href={href}>{label}</Link></li>
+          <li key={href}><Link className="inline-flex min-h-6 items-center hover:text-white" href={href}>{label}</Link></li>
         ))}
       </ul>
     </div>

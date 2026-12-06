@@ -2,10 +2,11 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 const LINKS = [
-  { href: "/estimates", label: "Projects", match: ["/estimates", "/locations"] },
+  { href: "/#projects", label: "Projects", match: ["/"] },
+  { href: "/estimates", label: "Sample estimates", match: ["/estimates", "/locations"] },
   { href: "/tools", label: "Calculators", match: ["/tools"] },
   { href: "/quote-checker", label: "Check a quote", match: ["/quote-checker"] },
   { href: "/guides", label: "Guides", match: ["/guides", "/methodology"] },
@@ -14,11 +15,26 @@ const LINKS = [
 export function SiteNav() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape") return
+      setOpen(false)
+      buttonRef.current?.focus()
+    }
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
+  }, [open])
+
   return (
     <div className="ml-auto flex items-center gap-2">
       <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 text-[15px] font-medium md:flex">
         {LINKS.map((link) => {
-          const active = link.match.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+          const active = link.match.some((prefix) =>
+            prefix === "/" ? pathname === "/" : pathname === prefix || pathname.startsWith(`${prefix}/`),
+          )
           return (
             <Link
               key={link.href}
@@ -34,6 +50,7 @@ export function SiteNav() {
         })}
       </nav>
       <button
+        ref={buttonRef}
         type="button"
         className="inline-grid size-11 place-items-center rounded-full border border-line bg-white md:hidden"
         aria-expanded={open}

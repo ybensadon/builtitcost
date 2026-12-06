@@ -24,7 +24,7 @@ export default function GuidesPage() {
         <header className="max-w-3xl">
           <h1 className="text-4xl">Guides</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            Articles on cost ranges and how to plan the work, plus the glossary and checklists that used to live under Resources.
+            Articles on cost ranges and how to plan the work, plus a glossary and checklists.
           </p>
           <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-base">
             <a className="font-medium text-primary underline-offset-4 hover:underline" href="#articles">Articles</a>

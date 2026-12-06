@@ -1,5 +1,14 @@
 import { money } from "@/lib/format"
 
+/** A blank or non-positive size should not silently fall back to the typical kitchen (or any default). */
+export function parseQuoteSize(sizeText: string): number | null {
+  const text = sizeText.trim()
+  if (text === "") return null
+  const value = Number(text)
+  if (!Number.isFinite(value) || value <= 0) return null
+  return value
+}
+
 export type QuoteScope = "both" | "materials" | "labor" | "unspecified"
 export type QuoteBand = "installed" | "materials" | "labor"
 export type QuoteStatus = "below" | "within" | "above"

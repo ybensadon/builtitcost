@@ -9,7 +9,7 @@ import { PrintButton } from "@/components/print-button"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney, formatQty } from "@/lib/format"
 import { appliedSize, isProjectType, placeById, planningInput, sizeProfile } from "@/lib/planning"
-import { quoteCheck, type QuoteScope } from "@/lib/quote-check"
+import { parseQuoteSize, quoteCheck, type QuoteScope } from "@/lib/quote-check"
 import { regionById } from "@/lib/regions"
 import { siteUrl } from "@/lib/site"
 import type { ProjectType, Tier } from "@/lib/types"
@@ -26,15 +26,17 @@ export function QuoteChecker({ initialType = "kitchen" }: { initialType?: string
   const [quoteText, setQuoteText] = useState("")
   const [scope, setScope] = useState<QuoteScope>("unspecified")
 
-  const size = appliedSize(type, Number(sizeText))
-  const input = useMemo(() => planningInput({ type, size, placeId, tier }), [type, size, placeId, tier])
+  const parsedSize = parseQuoteSize(sizeText)
+  const sizeReady = parsedSize != null
+  const size = sizeReady ? appliedSize(type, parsedSize) : 0
+  const input = useMemo(() => planningInput({ type, size: sizeReady ? size : sizeProfile(type).typical, placeId, tier }), [type, size, sizeReady, placeId, tier])
   const estimate = useMemo(() => computeEstimate(input), [input])
   const place = placeById(placeId)
   const region = regionById(place.regionId)
   const profile = sizeProfile(type)
   const quote = Number(quoteText)
   const hasQuote = quoteText.trim() !== "" && Number.isFinite(quote) && quote >= 0
-  const check = hasQuote
+  const check = hasQuote && sizeReady
     ? quoteCheck(quote, estimate.materialTotal, estimate.laborLow, estimate.laborHigh, scope)
     : null
   const where = place.city ? place.label : region.label
@@ -82,11 +84,12 @@ export function QuoteChecker({ initialType = "kitchen" }: { initialType?: string
           <div>
             <p className="text-xs tracking-wide text-muted-foreground uppercase">Planning check</p>
             <p className="font-display text-xl">
-              {formatQty(size)} {profile.unit} · {tierLabel[tier]} · {where}
+              {sizeReady ? `${formatQty(size)} ${profile.unit}` : "Enter a size"} · {tierLabel[tier]} · {where}
             </p>
           </div>
           <PrintButton />
         </div>
+        {sizeReady ? (
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl bg-[#2c241e] px-3 py-3 text-white">
             <dt className="text-xs tracking-wide text-[#f3eee4] uppercase">Materials subtotal</dt>
@@ -101,7 +104,10 @@ export function QuoteChecker({ initialType = "kitchen" }: { initialType?: string
             <p className="mt-1 text-xs leading-5 text-muted-foreground">Per {estimate.laborBasis}.</p>
           </div>
         </dl>
-        {check ? (
+        ) : (
+          <p className="mt-4 text-base leading-7 text-muted-foreground">Enter a size to see the planning check.</p>
+        )}
+        {sizeReady && check ? (
           <div className="mt-4">
             <p className="text-sm font-medium uppercase tracking-wide text-primary">
               {check.status === "below" ? "Below" : check.status === "above" ? "Above" : "Within"}{" "}
@@ -115,9 +121,9 @@ export function QuoteChecker({ initialType = "kitchen" }: { initialType?: string
               </p>
             ) : null}
           </div>
-        ) : (
+        ) : sizeReady ? (
           <p className="mt-4 text-base leading-7 text-muted-foreground">Enter the quoted total to see where it falls.</p>
-        )}
+        ) : null}
         <p className="mt-4 text-sm leading-6 text-muted-foreground">
           Price file {PRICE_AS_OF}. {region.label} multiplier {region.multiplier}×.{" "}
           <Link href="/methodology" className="underline underline-offset-4 hover:underline">

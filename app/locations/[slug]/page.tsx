@@ -24,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const { slug } = await props.params
   const locations = await listLocations().catch(() => [])
   const location = locations.find((item) => item.slug === slug)
-  if (!location) return { title: "Location" }
+  if (!location) notFound()
   const title = `Remodel estimates in ${location.city}, ${location.state}`
   const regionId = (await listEstimates({ locationSlug: slug, indexableOnly: true, take: 1 }).catch(() => []))[0]?.regionId
   const description = locationMeta(location.city, location.state, regionById(regionId).multiplier)

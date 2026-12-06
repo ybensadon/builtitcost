@@ -43,7 +43,7 @@ describe("amortization", () => {
     expect(result.totalPaid).toBe(12_000)
   })
 
-  it("accepts a percent or a dollar down payment and caps it at the cost", () => {
+  it("accepts a percent or a dollar down payment and allows paying the cost in full", () => {
     const percent = amortize({
       projectCost: 20_000,
       downPayment: 20,
@@ -67,7 +67,7 @@ describe("amortization", () => {
 
     const paidOff = amortize({
       projectCost: 8_000,
-      downPayment: 9_500,
+      downPayment: 8_000,
       downIsPercent: false,
       annualRatePercent: 9,
       termMonths: 24,
@@ -76,6 +76,51 @@ describe("amortization", () => {
     expect(paidOff.monthlyPayment).toBe(0)
     expect(paidOff.totalInterest).toBe(0)
     expect(paidOff.totalPaid).toBe(8000)
+  })
+
+  it("explains a down payment larger than the cost instead of silently financing $0", () => {
+    expect(() =>
+      amortize({
+        projectCost: 8_000,
+        downPayment: 9_500,
+        downIsPercent: false,
+        annualRatePercent: 9,
+        termMonths: 24,
+      }),
+    ).toThrow(/larger than the project cost/)
+  })
+
+  it("does not report negative interest when a 0% payment rounds to the cent", () => {
+    const result = amortize({
+      projectCost: 1_000,
+      downPayment: 0,
+      downIsPercent: false,
+      annualRatePercent: 0,
+      termMonths: 12,
+    })
+    expect(result.totalInterest).toBe(0)
+    expect(result.totalOfPayments).toBe(1_000)
+    expect(result.monthlyPayment).toBe(83.33)
+  })
+
+  it("clamps APR to 36%", () => {
+    const result = amortize({
+      projectCost: 10_000,
+      downPayment: 0,
+      downIsPercent: false,
+      annualRatePercent: 80,
+      termMonths: 12,
+    })
+    expect(result.annualRatePercent).toBe(36)
+    expect(result.rateClamped).toBe(true)
+    const capped = amortize({
+      projectCost: 10_000,
+      downPayment: 0,
+      downIsPercent: false,
+      annualRatePercent: 36,
+      termMonths: 12,
+    })
+    expect(result.monthlyPayment).toBe(capped.monthlyPayment)
   })
 
   it("rejects a negative cost, down payment, or rate", () => {

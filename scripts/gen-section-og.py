@@ -177,7 +177,8 @@ def main() -> None:
     for spec in SECTIONS:
         spec["path"].parent.mkdir(parents=True, exist_ok=True)
         image = render_section(base, spec)
-        image.save(spec["path"], "PNG", optimize=True)
+        # Palette-compress so WhatsApp and other crawlers accept the file (< 300 KB).
+        image.convert("RGB").convert("P", palette=Image.ADAPTIVE, colors=256).save(spec["path"], "PNG", optimize=True)
         spec["alt_path"].write_text(spec["alt"].rstrip() + "\n")
         print(f"wrote {spec['path'].relative_to(ROOT)} ({spec['path'].stat().st_size} bytes)")
 

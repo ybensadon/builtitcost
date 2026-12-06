@@ -138,7 +138,7 @@ export const toolList: ToolDef[] = [
       { id: "depth", label: "Hole depth", type: "number", unit: "in", min: 6, max: 60, step: 1 },
       waste,
     ],
-    defaults: { count: 11, diameter: 8, depth: 24, waste: 0 },
+    defaults: { count: 11, diameter: 8, depth: 24, waste: 10 },
     tips: [
       "QUIKRETE’s sheet says to dig the hole about three times the post diameter and about one-third of the post length, then wait 24 hours before the post takes a load.",
       "The fence materials list uses a simpler allowance: two 80 lb bags on a privacy post and one on a picket post. An 8 inch by 24 inch hole is about 0.70 cubic feet, which rounds up to two 80 lb bags.",
