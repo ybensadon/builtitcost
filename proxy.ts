@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server"
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
 import { isGone } from "@/lib/gone"
 import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } from "@/lib/known-pages"
 
@@ -8,17 +8,20 @@ import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } fro
  *
  * Unknown guide, tool, estimate, and location slugs are 404 here so the first hit is a real 404
  * (not a 200 PPR shell) and is never cached as a year-long s-maxage 200.
+ * Guide and tool slugs come from the in-repo catalogs. Estimate and location slugs come from a
+ * short-lived in-process snapshot read from the database, so a valid page does not call this server.
  */
-export async function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl
   const origin = request.nextUrl.origin
+  const keepAlive = (promise: Promise<unknown>) => event.waitUntil(promise)
 
   const estimateSlug = matchSlug(pathname, "/estimates/")
   if (estimateSlug) {
     if (await isGone(estimateSlug, origin)) {
       return goneResponse()
     }
-    const exists = await estimateExists(estimateSlug, origin)
+    const exists = await estimateExists(estimateSlug, keepAlive)
     if (exists === false) return notFoundResponse()
     return NextResponse.next()
   }
@@ -31,7 +34,7 @@ export async function proxy(request: NextRequest) {
 
   const locationSlug = matchSlug(pathname, "/locations/")
   if (locationSlug) {
-    const exists = await locationExists(locationSlug, origin)
+    const exists = await locationExists(locationSlug, keepAlive)
     if (exists === false) return notFoundResponse()
   }
 
