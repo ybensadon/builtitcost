@@ -81,10 +81,10 @@ export const checklists: Checklist[] = [
 ]
 
 export const projectResources: Record<ProjectType, { tools: string[]; guides: string[] }> = {
-  kitchen: { tools: ["countertop-calculator", "tile-flooring-calculator", "paint-calculator"], guides: ["countertop-cost-by-material", "cabinet-refacing-vs-new-doors", "plan-a-countertop-swap"] },
-  bathroom: { tools: ["tile-flooring-calculator", "paint-calculator"], guides: ["lvp-vs-laminate-vs-hardwood", "interior-paint-planning", "how-to-read-a-quote"] },
+  kitchen: { tools: ["countertop-calculator", "tile-flooring-calculator", "paint-calculator"], guides: ["kitchen-remodel-cost-breakdown", "countertop-cost-by-material", "cabinet-refacing-vs-new-doors", "plan-a-countertop-swap"] },
+  bathroom: { tools: ["tile-flooring-calculator", "paint-calculator"], guides: ["bathroom-remodel-cost-breakdown", "lvp-vs-laminate-vs-hardwood", "interior-paint-planning", "how-to-read-a-quote"] },
   flooring: { tools: ["tile-flooring-calculator"], guides: ["lvp-vs-laminate-vs-hardwood", "how-to-read-a-quote"] },
-  painting: { tools: ["paint-calculator"], guides: ["interior-paint-planning", "drywall-cost-and-quantities"] },
+  painting: { tools: ["paint-calculator"], guides: ["interior-painting-cost-by-room", "interior-paint-planning", "drywall-cost-and-quantities"] },
   drywall: { tools: ["drywall-calculator", "paint-calculator"], guides: ["drywall-cost-and-quantities", "interior-paint-planning"] },
   deck: { tools: ["deck-board-calculator", "concrete-column"], guides: ["wood-vs-composite-deck", "deck-boards-joists-and-cost"] },
   roofing: { tools: ["cubic-yard-converter"], guides: ["how-to-read-a-quote", "permit-basics"] },
@@ -95,7 +95,7 @@ export const projectResources: Record<ProjectType, { tools: string[]; guides: st
   counters: { tools: ["countertop-calculator"], guides: ["countertop-cost-by-material", "plan-a-countertop-swap"] },
   cabinets: { tools: ["countertop-calculator"], guides: ["cabinet-refacing-vs-new-doors", "plan-a-countertop-swap"] },
   backsplash: { tools: ["tile-flooring-calculator"], guides: ["plan-a-countertop-swap", "countertop-cost-by-material"] },
-  vanity: { tools: ["countertop-calculator", "tile-flooring-calculator"], guides: ["countertop-cost-by-material", "how-to-read-a-quote"] },
+  vanity: { tools: ["countertop-calculator", "tile-flooring-calculator"], guides: ["bathroom-remodel-cost-breakdown", "countertop-cost-by-material", "how-to-read-a-quote"] },
   decking: { tools: ["deck-board-calculator"], guides: ["deck-boards-joists-and-cost", "wood-vs-composite-deck"] },
   gutters: { tools: ["cubic-yard-converter"], guides: ["how-to-read-a-quote", "permit-basics"] },
   siding: { tools: ["paint-calculator"], guides: ["how-to-read-a-quote", "permit-basics"] },
@@ -106,5 +106,5 @@ export const projectResources: Record<ProjectType, { tools: string[]; guides: st
   closet: { tools: ["drywall-calculator", "paint-calculator"], guides: ["drywall-cost-and-quantities", "interior-paint-planning"] },
   laundry: { tools: ["tile-flooring-calculator", "paint-calculator"], guides: ["lvp-vs-laminate-vs-hardwood", "interior-paint-planning"] },
   office: { tools: ["paint-calculator", "drywall-calculator"], guides: ["interior-paint-planning", "drywall-cost-and-quantities"] },
-  addition: { tools: ["concrete-footing", "drywall-calculator"], guides: ["permit-basics", "drywall-cost-and-quantities", "how-to-read-a-quote", "basement-egress-window-cost"] },
+  addition: { tools: ["concrete-footing", "drywall-calculator"], guides: ["permit-basics", "drywall-cost-and-quantities", "how-to-read-a-quote", "basement-egress-window-cost", "hvac-replacement-cost-by-system"] },
 }
