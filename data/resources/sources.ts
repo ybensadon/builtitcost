@@ -12,6 +12,27 @@ export const ACCESSED = "November 30, 2026"
 
 export const sources: Source[] = [
   {
+    id: "iastate-raised-bed-soil",
+    name: "Iowa State Extension, How do I determine the amount of soil needed to fill a container or raised bed?",
+    url: "https://yardandgarden.extension.iastate.edu/faq/how-do-i-determine-amount-soil-needed-fill-container-or-raised-bed",
+    published: "Last updated October 30, 2026",
+    accessed: "December 6, 2026",
+  },
+  {
+    id: "iastate-raised-bed-planters",
+    name: "Iowa State Extension, Creating raised bed planters (soil depth and mulch space)",
+    url: "https://yardandgarden.extension.iastate.edu/how-to/creating-raised-bed-planters",
+    published: "Page read December 6, 2026",
+    accessed: "December 6, 2026",
+  },
+  {
+    id: "msu-raised-beds",
+    name: "Mississippi State University Extension, Constructing raised beds for the Mississippi gardener (Publication 3087)",
+    url: "https://extension.msstate.edu/publications/constructing-raised-beds-for-the-mississippi-gardener",
+    published: "Publication 3087",
+    accessed: "December 6, 2026",
+  },
+  {
     id: "nlga-2025",
     name: "NLGA Standard Grading Rules for Canadian Lumber, paras. 23–25 (board measure on nominal size)",
     url: "https://nlga.org/wp-content/uploads/2025/11/NLGA-ENG-Grading-Rules-2025-small.pdf",

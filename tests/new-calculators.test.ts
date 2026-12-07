@@ -13,6 +13,7 @@ import {
   inchesFraction,
   IRC_STAIR,
   LUMBER_SIZES,
+  mulchYards,
   ROOF_ACCESSORIES,
   runTool,
   SIDING_WASTE,
@@ -30,7 +31,7 @@ function row(result: ReturnType<typeof runTool>, label: string): string | undefi
   return (result.rows.find((item) => item.label === label) ?? result.rows.find((item) => item.label.startsWith(label)))?.value
 }
 
-describe("board foot calculator", () => {
+describe("lumber and board foot calculator", () => {
   it("uses nominal size in board measure", () => {
     expect(boardFeet(2, 4, 8)).toBeCloseTo(5.3333, 4)
     expect(boardFeet(1, 12, 1)).toBe(1)
@@ -219,7 +220,7 @@ describe("new tool pages, names, and the /tools index", () => {
       expect(`${tool.title} · BuildItCost`.length).toBeLessThanOrEqual(60)
       expect(tool.updated).toBe("December 6, 2026")
     }
-    expect(getTool("lumber-calculator")?.title).toBe("Board foot calculator for lumber")
+    expect(getTool("lumber-calculator")?.title).toBe("Lumber and board foot calculator")
     expect(getTool("roofing-calculator")?.title).toBe("Roofing calculator: squares and shingles")
     expect(getTool("stair-calculator")?.title).toBe("Stair calculator: risers and stringers")
     expect(getTool("asphalt-calculator")?.title).toBe("Asphalt calculator for driveways")
@@ -227,12 +228,50 @@ describe("new tool pages, names, and the /tools index", () => {
     expect(getTool("concrete-slab")?.title).toBe("Concrete slab calculator")
   })
 
+  it("leads every title and card name with its search phrase and keeps slugs", () => {
+    const expected: Record<string, [string, string]> = {
+      "gravel-calculator": ["Gravel calculator", "Gravel calculator: crushed stone in tons and yards"],
+      "mulch-calculator": ["Mulch calculator", "Mulch calculator"],
+      "paint-calculator": ["Paint calculator", "Paint calculator"],
+      "concrete-slab": ["Concrete slab calculator", "Concrete slab calculator"],
+      "cubic-yard-converter": ["Cubic yard calculator", "Cubic yard calculator"],
+      "tile-flooring-calculator": ["Tile calculator", "Tile calculator"],
+      "drywall-calculator": ["Drywall calculator", "Drywall calculator"],
+      "fence-calculator": ["Fence calculator", "Fence calculator"],
+      "paver-calculator": ["Paver calculator", "Paver calculator with sand"],
+      "deck-board-calculator": ["Deck board calculator", "Deck board calculator"],
+      "soil-calculator": ["Soil calculator", "Soil calculator: topsoil and garden soil"],
+    }
+    for (const [slug, [name, title]] of Object.entries(expected)) {
+      const tool = getTool(slug)
+      expect(tool?.name, slug).toBe(name)
+      expect(tool?.title, slug).toBe(title)
+      expect(tool?.description.length, slug).toBeLessThanOrEqual(155)
+      expect(tool?.description.toLowerCase(), slug).toContain(title.split(":")[0].replace(" with sand", "").toLowerCase())
+    }
+    expect(getTool("mulch-calculator")?.title.toLowerCase()).not.toContain("topsoil")
+    expect(getTool("mulch-calculator")?.description.toLowerCase()).not.toContain("topsoil")
+  })
+
+  it("works the roof pitch, shingle, and stair stringer phrases into H2s and FAQs", () => {
+    const roof = getTool("roofing-calculator")
+    const stair = getTool("stair-calculator")
+    const headings = (slug: string) => (getTool(slug)?.sections ?? []).map((section) => section.heading.toLowerCase())
+    expect(headings("roofing-calculator").some((h) => h.includes("roof pitch calculator"))).toBe(true)
+    expect(headings("roofing-calculator").some((h) => h.includes("shingle calculator"))).toBe(true)
+    expect(headings("stair-calculator").some((h) => h.includes("stair stringer calculator"))).toBe(true)
+    expect(roof?.faq.map((item) => item.question.toLowerCase()).join(" ")).toContain("roof pitch calculator")
+    expect(roof?.faq.map((item) => item.question.toLowerCase()).join(" ")).toContain("shingle calculator")
+    expect(stair?.faq.map((item) => item.question.toLowerCase()).join(" ")).toContain("stair stringer calculator")
+    expect(getTool("lumber-calculator")?.description.toLowerCase()).toContain("lumber and board foot calculator")
+  })
+
   it("names every tool card with its full search phrase", () => {
     for (const tool of toolList) expect(tool.name, tool.slug).toMatch(/ (calculator|converter)$/)
     expect(getTool("gravel-calculator")?.name).toBe("Gravel calculator")
     expect(getTool("mulch-calculator")?.name).toBe("Mulch calculator")
     expect(getTool("paint-calculator")?.name).toBe("Paint calculator")
-    expect(getTool("lumber-calculator")?.name).toBe("Board foot calculator")
+    expect(getTool("lumber-calculator")?.name).toBe("Lumber and board foot calculator")
     expect(getTool("roofing-calculator")?.name).toBe("Roofing calculator")
     expect(getTool("stair-calculator")?.name).toBe("Stair calculator")
     expect(getTool("asphalt-calculator")?.name).toBe("Asphalt calculator")
@@ -265,6 +304,52 @@ describe("new tool pages, names, and the /tools index", () => {
     expect("Concrete calculator and material lists · BuildItCost".length).toBeLessThanOrEqual(60)
     expect("Concrete calculator and project tools · BuildItCost".length).toBeLessThanOrEqual(60)
     expect(`${tools} ${home}`.toLowerCase()).not.toContain("free calculator")
-    expect(toolList.length).toBe(19)
+    for (const phrase of ["concrete calculator", "gravel calculator", "mulch calculator", "soil calculator", "lumber calculator", "paint calculator", "roofing calculator", "stair calculator"]) {
+      expect(tools.toLowerCase(), phrase).toContain(phrase)
+    }
+    expect(toolList.length).toBe(20)
+  })
+})
+
+describe("soil calculator", () => {
+  const input = { bed: "raised", length: 8, width: 4, depthPreset: "12", depth: 12, bagCuFt: "0", waste: 10 }
+
+  it("reuses the mulch yard math", () => {
+    expect(mulchYards(32, 12)).toBeCloseTo(32 / 27, 10)
+    const soil = runTool("soil", { ...input, waste: 0 })
+    const mulch = runTool("mulch", { length: 8, width: 4, depth: 12, bagCuFt: 0 })
+    expect(row(soil, "Soil volume")).toBe(row(mulch, "Bulk mulch or topsoil"))
+    expect(row(soil, "Soil volume")).toBe("1.19 yd³")
+  })
+
+  it("works a 4 × 8 ft bed 12 in deep, with extra and bags rounded up", () => {
+    const result = runTool("soil", input)
+    expect(row(result, "Bed area")).toBe("32 sq ft")
+    expect(row(result, "Order volume (10% extra)")).toBe("1.30 yd³")
+    expect(result.rows.some((item) => item.label === "Bags")).toBe(false)
+    const bags = runTool("soil", { ...input, bagCuFt: "1.5" })
+    expect(row(bags, "Bags")).toBe("24")
+    expect(row(runTool("soil", { ...input, bagCuFt: "2", waste: 0 }), "Bags")).toBe("16")
+    expect(row(runTool("soil", { ...input, bagCuFt: "1.25", waste: 0 }), "Bags")).toBe("26")
+    expect(row(result, "Topsoil weight, about")).toBe("1.12 tons")
+  })
+
+  it("takes depth presets or a custom depth, and a garden bed skips the wall height", () => {
+    expect(row(runTool("soil", { ...input, depthPreset: "6", waste: 0 }), "Soil volume")).toBe("0.59 yd³")
+    expect(row(runTool("soil", { ...input, depthPreset: "custom", depth: 3, waste: 0 }), "Soil volume")).toBe("0.30 yd³")
+    expect(row(runTool("soil", input), "Bed wall height")).toBe("13–14 in")
+    expect(row(runTool("soil", { ...input, bed: "garden" }), "Bed wall height")).toBeUndefined()
+  })
+
+  it("is registered, cross-linked with the mulch calculator, and in the sitemap data", () => {
+    const soil = getTool("soil-calculator")
+    expect(soil?.updated).toBe("December 6, 2026")
+    expect(soil?.links?.some((link) => link.href === "/tools/mulch-calculator" && link.label === "Mulch calculator")).toBe(true)
+    expect(getTool("mulch-calculator")?.links?.some((link) => link.href === "/tools/soil-calculator" && link.label === "Soil calculator")).toBe(true)
+    expect(guideList.find((item) => item.slug === "mulch-and-topsoil-coverage")?.toolSlugs).toContain("soil-calculator")
+    for (const id of soil?.sources ?? []) expect(sourceById(id).url).toMatch(/^https:\/\//)
+    const sitemap = fs.readFileSync(path.join(ROOT, "app/sitemap.ts"), "utf8")
+    expect(sitemap).toContain("tool.updated ?? TOOLS_UPDATED")
+    expect(runTool("soil", { ...input, length: 0 }).prompt).toBeTruthy()
   })
 })

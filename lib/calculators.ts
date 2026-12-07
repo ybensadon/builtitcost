@@ -186,6 +186,8 @@ export function runTool(kind: string, inputs: ToolInputs): CalcResult {
       return gravel(inputs)
     case "mulch":
       return mulch(inputs)
+    case "soil":
+      return soil(inputs)
     case "volume":
       return volume(inputs)
     case "pavers":
@@ -323,13 +325,19 @@ function gravel(inputs: ToolInputs): CalcResult {
   }
 }
 
+/** UF/IFAS: one cubic yard covers 324 sq ft at 1 inch, so yards = sq ft × inches ÷ 324. Shared by the mulch and soil tools. */
+export function mulchYards(areaSqFt: number, depthIn: number): number {
+  if (areaSqFt <= 0 || depthIn <= 0) return 0
+  return (areaSqFt * depthIn) / 324
+}
+
 function mulch(inputs: ToolInputs): CalcResult {
   const length = num(inputs, "length")
   const width = num(inputs, "width")
   const depth = num(inputs, "depth")
   const bagCuFt = num(inputs, "bagCuFt")
   const area = length * width
-  const yards = (area * depth) / 324
+  const yards = mulchYards(area, depth)
   const bags = bagCuFt > 0 ? roundUp((yards * 27) / bagCuFt) : 0
   return {
     rows: [
@@ -838,6 +846,44 @@ function siding(inputs: ToolInputs): CalcResult {
       `Net wall = ${formatQty(take.gross, 1)} − ${formatQty(take.openings, 1)} openings = ${formatQty(take.net, 1)} sq ft, or ${formatQty(take.net / 100)} squares (100 sq ft each).`,
       `With ${Math.round(waste * 100)}% waste, order ${formatQty(order, 1)} sq ft. Housewrap covers the gross wall, behind the openings too.`,
       "Rectangular walls only. Gable triangles, soffit, and frieze are not in this count.",
+    ],
+  }
+}
+
+/** Iowa State Extension: topsoil weighs about 70 lb per cubic foot, and the figure varies widely with moisture and compaction. */
+export const TOPSOIL_LB_PER_CUFT = 70
+
+function soil(inputs: ToolInputs): CalcResult {
+  const length = num(inputs, "length")
+  const width = num(inputs, "width")
+  const preset = String(inputs.depthPreset ?? "12")
+  const depth = preset === "custom" ? num(inputs, "depth") : Number(preset) || 0
+  const bagCuFt = num(inputs, "bagCuFt")
+  const waste = num(inputs, "waste") / 100
+  const raised = str(inputs, "bed", "raised") !== "garden"
+  const area = length * width
+  const yards = mulchYards(area, depth)
+  const cuFt = yards * 27
+  const order = yards * (1 + waste)
+  const orderCuFt = order * 27
+  const bags = bagCuFt > 0 ? roundUp(orderCuFt / bagCuFt) : 0
+  const tons = (cuFt * TOPSOIL_LB_PER_CUFT) / 2000
+  return {
+    rows: [
+      { label: "Bed area", value: `${formatQty(area, 1)} sq ft`, detail: raised ? "Raised bed: use the inside length and width" : "Garden bed: the area you will cover" },
+      { label: "Soil volume", value: `${formatQty(yards)} yd³`, detail: `${formatQty(cuFt)} cubic feet at ${formatQty(depth, 1)} in deep` },
+      { label: `Order volume (${Math.round(waste * 100)}% extra)`, value: `${formatQty(order)} yd³`, detail: `${formatQty(orderCuFt)} cubic feet. Extra covers settling and spillage.` },
+      ...(bagCuFt > 0 ? [{ label: "Bags", value: `${bags}`, detail: `${formatQty(bagCuFt, 2)} ft³ per bag, after the extra, rounded up` }] : []),
+      { label: "Topsoil weight, about", value: `${formatQty(tons)} tons`, detail: "About 70 lb per cubic foot. Moisture and compaction change it a lot." },
+      ...(raised ? [{ label: "Bed wall height", value: `${Math.round((depth + 1) * 10) / 10}–${Math.round((depth + 2) * 10) / 10} in`, detail: "Leaves 1 to 2 inches at the top for mulch" }] : []),
+    ],
+    steps: [
+      `Cubic feet = ${formatQty(area, 1)} sq ft × (${formatQty(depth, 1)} in ÷ 12) = ${formatQty(cuFt)} ft³.`,
+      `Cubic yards = square feet × inches ÷ 324 = ${formatQty(area, 1)} × ${formatQty(depth, 1)} ÷ 324 = ${formatQty(yards)} yd³. This is the same volume math as the mulch calculator.`,
+      `With ${Math.round(waste * 100)}% extra, order ${formatQty(order)} yd³${bagCuFt > 0 ? `, or ${bags} bags of ${formatQty(bagCuFt, 2)} ft³` : ""}.`,
+      raised
+        ? "Iowa State Extension says most plants need at least 6 to 12 inches of soil, and a planting bed should leave 1 to 2 inches of room for mulch."
+        : "For a garden bed, depth is the layer of new soil you add on top of what is already there.",
     ],
   }
 }

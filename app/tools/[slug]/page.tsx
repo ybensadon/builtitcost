@@ -84,6 +84,14 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
             ))}
           </ul>
         </section>
+        {tool.sections?.map((section) => (
+          <section key={section.heading} className="max-w-3xl">
+            <h2 className="text-2xl">{section.heading}</h2>
+            {section.paragraphs.map((text) => (
+              <p key={text} className="mt-2 text-base leading-7">{text}</p>
+            ))}
+          </section>
+        ))}
         <section className="max-w-3xl">
           <h2 className="text-2xl">Questions</h2>
           <div className="mt-3 grid gap-4">

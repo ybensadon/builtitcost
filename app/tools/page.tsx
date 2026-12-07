@@ -39,7 +39,7 @@ export default function ToolsPage() {
         <header className="max-w-3xl">
           <h1 className="text-4xl">{title}</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            Start with the concrete calculator for a slab, a footing, piers, or fence post holes. Then use the gravel calculator, board foot calculator, roofing calculator, siding calculator, stair calculator, asphalt calculator, paint calculator, and the rest before a full estimate. Volumes use the same yard conversion as the materials list. Bags, boxes, bundles, and sheets round up. A payment calculator and published resale figures sit with the quote checker.
+            Start with the concrete calculator for a slab, a footing, piers, or fence post holes. For the yard, the gravel calculator, mulch calculator, and soil calculator turn a bed or a drive into cubic yards. For framing and exteriors, use the lumber calculator, roofing calculator, or stair calculator, and the paint calculator when the walls are ready. Volumes use the same yard conversion as the materials list, and bags, boxes, bundles, and sheets round up. A payment calculator and published resale figures sit with the quote checker.
           </p>
         </header>
         <section aria-labelledby="concrete-tools" className="grid gap-4">

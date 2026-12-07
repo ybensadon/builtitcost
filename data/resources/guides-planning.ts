@@ -320,7 +320,7 @@ export const planningGuides: GuideDef[] = [
     dek: "This is a coverage article, not a price article. The extension page gives the depth and the yards. It does not give a delivered price worth repeating.",
     updated,
     projectTypes: ["patio", "driveway"],
-    toolSlugs: ["mulch-calculator", "cubic-yard-converter"],
+    toolSlugs: ["mulch-calculator", "soil-calculator", "cubic-yard-converter"],
     related: ["gravel-driveway-cost", "plan-a-concrete-slab"],
     sources: ["uf-mulch"],
     faq: [

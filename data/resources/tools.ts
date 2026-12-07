@@ -10,8 +10,9 @@ export const toolList: ToolDef[] = [
     name: "Concrete slab calculator",
     title: "Concrete slab calculator",
     description:
-      "Turn a slab’s length, width, and thickness into cubic yards and 40, 60, and 80 lb bag counts, with waste rounded up and the formula shown in the steps.",
+      "Concrete slab calculator: turn length, width, and thickness into cubic yards and 40, 60, and 80 lb bag counts, with waste rounded up and the steps shown.",
     summary: "Yards and bags for a rectangular pad, patio, or shed slab.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "slab",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
@@ -163,10 +164,11 @@ export const toolList: ToolDef[] = [
     slug: "gravel-calculator",
     kind: "gravel",
     name: "Gravel calculator",
-    title: "Gravel and crushed stone calculator",
+    title: "Gravel calculator: crushed stone in tons and yards",
     description:
-      "Convert a driveway or base into cubic yards and a ton range. The tons come from HomeGuide’s 60–80 sq ft per ton at 4 inches, plus the waste you set.",
+      "Gravel calculator for crushed stone in tons and cubic yards. Tons use HomeGuide’s 60–80 sq ft per ton at 4 inches, plus the waste percentage you set.",
     summary: "Yards first, then a light and a heavy tonnage.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "gravel",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 400, step: 1 },
@@ -199,10 +201,11 @@ export const toolList: ToolDef[] = [
     slug: "mulch-calculator",
     kind: "mulch",
     name: "Mulch calculator",
-    title: "Mulch and topsoil calculator",
+    title: "Mulch calculator",
     description:
-      "Order mulch or topsoil in cubic yards from bed length, width, and depth. The yard math matches UF/IFAS: square feet times inches, divided by 324.",
+      "Mulch calculator for beds: cubic yards from length, width, and depth, plus bags if you enter a bag size. Yard math matches UF/IFAS: sq ft × inches ÷ 324.",
     summary: "Bulk yards for a bed, plus bags if you enter a bag size.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "bed",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
@@ -228,17 +231,22 @@ export const toolList: ToolDef[] = [
     ],
     projectTypes: ["driveway", "patio"],
     guideSlugs: ["mulch-and-topsoil-coverage", "gravel-driveway-cost"],
+    links: [
+      { href: "/tools/soil-calculator", label: "Soil calculator" },
+      { href: "/tools/gravel-calculator", label: "Gravel calculator" },
+    ],
     workspaceType: "patio",
     sources: ["uf-mulch"],
   },
   {
     slug: "cubic-yard-converter",
     kind: "volume",
-    name: "Cubic yard converter",
-    title: "Cubic yard converter",
+    name: "Cubic yard calculator",
+    title: "Cubic yard calculator",
     description:
-      "Convert cubic feet, cubic yards, cubic meters, or liters. One cubic yard is 27 cubic feet, the same divisor the slab and gravel tools use for an order.",
+      "Cubic yard calculator and converter for cubic feet, cubic yards, cubic meters, and liters. One cubic yard is 27 cubic feet, the divisor other tools use.",
     summary: "A plain volume converter for orders that arrive in mixed units.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "volume",
     fields: [
       { id: "amount", label: "Amount", type: "number", min: 0, max: 100000, step: 0.01 },
@@ -278,10 +286,11 @@ export const toolList: ToolDef[] = [
     slug: "paver-calculator",
     kind: "pavers",
     name: "Paver calculator",
-    title: "Paver, base, and sand calculator",
+    title: "Paver calculator with sand",
     description:
-      "Count pavers from the piece size you enter, then gravel base, bedding sand, and a Techniseal polymeric-sand range. Waste rounds the paver count up.",
+      "Paver calculator with sand: count pavers from the piece size, then gravel base, bedding sand, and a Techniseal polymeric-sand range. Waste rounds up.",
     summary: "Pieces, base yards, bedding yards, and joint-sand bags.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "paver",
     fields: [
       { id: "length", label: "Patio length", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
@@ -326,10 +335,11 @@ export const toolList: ToolDef[] = [
     slug: "fence-calculator",
     kind: "fence",
     name: "Fence calculator",
-    title: "Fence post, rail, and picket calculator",
+    title: "Fence calculator",
     description:
-      "Count posts, rails, and pickets for a straight wood fence, plus concrete per post. Spacing, privacy versus picket, and the hole size all stay editable.",
+      "Fence calculator for a straight wood fence: posts, rails, pickets, and concrete per post. Spacing, privacy or picket style, and hole size stay editable.",
     summary: "The same bay math the fence materials list uses, with a hole-volume check.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "fence",
     fields: [
       { id: "length", label: "Run", type: "number", unit: "ft", min: 0, max: 500, step: 1 },
@@ -371,10 +381,11 @@ export const toolList: ToolDef[] = [
     slug: "deck-board-calculator",
     kind: "deck",
     name: "Deck board calculator",
-    title: "Deck board and joist calculator",
+    title: "Deck board calculator",
     description:
-      "Count deck joists, beams, posts, footing bags, and boards from the deck materials list used on published estimates. Board width and waste stay editable.",
+      "Deck board calculator for joists, beams, posts, footing bags, and boards from the materials list used on estimates. Board width and waste are editable.",
     summary: "Framing counts plus the boards you actually order.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "deck",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 40, step: 0.5 },
@@ -417,11 +428,12 @@ export const toolList: ToolDef[] = [
   {
     slug: "tile-flooring-calculator",
     kind: "tile",
-    name: "Tile and flooring calculator",
-    title: "Tile and flooring calculator",
+    name: "Tile calculator",
+    title: "Tile calculator",
     description:
-      "Order tile by the box after waste, then thinset and sanded grout from Custom’s coverage charts. Change the box size to the carton you are actually buying.",
+      "Tile calculator: order tile by the box after waste, then thinset and sanded grout from Custom’s coverage charts. Change the box size to your actual carton.",
     summary: "Square feet, boxes, mortar bags, and grout bags.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "tile",
     fields: [
       { id: "area", label: "Area", type: "number", unit: "sq ft", min: 0, max: 5000, step: 1 },
@@ -483,10 +495,11 @@ export const toolList: ToolDef[] = [
     slug: "drywall-calculator",
     kind: "drywall",
     name: "Drywall calculator",
-    title: "Drywall sheet, mud, and tape calculator",
+    title: "Drywall calculator",
     description:
-      "Count 4×8 or 4×12 drywall sheets, joint-compound gallons, and a tape range. Mud follows USG’s 10 gallons per 1,000 square feet, and sheets round up.",
+      "Drywall calculator for 4×8 or 4×12 sheets, joint-compound gallons, and a tape range. Mud follows USG’s 10 gallons per 1,000 sq ft, and sheets round up.",
     summary: "Sheets, pails, and tape for a rectangular room.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "wall",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
@@ -530,10 +543,11 @@ export const toolList: ToolDef[] = [
     slug: "paint-calculator",
     kind: "paint",
     name: "Paint calculator",
-    title: "Paint gallon calculator",
+    title: "Paint calculator",
     description:
-      "Estimate wall and ceiling gallons from room size, coats, and coverage. Doors and windows come out at 21 and 16 square feet, and gallons round up.",
+      "Paint calculator for wall and ceiling gallons from room size, coats, and coverage. Doors and windows come out at 21 and 16 square feet; gallons round up.",
     summary: "Gallons for walls, an optional ceiling, and primer.",
+    updated: NEW_TOOLS_UPDATED,
     diagram: "paint",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
@@ -629,10 +643,10 @@ export const toolList: ToolDef[] = [
   {
     slug: "lumber-calculator",
     kind: "lumber",
-    name: "Board foot calculator",
-    title: "Board foot calculator for lumber",
+    name: "Lumber and board foot calculator",
+    title: "Lumber and board foot calculator",
     description:
-      "Board foot calculator for lumber: nominal thickness, width, length, and piece count give board feet, waste, and linear feet, with dressed size shown apart.",
+      "Lumber and board foot calculator: nominal thickness, width, length, and piece count give board feet, waste, and linear feet, with dressed size shown apart.",
     summary: "Board feet, pieces, and linear feet for one lumber size at a time.",
     diagram: "board",
     updated: NEW_TOOLS_UPDATED,
@@ -726,6 +740,20 @@ export const toolList: ToolDef[] = [
       "GAF says most 3-tab and architectural shingles come 3 bundles to a square, some lines are 4, and heavy specialty shingles can be 5. Check the wrapper and change bundles per square to match.",
       "Waste follows the estimate: 12% at 4/12 plus 1% for each inch of rise above that, so 14% at 6/12. GAF suggests 10–15% for trim and waste.",
     ],
+    sections: [
+      {
+        heading: "Roof pitch calculator: how rise per 12 sets the roof area",
+        paragraphs: [
+          "Enter the rise per 12 inches of run and the calculator turns it into a pitch factor, √(rise² + 144) ÷ 12, then multiplies your footprint by that factor. At 4/12 the factor is about 1.054, at 6/12 about 1.118, and at 12/12 about 1.414. A steeper roof has more surface, and the estimate’s waste rule adds a point for each inch of rise above 4.",
+        ],
+      },
+      {
+        heading: "Shingle calculator: from squares to bundles",
+        paragraphs: [
+          "Roof area divided by 100 is the number of squares. Add waste, multiply by the bundles per square on the wrapper (3 for most 3-tab and architectural shingles, per GAF), and round up. Starter and ridge cap are separate bundles with their own coverage, so they get their own lines.",
+        ],
+      },
+    ],
     faq: [
       {
         question: "What is a roofing square?",
@@ -738,6 +766,14 @@ export const toolList: ToolDef[] = [
       {
         question: "Is this a roof takeoff for a contractor?",
         answer: "No. It is a planning count for a simple gable. A roofer measures every plane, counts penetrations, and follows the shingle maker’s instructions and local code.",
+      },
+      {
+        question: "Can I use this as a roof pitch calculator?",
+        answer: "Partly. It converts a pitch you already know, such as 6/12, into the pitch factor and the roof area for a simple gable. It does not measure the pitch of your roof for you.",
+      },
+      {
+        question: "How do I use this as a shingle calculator?",
+        answer: "Enter the footprint, the pitch, and the bundles per square from the shingle wrapper, then read the Shingle bundles line. A 40 × 28 ft footprint at 6/12 with 3 bundles per square comes to 43 bundles with the pitch-based waste.",
       },
     ],
     projectTypes: ["roofing"],
@@ -774,6 +810,15 @@ export const toolList: ToolDef[] = [
       "The stringer length is along the slope. Buy the next stock length up so there is room to cut the top and bottom.",
       "This is a layout helper, not a code check. It does not design a landing, a winding stair, guards, or the stringer size. Local amendments and the building department have the last word.",
     ],
+    sections: [
+      {
+        heading: "Stair stringer calculator: length and layout",
+        paragraphs: [
+          "The stringer is the sloped board that carries the treads, and its length is the hypotenuse of the total rise and the total run, √(rise² + run²). A 40 in rise with 6 risers has 5 treads of 10 in, a 50 in run, and a stringer of about 64 in, or 5.34 ft, so an 8 ft 2×12 is the shortest stock that fits.",
+          "Use the riser height and the tread depth from the results to lay out each notch, and set the stringer count for the width of the stair and the tread material.",
+        ],
+      },
+    ],
     faq: [
       {
         question: "What are the IRC limits for a house or deck stair?",
@@ -786,6 +831,10 @@ export const toolList: ToolDef[] = [
       {
         question: "Does a deck stair need a permit?",
         answer: "Often, because the deck itself usually does. See the permit basics guide, and ask the building department whether stairs need guards and handrails at your height.",
+      },
+      {
+        question: "How do I use this as a stair stringer calculator?",
+        answer: "Enter the total rise, the tallest riser you want, and the tread depth. The results give the riser count and exact height, the number of treads, the total run, and the stringer length with a stock length to buy. The riser height and tread depth are the two numbers you lay out on each stringer.",
       },
     ],
     projectTypes: ["deck"],
@@ -895,6 +944,90 @@ export const toolList: ToolDef[] = [
     ],
     workspaceType: "siding",
     sources: ["vsi-install-manual"],
+  },
+  {
+    slug: "soil-calculator",
+    kind: "soil",
+    name: "Soil calculator",
+    title: "Soil calculator: topsoil and garden soil",
+    description:
+      "Soil calculator for topsoil and garden soil: cubic yards and bag counts for a raised bed or garden bed from length, width, and depth, with extra added.",
+    summary: "Yards and bags of soil for a raised bed or a garden bed.",
+    diagram: "bed",
+    updated: NEW_TOOLS_UPDATED,
+    fields: [
+      {
+        id: "bed",
+        label: "Bed type",
+        type: "select",
+        options: [
+          { value: "raised", label: "Raised bed" },
+          { value: "garden", label: "Garden bed" },
+        ],
+      },
+      { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
+      { id: "width", label: "Width", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      {
+        id: "depthPreset",
+        label: "Soil depth",
+        type: "select",
+        options: [
+          { value: "6", label: "6 in (minimum for a raised bed)" },
+          { value: "8", label: "8 in" },
+          { value: "11", label: "11 in (two 2×6 boards)" },
+          { value: "12", label: "12 in (1 ft)" },
+          { value: "custom", label: "Enter my own depth" },
+        ],
+      },
+      { id: "depth", label: "Custom depth", type: "number", unit: "in", min: 0.5, max: 36, step: 0.5, showWhen: { id: "depthPreset", value: "custom" } },
+      {
+        id: "bagCuFt",
+        label: "Bag size",
+        type: "select",
+        options: [
+          { value: "0", label: "Buying bulk (no bags)" },
+          { value: "1", label: "1 cubic foot" },
+          { value: "1.25", label: "1.25 cubic feet" },
+          { value: "1.5", label: "1.5 cubic feet" },
+          { value: "2", label: "2 cubic feet" },
+        ],
+      },
+      waste,
+    ],
+    defaults: { bed: "raised", length: 8, width: 4, depthPreset: "12", depth: 12, bagCuFt: "0", waste: 10 },
+    tips: [
+      "A 4 × 8 ft bed filled 1 foot deep is 32 cubic feet, or about 1.19 cubic yards. Mississippi State Extension works the same 4 × 8 × 1 example.",
+      "Iowa State Extension says most plants need at least 6 to 12 inches of soil, and Mississippi State calls 6 inches the recommended minimum for a raised bed. Leave 1 to 2 inches at the top for mulch.",
+      "Iowa State lists bagged soil in 1, 1.25, or 1.5 cubic foot bags, and Mississippi State counts a bed in 2 cubic foot bags. Pick the size printed on the bag you are buying; the count rounds up.",
+      "Iowa State says bulk soil is typically sold by the cubic yard, with 27 cubic feet to the yard. Ask the yard whether the load is screened topsoil or a blended garden mix.",
+    ],
+    faq: [
+      {
+        question: "How many cubic yards of soil do I need for a raised bed?",
+        answer: "Multiply length, width, and soil depth in feet, then divide by 27. A 4 × 8 ft bed filled 12 inches deep is 4 × 8 × 1 = 32 cubic feet, or 1.19 cubic yards before the extra you add for settling.",
+      },
+      {
+        question: "How many bags of soil is that?",
+        answer: "Divide the cubic feet by the bag size printed on the bag. Iowa State Extension lists bagged soil in 1, 1.25, or 1.5 cubic foot bags. The 32 cubic feet above is 32 bags of 1 cubic foot, or 16 bags of 2 cubic feet, before extra.",
+      },
+      {
+        question: "How is this different from the mulch calculator?",
+        answer: "The volume math is the same: square feet times inches, divided by 324. This page starts from raised-bed depths, bag sizes that soil comes in, and a weight estimate for topsoil. The mulch calculator starts at 3 inches, the depth UF/IFAS recommends around established plants.",
+      },
+      {
+        question: "Can I fill a raised bed with only topsoil?",
+        answer: "Extension guidance differs. Iowa State suggests a mix such as equal parts topsoil, organic matter, and coarse sand, or about 70 percent topsoil and 30 percent compost. Mississippi State suggests a container growing mix. This calculator only counts volume.",
+      },
+    ],
+    projectTypes: ["patio"],
+    guideSlugs: ["mulch-and-topsoil-coverage"],
+    links: [
+      { href: "/tools/mulch-calculator", label: "Mulch calculator" },
+      { href: "/tools/gravel-calculator", label: "Gravel calculator" },
+      { href: "/tools/cubic-yard-converter", label: "Cubic yard calculator" },
+    ],
+    workspaceType: "patio",
+    sources: ["iastate-raised-bed-soil", "iastate-raised-bed-planters", "msu-raised-beds"],
   },
 ]
 
