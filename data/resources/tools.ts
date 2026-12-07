@@ -2,6 +2,7 @@ import type { ToolDef } from "@/data/resources/types"
 import { NEW_TOOLS_UPDATED } from "@/lib/dates"
 
 const waste = { id: "waste", label: "Waste", type: "number" as const, unit: "%", min: 0, max: 30, step: 1 }
+const settling = { ...waste, label: "Settling allowance" }
 
 export const toolList: ToolDef[] = [
   {
@@ -164,7 +165,7 @@ export const toolList: ToolDef[] = [
     slug: "gravel-calculator",
     kind: "gravel",
     name: "Gravel calculator",
-    title: "Gravel calculator: crushed stone in tons and yards",
+    title: "Gravel calculator: tons and cubic yards",
     description:
       "Gravel calculator for crushed stone in tons and cubic yards. Tons use HomeGuide’s 60–80 sq ft per ton at 4 inches, plus the waste percentage you set.",
     summary: "Yards first, then a light and a heavy tonnage.",
@@ -992,7 +993,7 @@ export const toolList: ToolDef[] = [
           { value: "2", label: "2 cubic feet" },
         ],
       },
-      waste,
+      settling,
     ],
     defaults: { bed: "raised", length: 8, width: 4, depthPreset: "12", depth: 12, bagCuFt: "0", waste: 10 },
     tips: [
@@ -1000,6 +1001,7 @@ export const toolList: ToolDef[] = [
       "Iowa State Extension says most plants need at least 6 to 12 inches of soil, and Mississippi State calls 6 inches the recommended minimum for a raised bed. Leave 1 to 2 inches at the top for mulch.",
       "Iowa State lists bagged soil in 1, 1.25, or 1.5 cubic foot bags, and Mississippi State counts a bed in 2 cubic foot bags. Pick the size printed on the bag you are buying; the count rounds up.",
       "Iowa State says bulk soil is typically sold by the cubic yard, with 27 cubic feet to the yard. Ask the yard whether the load is screened topsoil or a blended garden mix.",
+      "The settling allowance opens at 10% and you can change it. David McDonald’s Healthy Soils notes, using slides from James Urban, list 10% of soil depth for a soil/sand/compost mix, 5% for sand lawn soils, and 10–15% for loam with a little compost.",
     ],
     faq: [
       {
@@ -1018,6 +1020,10 @@ export const toolList: ToolDef[] = [
         question: "Can I fill a raised bed with only topsoil?",
         answer: "Extension guidance differs. Iowa State suggests a mix such as equal parts topsoil, organic matter, and coarse sand, or about 70 percent topsoil and 30 percent compost. Mississippi State suggests a container growing mix. This calculator only counts volume.",
       },
+      {
+        question: "Why does the order add 10%?",
+        answer: "That 10% is an editable default for settling, not a fixed rule for every soil. David McDonald’s Healthy Soils Part 2 lists anticipated settlement as 10% of soil depth for a soil/sand/compost mix, and the diagram calls the extra added soil to accommodate settlement. The same slide lists sand lawn soils at 5% and loam with a little compost at 10–15%. [[mcdonald-soil-settlement|Healthy Soils Part 2]]",
+      },
     ],
     projectTypes: ["patio"],
     guideSlugs: ["mulch-and-topsoil-coverage"],
@@ -1027,7 +1033,7 @@ export const toolList: ToolDef[] = [
       { href: "/tools/cubic-yard-converter", label: "Cubic yard calculator" },
     ],
     workspaceType: "patio",
-    sources: ["iastate-raised-bed-soil", "iastate-raised-bed-planters", "msu-raised-beds"],
+    sources: ["iastate-raised-bed-soil", "iastate-raised-bed-planters", "msu-raised-beds", "mcdonald-soil-settlement"],
   },
 ]
 

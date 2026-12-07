@@ -33,6 +33,13 @@ export const sources: Source[] = [
     accessed: "December 6, 2026",
   },
   {
+    id: "mcdonald-soil-settlement",
+    name: "David McDonald, Seattle Public Utilities, Healthy Soils Part 2 (slides from James Urban, FASLA), anticipated settlement",
+    url: "https://botanicgardens.uw.edu/wp-content/uploads/sites/7/2019/08/Healthy-Soils-part2-DavidMcDonald-8-28-19.pdf",
+    published: "Updated February 27, 2019",
+    accessed: "December 7, 2026",
+  },
+  {
     id: "nlga-2025",
     name: "NLGA Standard Grading Rules for Canadian Lumber, paras. 23–25 (board measure on nominal size)",
     url: "https://nlga.org/wp-content/uploads/2025/11/NLGA-ENG-Grading-Rules-2025-small.pdf",

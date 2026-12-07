@@ -230,7 +230,7 @@ describe("new tool pages, names, and the /tools index", () => {
 
   it("leads every title and card name with its search phrase and keeps slugs", () => {
     const expected: Record<string, [string, string]> = {
-      "gravel-calculator": ["Gravel calculator", "Gravel calculator: crushed stone in tons and yards"],
+      "gravel-calculator": ["Gravel calculator", "Gravel calculator: tons and cubic yards"],
       "mulch-calculator": ["Mulch calculator", "Mulch calculator"],
       "paint-calculator": ["Paint calculator", "Paint calculator"],
       "concrete-slab": ["Concrete slab calculator", "Concrete slab calculator"],

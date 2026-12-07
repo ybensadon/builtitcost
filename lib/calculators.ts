@@ -872,7 +872,7 @@ function soil(inputs: ToolInputs): CalcResult {
     rows: [
       { label: "Bed area", value: `${formatQty(area, 1)} sq ft`, detail: raised ? "Raised bed: use the inside length and width" : "Garden bed: the area you will cover" },
       { label: "Soil volume", value: `${formatQty(yards)} yd³`, detail: `${formatQty(cuFt)} cubic feet at ${formatQty(depth, 1)} in deep` },
-      { label: `Order volume (${Math.round(waste * 100)}% extra)`, value: `${formatQty(order)} yd³`, detail: `${formatQty(orderCuFt)} cubic feet. Extra covers settling and spillage.` },
+      { label: `Order volume (${Math.round(waste * 100)}% extra)`, value: `${formatQty(order)} yd³`, detail: `${formatQty(orderCuFt)} cubic feet. The percentage is an editable allowance for settling.` },
       ...(bagCuFt > 0 ? [{ label: "Bags", value: `${bags}`, detail: `${formatQty(bagCuFt, 2)} ft³ per bag, after the extra, rounded up` }] : []),
       { label: "Topsoil weight, about", value: `${formatQty(tons)} tons`, detail: "About 70 lb per cubic foot. Moisture and compaction change it a lot." },
       ...(raised ? [{ label: "Bed wall height", value: `${Math.round((depth + 1) * 10) / 10}–${Math.round((depth + 2) * 10) / 10} in`, detail: "Leaves 1 to 2 inches at the top for mulch" }] : []),
@@ -880,7 +880,7 @@ function soil(inputs: ToolInputs): CalcResult {
     steps: [
       `Cubic feet = ${formatQty(area, 1)} sq ft × (${formatQty(depth, 1)} in ÷ 12) = ${formatQty(cuFt)} ft³.`,
       `Cubic yards = square feet × inches ÷ 324 = ${formatQty(area, 1)} × ${formatQty(depth, 1)} ÷ 324 = ${formatQty(yards)} yd³. This is the same volume math as the mulch calculator.`,
-      `With ${Math.round(waste * 100)}% extra, order ${formatQty(order)} yd³${bagCuFt > 0 ? `, or ${bags} bags of ${formatQty(bagCuFt, 2)} ft³` : ""}.`,
+      `A ${Math.round(waste * 100)}% settling allowance brings the order to ${formatQty(order)} yd³${bagCuFt > 0 ? `, or ${bags} bags of ${formatQty(bagCuFt, 2)} ft³` : ""}. Change the percentage for a different mix.`,
       raised
         ? "Iowa State Extension says most plants need at least 6 to 12 inches of soil, and a planting bed should leave 1 to 2 inches of room for mulch."
         : "For a garden bed, depth is the layer of new soil you add on top of what is already there.",
