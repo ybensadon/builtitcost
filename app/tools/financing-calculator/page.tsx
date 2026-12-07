@@ -8,7 +8,6 @@ import { RelatedTools } from "@/components/resources/related-tools"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { faqPageLd, webApplicationLd } from "@/lib/jsonld"
 import { CALCULATOR_LINKS_UPDATED } from "@/lib/dates"
-import { siteUrl } from "@/lib/site"
 import { toolsShareImages } from "@/lib/share-image"
 
 const title = "Financing calculator"
@@ -50,7 +49,6 @@ export default function FinancingCalculatorPage() {
           </div>
         </section>
         <RelatedTools slug="financing-calculator" />
-        <p className="text-base text-muted-foreground">Canonical: {siteUrl()}/tools/financing-calculator</p>
         <Disclaimer />
       </main>
       <SiteFooter />

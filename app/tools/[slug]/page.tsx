@@ -16,7 +16,6 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { runTool } from "@/lib/calculators"
 import { TOOLS_UPDATED } from "@/lib/dates"
 import { webApplicationLd } from "@/lib/jsonld"
-import { siteUrl } from "@/lib/site"
 import { toolsShareImages } from "@/lib/share-image"
 
 export function generateStaticParams() {
@@ -162,7 +161,6 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
               )
             })}
           </ul>
-          <p className="mt-3 text-base text-muted-foreground">Canonical: {siteUrl()}/tools/{tool.slug}</p>
         </section>
         <Disclaimer />
       </main>

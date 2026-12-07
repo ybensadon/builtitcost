@@ -716,9 +716,9 @@ export const toolList: ToolDef[] = [
         label: "Kitchen size",
         type: "select",
         options: [
-          { value: "small", label: "Small galley, 10 × 12 ft (120 sq ft)" },
-          { value: "typical", label: "Typical kitchen, 12 × 14 ft (168 sq ft)" },
-          { value: "large", label: "Large kitchen, 14 × 18 ft (252 sq ft)" },
+          { value: "small", label: "Small galley, 10 × 12 ft" },
+          { value: "typical", label: "Typical, 12 × 14 ft (168 sq ft)" },
+          { value: "large", label: "Large, 14 × 18 ft (252 sq ft)" },
           { value: "custom", label: "Enter my own length and width" },
         ],
       },

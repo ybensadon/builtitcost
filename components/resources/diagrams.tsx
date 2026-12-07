@@ -69,8 +69,8 @@ function SlabBox() {
       <polygon points={`${bx},${by} ${cx},${cy} ${cx},${cy + drop} ${bx},${by + drop}`} fill="#c9b089" stroke={ink} strokeWidth="2" />
       <polygon points={`${ax},${ay} ${bx},${by} ${bx},${by + drop} ${ax},${ay + drop}`} fill="#d9c4a2" stroke={ink} strokeWidth="2" />
       <polygon points={`${ax},${ay} ${bx},${by} ${cx},${cy} ${dx},${dy}`} fill="#ead7b8" stroke={ink} strokeWidth="2" />
-      <Dimension x1={ax} y1={ay + drop + 18} x2={bx} y2={by + drop + 18} label="length" />
-      <Dimension x1={bx + 18} y1={by - 4} x2={cx + 18} y2={cy - 4} label="width" />
+      <Dimension x1={ax} y1={ay + drop + 32} x2={bx} y2={by + drop + 32} label="length" />
+      <Dimension x1={bx + 22} y1={by - 18} x2={cx + 22} y2={cy - 18} label="width" />
       <Dimension x1={ax - 18} y1={ay} x2={ax - 18} y2={ay + drop} label="thickness" vertical />
     </>
   )

@@ -11,7 +11,6 @@ import { formatRoiPercent } from "@/lib/remodel-roi"
 import { toolCrumbs } from "@/data/resources/tool-nav"
 import { faqPageLd, webApplicationLd } from "@/lib/jsonld"
 import { CALCULATOR_LINKS_UPDATED } from "@/lib/dates"
-import { siteUrl } from "@/lib/site"
 import { toolsShareImages } from "@/lib/share-image"
 
 const title = "Remodel resale value"
@@ -81,7 +80,6 @@ export default function RemodelRoiPage() {
           </div>
         </section>
         <RelatedTools slug="remodel-roi" />
-        <p className="text-base text-muted-foreground">Canonical: {siteUrl()}/tools/remodel-roi</p>
         <Disclaimer />
       </main>
       <SiteFooter />
