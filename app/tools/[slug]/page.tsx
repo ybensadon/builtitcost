@@ -3,16 +3,19 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getGuide } from "@/data/resources"
 import { sourceById } from "@/data/resources/sources"
+import { toolPageLinks, toolCrumbs } from "@/data/resources/tool-nav"
 import { getTool, toolList } from "@/data/resources/tools"
 import { Disclaimer } from "@/components/disclaimer"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { ToolDiagram } from "@/components/resources/diagrams"
 import { RelatedProjects } from "@/components/resources/related-projects"
+import { RelatedTools } from "@/components/resources/related-tools"
 import { RichText } from "@/components/resources/rich-text"
 import { ToolCalculator } from "@/components/resources/tool-calculator"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { runTool } from "@/lib/calculators"
 import { TOOLS_UPDATED } from "@/lib/dates"
+import { webApplicationLd } from "@/lib/jsonld"
 import { siteUrl } from "@/lib/site"
 import { toolsShareImages } from "@/lib/share-image"
 
@@ -39,11 +42,14 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
   if (!tool) notFound()
   const example = runTool(tool.kind, tool.defaults)
   const guides = tool.guideSlugs.map((item) => getGuide(item)).filter((guide) => guide != null)
-  const crumbs = [
-    { href: "/", label: "Home" },
-    { href: "/tools", label: "Tools" },
-    { label: tool.title },
-  ]
+  const crumbs = toolCrumbs(tool.title)
+  const links = toolPageLinks(tool)
+  const appLd = webApplicationLd({
+    name: tool.title,
+    description: tool.description,
+    href: `/tools/${tool.slug}`,
+    updated: tool.updated ?? TOOLS_UPDATED,
+  })
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -59,6 +65,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       <SiteHeader />
       <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }} />
         <ResourceCrumbs items={crumbs} />
         <header className="max-w-3xl">
           <h1 className="text-4xl">{tool.title}</h1>
@@ -117,11 +124,11 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
             </ul>
           </section>
         ) : null}
-        {tool.links && tool.links.length > 0 ? (
+        {links.length > 0 ? (
           <section>
             <h2 className="text-2xl">Cost pages and estimates</h2>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {tool.links.map((link) => (
+              {links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="inline-flex min-h-11 items-center text-base font-medium text-primary underline-offset-4 hover:underline">
                     {link.label}
@@ -131,6 +138,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
             </ul>
           </section>
         ) : null}
+        <RelatedTools slug={tool.slug} />
         <RelatedProjects types={tool.projectTypes} />
         <section className="rounded-2xl bg-primary px-5 py-5 text-primary-foreground">
           <h2 className="text-2xl text-primary-foreground">Start a full estimate</h2>

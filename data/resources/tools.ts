@@ -1,5 +1,6 @@
 import type { ToolDef } from "@/data/resources/types"
-import { NEW_TOOLS_UPDATED } from "@/lib/dates"
+import type { ProjectType } from "@/lib/types"
+import { CALCULATOR_LINKS_UPDATED } from "@/lib/dates"
 
 const waste = { id: "waste", label: "Waste", type: "number" as const, unit: "%", min: 0, max: 30, step: 1 }
 const settling = { ...waste, label: "Settling allowance" }
@@ -13,7 +14,7 @@ export const toolList: ToolDef[] = [
     description:
       "Concrete slab calculator: turn length, width, and thickness into cubic yards and 40, 60, and 80 lb bag counts, with waste rounded up and the steps shown.",
     summary: "Yards and bags for a rectangular pad, patio, or shed slab.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "slab",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
@@ -44,6 +45,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["concrete", "driveway", "shed"],
     guideSlugs: ["concrete-slab-and-gazebo-pad", "concrete-cost-per-yard", "bags-vs-ready-mix"],
     workspaceType: "concrete",
+    group: "concrete",
+    costPages: ["concrete", "patio", "driveway", "shed"],
+    related: ["concrete-footing", "gravel-calculator", "cubic-yard-converter", "paver-calculator", "concrete-column"],
     sources: ["quikrete-1101", "homeguide-concrete", "homeguide-concrete-patio"],
   },
   {
@@ -54,6 +58,7 @@ export const toolList: ToolDef[] = [
     description:
       "Size a continuous footing in cubic yards and concrete bags from length, width, and depth, using QUIKRETE yields and a waste factor that rounds up.",
     summary: "Volume for a trench footing or a grade beam you can measure.",
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "footing",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 300, step: 0.5 },
@@ -79,6 +84,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["concrete", "addition", "retaining"],
     guideSlugs: ["concrete-cost-per-yard", "bags-vs-ready-mix", "permit-basics"],
     workspaceType: "concrete",
+    group: "concrete",
+    costPages: ["concrete", "retaining", "addition"],
+    related: ["concrete-slab", "concrete-column", "concrete-post-holes", "cubic-yard-converter"],
     sources: ["quikrete-1101"],
   },
   {
@@ -89,6 +97,7 @@ export const toolList: ToolDef[] = [
     description:
       "Count cubic yards and bags for round or square piers from diameter or side, height, and how many you are pouring. Waste is included and bags round up.",
     summary: "Sonotube piers and square pads, one at a time or as a set.",
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "column",
     fields: [
       {
@@ -124,6 +133,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["concrete", "deck", "shed"],
     guideSlugs: ["concrete-slab-and-gazebo-pad", "bags-vs-ready-mix", "deck-boards-joists-and-cost"],
     workspaceType: "concrete",
+    group: "concrete",
+    costPages: ["deck", "shed"],
+    related: ["concrete-footing", "concrete-slab", "concrete-post-holes", "deck-board-calculator", "cubic-yard-converter"],
     sources: ["quikrete-1101"],
   },
   {
@@ -134,6 +146,7 @@ export const toolList: ToolDef[] = [
     description:
       "Find cubic feet and 80 lb bags for fence-post holes from diameter, depth, and post count. Bag yields follow QUIKRETE and every remainder rounds up.",
     summary: "Concrete per hole, then for the whole run.",
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "post",
     fields: [
       { id: "count", label: "Holes", type: "number", min: 1, max: 80, step: 1 },
@@ -159,6 +172,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["fence"],
     guideSlugs: ["wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"],
     workspaceType: "fence",
+    group: "concrete",
+    costPages: ["fence"],
+    related: ["fence-calculator", "concrete-footing", "concrete-slab", "concrete-column"],
     sources: ["quikrete-1101", "portland-fence"],
   },
   {
@@ -169,7 +185,7 @@ export const toolList: ToolDef[] = [
     description:
       "Gravel calculator for crushed stone in tons and cubic yards. Tons use HomeGuide’s 60–80 sq ft per ton at 4 inches, plus the waste percentage you set.",
     summary: "Yards first, then a light and a heavy tonnage.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "gravel",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 400, step: 1 },
@@ -196,6 +212,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["driveway", "concrete", "patio"],
     guideSlugs: ["gravel-driveway-cost", "paver-base-sand-and-cost", "concrete-vs-asphalt-driveway"],
     workspaceType: "driveway",
+    group: "landscaping",
+    costPages: ["driveway", "retaining", "patio"],
+    related: ["asphalt-calculator", "paver-calculator", "concrete-slab", "cubic-yard-converter", "soil-calculator"],
     sources: ["homeguide-gravel", "homeguide-patio"],
   },
   {
@@ -206,7 +225,7 @@ export const toolList: ToolDef[] = [
     description:
       "Mulch calculator for beds: cubic yards from length, width, and depth, plus bags if you enter a bag size. Yard math matches UF/IFAS: sq ft × inches ÷ 324.",
     summary: "Bulk yards for a bed, plus bags if you enter a bag size.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "bed",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
@@ -232,11 +251,10 @@ export const toolList: ToolDef[] = [
     ],
     projectTypes: ["driveway", "patio"],
     guideSlugs: ["mulch-and-topsoil-coverage", "gravel-driveway-cost"],
-    links: [
-      { href: "/tools/soil-calculator", label: "Soil calculator" },
-      { href: "/tools/gravel-calculator", label: "Gravel calculator" },
-    ],
     workspaceType: "patio",
+    group: "landscaping",
+    costPages: ["patio", "retaining"],
+    related: ["soil-calculator", "gravel-calculator", "cubic-yard-converter", "paver-calculator"],
     sources: ["uf-mulch"],
   },
   {
@@ -247,7 +265,7 @@ export const toolList: ToolDef[] = [
     description:
       "Cubic yard calculator and converter for cubic feet, cubic yards, cubic meters, and liters. One cubic yard is 27 cubic feet, the divisor other tools use.",
     summary: "A plain volume converter for orders that arrive in mixed units.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "volume",
     fields: [
       { id: "amount", label: "Amount", type: "number", min: 0, max: 100000, step: 0.01 },
@@ -281,6 +299,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["concrete", "driveway"],
     guideSlugs: ["concrete-cost-per-yard", "bags-vs-ready-mix", "mulch-and-topsoil-coverage"],
     workspaceType: "concrete",
+    group: "concrete",
+    costPages: ["gutters"],
+    related: ["concrete-slab", "gravel-calculator", "mulch-calculator", "soil-calculator", "asphalt-calculator"],
     sources: ["quikrete-1101", "uf-mulch"],
   },
   {
@@ -291,7 +312,7 @@ export const toolList: ToolDef[] = [
     description:
       "Paver calculator with sand: count pavers from the piece size, then gravel base, bedding sand, and a Techniseal polymeric-sand range. Waste rounds up.",
     summary: "Pieces, base yards, bedding yards, and joint-sand bags.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "paver",
     fields: [
       { id: "length", label: "Patio length", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
@@ -330,6 +351,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["patio", "driveway"],
     guideSlugs: ["paver-base-sand-and-cost", "concrete-vs-pavers", "concrete-patio-cost"],
     workspaceType: "patio",
+    group: "concrete",
+    costPages: ["patio", "retaining"],
+    related: ["gravel-calculator", "concrete-slab", "cubic-yard-converter", "mulch-calculator"],
     sources: ["techniseal", "homeguide-patio"],
   },
   {
@@ -340,7 +364,7 @@ export const toolList: ToolDef[] = [
     description:
       "Fence calculator for a straight wood fence: posts, rails, pickets, and concrete per post. Spacing, privacy or picket style, and hole size stay editable.",
     summary: "The same bay math the fence materials list uses, with a hole-volume check.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "fence",
     fields: [
       { id: "length", label: "Run", type: "number", unit: "ft", min: 0, max: 500, step: 1 },
@@ -376,6 +400,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["fence"],
     guideSlugs: ["wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"],
     workspaceType: "fence",
+    group: "framing",
+    costPages: ["fence"],
+    related: ["concrete-post-holes", "lumber-calculator", "paint-calculator", "deck-board-calculator"],
     sources: ["quikrete-1101", "homeguide-fence", "portland-fence", "nashville-fence"],
   },
   {
@@ -386,7 +413,7 @@ export const toolList: ToolDef[] = [
     description:
       "Deck board calculator for joists, beams, posts, footing bags, and boards from the materials list used on estimates. Board width and waste are editable.",
     summary: "Framing counts plus the boards you actually order.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "deck",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 40, step: 0.5 },
@@ -424,6 +451,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["deck", "decking"],
     guideSlugs: ["deck-boards-joists-and-cost", "wood-vs-composite-deck"],
     workspaceType: "deck",
+    group: "framing",
+    costPages: ["deck", "decking"],
+    related: ["lumber-calculator", "stair-calculator", "concrete-column", "concrete-footing", "fence-calculator"],
     sources: ["quikrete-1101", "homeguide-deck"],
   },
   {
@@ -434,7 +464,7 @@ export const toolList: ToolDef[] = [
     description:
       "Tile calculator: order tile by the box after waste, then thinset and sanded grout from Custom’s coverage charts. Change the box size to your actual carton.",
     summary: "Square feet, boxes, mortar bags, and grout bags.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "tile",
     fields: [
       { id: "area", label: "Area", type: "number", unit: "sq ft", min: 0, max: 5000, step: 1 },
@@ -490,6 +520,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["flooring", "backsplash", "bathroom"],
     guideSlugs: ["lvp-vs-laminate-vs-hardwood", "paver-base-sand-and-cost"],
     workspaceType: "flooring",
+    group: "interior",
+    costPages: ["kitchen", "bathroom", "flooring", "backsplash", "vanity", "laundry"],
+    related: ["drywall-calculator", "paint-calculator", "countertop-calculator"],
     sources: ["versabond", "polyblend"],
   },
   {
@@ -500,7 +533,7 @@ export const toolList: ToolDef[] = [
     description:
       "Drywall calculator for 4×8 or 4×12 sheets, joint-compound gallons, and a tape range. Mud follows USG’s 10 gallons per 1,000 sq ft, and sheets round up.",
     summary: "Sheets, pails, and tape for a rectangular room.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "wall",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
@@ -538,6 +571,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["drywall", "basement", "addition"],
     guideSlugs: ["drywall-cost-and-quantities", "interior-paint-planning", "basement-egress-window-cost"],
     workspaceType: "drywall",
+    group: "interior",
+    costPages: ["drywall", "basement", "closet", "office", "addition"],
+    related: ["paint-calculator", "tile-flooring-calculator", "lumber-calculator"],
     sources: ["usg-compound", "homeguide-drywall"],
   },
   {
@@ -548,7 +584,7 @@ export const toolList: ToolDef[] = [
     description:
       "Paint calculator for wall and ceiling gallons from room size, coats, and coverage. Doors and windows come out at 21 and 16 square feet; gallons round up.",
     summary: "Gallons for walls, an optional ceiling, and primer.",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "paint",
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
@@ -596,6 +632,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["painting", "kitchen", "office"],
     guideSlugs: ["interior-paint-planning", "how-to-read-a-quote"],
     workspaceType: "painting",
+    group: "interior",
+    costPages: ["kitchen", "bathroom", "painting", "drywall", "basement", "siding", "windows", "closet", "laundry", "office"],
+    related: ["drywall-calculator", "tile-flooring-calculator", "countertop-calculator", "siding-calculator"],
     sources: ["sw-superpaint", "sw-calculator", "homeguide-paint"],
   },
   {
@@ -606,6 +645,7 @@ export const toolList: ToolDef[] = [
     description:
       "Turn a cabinet run and counter depth into square feet, plus an optional 18 sq ft island. Depth starts at 25 inches, matching the full estimate.",
     summary: "Square feet for a slab, a sheet, or a shop drawing.",
+    updated: CALCULATOR_LINKS_UPDATED,
     diagram: "counter",
     fields: [
       { id: "run", label: "Base cabinet run", type: "number", unit: "ft", min: 0, max: 40, step: 0.5 },
@@ -639,6 +679,9 @@ export const toolList: ToolDef[] = [
     projectTypes: ["counters", "kitchen", "cabinets"],
     guideSlugs: ["countertop-cost-by-material", "plan-a-countertop-swap", "cabinet-refacing-vs-new-doors"],
     workspaceType: "counters",
+    group: "interior",
+    costPages: ["kitchen", "counters", "cabinets", "vanity"],
+    related: ["tile-flooring-calculator", "paint-calculator", "drywall-calculator"],
     sources: ["homeguide-cabinets"],
   },
   {
@@ -650,7 +693,7 @@ export const toolList: ToolDef[] = [
       "Lumber and board foot calculator: nominal thickness, width, length, and piece count give board feet, waste, and linear feet, with dressed size shown apart.",
     summary: "Board feet, pieces, and linear feet for one lumber size at a time.",
     diagram: "board",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     fields: [
       {
         id: "size",
@@ -701,10 +744,12 @@ export const toolList: ToolDef[] = [
     links: [
       { href: "/deck-board-cost", label: "Deck board replacement cost" },
       { href: "/deck-building-cost", label: "Deck building cost" },
-      { href: "/tools/deck-board-calculator", label: "Deck board calculator" },
       { href: "/estimates?type=deck", label: "Published deck estimates" },
     ],
     workspaceType: "deck",
+    group: "framing",
+    costPages: ["deck", "decking"],
+    related: ["deck-board-calculator", "stair-calculator", "fence-calculator", "roofing-calculator"],
     sources: ["nlga-2025", "awc-lumber-epd"],
   },
   {
@@ -716,7 +761,7 @@ export const toolList: ToolDef[] = [
       "Roofing calculator for a simple gable: roof area, squares, and shingle bundles from footprint and pitch, plus underlayment, drip edge, starter, and ridge.",
     summary: "Squares, bundles, and roof accessories for a simple gable roof.",
     diagram: "roof",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     fields: [
       { id: "length", label: "Footprint length (along the ridge)", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
       { id: "width", label: "Footprint width", type: "number", unit: "ft", min: 0, max: 120, step: 0.5 },
@@ -784,6 +829,9 @@ export const toolList: ToolDef[] = [
       { href: "/estimates?type=roofing", label: "Published roof replacement estimates" },
     ],
     workspaceType: "roofing",
+    group: "framing",
+    costPages: ["roofing"],
+    related: ["siding-calculator", "lumber-calculator", "paint-calculator", "financing-calculator"],
     sources: ["gaf-bundles"],
   },
   {
@@ -795,7 +843,7 @@ export const toolList: ToolDef[] = [
       "Stair calculator for riser count and height, treads, total run, and stringer length from the total rise, with flags for common IRC R311.7 limits.",
     summary: "Equal risers, treads, run, and stringer length for a straight stair.",
     diagram: "stair",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     fields: [
       { id: "rise", label: "Total rise", type: "number", unit: "in", min: 1, max: 300, step: 0.25 },
       { id: "riser", label: "Target riser height", type: "number", unit: "in", min: 4, max: 9, step: 0.125 },
@@ -842,10 +890,12 @@ export const toolList: ToolDef[] = [
     guideSlugs: ["permit-basics", "deck-boards-joists-and-cost", "wood-vs-composite-deck"],
     links: [
       { href: "/deck-building-cost", label: "Deck building cost" },
-      { href: "/tools/deck-board-calculator", label: "Deck board calculator" },
       { href: "/estimates?type=deck", label: "Published deck estimates" },
     ],
     workspaceType: "deck",
+    group: "framing",
+    costPages: ["deck"],
+    related: ["deck-board-calculator", "lumber-calculator", "concrete-footing", "concrete-column"],
     sources: ["icc-irc-2021-essentials", "boulder-b32-stairs"],
   },
   {
@@ -857,7 +907,7 @@ export const toolList: ToolDef[] = [
       "Asphalt calculator for driveways: tons of hot mix from length, width, and compacted thickness at 145 lb per cubic foot, plus waste and a gravel base.",
     summary: "Asphalt tons and gravel base yards for a rectangular driveway.",
     diagram: "asphalt",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     fields: [
       { id: "length", label: "Length", type: "number", unit: "ft", min: 0, max: 400, step: 1 },
       { id: "width", label: "Width", type: "number", unit: "ft", min: 0, max: 100, step: 0.5 },
@@ -891,11 +941,12 @@ export const toolList: ToolDef[] = [
     guideSlugs: ["concrete-vs-asphalt-driveway", "gravel-driveway-cost"],
     links: [
       { href: "/driveway-cost", label: "Driveway cost" },
-      { href: "/tools/gravel-calculator", label: "Gravel calculator" },
-      { href: "/tools/concrete-slab", label: "Concrete slab calculator" },
       { href: "/estimates?type=driveway", label: "Published driveway estimates" },
     ],
     workspaceType: "driveway",
+    group: "landscaping",
+    costPages: ["driveway"],
+    related: ["gravel-calculator", "concrete-slab", "paver-calculator", "cubic-yard-converter"],
     sources: ["iowadot-hma-density", "homeguide-asphalt"],
   },
   {
@@ -907,7 +958,7 @@ export const toolList: ToolDef[] = [
       "Siding calculator for rectangular walls: net area, squares, housewrap, starter, trim, and nail boxes, with your openings subtracted and 10% waste added.",
     summary: "Siding squares and the trim, wrap, and nails that go with them.",
     diagram: "wall",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     fields: [
       { id: "length", label: "House length", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
       { id: "width", label: "House width", type: "number", unit: "ft", min: 0, max: 200, step: 0.5 },
@@ -941,9 +992,11 @@ export const toolList: ToolDef[] = [
     links: [
       { href: "/siding-cost", label: "Siding replacement cost estimate" },
       { href: "/estimates?type=siding", label: "Published siding estimates" },
-      { href: "/tools/paint-calculator", label: "Paint calculator" },
     ],
     workspaceType: "siding",
+    group: "framing",
+    costPages: ["siding"],
+    related: ["roofing-calculator", "paint-calculator", "lumber-calculator", "financing-calculator"],
     sources: ["vsi-install-manual"],
   },
   {
@@ -955,7 +1008,7 @@ export const toolList: ToolDef[] = [
       "Soil calculator for topsoil and garden soil: cubic yards and bag counts for a raised bed or garden bed from length, width, and depth, with extra added.",
     summary: "Yards and bags of soil for a raised bed or a garden bed.",
     diagram: "bed",
-    updated: NEW_TOOLS_UPDATED,
+    updated: CALCULATOR_LINKS_UPDATED,
     fields: [
       {
         id: "bed",
@@ -1027,17 +1080,29 @@ export const toolList: ToolDef[] = [
     ],
     projectTypes: ["patio"],
     guideSlugs: ["mulch-and-topsoil-coverage"],
-    links: [
-      { href: "/tools/mulch-calculator", label: "Mulch calculator" },
-      { href: "/tools/gravel-calculator", label: "Gravel calculator" },
-      { href: "/tools/cubic-yard-converter", label: "Cubic yard calculator" },
-    ],
     workspaceType: "patio",
+    group: "landscaping",
+    costPages: ["patio", "retaining"],
+    related: ["mulch-calculator", "gravel-calculator", "cubic-yard-converter", "paver-calculator"],
     sources: ["iastate-raised-bed-soil", "iastate-raised-bed-planters", "msu-raised-beds", "mcdonald-soil-settlement"],
   },
 ]
 
 /** The four concrete tools lead the /tools index, in this order. */
+/**
+ * Calculators linked from a project's cost page and estimates: every tool whose costPages lists the type,
+ * with the calculators built for that project first, then A to Z by name. Everything that lists calculators
+ * for a project reads this, so adding a type to a tool's costPages is the only edit needed.
+ */
+export function toolSlugsForProject(type: ProjectType): string[] {
+  const byName = (a: ToolDef, b: ToolDef) => a.name.localeCompare(b.name)
+  const matches = toolList.filter((tool) => tool.costPages.includes(type))
+  return [
+    ...matches.filter((tool) => tool.workspaceType === type).sort(byName),
+    ...matches.filter((tool) => tool.workspaceType !== type).sort(byName),
+  ].map((tool) => tool.slug)
+}
+
 export const CONCRETE_TOOL_SLUGS = ["concrete-slab", "concrete-footing", "concrete-column", "concrete-post-holes"]
 
 export function getTool(slug: string): ToolDef | undefined {

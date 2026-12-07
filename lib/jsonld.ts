@@ -67,3 +67,38 @@ export function reportDatasetNode(guide: GuideDef) {
     ],
   }
 }
+
+/** A free, browser-based calculator. The site has no accounts or paid tiers, so the offer price is 0. */
+export function webApplicationLd(tool: { name: string; description: string; href: string; updated: string }): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: tool.name,
+    description: tool.description,
+    url: `${siteUrl()}${tool.href}`,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    inLanguage: "en-US",
+    isAccessibleForFree: true,
+    dateModified: toIsoDate(tool.updated),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: organizationNode(),
+  }
+}
+
+/** The tools listed on /tools, in the order shown. */
+export function toolsItemListLd(tools: { name: string; href: string }[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "BuildItCost calculators and tools",
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: tool.name,
+      url: `${siteUrl()}${tool.href}`,
+    })),
+  }
+}

@@ -344,8 +344,8 @@ describe("soil calculator", () => {
   it("is registered, cross-linked with the mulch calculator, and in the sitemap data", () => {
     const soil = getTool("soil-calculator")
     expect(soil?.updated).toBe("December 6, 2026")
-    expect(soil?.links?.some((link) => link.href === "/tools/mulch-calculator" && link.label === "Mulch calculator")).toBe(true)
-    expect(getTool("mulch-calculator")?.links?.some((link) => link.href === "/tools/soil-calculator" && link.label === "Soil calculator")).toBe(true)
+    expect(soil?.related).toContain("mulch-calculator")
+    expect(getTool("mulch-calculator")?.related).toContain("soil-calculator")
     expect(guideList.find((item) => item.slug === "mulch-and-topsoil-coverage")?.toolSlugs).toContain("soil-calculator")
     for (const id of soil?.sources ?? []) expect(sourceById(id).url).toMatch(/^https:\/\//)
     const sitemap = fs.readFileSync(path.join(ROOT, "app/sitemap.ts"), "utf8")

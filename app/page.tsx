@@ -4,6 +4,7 @@ import { PRICE_AS_OF } from "@/data/prices"
 import { unsplashPhotos } from "@/data/photos"
 import { projectList, projectMeta } from "@/data/projects"
 import { FaqSection } from "@/components/faq-section"
+import { HomeCalculators } from "@/components/home-calculators"
 import { PhotoStartEntry } from "@/components/photo-start"
 import { QuickStart } from "@/components/quick-start"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
@@ -183,6 +184,8 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <HomeCalculators />
+
         <section className="mx-auto max-w-[1280px] px-5 pt-24 lg:px-10">
           <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-sand px-6 py-12 lg:px-14 lg:py-16">
             <div className="ruler absolute top-0 right-0 left-0" />
@@ -256,10 +259,6 @@ export default async function HomePage() {
             </div>
             <Link href="/start" className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-ink px-8 py-4 text-[17px] font-semibold text-white">Start a project →</Link>
           </div>
-          <p className="mt-8 text-sm text-ink-soft">
-            Financing math is on the <Link className="text-brick underline" href="/tools/financing-calculator">payment calculator</Link>.
-            Published resale figures are on <Link className="text-brick underline" href="/tools/remodel-roi">resale value</Link>.
-          </p>
         </section>
       </main>
       <SiteFooter />

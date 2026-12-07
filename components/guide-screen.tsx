@@ -18,7 +18,7 @@ import { computeEstimate, createInput } from "@/lib/estimate"
 import { guideFaqs } from "@/lib/guide-faq"
 import { formatMoney } from "@/lib/format"
 import { listEstimates } from "@/lib/estimates-store"
-import { PROJECT_PAGES_UPDATED } from "@/lib/dates"
+import { projectPageUpdated } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
 import type { ProjectType } from "@/lib/types"
 import type { Metadata } from "next"
@@ -107,7 +107,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
               <div>
                 <h1 className="font-display text-[40px] leading-[1.02] font-extrabold text-white lg:text-[56px]">{project.guideTitle}</h1>
                 <p className="mt-3 max-w-xl text-[18px] text-white/90">{project.lede}</p>
-                <p className="mt-3 text-[14px] text-white/80">Updated {PROJECT_PAGES_UPDATED}</p>
+                <p className="mt-3 text-[14px] text-white/80">Updated {projectPageUpdated(type)}</p>
               </div>
             </div>
           </div>
@@ -115,7 +115,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           <header className="max-w-3xl">
             <h1 className="text-4xl leading-tight">{project.guideTitle}</h1>
             <p className="mt-3 text-lg leading-8 text-muted-foreground">{project.lede}</p>
-            <p className="mt-2 text-sm text-muted-foreground">Updated {PROJECT_PAGES_UPDATED}</p>
+            <p className="mt-2 text-sm text-muted-foreground">Updated {projectPageUpdated(type)}</p>
             <p className="mt-3 text-sm leading-6">{project.dimensionHint}</p>
           </header>
         )}

@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
-const LINKS = [
+export const NAV_LINKS = [
   { href: "/#projects", label: "Projects", match: ["/"] },
   { href: "/estimates", label: "Sample estimates", match: ["/estimates", "/locations"] },
   { href: "/tools", label: "Calculators", match: ["/tools"] },
@@ -31,7 +31,7 @@ export function SiteNav() {
   return (
     <div className="ml-auto flex items-center gap-2">
       <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 text-[15px] font-medium md:flex">
-        {LINKS.map((link) => {
+        {NAV_LINKS.map((link) => {
           const active = link.match.some((prefix) =>
             prefix === "/" ? pathname === "/" : pathname === prefix || pathname.startsWith(`${prefix}/`),
           )
@@ -64,7 +64,7 @@ export function SiteNav() {
       {open ? (
         <div className="absolute inset-x-0 top-full border-b border-line bg-paper px-5 py-3 md:hidden">
           <nav aria-label="Primary" className="grid gap-1">
-            {LINKS.map((link) => (
+            {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

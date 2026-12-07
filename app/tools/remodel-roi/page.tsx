@@ -1,15 +1,16 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { CVV_SOURCE } from "@/data/cost-vs-value-2025"
 import { NAR_SOURCE, narRecovery } from "@/data/nar-remodeling-2025"
 import { remodelRoiFaq } from "@/data/planning-copy"
 import { Disclaimer } from "@/components/disclaimer"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
+import { RelatedTools } from "@/components/resources/related-tools"
 import { RoiBrowser } from "@/components/roi-browser"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { formatRoiPercent } from "@/lib/remodel-roi"
-import { faqPageLd } from "@/lib/jsonld"
-import { TOOLS_UPDATED } from "@/lib/dates"
+import { toolCrumbs } from "@/data/resources/tool-nav"
+import { faqPageLd, webApplicationLd } from "@/lib/jsonld"
+import { CALCULATOR_LINKS_UPDATED } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
 import { toolsShareImages } from "@/lib/share-image"
 
@@ -30,19 +31,14 @@ export default function RemodelRoiPage() {
       <SiteHeader />
       <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd(remodelRoiFaq)) }} />
-        <ResourceCrumbs
-          items={[
-            { href: "/", label: "Home" },
-            { href: "/tools", label: "Tools" },
-            { label: title },
-          ]}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationLd({ name: title, description, href: "/tools/remodel-roi", updated: CALCULATOR_LINKS_UPDATED })) }} />
+        <ResourceCrumbs items={toolCrumbs(title)} />
         <header className="max-w-3xl">
           <h1 className="text-4xl">What published reports say a remodel recoups</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
             Every dollar and percent below is copied from a named report. Projects this site cannot match to a category are left off the estimate pages rather than given a made-up rate.
           </p>
-          <p className="mt-2 text-base text-muted-foreground">Updated {TOOLS_UPDATED}</p>
+          <p className="mt-2 text-base text-muted-foreground">Updated {CALCULATOR_LINKS_UPDATED}</p>
         </header>
         <section className="max-w-3xl text-base leading-7">
           <h2 className="text-2xl">2025 Cost vs. Value</h2>
@@ -84,11 +80,7 @@ export default function RemodelRoiPage() {
             ))}
           </div>
         </section>
-        <p className="text-base">
-          <Link className="underline underline-offset-4" href="/tools/financing-calculator">
-            Financing calculator
-          </Link>
-        </p>
+        <RelatedTools slug="remodel-roi" />
         <p className="text-base text-muted-foreground">Canonical: {siteUrl()}/tools/remodel-roi</p>
         <Disclaimer />
       </main>
