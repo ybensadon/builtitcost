@@ -1,4 +1,5 @@
-import type { ProjectType } from "@/lib/types"
+import { toolSlugsForProject } from "@/data/resources/tools"
+import { PROJECT_TYPES, type ProjectType } from "@/lib/types"
 import { projectMeta, type ProjectMeta } from "@/data/projects"
 import { costGuides } from "@/data/resources/guides-cost"
 import { planningGuides } from "@/data/resources/guides-planning"
@@ -80,31 +81,40 @@ export const checklists: Checklist[] = [
   },
 ]
 
-export const projectResources: Record<ProjectType, { tools: string[]; guides: string[] }> = {
-  kitchen: { tools: ["countertop-calculator", "tile-flooring-calculator", "paint-calculator"], guides: ["kitchen-remodel-cost-breakdown", "countertop-cost-by-material", "cabinet-refacing-vs-new-doors", "plan-a-countertop-swap"] },
-  bathroom: { tools: ["tile-flooring-calculator", "paint-calculator"], guides: ["bathroom-remodel-cost-breakdown", "lvp-vs-laminate-vs-hardwood", "interior-paint-planning", "how-to-read-a-quote"] },
-  flooring: { tools: ["tile-flooring-calculator"], guides: ["lvp-vs-laminate-vs-hardwood", "how-to-read-a-quote"] },
-  painting: { tools: ["paint-calculator"], guides: ["interior-painting-cost-by-room", "interior-paint-planning", "drywall-cost-and-quantities"] },
-  drywall: { tools: ["drywall-calculator", "paint-calculator"], guides: ["drywall-cost-and-quantities", "interior-paint-planning"] },
-  deck: { tools: ["deck-board-calculator", "stair-calculator", "lumber-calculator", "concrete-column"], guides: ["wood-vs-composite-deck", "deck-boards-joists-and-cost"] },
-  roofing: { tools: ["roofing-calculator"], guides: ["how-to-read-a-quote", "permit-basics"] },
-  basement: { tools: ["drywall-calculator", "paint-calculator"], guides: ["drywall-cost-and-quantities", "permit-basics", "basement-egress-window-cost"] },
-  fence: { tools: ["fence-calculator", "concrete-post-holes"], guides: ["wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"] },
-  concrete: { tools: ["concrete-slab", "concrete-footing"], guides: ["concrete-slab-and-gazebo-pad", "concrete-cost-per-yard", "bags-vs-ready-mix", "concrete-patio-cost"] },
-  patio: { tools: ["paver-calculator", "concrete-slab"], guides: ["concrete-vs-pavers", "concrete-patio-cost", "paver-base-sand-and-cost"] },
-  counters: { tools: ["countertop-calculator"], guides: ["countertop-cost-by-material", "plan-a-countertop-swap"] },
-  cabinets: { tools: ["countertop-calculator"], guides: ["cabinet-refacing-vs-new-doors", "plan-a-countertop-swap"] },
-  backsplash: { tools: ["tile-flooring-calculator"], guides: ["plan-a-countertop-swap", "countertop-cost-by-material"] },
-  vanity: { tools: ["countertop-calculator", "tile-flooring-calculator"], guides: ["bathroom-remodel-cost-breakdown", "countertop-cost-by-material", "how-to-read-a-quote"] },
-  decking: { tools: ["deck-board-calculator", "lumber-calculator"], guides: ["deck-boards-joists-and-cost", "wood-vs-composite-deck"] },
-  gutters: { tools: ["cubic-yard-converter"], guides: ["how-to-read-a-quote", "permit-basics"] },
-  siding: { tools: ["siding-calculator", "paint-calculator"], guides: ["how-to-read-a-quote", "permit-basics"] },
-  windows: { tools: ["paint-calculator"], guides: ["interior-paint-planning", "how-to-read-a-quote", "basement-egress-window-cost"] },
-  driveway: { tools: ["asphalt-calculator", "gravel-calculator", "concrete-slab"], guides: ["gravel-driveway-cost", "concrete-vs-asphalt-driveway", "concrete-cost-per-yard", "concrete-patio-cost"] },
-  retaining: { tools: ["concrete-footing", "gravel-calculator"], guides: ["retaining-wall-cost-by-material", "concrete-cost-per-yard", "permit-basics"] },
-  shed: { tools: ["concrete-slab", "concrete-column"], guides: ["concrete-slab-and-gazebo-pad", "bags-vs-ready-mix"] },
-  closet: { tools: ["drywall-calculator", "paint-calculator"], guides: ["drywall-cost-and-quantities", "interior-paint-planning"] },
-  laundry: { tools: ["tile-flooring-calculator", "paint-calculator"], guides: ["lvp-vs-laminate-vs-hardwood", "interior-paint-planning"] },
-  office: { tools: ["paint-calculator", "drywall-calculator"], guides: ["interior-paint-planning", "drywall-cost-and-quantities"] },
-  addition: { tools: ["concrete-footing", "drywall-calculator"], guides: ["permit-basics", "drywall-cost-and-quantities", "how-to-read-a-quote", "basement-egress-window-cost", "hvac-replacement-cost-by-system"] },
+/** Guides to link from each project's cost page and estimates. */
+const projectGuides: Record<ProjectType, string[]> = {
+  kitchen: ["kitchen-remodel-cost-breakdown", "countertop-cost-by-material", "cabinet-refacing-vs-new-doors", "plan-a-countertop-swap"],
+  bathroom: ["bathroom-remodel-cost-breakdown", "lvp-vs-laminate-vs-hardwood", "interior-paint-planning", "how-to-read-a-quote"],
+  flooring: ["lvp-vs-laminate-vs-hardwood", "how-to-read-a-quote"],
+  painting: ["interior-painting-cost-by-room", "interior-paint-planning", "drywall-cost-and-quantities"],
+  drywall: ["drywall-cost-and-quantities", "interior-paint-planning"],
+  deck: ["wood-vs-composite-deck", "deck-boards-joists-and-cost"],
+  roofing: ["how-to-read-a-quote", "permit-basics"],
+  basement: ["drywall-cost-and-quantities", "permit-basics", "basement-egress-window-cost"],
+  fence: ["wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"],
+  concrete: ["concrete-slab-and-gazebo-pad", "concrete-cost-per-yard", "bags-vs-ready-mix", "concrete-patio-cost"],
+  patio: ["concrete-vs-pavers", "concrete-patio-cost", "paver-base-sand-and-cost"],
+  counters: ["countertop-cost-by-material", "plan-a-countertop-swap"],
+  cabinets: ["cabinet-refacing-vs-new-doors", "plan-a-countertop-swap"],
+  backsplash: ["plan-a-countertop-swap", "countertop-cost-by-material"],
+  vanity: ["bathroom-remodel-cost-breakdown", "countertop-cost-by-material", "how-to-read-a-quote"],
+  decking: ["deck-boards-joists-and-cost", "wood-vs-composite-deck"],
+  gutters: ["how-to-read-a-quote", "permit-basics"],
+  siding: ["how-to-read-a-quote", "permit-basics"],
+  windows: ["interior-paint-planning", "how-to-read-a-quote", "basement-egress-window-cost"],
+  driveway: ["gravel-driveway-cost", "concrete-vs-asphalt-driveway", "concrete-cost-per-yard", "concrete-patio-cost"],
+  retaining: ["retaining-wall-cost-by-material", "concrete-cost-per-yard", "permit-basics"],
+  shed: ["concrete-slab-and-gazebo-pad", "bags-vs-ready-mix"],
+  closet: ["drywall-cost-and-quantities", "interior-paint-planning"],
+  laundry: ["lvp-vs-laminate-vs-hardwood", "interior-paint-planning"],
+  office: ["interior-paint-planning", "drywall-cost-and-quantities"],
+  addition: ["permit-basics", "drywall-cost-and-quantities", "how-to-read-a-quote", "basement-egress-window-cost", "hvac-replacement-cost-by-system"],
 }
+
+/**
+ * Calculators and guides linked from a project's cost page and its estimates. The calculators come from
+ * each tool's costPages in tools.ts, so the list cannot drift from the tool data.
+ */
+export const projectResources = Object.fromEntries(
+  PROJECT_TYPES.map((type) => [type, { tools: toolSlugsForProject(type), guides: projectGuides[type] }]),
+) as Record<ProjectType, { tools: string[]; guides: string[] }>

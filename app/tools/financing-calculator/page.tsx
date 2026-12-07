@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { financingFaq } from "@/data/planning-copy"
+import { toolCrumbs } from "@/data/resources/tool-nav"
 import { Disclaimer } from "@/components/disclaimer"
 import { FinancingCalculator } from "@/components/financing-calculator"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
+import { RelatedTools } from "@/components/resources/related-tools"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { faqPageLd } from "@/lib/jsonld"
-import { TOOLS_UPDATED } from "@/lib/dates"
+import { faqPageLd, webApplicationLd } from "@/lib/jsonld"
+import { CALCULATOR_LINKS_UPDATED } from "@/lib/dates"
 import { siteUrl } from "@/lib/site"
 import { toolsShareImages } from "@/lib/share-image"
 
@@ -27,19 +28,14 @@ export default function FinancingCalculatorPage() {
       <SiteHeader />
       <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd(financingFaq)) }} />
-        <ResourceCrumbs
-          items={[
-            { href: "/", label: "Home" },
-            { href: "/tools", label: "Tools" },
-            { label: title },
-          ]}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationLd({ name: title, description, href: "/tools/financing-calculator", updated: CALCULATOR_LINKS_UPDATED })) }} />
+        <ResourceCrumbs items={toolCrumbs(title)} />
         <header className="max-w-3xl">
           <h1 className="text-4xl">Financing calculator</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
             Turn a project cost into a monthly payment. You type the rate. The page does not assume one, and it does not send you to a lender.
           </p>
-          <p className="mt-2 text-base text-muted-foreground">Updated {TOOLS_UPDATED}</p>
+          <p className="mt-2 text-base text-muted-foreground">Updated {CALCULATOR_LINKS_UPDATED}</p>
         </header>
         <FinancingCalculator mode="page" />
         <section className="max-w-3xl">
@@ -53,11 +49,7 @@ export default function FinancingCalculatorPage() {
             ))}
           </div>
         </section>
-        <p className="text-base">
-          <Link className="underline underline-offset-4" href="/tools/remodel-roi">
-            Resale figures for projects with a published dataset
-          </Link>
-        </p>
+        <RelatedTools slug="financing-calculator" />
         <p className="text-base text-muted-foreground">Canonical: {siteUrl()}/tools/financing-calculator</p>
         <Disclaimer />
       </main>

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 import { projectList } from "@/data/projects"
 import { guideList } from "@/data/resources"
 import { toolList } from "@/data/resources/tools"
-import { HOME_AND_TOOLS_INDEX_UPDATED, PROJECT_PAGES_UPDATED, SITE_PAGES_UPDATED, TOOLS_UPDATED, toIsoDate } from "@/lib/dates"
+import { CALCULATOR_LINKS_UPDATED, HOME_AND_TOOLS_INDEX_UPDATED, projectPageUpdated, SITE_PAGES_UPDATED, PROJECT_PAGES_UPDATED, TOOLS_UPDATED, toIsoDate } from "@/lib/dates"
 import { listLocations, listSitemapEstimates, MIN_INDEXED_LOCATION_ESTIMATES } from "@/lib/estimates-store"
 import { siteUrl } from "@/lib/site"
 
@@ -21,8 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/estimates", date: PROJECT_PAGES_UPDATED, priority: 0.7 },
     { path: "/locations", date: PROJECT_PAGES_UPDATED, priority: 0.5 },
     { path: "/tools", date: HOME_AND_TOOLS_INDEX_UPDATED, priority: 0.7 },
-    { path: "/tools/financing-calculator", date: TOOLS_UPDATED, priority: 0.7 },
-    { path: "/tools/remodel-roi", date: TOOLS_UPDATED, priority: 0.7 },
+    { path: "/tools/financing-calculator", date: CALCULATOR_LINKS_UPDATED, priority: 0.7 },
+    { path: "/tools/remodel-roi", date: CALCULATOR_LINKS_UPDATED, priority: 0.7 },
     { path: "/guides", date: TOOLS_UPDATED, priority: 0.7 },
     { path: "/guides/glossary", date: TOOLS_UPDATED, priority: 0.7 },
     { path: "/guides/checklists", date: TOOLS_UPDATED, priority: 0.7 },
@@ -62,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...projectList.map((project) => ({
       url: url(`/${project.guideSlug}`),
-      lastModified: toIsoDate(PROJECT_PAGES_UPDATED),
+      lastModified: toIsoDate(projectPageUpdated(project.type)),
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),

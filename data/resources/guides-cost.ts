@@ -1,4 +1,5 @@
 import type { GuideDef } from "@/data/resources/types"
+import { CALCULATOR_LINKS_UPDATED } from "@/lib/dates"
 
 const updated = "November 30, 2026"
 
@@ -828,9 +829,9 @@ export const costGuides: GuideDef[] = [
     description:
       "Poured concrete at $4–$15 per square foot and pavers at $10–$17 or $10–$30, from two HomeGuide patio pages that do not share one paver range.",
     dek: "Concrete wins the low end of the published tables. Pavers start higher and, on one of the two pages, stop lower. The base under the pavers is its own cost.",
-    updated,
+    updated: CALCULATOR_LINKS_UPDATED,
     projectTypes: ["patio", "concrete"],
-    toolSlugs: ["concrete-slab", "paver-calculator"],
+    toolSlugs: ["concrete-slab", "paver-calculator", "gravel-calculator"],
     related: ["concrete-patio-cost", "paver-base-sand-and-cost", "concrete-vs-asphalt-driveway"],
     sources: ["homeguide-concrete-patio", "homeguide-patio"],
     faq: [
@@ -1015,9 +1016,9 @@ export const costGuides: GuideDef[] = [
     description:
       "Retaining wall cost per sq ft by material, from HomeGuide, Angi, and Fixr side by side, with 2, 3, and 4 ft walls worked out and where sources disagree.",
     dek: "Three cost guides price a retaining wall three different ways. This page lines them up by material, height, and wall length, shows where they disagree, and lists what pushes a quote up, so you can check one.",
-    updated: "December 5, 2026",
+    updated: CALCULATOR_LINKS_UPDATED,
     projectTypes: ["retaining", "concrete"],
-    toolSlugs: ["concrete-footing", "gravel-calculator"],
+    toolSlugs: ["concrete-footing", "gravel-calculator", "paver-calculator"],
     related: ["permit-basics", "how-to-read-a-quote", "concrete-cost-per-yard", "concrete-patio-cost"],
     sources: [
       "homeguide-retaining",

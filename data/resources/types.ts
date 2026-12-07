@@ -18,6 +18,9 @@ export interface Faq {
   answer: string
 }
 
+/** Where a calculator sits on the homepage, the footer, and the /tools index. Money tools are listed in tool-nav.ts. */
+export type ToolGroup = "concrete" | "landscaping" | "framing" | "interior"
+
 export interface ToolDef {
   slug: string
   kind: string
@@ -34,6 +37,15 @@ export interface ToolDef {
   workspaceType: ProjectType
   sources: string[]
   diagram: "slab" | "footing" | "column" | "post" | "gravel" | "bed" | "volume" | "paver" | "fence" | "deck" | "tile" | "wall" | "paint" | "counter" | "board" | "roof" | "stair" | "asphalt"
+  /** Homepage group for this calculator. */
+  group: ToolGroup
+  /**
+   * Cost pages (by project type) and their published estimates that link this calculator with its search
+   * phrase. projectResources and the "Cost pages" list on the tool page both read this, so they cannot drift.
+   */
+  costPages: ProjectType[]
+  /** 3 to 5 slugs of sibling tools (calculators, financing, resale, quote checker) for the Related calculators block. */
+  related: string[]
   /** Extra headed sections shown after the tips (each heading renders as an H2). */
   sections?: { heading: string; paragraphs: string[] }[]
   /** Cost pages, estimates, and sibling tools to link from the tool page. */

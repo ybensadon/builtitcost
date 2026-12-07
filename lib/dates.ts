@@ -10,11 +10,26 @@ export const PROJECT_PAGES_UPDATED = "December 1, 2026"
 /** Calculators and the resale tools. */
 export const TOOLS_UPDATED = "November 30, 2026"
 
-/** The five calculators added on this date (lumber, roofing, stairs, asphalt, siding). */
+/**
+ * Calculator linking pass: homepage Calculators section, related-calculator blocks, breadcrumbs, and
+ * schema on every tool page, and new calculator links on the cost pages listed in LINKED_PROJECT_PAGES.
+ * Bump this one date to re-ping all of them through IndexNow when the pass ships on a later day.
+ */
+export const CALCULATOR_LINKS_UPDATED = "December 6, 2026"
+
+/** The calculators added on this date (lumber, roofing, stairs, asphalt, siding, soil). Kept for the record. */
 export const NEW_TOOLS_UPDATED = "December 6, 2026"
 
-/** Homepage title and description, and the /tools title, H1, and order, changed on this date. */
-export const HOME_AND_TOOLS_INDEX_UPDATED = "December 6, 2026"
+/** Homepage and /tools index: title, description, order, and the calculator link lists. */
+export const HOME_AND_TOOLS_INDEX_UPDATED = CALCULATOR_LINKS_UPDATED
+
+/** Cost pages whose calculator links changed in the linking pass. They carry CALCULATOR_LINKS_UPDATED. */
+export const LINKED_PROJECT_PAGES: readonly string[] = ["patio", "retaining"]
+
+/** Display date for a project cost page. */
+export function projectPageUpdated(type: string): string {
+  return LINKED_PROJECT_PAGES.includes(type) ? CALCULATOR_LINKS_UPDATED : PROJECT_PAGES_UPDATED
+}
 
 /** Static pages added or rewritten in the December 1 audit. */
 export const SITE_PAGES_UPDATED = "December 1, 2026"

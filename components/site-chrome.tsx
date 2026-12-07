@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { unsplashPhotos, creditHref, creditName, unsplashHref } from "@/data/photos"
+import { footerTools } from "@/data/resources/tool-nav"
 import { SiteNav } from "@/components/site-nav"
 import { SITE_NAME } from "@/lib/site"
 
@@ -34,7 +35,7 @@ export function SiteFooter({ leaveBarRoom = false }: { leaveBarRoom?: boolean } 
   const photos = Object.values(unsplashPhotos)
   return (
     <footer className={`no-print mt-24 bg-night text-white${leaveBarRoom ? " max-lg:pb-[calc(7rem+env(safe-area-inset-bottom))]" : ""}`}>
-      <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-10">
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 md:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr_1.2fr] lg:px-10">
         <div>
           <div className="flex items-center gap-2.5 font-display text-[21px] font-bold">
             <LogoMark />
@@ -48,9 +49,9 @@ export function SiteFooter({ leaveBarRoom = false }: { leaveBarRoom?: boolean } 
           </p>
         </div>
         <FooterCol title="Plan" links={[
-          ["/tools", "Calculators"],
+          ["/tools", "All calculators"],
           ["/tools/financing-calculator", "Financing calculator"],
-          ["/tools/remodel-roi", "Resale value"],
+          ["/tools/remodel-roi", "Remodel resale value"],
           ["/quote-checker", "Check a quote"],
           ["/methodology", "How we estimate"],
         ]} />
@@ -62,6 +63,7 @@ export function SiteFooter({ leaveBarRoom = false }: { leaveBarRoom?: boolean } 
           ["/guides/how-to-read-a-quote", "How to read a quote"],
           ["/my-projects", "My projects"],
         ]} />
+        <FooterCol title="Popular calculators" links={footerTools().map((tool): [string, string] => [tool.href, tool.name])} />
         <FooterCol title="Popular projects" links={[
           ["/deck-building-cost", "Deck"],
           ["/fence-cost", "Fence"],
@@ -102,9 +104,9 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
   return (
     <div>
       <div className="mb-3 font-display font-semibold">{title}</div>
-      <ul className="space-y-2 text-[14px] text-white/65">
+      <ul className="space-y-2 text-[14px] text-white/65 [&_a:hover]:text-white [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center">
         {links.map(([href, label]) => (
-          <li key={href}><Link className="inline-flex min-h-6 items-center hover:text-white" href={href}>{label}</Link></li>
+          <li key={href}><Link href={href}>{label}</Link></li>
         ))}
       </ul>
     </div>
