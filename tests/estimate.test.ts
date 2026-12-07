@@ -189,7 +189,9 @@ describe("pricing edits", () => {
       const budget = computeEstimate(createInput(projectType, { useSketch: false, tier: "budget", regionId: "national" }))
       const mid = computeEstimate(createInput(projectType, { useSketch: false, tier: "midrange", regionId: "national" }))
       const premium = computeEstimate(createInput(projectType, { useSketch: false, tier: "premium", regionId: "national" }))
-      expect(budget.lines.filter((item) => item.lineTotal > 0).length).toBeGreaterThanOrEqual(4)
+      const priced = budget.lines.filter((item) => item.lineTotal > 0).length
+      const minimum = projectType === "windows" || projectType === "counters" ? 3 : 4
+      expect(priced, projectType).toBeGreaterThanOrEqual(minimum)
       expect(premium.materialTotal).toBeGreaterThan(mid.materialTotal)
       expect(mid.materialTotal).toBeGreaterThan(budget.materialTotal)
       expect(mid.laborHigh).toBeGreaterThan(mid.laborLow)

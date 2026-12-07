@@ -234,7 +234,7 @@ export const extraPlans: Pick<Record<ProjectType, ProjectPlan>,
       ["wi1", "Measure the rough opening", "The unit count comes from wall length. Order from the rough opening, not from the old sash size."],
       ["wi2", "Pull the sash", "Leave the opening weather-tight the same day. Do not open more units than you can close."],
       ["wi3", "Set and shim", "Level, plumb, and square. Foam is the low-expansion can in the list, not gap-and-crack foam that bows the frame."],
-      ["wi4", "Cap and case", "Drip cap outside, casing inside, then a hose test."],
+      ["wi4", "Cap the opening", "Drip cap is in the list. Interior casing and shims are not, because the price file has no cited price for them."],
     ],
     [
       "Patio doors are the slider variant. Do not read a double-hung count as a door count.",

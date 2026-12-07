@@ -113,7 +113,8 @@ export interface QualityContext {
 
 type EstimateView = Pick<ComputedEstimate, "floorArea" | "materialTotal" | "lines" | "multiplier">
 
-export const MIN_LINES = 4
+/** A complete list can be three cited lines, as with windows or a laminate top. */
+export const MIN_LINES = 3
 export const MIN_TOTAL = 250
 export const MIN_AREA = 20
 export const MIN_LINEAR_FT = 8

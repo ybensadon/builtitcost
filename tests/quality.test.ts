@@ -126,7 +126,7 @@ describe("quality tiers: private", () => {
   it("keeps a thin list private", () => {
     const input = good()
     const estimate = computeEstimate(input)
-    const thin = { ...estimate, lines: estimate.lines.slice(0, 3), materialTotal: estimate.lines.slice(0, 3).reduce((sum, line) => sum + line.lineTotal, 0) }
+    const thin = { ...estimate, lines: estimate.lines.slice(0, 2), materialTotal: estimate.lines.slice(0, 2).reduce((sum, line) => sum + line.lineTotal, 0) }
     const result = classifySubmission(input, thin, { formEngagedMs: 60_000 })
     expect(result.tier).toBe("private")
     expect(result.reasons).toContain("few_lines")

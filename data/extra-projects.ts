@@ -163,7 +163,7 @@ export const extraProjects: ProjectMeta[] = [
     guideDescription: "New deck boards, joist tape, and fasteners on an existing frame. Pressure-treated, cedar, or composite.",
     lede: "Boards and fasteners for a deck whose joists are staying.",
     blurb: "Decking, joist tape, and screws or clips. No new frame.",
-    includes: ["Boards with waste", "Joist tape", "Screws or hidden clips", "End-cut sealer", "Ledger flashing"],
+    includes: ["Boards with waste", "Joist tape", "Screws or hidden clips", "End-cut sealer"],
     typical: [
       { length: 12, width: 10, label: "12×10 deck" },
       { length: 16, width: 12, label: "16×12 deck" },
@@ -227,10 +227,10 @@ export const extraProjects: ProjectMeta[] = [
     noun: "window replacement",
     guideSlug: "window-replacement-cost",
     guideTitle: "Window replacement material cost",
-    guideDescription: "Double-hung windows or patio doors from the length of the wall, plus casing, foam, and drip cap.",
+    guideDescription: "Double-hung windows or patio doors from the length of the wall, plus low-expansion foam and drip cap.",
     lede: "The units, the foam, and a drip cap. Not a whole-house energy model.",
-    blurb: "Window or patio-door units, casing, foam, and drip cap.",
-    includes: ["Units from the wall length", "Casing", "Low-expansion foam", "Drip cap", "Sealant"],
+    blurb: "Window or patio-door units, foam, and drip cap.",
+    includes: ["Units from the wall length", "Low-expansion foam", "Drip cap"],
     typical: [
       { length: 12, width: 8, label: "3 double-hung, 12 ft wall", variant: "dh" },
       { length: 20, width: 8, label: "5 double-hung, 20 ft wall", variant: "dh" },
