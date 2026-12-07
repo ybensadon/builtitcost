@@ -56,8 +56,8 @@ function routeExists(href: string): boolean {
 
 describe("tool registry", () => {
   it("covers every calculator plus the three money tools, once each", () => {
-    expect(toolList).toHaveLength(20)
-    expect(navTools).toHaveLength(23)
+    expect(toolList).toHaveLength(21)
+    expect(navTools).toHaveLength(24)
     expect(new Set(navTools.map((tool) => tool.slug)).size).toBe(navTools.length)
     expect(new Set(navTools.map((tool) => tool.href)).size).toBe(navTools.length)
     expect(MONEY_TOOLS.map((tool) => tool.slug).sort()).toEqual(["financing-calculator", "quote-checker", "remodel-roi"])
@@ -97,7 +97,7 @@ describe("homepage Calculators section", () => {
   it("reaches every tool URL in the sitemap", async () => {
     const entries = await sitemap()
     const toolUrls = entries.map((entry) => new URL(entry.url).pathname).filter((p) => /^\/tools\/[^/]+$/.test(p))
-    expect(toolUrls).toHaveLength(22)
+    expect(toolUrls).toHaveLength(23)
     const linked = new Set(hrefsIn(html))
     for (const url of toolUrls) expect(linked.has(url), url).toBe(true)
   })
@@ -115,9 +115,10 @@ describe("header and footer", () => {
     expect(NAV_LINKS.find((link) => link.href === "/tools")?.label).toBe("Calculators")
   })
 
-  it("lists 8 to 10 popular calculators by search phrase in the footer", () => {
+  it("lists 8 to 11 popular calculators by search phrase in the footer", () => {
     expect(FOOTER_TOOL_SLUGS.length).toBeGreaterThanOrEqual(8)
-    expect(FOOTER_TOOL_SLUGS.length).toBeLessThanOrEqual(10)
+    expect(FOOTER_TOOL_SLUGS.length).toBeLessThanOrEqual(11)
+    expect(FOOTER_TOOL_SLUGS).toContain("kitchen-remodel-cost-calculator")
     expect(new Set(FOOTER_TOOL_SLUGS).size).toBe(FOOTER_TOOL_SLUGS.length)
     const html = renderToStaticMarkup(createElement(SiteFooter))
     for (const slug of FOOTER_TOOL_SLUGS) {
@@ -268,9 +269,9 @@ describe("/tools index", () => {
   it("lists every tool in an ItemList with unique, ordered URLs", () => {
     const ld = toolsItemListLd(navTools) as { "@type": string; numberOfItems: number; itemListElement: { position: number; url: string; name: string }[] }
     expect(ld["@type"]).toBe("ItemList")
-    expect(ld.numberOfItems).toBe(23)
+    expect(ld.numberOfItems).toBe(24)
     expect(ld.itemListElement.map((item) => item.position)).toEqual(navTools.map((_, index) => index + 1))
-    expect(new Set(ld.itemListElement.map((item) => item.url)).size).toBe(23)
+    expect(new Set(ld.itemListElement.map((item) => item.url)).size).toBe(24)
     expect(ld.itemListElement.map((item) => item.name)).toEqual(navTools.map((tool) => tool.name))
     const source = fs.readFileSync(path.join(ROOT, "app/tools/page.tsx"), "utf8")
     expect(source).toContain("toolsItemListLd(navTools)")
@@ -299,6 +300,6 @@ describe("sitemap dates for the linking pass", () => {
   })
 
   it("lists as linked every project whose calculator links changed", () => {
-    expect([...LINKED_PROJECT_PAGES].sort()).toEqual(["patio", "retaining"])
+    expect([...LINKED_PROJECT_PAGES].sort()).toEqual(["cabinets", "counters", "kitchen", "patio", "retaining"])
   })
 })

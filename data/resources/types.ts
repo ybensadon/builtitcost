@@ -4,12 +4,16 @@ import type { ToolInputs } from "@/lib/calculators"
 export interface Field {
   id: string
   label: string
-  type: "number" | "select"
+  /** "text" keeps the value as typed (a ZIP with a leading zero). */
+  type: "number" | "select" | "text"
   unit?: string
   min?: number
   max?: number
   step?: number
   options?: { value: string; label: string }[]
+  /** Placeholder and length limit for a text field. */
+  placeholder?: string
+  maxLength?: number
   showWhen?: { id: string; value: string }
 }
 

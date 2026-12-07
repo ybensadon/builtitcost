@@ -733,6 +733,27 @@ export const sources: Source[] = [
     accessed: "December 6, 2026",
   },
   {
+    id: "bls-oews-state-2025",
+    name: "BLS Occupational Employment and Wage Statistics, May 2025 state estimates (tables; state workbook https://www.bls.gov/oes/special-requests/oesm25st.zip)",
+    url: "https://www.bls.gov/oes/tables.htm",
+    published: "May 2025 estimates",
+    accessed: "December 6, 2026",
+  },
+  {
+    id: "bls-oews-state-2025-api",
+    name: "BLS Public Data API, OEWS May 2025 state hourly median wages for carpenters, electricians, plumbers, and tile and stone setters (series OEUS{state}00000000000{occupation}08)",
+    url: "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUS060000000000047203108",
+    published: "May 2025 estimates",
+    accessed: "December 6, 2026",
+  },
+  {
+    id: "census-zcta-county-2020",
+    name: "U.S. Census Bureau, 2020 ZIP Code Tabulation Area to county relationship file",
+    url: "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
+    published: "2020 Census relationship files",
+    accessed: "December 6, 2026",
+  },
+  {
     id: "cvv-2025-kitchen-minor-midrange",
     name: "2025 Cost vs. Value Report, minor kitchen remodel midrange project page",
     url: "https://www.jlconline.com/cost-vs-value/minor-kitchen-remodel-midrange/",

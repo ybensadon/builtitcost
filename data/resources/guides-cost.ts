@@ -2040,7 +2040,7 @@ export const costGuides: GuideDef[] = [
     dek: "Two cost sites and the resale report price a kitchen remodel at very different scales, and each describes a different job. This page lines up the scopes, shows where the money goes, prices the line items, and lists the materials for a 168 square foot kitchen.",
     updated: "December 6, 2026",
     projectTypes: ["kitchen", "cabinets", "counters"],
-    toolSlugs: ["countertop-calculator", "tile-flooring-calculator", "paint-calculator"],
+    toolSlugs: ["kitchen-remodel-cost-calculator", "countertop-calculator", "tile-flooring-calculator", "paint-calculator"],
     related: [
       "bathroom-remodel-cost-breakdown",
       "countertop-cost-by-material",

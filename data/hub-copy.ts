@@ -61,6 +61,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     heading: "Kitchen, counters, and cabinets",
     paragraphs: [
       "This page itemizes a kitchen remodel. Installed countertop prices by material are on [[guide:countertop-cost-by-material]]. Refacing versus new doors is on [[guide:cabinet-refacing-vs-new-doors]]. Matching materials lists are [[hub:countertop-replacement-cost]], [[hub:cabinet-refacing-cost]], [[hub:tile-backsplash-cost]], and [[hub:flooring-cost]].",
+      "To add labor adjusted by state, permits, and a 5% contingency to this materials list, use the [[tool:kitchen-remodel-cost-calculator|kitchen remodel cost calculator]].",
     ],
   },
   counters: {

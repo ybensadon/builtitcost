@@ -51,7 +51,7 @@ export const MONEY_TOOLS: NavTool[] = [
     title: "Financing calculator",
     summary: "Monthly payment, interest, and total paid from a rate you type. No default rate and no lender form.",
     group: "money",
-    related: ["remodel-roi", "quote-checker", "roofing-calculator", "deck-board-calculator"],
+    related: ["remodel-roi", "quote-checker", "kitchen-remodel-cost-calculator", "roofing-calculator", "deck-board-calculator"],
     updated: CALCULATOR_LINKS_UPDATED,
   },
   {
@@ -102,6 +102,7 @@ export const FOOTER_TOOL_SLUGS = [
   "paint-calculator",
   "asphalt-calculator",
   "siding-calculator",
+  "kitchen-remodel-cost-calculator",
 ]
 
 export function footerTools(): NavTool[] {
