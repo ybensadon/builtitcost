@@ -15,8 +15,11 @@ import { getEstimate } from "@/lib/estimates-store"
 import { planningPlaces, startHref, startInput, typicalSizeRow } from "@/lib/planning"
 import type { ProjectType } from "@/lib/types"
 
-const headline = "Remodel material lists with waste counted"
+const headline = "Concrete calculator and material lists"
 const description =
+  "Concrete calculator, gravel calculator and paint calculator, plus material lists with waste counted and planning prices from cited public sources."
+/** Visible hero copy under the H1. The metadata description above is the search snippet. */
+const lede =
   "Pick a project, tell us the size and your city, and get a shopping list with the waste already counted, plus a planning price."
 
 export const metadata: Metadata = {
@@ -72,7 +75,7 @@ export default async function HomePage() {
               <h1 className="mt-5 font-display text-[44px] leading-[1.02] font-extrabold text-balance sm:text-[56px] lg:text-[68px]">
                 Count the materials before you <span className="tick-under">spend a dime.</span>
               </h1>
-              <p className="mt-5 max-w-[540px] text-[18px] leading-relaxed text-ink-soft lg:text-[19px]">{description}</p>
+              <p className="mt-5 max-w-[540px] text-[18px] leading-relaxed text-ink-soft lg:text-[19px]">{lede}</p>
               <QuickStart places={places} />
               <div className="mt-4 flex flex-wrap items-center gap-2 text-[14px]">
                 <span className="mr-1 text-ink-mute">Try:</span>

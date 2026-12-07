@@ -596,7 +596,7 @@ export const costGuides: GuideDef[] = [
     dek: "Order the stone in yards or tons, then read the installed price as a range with a source on each end. A quarry ticket and a contractor’s installed price are not the same number.",
     updated,
     projectTypes: ["driveway"],
-    toolSlugs: ["gravel-calculator"],
+    toolSlugs: ["gravel-calculator", "asphalt-calculator"],
     related: ["concrete-vs-asphalt-driveway", "paver-base-sand-and-cost", "concrete-patio-cost"],
     sources: ["homeguide-gravel", "homeguide-asphalt", "homeguide-patio"],
     faq: [
@@ -870,7 +870,7 @@ export const costGuides: GuideDef[] = [
     dek: "The installed ranges overlap. Pine can cost as much as an entry composite deck, and a ground-level deck is a different row from a second-story one.",
     updated: "December 5, 2026",
     projectTypes: ["deck", "decking"],
-    toolSlugs: ["deck-board-calculator"],
+    toolSlugs: ["deck-board-calculator", "lumber-calculator"],
     related: ["deck-boards-joists-and-cost", "concrete-vs-pavers", "permit-basics", "wood-fence-cost-per-foot"],
     sources: ["homeguide-deck"],
     faq: [

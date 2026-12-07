@@ -40,6 +40,14 @@ function labelFor(kind: string): string {
       return "Paint covers net wall area after doors and windows."
     case "counter":
       return "Counter area is the cabinet run times the depth."
+    case "board":
+      return "Board feet use the nominal size. The dressed size is smaller."
+    case "roof":
+      return "A simple gable: rise per 12 inches of run sets the pitch factor."
+    case "stair":
+      return "Equal risers and treads, with the stringer along the slope."
+    case "asphalt":
+      return "Compacted asphalt over a gravel base."
     default:
       return "A simple section of the quantity being counted."
   }
@@ -246,6 +254,46 @@ function body(kind: string) {
           <rect x="210" y="90" width="80" height="70" fill="#efe4cf" stroke={ink} strokeWidth="2" />
           <text x="70" y="60" fill={clay} fontSize="14">run × depth</text>
           <text x="214" y="84" fill={clay} fontSize="14">island</text>
+        </>
+      )
+    case "board":
+      return (
+        <>
+          <rect x="40" y="92" width="240" height="30" fill="#c4a574" stroke={ink} strokeWidth="2" />
+          <rect x="40" y="92" width="240" height="22" fill="#d7c4a3" stroke={ink} strokeWidth="1" strokeDasharray="4 3" />
+          <Dimension x1={40} y1={76} x2={280} y2={76} label="length (ft)" />
+          <Dimension x1={292} y1={92} x2={292} y2={122} label="nominal" vertical labelSide="right" />
+          <text x="40" y="150" fill={clay} fontSize="13">dashed: dressed size, for fit only</text>
+        </>
+      )
+    case "roof":
+      return (
+        <>
+          <polygon points="40,150 160,90 280,150" fill="#8d8478" stroke={ink} strokeWidth="2" />
+          <rect x="60" y="150" width="200" height="30" fill="#ead7b8" stroke={ink} strokeWidth="2" />
+          <line x1="160" y1="150" x2="160" y2="90" stroke={clay} strokeWidth="1.5" strokeDasharray="4 3" />
+          <text x="166" y="126" fill={clay} fontSize="13">rise</text>
+          <Dimension x1={160} y1={170} x2={280} y2={170} label="run (per 12 in)" />
+        </>
+      )
+    case "stair":
+      return (
+        <>
+          <path d="M40 170 V146 H80 V122 H120 V98 H160 V74 H200 V50 H280 V170 Z" fill={sand} stroke={ink} strokeWidth="2" />
+          <line x1="40" y1="170" x2="200" y2="50" stroke={clay} strokeWidth="2" strokeDasharray="5 4" />
+          <text x="84" y="142" fill={clay} fontSize="13">tread</text>
+          <text x="20" y="162" fill={clay} fontSize="13">riser</text>
+          <text x="116" y="160" fill={clay} fontSize="13">stringer</text>
+        </>
+      )
+    case "asphalt":
+      return (
+        <>
+          <rect x="36" y="118" width="200" height="34" fill="#cfc6b8" stroke={ink} strokeWidth="2" />
+          <rect x="36" y="94" width="200" height="24" fill="#4a4a48" stroke={ink} strokeWidth="2" />
+          <Dimension x1={36} y1={78} x2={236} y2={78} label="width" />
+          <Dimension x1={250} y1={94} x2={250} y2={118} label="asphalt" vertical labelSide="right" />
+          <Dimension x1={250} y1={118} x2={250} y2={152} label="base" vertical labelSide="right" />
         </>
       )
     default:

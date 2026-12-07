@@ -118,7 +118,7 @@ export const planningGuides: GuideDef[] = [
     dek: "A national cost site can tell you a permit often costs tens or hundreds of dollars. Only the city can tell you whether you need one. Two public handouts show how far apart that answer is.",
     updated: "December 5, 2026",
     projectTypes: ["fence", "deck", "concrete", "patio", "drywall", "addition"],
-    toolSlugs: ["fence-calculator", "concrete-slab"],
+    toolSlugs: ["fence-calculator", "concrete-slab", "stair-calculator"],
     related: ["plan-a-wood-fence", "wood-fence-cost-per-foot", "basement-egress-window-cost", "plan-a-concrete-slab", "how-to-read-a-quote"],
     sources: ["portland-fence", "nashville-fence", "homeguide-fence", "homeguide-deck", "homeguide-patio", "homeguide-drywall", "homeguide-concrete-patio"],
     faq: [
@@ -290,7 +290,7 @@ export const planningGuides: GuideDef[] = [
     dek: "The framing count comes from the same function as a published deck estimate. The dollars come from one HomeGuide page, split by material and by how high the deck sits.",
     updated,
     projectTypes: ["deck", "decking"],
-    toolSlugs: ["deck-board-calculator"],
+    toolSlugs: ["deck-board-calculator", "lumber-calculator", "stair-calculator"],
     related: ["wood-vs-composite-deck", "permit-basics"],
     sources: ["homeguide-deck", "quikrete-1101"],
     faq: [
@@ -320,7 +320,7 @@ export const planningGuides: GuideDef[] = [
     dek: "This is a coverage article, not a price article. The extension page gives the depth and the yards. It does not give a delivered price worth repeating.",
     updated,
     projectTypes: ["patio", "driveway"],
-    toolSlugs: ["mulch-calculator", "cubic-yard-converter"],
+    toolSlugs: ["mulch-calculator", "soil-calculator", "cubic-yard-converter"],
     related: ["gravel-driveway-cost", "plan-a-concrete-slab"],
     sources: ["uf-mulch"],
     faq: [
@@ -354,7 +354,7 @@ export const planningGuides: GuideDef[] = [
     dek: "Asphalt is the cheaper installed surface on HomeGuide’s comparison table, at $5–$12+ per square foot against concrete at $6–$15. Lifespan and the gravel disagreement still belong on the same page.",
     updated: "December 5, 2026",
     projectTypes: ["driveway", "concrete"],
-    toolSlugs: ["concrete-slab", "gravel-calculator"],
+    toolSlugs: ["asphalt-calculator", "concrete-slab", "gravel-calculator"],
     related: ["gravel-driveway-cost", "concrete-cost-per-yard", "concrete-patio-cost"],
     sources: ["homeguide-asphalt", "homeguide-gravel", "homeguide-concrete"],
     faq: [

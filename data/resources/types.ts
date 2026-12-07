@@ -33,7 +33,13 @@ export interface ToolDef {
   guideSlugs: string[]
   workspaceType: ProjectType
   sources: string[]
-  diagram: "slab" | "footing" | "column" | "post" | "gravel" | "bed" | "volume" | "paver" | "fence" | "deck" | "tile" | "wall" | "paint" | "counter"
+  diagram: "slab" | "footing" | "column" | "post" | "gravel" | "bed" | "volume" | "paver" | "fence" | "deck" | "tile" | "wall" | "paint" | "counter" | "board" | "roof" | "stair" | "asphalt"
+  /** Extra headed sections shown after the tips (each heading renders as an H2). */
+  sections?: { heading: string; paragraphs: string[] }[]
+  /** Cost pages, estimates, and sibling tools to link from the tool page. */
+  links?: { href: string; label: string }[]
+  /** Display date when this tool's own content last changed. Defaults to TOOLS_UPDATED. */
+  updated?: string
 }
 
 export type Block =

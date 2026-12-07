@@ -14,6 +14,8 @@ import {
   primaryPerimeter,
   retainingHeightFt,
   roundHalf,
+  sidingOpeningAllowance,
+  sidingTakeoff,
   slabInches,
   variantOf,
   windowUnits,
@@ -449,8 +451,9 @@ function gutterRecipe(input: EstimateInput): RecipeLine[] {
 function sidingRecipe(input: EstimateInput, measured: Measured): RecipeLine[] {
   const perimeter = measured.primary.perimeter || primaryPerimeter(input.lengthFt, input.widthFt)
   const height = input.heightFt >= 7 ? input.heightFt : 8
-  const openings = 21 + 15 * Math.max(1, Math.round(perimeter / 18))
-  const net = Math.max(0, perimeter * height - openings)
+  const openings = sidingOpeningAllowance(perimeter)
+  const take = sidingTakeoff(perimeter, height, openings, input.lengthFt * 2 + input.widthFt * 2)
+  const net = take.net
   const fiber = variantOf(input) === "fiber" || input.tier === "premium"
   return [
     line(
@@ -461,10 +464,10 @@ function sidingRecipe(input: EstimateInput, measured: Measured): RecipeLine[] {
       `${round1(perimeter)} ft of wall at ${round1(height)} ft, minus about ${openings} sq ft of doors and windows.`,
       fiber ? ["siding-vinyl"] : ["siding-fiber"],
     ),
-    line("wrap", "Underlayment", "housewrap", perimeter * height, "Housewrap on the gross wall, including behind the openings you will cut out."),
-    line("trim", "Trim", "siding-trim", perimeter + openings / 3, "Corners, plus a rough allowance around openings."),
-    line("starter", "Trim", "siding-starter", input.lengthFt * 2 + input.widthFt * 2, "Starter along the bottom of each wall."),
-    line("nails", "Fasteners", "siding-nails", Math.max(1, Math.ceil(net / 400)), "About one 5 lb box per 400 sq ft of siding."),
+    line("wrap", "Underlayment", "housewrap", take.wrap, "Housewrap on the gross wall, including behind the openings you will cut out."),
+    line("trim", "Trim", "siding-trim", take.trim, "Corners, plus a rough allowance around openings."),
+    line("starter", "Trim", "siding-starter", take.starter, "Starter along the bottom of each wall."),
+    line("nails", "Fasteners", "siding-nails", take.nails, "About one 5 lb box per 400 sq ft of siding."),
   ]
 }
 
