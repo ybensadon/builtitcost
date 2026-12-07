@@ -1,5 +1,6 @@
 import { deckSection, pitchFactor, roofSection } from "@/lib/geometry"
 import { ASPHALT_LB_PER_CUFT, asphaltTons, cubicYards, sidingOpeningAllowance, sidingTakeoff } from "@/lib/job-metrics"
+import { kitchenRemodelTool } from "@/lib/kitchen-remodel-cost"
 
 /**
  * Bag yields from QUIKRETE Concrete Mix No. 1101, data sheet revised October 2022.
@@ -71,14 +72,27 @@ export interface CalcRow {
   detail?: string
 }
 
+export interface CalcTable {
+  caption: string
+  headers: string[]
+  rows: string[][]
+}
+
 export interface CalcResult {
   rows: CalcRow[]
   steps: string[]
   prompt?: string
+  /** One line shown under the result heading, such as a planning-estimate disclaimer. */
+  note?: string
+  /** Tables shown after the result rows, such as a low / likely / high breakdown or a materials list. */
+  tables?: CalcTable[]
 }
 
 /** Dimensions of zero or a blank field should not silently compute a zero result. */
-const ALLOW_ZERO = new Set(["waste", "openings", "doors", "windows", "bagCuFt", "base", "sand", "overhang", "headroom"])
+const ALLOW_ZERO = new Set(["waste", "openings", "doors", "windows", "bagCuFt", "base", "sand", "overhang", "headroom", "cabinetRunFt"])
+
+/** Text fields kept as typed: a ZIP keeps its leading zero and may be left blank. */
+const RAW_TEXT = new Set(["zip"])
 
 /** Hard cap so a typed 999999999 cannot produce scientific notation or 30-digit totals. */
 export const TOOL_INPUT_MAX = 100_000
@@ -89,6 +103,7 @@ const NEGATIVE_PROMPT = "Amounts can't be negative. Enter a positive number to s
 export function normalizeToolInputs(inputs: ToolInputs): { inputs: ToolInputs; prompt?: string } {
   const next: ToolInputs = { ...inputs }
   for (const [key, value] of Object.entries(inputs)) {
+    if (RAW_TEXT.has(key)) continue
     if (typeof value === "string" && value.trim() === "") {
       if (ALLOW_ZERO.has(key)) {
         next[key] = 0
@@ -214,6 +229,8 @@ export function runTool(kind: string, inputs: ToolInputs): CalcResult {
       return asphalt(inputs)
     case "siding":
       return siding(inputs)
+    case "kitchen-remodel":
+      return kitchenRemodelTool(inputs)
     default:
       return { rows: [], steps: ["Unknown calculator."] }
   }

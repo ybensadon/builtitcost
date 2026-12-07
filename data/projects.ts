@@ -39,9 +39,9 @@ export const projectList: ProjectMeta[] = [
     name: "Kitchen",
     noun: "kitchen remodel",
     guideSlug: "kitchen-remodel-cost",
-    guideTitle: "Kitchen remodel material cost",
+    guideTitle: "2026 kitchen remodel cost by size and tier",
     guideDescription:
-      "Itemized kitchen materials list: cabinets, counters, backsplash, flooring, and fixtures at budget, mid-range, and premium prices.",
+      "Mid-range 168 sq ft kitchen: $20,678.21 in materials and $21,000–$31,080 in labor, national, November 2026. Cited public sources, not quotes.",
     lede: "Cabinets, counters, tile, and the boxes of backsplash you will actually order.",
     blurb: "Cabinets by the foot, counters, backsplash boxes, flooring, and fixtures.",
     includes: [

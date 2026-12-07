@@ -578,12 +578,16 @@ function buildSpecs(input: EstimateInput, measured: Measured): RawSpec[] {
   }
 }
 
+/** Base cabinet run for the kitchen materials list: a typed run, or 42% of the primary-room perimeter, 6 to 36 ft. */
+export function kitchenCabinetRunFt(input: EstimateInput, measured: Measured): number {
+  return input.cabinetRunFt && input.cabinetRunFt > 0
+    ? input.cabinetRunFt
+    : Math.min(36, Math.max(6, roundHalf(measured.primary.perimeter * 0.42)))
+}
+
 function kitchenSpecs(input: EstimateInput, measured: Measured): RawSpec[] {
   const primary = measured.primary
-  const run =
-    input.cabinetRunFt && input.cabinetRunFt > 0
-      ? input.cabinetRunFt
-      : Math.min(36, Math.max(6, roundHalf(primary.perimeter * 0.42)))
+  const run = kitchenCabinetRunFt(input, measured)
   const wallCab = roundHalf(run * 0.72)
   const counter = run * 2.1 + (input.includeIsland ? 18 : 0)
   const splash = run * 1.5

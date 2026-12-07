@@ -2,6 +2,7 @@ import Link from "next/link"
 import { projectByGuideSlug } from "@/data/projects"
 import { getGuide } from "@/data/resources"
 import { sourceById } from "@/data/resources/sources"
+import { getTool } from "@/data/resources/tools"
 
 /**
  * Inline tokens inside guide text, table cells, hub copy, and FAQ answers:
@@ -11,10 +12,11 @@ import { sourceById } from "@/data/resources/sources"
  *   [[guide:slug|label]]     link to a guide with your own label
  *   [[hub:slug]]             link to a cost hub, labeled with the hub title
  *   [[hub:slug|label]]       link to a cost hub with your own label
+ *   [[tool:slug|label]]      link to a calculator; the label should be its search phrase
  * An unknown source id, guide slug, or hub slug throws, so a typo fails the build instead of shipping a dead link.
  */
-export const RICH_TOKEN = /(\[\[(?:(?:guide|hub):)?[a-z0-9-]+(?:\|[^\]]+)?\]\])/g
-const TOKEN_PARTS = /^\[\[(?:(guide|hub):)?([a-z0-9-]+)(?:\|([^\]]+))?\]\]$/
+export const RICH_TOKEN = /(\[\[(?:(?:guide|hub|tool):)?[a-z0-9-]+(?:\|[^\]]+)?\]\])/g
+const TOKEN_PARTS = /^\[\[(?:(guide|hub|tool):)?([a-z0-9-]+)(?:\|([^\]]+))?\]\]$/
 
 export type RichPart =
   | { kind: "text"; text: string }
@@ -35,6 +37,11 @@ export function parseRichText(text: string): RichPart[] {
       const project = projectByGuideSlug(id)
       if (!project) throw new Error(`Unknown hub ${id}`)
       return { kind: "link" as const, href: `/${project.guideSlug}`, label: label ?? project.guideTitle }
+    }
+    if (kind === "tool") {
+      const tool = getTool(id)
+      if (!tool) throw new Error(`Unknown tool ${id}`)
+      return { kind: "link" as const, href: `/tools/${tool.slug}`, label: label ?? tool.name }
     }
     const source = sourceById(id)
     return { kind: "link" as const, href: source.url, label: label ?? source.name, external: true }

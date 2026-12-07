@@ -23,8 +23,11 @@ export const NEW_TOOLS_UPDATED = "December 6, 2026"
 /** Homepage and /tools index: title, description, order, and the calculator link lists. */
 export const HOME_AND_TOOLS_INDEX_UPDATED = CALCULATOR_LINKS_UPDATED
 
-/** Cost pages whose calculator links changed in the linking pass. They carry CALCULATOR_LINKS_UPDATED. */
-export const LINKED_PROJECT_PAGES: readonly string[] = ["patio", "retaining"]
+/**
+ * Cost pages whose calculator links changed in the linking pass. They carry CALCULATOR_LINKS_UPDATED.
+ * Kitchen, counters, and cabinets link the kitchen remodel cost calculator; the kitchen page also has a new title and description.
+ */
+export const LINKED_PROJECT_PAGES: readonly string[] = ["patio", "retaining", "kitchen", "counters", "cabinets"]
 
 /** Display date for a project cost page. */
 export function projectPageUpdated(type: string): string {

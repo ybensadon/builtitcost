@@ -30,6 +30,17 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
                   </option>
                 ))}
               </select>
+            ) : field.type === "text" ? (
+              <input
+                className="min-h-11 rounded-lg border border-input bg-background px-3"
+                inputMode="numeric"
+                type="text"
+                autoComplete="postal-code"
+                placeholder={field.placeholder}
+                maxLength={field.maxLength}
+                value={String(values[field.id] ?? "")}
+                onChange={(event) => setValues((current) => ({ ...current, [field.id]: event.target.value }))}
+              />
             ) : (
               <input
                 className="min-h-11 rounded-lg border border-input bg-background px-3"
@@ -60,6 +71,7 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
           <p className="mt-3 text-base leading-7 text-muted-foreground">{result.prompt}</p>
         ) : (
           <>
+            {result.note ? <p className="mt-2 text-base leading-7 text-muted-foreground">{result.note}</p> : null}
             <dl className="mt-3 divide-y divide-border">
               {result.rows.map((row) => (
                 <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:items-baseline">
@@ -71,6 +83,29 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
                 </div>
               ))}
             </dl>
+            {result.tables?.map((table) => (
+              <div key={table.caption} className="mt-4 max-w-full min-w-0 overflow-x-auto rounded-xl border border-border">
+                <table className="w-full text-left text-sm">
+                  <caption className="px-3 pt-3 text-left text-base font-medium">{table.caption}</caption>
+                  <thead className="bg-muted/70 text-xs tracking-wide text-muted-foreground uppercase">
+                    <tr>
+                      {table.headers.map((header) => (
+                        <th key={header} className="px-3 py-2 font-medium">{header}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row, index) => (
+                      <tr key={`${row[0]}-${index}`} className="border-t border-border">
+                        {row.map((cell, cellIndex) => (
+                          <td key={cellIndex} className="px-3 py-2">{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
             <h3 className="mt-4 text-xl">With these numbers</h3>
             <ol className="mt-2 grid list-decimal gap-2 pl-5 text-base leading-7">
               {result.steps.map((step) => (

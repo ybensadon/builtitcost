@@ -1,9 +1,25 @@
 import type { ToolDef } from "@/data/resources/types"
 import type { ProjectType } from "@/lib/types"
+import { STATE_WAGES } from "@/data/bls-oews-kitchen-labor-index-2025"
 import { CALCULATOR_LINKS_UPDATED } from "@/lib/dates"
 
 const waste = { id: "waste", label: "Waste", type: "number" as const, unit: "%", min: 0, max: 30, step: 1 }
 const settling = { ...waste, label: "Settling allowance" }
+const yesNo = (id: string, label: string, yes: string, no: string) => ({
+  id,
+  label,
+  type: "select" as const,
+  options: [
+    { value: "yes", label: yes },
+    { value: "no", label: no },
+  ],
+})
+const stateOptions = [
+  { value: "national", label: "National average (index 1.00)" },
+  ...Object.entries(STATE_WAGES)
+    .map(([code, row]) => ({ value: code, label: row.name }))
+    .sort((a, b) => a.label.localeCompare(b.label)),
+]
 
 export const toolList: ToolDef[] = [
   {
@@ -522,7 +538,7 @@ export const toolList: ToolDef[] = [
     workspaceType: "flooring",
     group: "interior",
     costPages: ["kitchen", "bathroom", "flooring", "backsplash", "vanity", "laundry"],
-    related: ["drywall-calculator", "paint-calculator", "countertop-calculator"],
+    related: ["drywall-calculator", "paint-calculator", "countertop-calculator", "kitchen-remodel-cost-calculator"],
     sources: ["versabond", "polyblend"],
   },
   {
@@ -681,8 +697,177 @@ export const toolList: ToolDef[] = [
     workspaceType: "counters",
     group: "interior",
     costPages: ["kitchen", "counters", "cabinets", "vanity"],
-    related: ["tile-flooring-calculator", "paint-calculator", "drywall-calculator"],
+    related: ["kitchen-remodel-cost-calculator", "tile-flooring-calculator", "paint-calculator", "drywall-calculator"],
     sources: ["homeguide-cabinets"],
+  },
+  {
+    slug: "kitchen-remodel-cost-calculator",
+    kind: "kitchen-remodel",
+    name: "Kitchen remodel cost calculator",
+    title: "Kitchen remodel cost calculator",
+    description:
+      "Kitchen remodel cost calculator: 2026 estimate by size, tier, and state, with materials, labor, permits, and contingency. AI-assisted, not a quote.",
+    summary: "Materials, labor, permits, and a contingency for a kitchen remodel, adjusted by state.",
+    updated: CALCULATOR_LINKS_UPDATED,
+    diagram: "counter",
+    fields: [
+      {
+        id: "size",
+        label: "Kitchen size",
+        type: "select",
+        options: [
+          { value: "small", label: "Small galley, 10 × 12 ft (120 sq ft)" },
+          { value: "typical", label: "Typical kitchen, 12 × 14 ft (168 sq ft)" },
+          { value: "large", label: "Large kitchen, 14 × 18 ft (252 sq ft)" },
+          { value: "custom", label: "Enter my own length and width" },
+        ],
+      },
+      { id: "length", label: "Room length", type: "number", unit: "ft", min: 0, max: 60, step: 0.5, showWhen: { id: "size", value: "custom" } },
+      { id: "width", label: "Room width", type: "number", unit: "ft", min: 0, max: 60, step: 0.5, showWhen: { id: "size", value: "custom" } },
+      { id: "cabinetRunFt", label: "Base cabinet run (0 = from room size)", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      {
+        id: "tier",
+        label: "Quality tier",
+        type: "select",
+        options: [
+          { value: "budget", label: "Budget" },
+          { value: "midrange", label: "Mid-range" },
+          { value: "premium", label: "Premium" },
+        ],
+      },
+      {
+        id: "layout",
+        label: "Layout",
+        type: "select",
+        options: [
+          { value: "galley", label: "Galley" },
+          { value: "l-shape", label: "L-shape" },
+          { value: "u-shape", label: "U-shape" },
+          { value: "island", label: "With an island (adds 18 sq ft of counter)" },
+        ],
+      },
+      { id: "state", label: "State (labor only)", type: "select", options: stateOptions },
+      { id: "zip", label: "ZIP code (optional, sets the state)", type: "text", placeholder: "5 digits", maxLength: 5 },
+      {
+        id: "cabinets",
+        label: "Cabinets",
+        type: "select",
+        options: [
+          { value: "replace", label: "Replace with new cabinets" },
+          { value: "reface", label: "Reface: new doors, drawer fronts, and veneer" },
+          { value: "keep", label: "Keep the cabinets" },
+        ],
+      },
+      {
+        id: "counterMaterial",
+        label: "Countertop",
+        type: "select",
+        options: [
+          { value: "tier", label: "Follow the tier (mid-range: quartz at $78/sq ft)" },
+          { value: "laminate", label: "Laminate" },
+          { value: "butcher", label: "Butcher block" },
+          { value: "quartz", label: "Quartz, shop-fabricated" },
+          { value: "none", label: "No new countertop" },
+        ],
+      },
+      yesNo("flooring", "Flooring", "New flooring", "Keep the floor"),
+      {
+        id: "floorMaterial",
+        label: "Floor material",
+        type: "select",
+        showWhen: { id: "flooring", value: "yes" },
+        options: [
+          { value: "tier", label: "Follow the tier (mid-range: engineered wood)" },
+          { value: "lvp", label: "Luxury vinyl plank" },
+          { value: "laminate", label: "Laminate" },
+          { value: "engineered", label: "Engineered wood" },
+          { value: "tile", label: "Tile" },
+        ],
+      },
+      yesNo("backsplash", "Backsplash", "New tile backsplash", "No backsplash"),
+      yesNo("sinkFaucet", "Sink and faucet", "New sink and faucet", "Keep the sink and faucet"),
+      yesNo("appliances", "Appliances", "Add an appliance package", "No appliances"),
+      yesNo("lightingElectrical", "Lighting and electrical", "Add recessed lighting (6 cans)", "No new lighting"),
+      yesNo("plumbingRelocation", "Plumbing relocation", "Move one plumbing fixture", "Plumbing stays put"),
+    ],
+    defaults: {
+      size: "typical",
+      length: 12,
+      width: 14,
+      cabinetRunFt: 0,
+      tier: "midrange",
+      layout: "island",
+      state: "national",
+      zip: "",
+      cabinets: "replace",
+      counterMaterial: "tier",
+      flooring: "yes",
+      floorMaterial: "tier",
+      backsplash: "yes",
+      sinkFaucet: "yes",
+      appliances: "no",
+      lightingElectrical: "no",
+      plumbingRelocation: "no",
+    },
+    tips: [
+      "AI-assisted planning estimate from cited public sources, not a quote. Get written bids before you sign.",
+      "The form opens on the same kitchen as the mid-range typical row on the kitchen remodel cost page: 168 sq ft, island, new cabinets, national prices. Materials ($20,678.21) and labor ($21,000–$31,080) match that page; permits and a 5% contingency are added on top.",
+      "Materials use the November 2026 national price file at one unit price per tier, so low, likely, and high are the same. Only labor moves with the state.",
+      "Layout only changes the island here. The cabinet run comes from 42% of the room perimeter unless you type your own run, which is the better choice for a galley, L-shape, or U-shape you have measured.",
+      "Turning a scope off takes out its materials and its labor component. Keeping the floor removes flooring labor at the flooring rate per sq ft; keeping the cabinets removes cabinet labor per door and drawer front.",
+    ],
+    faq: [
+      {
+        question: "What does the kitchen remodel cost calculator total include?",
+        answer: "Materials with waste counted (cabinets, countertop, backsplash tile and setting materials, flooring, sink, faucet, and paint), a labor range, permits, and a 5% contingency. Appliances, new lighting, and moved plumbing are added only when you turn them on. Material prices are before sales tax and delivery. There is no separate line for design fees, demolition and disposal, structural changes, or a gas line.",
+      },
+      {
+        question: "Why don’t materials change with the state?",
+        answer: "The price file is national. This calculator adjusts labor only, with a wage index from the Bureau of Labor Statistics, so the materials subtotal stays on the November 2026 national prices. A local supplier quote is the way to price materials for your area.",
+      },
+      {
+        question: "Is this a quote?",
+        answer: "No. It is an AI-assisted planning estimate from cited public sources, not a quote. A contractor prices your actual room, the condition behind the walls, and local rules.",
+      },
+      {
+        question: "Why is labor $21,000–$31,080 here and not HomeGuide’s $2,300–$7,500 or Angi’s 25 percent?",
+        answer: "They measure different things. This range is the site’s mid-range kitchen labor rate, $125–$185 per square foot of floor, times 168 sq ft, for a full replace with every trade. HomeGuide’s page says kitchen remodel labor averages $2,300 to $7,500 and is typically at least 15% of the budget. Angi says labor typically accounts for 25% of the total bill. Neither is a per-square-foot rate for the same scope, so the calculator does not blend them; compare a bid’s labor line with the scope it covers.",
+      },
+      {
+        question: "How much are kitchen remodel permits?",
+        answer: "HomeGuide says kitchen remodeling permits cost $500 to $1,500, and that most contractor bids include the permit fees. Angi says building permits cost an average of $460 to $2,770 and that most kitchen remodels need several, covering electrical, plumbing, demolition, and construction. The calculator uses HomeGuide’s range and its midpoint, $1,000. When you keep the cabinets and add no wiring or plumbing work, permits are set to $0, but some cities still require one.",
+      },
+      {
+        question: "Why a 5% contingency?",
+        answer: "HomeGuide’s kitchen remodel page says to add at least 5% when calculating your expected costs to account for unexpected issues. The calculator takes 5% of materials plus likely labor plus likely permits and adds that amount to the low, likely, and high totals.",
+      },
+      {
+        question: "Are appliances included?",
+        answer: "Only when you turn them on. The kitchen materials list has no appliances, so the default total leaves them out. Turned on, the calculator adds HomeGuide’s $2,500 to $6,800 installed for a matching dishwasher, microwave, range, and refrigerator, as its own line.",
+      },
+      {
+        question: "How is the state labor index built?",
+        answer: "For each state, it averages the May 2025 BLS median hourly wages for carpenters, electricians, plumbers, and tile and stone setters, then divides by the same average for the United States. Where BLS publishes no median for a trade in a state, that trade is left out of both averages. A ZIP code picks the state from the first three digits, using the Census Bureau’s 2020 ZIP Code Tabulation Area to county file.",
+      },
+    ],
+    projectTypes: ["kitchen", "counters", "cabinets"],
+    guideSlugs: ["kitchen-remodel-cost-breakdown", "countertop-cost-by-material", "cabinet-refacing-vs-new-doors"],
+    workspaceType: "kitchen",
+    group: "interior",
+    costPages: ["kitchen", "counters", "cabinets"],
+    related: ["countertop-calculator", "tile-flooring-calculator", "paint-calculator", "financing-calculator", "remodel-roi"],
+    sources: [
+      "homeguide-kitchen",
+      "angi-kitchen",
+      "cvv-2025-kitchen-major-midrange",
+      "bls-oews-carpenters",
+      "bls-oews-electricians",
+      "bls-oews-plumbers",
+      "bls-oews-tile-setters",
+      "bls-oews-state-2025",
+      "bls-oews-state-2025-api",
+      "census-zcta-county-2020",
+    ],
   },
   {
     slug: "lumber-calculator",

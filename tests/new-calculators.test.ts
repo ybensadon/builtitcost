@@ -307,7 +307,7 @@ describe("new tool pages, names, and the /tools index", () => {
     for (const phrase of ["concrete calculator", "gravel calculator", "mulch calculator", "soil calculator", "lumber calculator", "paint calculator", "roofing calculator", "stair calculator"]) {
       expect(tools.toLowerCase(), phrase).toContain(phrase)
     }
-    expect(toolList.length).toBe(20)
+    expect(toolList.length).toBe(21)
   })
 })
 
