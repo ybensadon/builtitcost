@@ -709,7 +709,7 @@ export const toolList: ToolDef[] = [
       "Kitchen remodel cost calculator: 2026 estimate by size, tier, and state, with materials, labor, permits, and contingency. AI-assisted, not a quote.",
     summary: "Materials, labor, permits, and a contingency for a kitchen remodel, adjusted by state.",
     updated: CALCULATOR_LINKS_UPDATED,
-    diagram: "counter",
+    diagram: "none",
     fields: [
       {
         id: "size",
@@ -724,7 +724,7 @@ export const toolList: ToolDef[] = [
       },
       { id: "length", label: "Room length", type: "number", unit: "ft", min: 0, max: 60, step: 0.5, showWhen: { id: "size", value: "custom" } },
       { id: "width", label: "Room width", type: "number", unit: "ft", min: 0, max: 60, step: 0.5, showWhen: { id: "size", value: "custom" } },
-      { id: "cabinetRunFt", label: "Base cabinet run (0 = from room size)", type: "number", unit: "ft", min: 0, max: 80, step: 0.5 },
+      { id: "cabinetRunFt", label: "Base cabinet run", type: "number", unit: "ft, 0 = from room size", min: 0, max: 80, step: 0.5 },
       {
         id: "tier",
         label: "Quality tier",
@@ -743,7 +743,7 @@ export const toolList: ToolDef[] = [
           { value: "galley", label: "Galley" },
           { value: "l-shape", label: "L-shape" },
           { value: "u-shape", label: "U-shape" },
-          { value: "island", label: "With an island (adds 18 sq ft of counter)" },
+          { value: "island", label: "Island (adds 18 sq ft)" },
         ],
       },
       { id: "state", label: "State (labor only)", type: "select", options: stateOptions },
@@ -754,7 +754,7 @@ export const toolList: ToolDef[] = [
         type: "select",
         options: [
           { value: "replace", label: "Replace with new cabinets" },
-          { value: "reface", label: "Reface: new doors, drawer fronts, and veneer" },
+          { value: "reface", label: "Reface doors and drawer fronts" },
           { value: "keep", label: "Keep the cabinets" },
         ],
       },
@@ -763,7 +763,7 @@ export const toolList: ToolDef[] = [
         label: "Countertop",
         type: "select",
         options: [
-          { value: "tier", label: "Follow the tier (mid-range: quartz at $78/sq ft)" },
+          { value: "tier", label: "Follow the quality tier" },
           { value: "laminate", label: "Laminate" },
           { value: "butcher", label: "Butcher block" },
           { value: "quartz", label: "Quartz, shop-fabricated" },
@@ -777,7 +777,7 @@ export const toolList: ToolDef[] = [
         type: "select",
         showWhen: { id: "flooring", value: "yes" },
         options: [
-          { value: "tier", label: "Follow the tier (mid-range: engineered wood)" },
+          { value: "tier", label: "Follow the quality tier" },
           { value: "lvp", label: "Luxury vinyl plank" },
           { value: "laminate", label: "Laminate" },
           { value: "engineered", label: "Engineered wood" },

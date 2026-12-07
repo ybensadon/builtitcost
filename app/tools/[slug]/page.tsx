@@ -72,8 +72,8 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
           <p className="mt-3 text-lg leading-8 text-muted-foreground">{tool.summary}</p>
           <p className="mt-2 text-base text-muted-foreground">Updated {tool.updated ?? TOOLS_UPDATED}</p>
         </header>
-        <ToolDiagram kind={tool.diagram} />
         <ToolCalculator tool={tool} />
+        {tool.diagram === "none" ? null : <ToolDiagram kind={tool.diagram} />}
         <section className="max-w-3xl">
           <h2 className="text-2xl">Worked example</h2>
           <p className="mt-2 text-base leading-7">The form opens on this example. Change any field and the result above follows.</p>

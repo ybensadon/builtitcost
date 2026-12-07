@@ -1,11 +1,11 @@
 export function ToolDiagram({ kind }: { kind: string }) {
   return (
-    <figure className="sketch-frame mx-auto w-full max-w-[24rem] rounded-2xl border border-border bg-card p-4">
-      <svg viewBox="0 0 320 200" role="img" aria-label={labelFor(kind)} className="mx-auto h-auto w-full">
+    <figure className="sketch-frame flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:gap-6">
+      <svg viewBox="0 0 320 200" role="img" aria-label={labelFor(kind)} className="h-auto w-full max-w-[20rem] shrink-0">
         <rect width="320" height="200" fill="#ffffff" />
         {body(kind)}
       </svg>
-      <figcaption className="mt-2 text-base text-muted-foreground">{labelFor(kind)}</figcaption>
+      <figcaption className="text-base leading-7 text-muted-foreground">{labelFor(kind)}</figcaption>
     </figure>
   )
 }
@@ -251,9 +251,9 @@ function body(kind: string) {
       return (
         <>
           <rect x="30" y="70" width="200" height="46" fill={sand} stroke={ink} strokeWidth="2" />
-          <rect x="210" y="90" width="80" height="70" fill="#efe4cf" stroke={ink} strokeWidth="2" />
+          <rect x="240" y="90" width="70" height="70" fill="#efe4cf" stroke={ink} strokeWidth="2" />
           <text x="70" y="60" fill={clay} fontSize="14">run × depth</text>
-          <text x="260" y="82" textAnchor="middle" fill={clay} fontSize="14">island</text>
+          <text x="275" y="82" textAnchor="middle" fill={clay} fontSize="14">island</text>
         </>
       )
     case "board":
