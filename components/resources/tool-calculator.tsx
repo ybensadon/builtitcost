@@ -74,12 +74,10 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
             {result.note ? <p className="mt-2 text-base leading-7 text-muted-foreground">{result.note}</p> : null}
             <dl className="mt-3 divide-y divide-border">
               {result.rows.map((row) => (
-                <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:items-baseline">
+                <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline">
                   <dt className="text-base">{row.label}</dt>
-                  <dd className="text-base font-medium sm:text-right">
-                    {row.value}
-                    {row.detail ? <span className="mt-0.5 block font-normal text-muted-foreground sm:max-w-xs">{row.detail}</span> : null}
-                  </dd>
+                  <dd className="text-base font-medium sm:text-right">{row.value}</dd>
+                  {row.detail ? <p className="text-base font-normal text-muted-foreground sm:col-span-2">{row.detail}</p> : null}
                 </div>
               ))}
             </dl>
