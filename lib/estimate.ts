@@ -383,8 +383,8 @@ export function indexability(
   if (floorArea < 20) {
     return { indexable: false, noindexReason: "Floor area is under 20 square feet." }
   }
-  if (priced.length < 4) {
-    return { indexable: false, noindexReason: "Fewer than four priced material lines." }
+  if (priced.length < 3) {
+    return { indexable: false, noindexReason: "Fewer than three priced material lines." }
   }
   if (materialTotal < 250) {
     return { indexable: false, noindexReason: "Material total is under $250." }

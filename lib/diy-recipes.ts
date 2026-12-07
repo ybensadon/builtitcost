@@ -316,9 +316,7 @@ function counterRecipe(input: EstimateInput, measured: Measured): RecipeLine[] {
   ]
   if (materialId === "counter-butcher") {
     lines.push(line("oil", "Finish", "counter-seal", Math.max(1, Math.ceil(area / 25)), "Oil the butcher block before it sees water. One can covers about 25 sq ft."))
-  } else if (materialId === "counter-laminate") {
-    lines.push(line("endsplash", "Trim", "tile-edge", run, "A scribe or end cap along the exposed ends. Laminate sheets are ordered with the waste on the field line."))
-  } else {
+  } else if (materialId === "counter-quartz") {
     lines.push(line("seam", "Countertop", "silicone", 1, "A color-matched seam kit if the run needs a joint. One extra tube."))
   }
   return lines
@@ -347,12 +345,10 @@ function cabinetRecipe(input: EstimateInput, measured: Measured): RecipeLine[] {
     const veneer = run * 1.6 + wall * 0.8
     lines.push(
       line("veneer", "Reface", "reface-veneer", veneer, "Face frames and exposed ends. Doors are the separate line, not this veneer."),
-      line("end-panels", "Reface", "plywood-floor", Math.max(1, Math.ceil(run / 24)), "A plywood end panel where a run is open to the room. One sheet covers the usual pair of ends."),
     )
   } else {
     lines.push(
       line("bumpers", "Hardware", "cabinet-hardware", Math.max(4, Math.round(doors / 2)), "Extra bumpers and screws beyond the pulls. Counted as pieces."),
-      line("filler", "Doors", "siding-trim", Math.max(4, run * 0.15), "Scribe and filler stock where the run meets a wall that is out of plumb."),
     )
   }
   return lines
@@ -422,7 +418,6 @@ function deckingRecipe(input: EstimateInput, measured: Measured): RecipeLine[] {
     line("tape", "Joists", "joist-tape", joistLf, "Tape the top of the old joists while the boards are off. Joist count assumes 16 inches on center across the length."),
     line("fasteners", "Fasteners", "deck-clip", area, variant === "composite" ? "Hidden clips for grooved composite." : "Face screws or hidden clips. One box covers about 50 sq ft."),
     line("sealer", "Finish", "end-sealer", Math.max(1, Math.ceil(area / 120)), "End-cut sealer on every fresh cut. One bottle covers about 120 sq ft of deck."),
-    line("flashing", "Joists", "drip-edge", input.lengthFt, "A length of drip edge or ledger flashing where the deck meets the house, if that joint is open while the boards are up."),
   ]
 }
 
@@ -475,7 +470,6 @@ function windowRecipe(input: EstimateInput): RecipeLine[] {
   const count = windowUnits(input)
   const slider = variantOf(input) === "slider"
   const width = slider ? 6 : 3
-  const height = slider ? 6.7 : 5
   return [
     line(
       "units",
@@ -487,11 +481,8 @@ function windowRecipe(input: EstimateInput): RecipeLine[] {
         : `${count} double-hung windows on ${round1(input.lengthFt)} ft of wall, one about every 4 ft. Each unit is figured as ${width} ft wide.`,
       slider ? ["window-dh"] : ["window-slider"],
     ),
-    line("casing", "Trim", "siding-trim", count * 2 * (width + height), "Interior casing around each unit, both sides of the opening counted once as the stick length."),
-    line("foam", "Install", "window-foam", Math.max(1, count), "One can of low-expansion foam per window, or per pair of small units if you edit the count down."),
+    line("foam", "Install", "window-foam", Math.max(1, count), "One can of low-expansion foam per window."),
     line("drip", "Flashing", "drip-cap", count * (width + 0.5), "A drip cap a little wider than each unit."),
-    line("seal", "Install", "gutter-seal", Math.max(1, Math.ceil(count / 2)), "Exterior sealant. One tube covers about two windows."),
-    line("shims", "Install", "form-stake", count * 4, "Shims, counted like stakes: four packs of work per unit is represented as four pieces."),
   ]
 }
 
