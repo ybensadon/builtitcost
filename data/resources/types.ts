@@ -40,7 +40,7 @@ export interface ToolDef {
   guideSlugs: string[]
   workspaceType: ProjectType
   sources: string[]
-  diagram: "slab" | "footing" | "column" | "post" | "gravel" | "bed" | "volume" | "paver" | "fence" | "deck" | "tile" | "wall" | "paint" | "counter" | "board" | "roof" | "stair" | "asphalt"
+  diagram: "slab" | "footing" | "column" | "post" | "gravel" | "bed" | "volume" | "paver" | "fence" | "deck" | "tile" | "wall" | "paint" | "counter" | "board" | "roof" | "stair" | "asphalt" | "none"
   /** Homepage group for this calculator. */
   group: ToolGroup
   /**

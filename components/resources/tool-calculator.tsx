@@ -10,8 +10,8 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
   const fields = tool.fields.filter((field) => !field.showWhen || values[field.showWhen.id] === field.showWhen.value)
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-      <form className="grid gap-4 rounded-2xl border border-border bg-card p-4" onSubmit={(event) => event.preventDefault()}>
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+      <form className="grid content-start gap-4 rounded-2xl border border-border bg-card p-4" onSubmit={(event) => event.preventDefault()}>
         {fields.map((field) => (
           <label key={field.id} className="grid gap-1 text-base">
             <span className="font-medium">
@@ -20,7 +20,7 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
             </span>
             {field.type === "select" ? (
               <select
-                className="min-h-11 rounded-lg border border-input bg-background px-3"
+                className="min-h-11 rounded-lg border border-input bg-background pr-9 pl-3"
                 value={String(values[field.id] ?? "")}
                 onChange={(event) => setValues((current) => ({ ...current, [field.id]: event.target.value }))}
               >
@@ -74,21 +74,21 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
             {result.note ? <p className="mt-2 text-base leading-7 text-muted-foreground">{result.note}</p> : null}
             <dl className="mt-3 divide-y divide-border">
               {result.rows.map((row) => (
-                <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline">
+                <div key={row.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-3">
                   <dt className="text-base">{row.label}</dt>
-                  <dd className="text-base font-medium sm:text-right">{row.value}</dd>
-                  {row.detail ? <p className="text-base font-normal text-muted-foreground sm:col-span-2">{row.detail}</p> : null}
+                  <dd className="text-right text-base font-medium">{row.value}</dd>
+                  {row.detail ? <p className="col-span-2 text-base font-normal text-muted-foreground">{row.detail}</p> : null}
                 </div>
               ))}
             </dl>
             {result.tables?.map((table) => (
               <div key={table.caption} className="mt-4 max-w-full min-w-0 overflow-x-auto rounded-xl border border-border">
-                <table className="w-full text-left text-sm">
-                  <caption className="px-3 pt-3 text-left text-base font-medium">{table.caption}</caption>
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <caption className="px-1.5 pt-3 pb-2 text-left text-base font-medium sm:px-3">{table.caption}</caption>
                   <thead className="bg-muted/70 text-xs tracking-wide text-muted-foreground uppercase">
                     <tr>
                       {table.headers.map((header) => (
-                        <th key={header} className="px-3 py-2 font-medium">{header}</th>
+                        <th key={header} className="px-1.5 py-2 font-medium sm:px-3">{header}</th>
                       ))}
                     </tr>
                   </thead>
@@ -96,7 +96,7 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
                     {table.rows.map((row, index) => (
                       <tr key={`${row[0]}-${index}`} className="border-t border-border">
                         {row.map((cell, cellIndex) => (
-                          <td key={cellIndex} className="px-3 py-2">{cell}</td>
+                          <td key={cellIndex} className="px-1.5 py-2 sm:px-3">{cell}</td>
                         ))}
                       </tr>
                     ))}
