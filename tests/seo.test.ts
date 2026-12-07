@@ -82,6 +82,13 @@ describe("internal links to under-indexed guides", () => {
   })
 })
 
+describe("private account-like pages", () => {
+  it("asks search engines not to index /my-projects, which is linked from the site header", async () => {
+    const { metadata } = await import("@/app/my-projects/layout")
+    expect(metadata.robots).toEqual({ index: false, follow: false })
+  })
+})
+
 describe("thin location pages", () => {
   it("keeps the three-estimate index floor and does not redirect city pages to the kitchen hub", async () => {
     expect(MIN_INDEXED_LOCATION_ESTIMATES).toBe(3)
