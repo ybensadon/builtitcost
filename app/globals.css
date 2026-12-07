@@ -169,7 +169,10 @@
     background-repeat: no-repeat;
     background-position: right 0.7rem center;
     background-size: 1rem;
-    padding-right: 2.1rem;
+    padding-right: 2.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   a:focus-visible,
   button:focus-visible,

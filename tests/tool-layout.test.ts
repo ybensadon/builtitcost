@@ -23,4 +23,25 @@ describe("tool page layout rule", () => {
     expect(source).toContain("lg:items-start")
     expect(source).toContain("content-start")
   })
+
+  it("keeps selected option text from covering the select chevron", () => {
+    const css = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8")
+    const selectBlock = css.slice(css.indexOf("  select {"), css.indexOf("  a:focus-visible"))
+    expect(selectBlock).toContain("text-overflow: ellipsis")
+    expect(selectBlock).toContain("overflow: hidden")
+    expect(selectBlock).toContain("padding-right:")
+  })
+
+  it("does not print a visible Canonical line on tool pages, and keeps the metadata canonical", () => {
+    const files = [
+      "app/tools/[slug]/page.tsx",
+      "app/tools/financing-calculator/page.tsx",
+      "app/tools/remodel-roi/page.tsx",
+    ]
+    for (const file of files) {
+      const source = fs.readFileSync(path.join(process.cwd(), file), "utf8")
+      expect(source).not.toMatch(/Canonical:/)
+      expect(source).toMatch(/alternates:\s*\{\s*canonical:/)
+    }
+  })
 })

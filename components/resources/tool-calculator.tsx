@@ -20,7 +20,7 @@ export function ToolCalculator({ tool }: { tool: ToolDef }) {
             </span>
             {field.type === "select" ? (
               <select
-                className="min-h-11 rounded-lg border border-input bg-background pr-9 pl-3"
+                className="min-h-11 truncate rounded-lg border border-input bg-background pr-9 pl-3"
                 value={String(values[field.id] ?? "")}
                 onChange={(event) => setValues((current) => ({ ...current, [field.id]: event.target.value }))}
               >
