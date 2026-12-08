@@ -774,6 +774,27 @@ export const sources: Source[] = [
     published: "2025 report, published September 2025",
     accessed: "December 6, 2026",
   },
+  {
+    id: "homeguide-shed",
+    name: "HomeGuide, cost to build a shed",
+    url: "https://homeguide.com/costs/cost-to-build-a-shed",
+    published: "August 22, 2025",
+    accessed: "December 8, 2026",
+  },
+  {
+    id: "angi-shed",
+    name: "Angi, how much does a storage shed cost",
+    url: "https://www.angi.com/articles/how-much-does-outdoor-storage-shed-cost.htm",
+    published: "Updated October 30, 2026",
+    accessed: "December 8, 2026",
+  },
+  {
+    id: "tuffshed-prepurchase",
+    name: "Tuff Shed, pre-purchase buyer’s guide (what the price includes, delivery, permits, anchors)",
+    url: "https://www.tuffshed.com/buyers-guide/pre-purchase",
+    published: "Undated manufacturer page; fees change",
+    accessed: "December 8, 2026",
+  },
 ]
 
 const byId = new Map(sources.map((source) => [source.id, source]))
