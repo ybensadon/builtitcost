@@ -104,7 +104,7 @@ const projectGuides: Record<ProjectType, string[]> = {
   windows: ["interior-paint-planning", "how-to-read-a-quote", "basement-egress-window-cost"],
   driveway: ["gravel-driveway-cost", "concrete-vs-asphalt-driveway", "concrete-cost-per-yard", "concrete-patio-cost"],
   retaining: ["retaining-wall-cost-by-material", "concrete-cost-per-yard", "permit-basics"],
-  shed: ["concrete-slab-and-gazebo-pad", "bags-vs-ready-mix"],
+  shed: ["shed-cost-by-build-type", "concrete-slab-and-gazebo-pad", "bags-vs-ready-mix"],
   closet: ["drywall-cost-and-quantities", "interior-paint-planning"],
   laundry: ["lvp-vs-laminate-vs-hardwood", "interior-paint-planning"],
   office: ["interior-paint-planning", "drywall-cost-and-quantities"],
