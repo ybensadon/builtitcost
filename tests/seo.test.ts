@@ -58,7 +58,7 @@ describe("sitemap lastmod", () => {
     const egress = guideList.find((guide) => guide.slug === EGRESS)
     expect(woodFence).toBeTruthy()
     expect(egress).toBeTruthy()
-    expect(toIsoDate(woodFence!.updated)).toBe("2026-11-30")
+    expect(toIsoDate(woodFence!.updated)).toBe("2026-12-10")
     expect(toIsoDate(egress!.updated)).toBe("2026-12-05")
   })
 })
