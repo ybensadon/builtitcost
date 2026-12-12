@@ -302,7 +302,6 @@ const homeProjectCostReport: GuideDef = {
     { type: "p", text: "This report was compiled on December 5, 2026 for people planning projects in 2027. It is a compilation, not a survey and not a forecast. The figures were published between 2023 and 2026, each carries its own date, and none has been adjusted for inflation." },
     { type: "p", text: "Where the numbers come from: HomeGuide cost pages for most installed ranges; the 2025 Cost vs. Value Report from Zonda and the Journal of Light Construction for average job cost, resale value, and regional averages; the Bureau of Labor Statistics Occupational Employment and Wage Statistics (OEWS), May 2025, for trade wages; four 2026 city fee schedules for egress window permits; and IKEA's US product listings for prefab countertop prices." },
     { type: "p", text: "What we did and did not do: we copied each range as the source printed it. We did not average sources, fill gaps, or add numbers from BuildItCost's price file. Four things are our own arithmetic, and each is labeled where it appears: the \"range both tables agree on\" column in the countertop table is the overlap of the two printed ranges, the IKEA per-square-foot figure is the listed price divided by the top's area, the lowest and highest region columns pick from the nine regional pages, and the counts of regions are our tally. When two sources disagree, both are shown with their dates. \"Typical range\" means the headline range the source prints for what most homeowners pay. \"Wider or other range\" means a second figure the source or a second page prints. Where a source prints no wider range the table says so." },
-    { type: "p", text: "AI use, plainly: BuildItCost's own project estimates are AI-assisted estimates built from public sources, not contractor or supplier quotes. This report was put together with AI tools, and it deliberately leaves those estimates out. Every figure links to the page it came from, so you can check it directly. The sources appendix lists the figure, the BuildItCost guide that holds it, and the source." },
     { type: "p", text: "Limits: HomeGuide ranges are national and describe typical jobs, not your house. Cost vs. Value reports defined projects with scopes set by the report, and its project totals are not comparable to the per-square-foot ranges above. BLS figures are what workers earn per hour, not what a contractor bills. A quote from a licensed contractor in your area beats any range here." },
     { type: "p", text: "Corrections and questions: info@builditcost.com. If a source changes its number, tell us and we will update the page and its date." },
     { type: "h2", text: "How to cite this report" },
@@ -532,7 +531,6 @@ export const costGuides: GuideDef[] = [
       { type: "p", text: "HomeGuide says composite fencing usually comes in panels up to 6 feet wide, lasts 25 to 30+ years, and does not need sealing. A wood fence needs a sealant, stain, or paint recoat every 1 to 2 years. [[homeguide-fence]]" },
       { type: "h2", text: "Count the pieces before you price the foot" },
       { type: "p", text: "A per-foot price hides the posts, rails, and pickets. The fence calculator uses an 8 foot bay, a post at each end, three rails on a privacy bay, and 5.5 inch boards butted tight. Concrete is a separate line: the materials list allows two 80 lb bags on a privacy post, and QUIKRETE’s sheet is the yield behind a hole you measure yourself. [[quikrete-1101]]" },
-      { type: "note", text: "How this page was made: BuildItCost prices are AI-assisted estimates built from public sources. Every dollar figure is a published range from the source named, quoted with that source’s date, a fee from an official schedule, or labeled arithmetic on one of those numbers. The sources were read on December 10, 2026. Labor in a BuildItCost fence estimate stays off the material subtotal; treat HomeGuide’s $20–$50 as the installed comparison, not as the material bag. No retailer list price for lumber or pickets is quoted, because none could be read from the retailer’s own page. None of this is a quote. Questions or corrections: info@builditcost.com." },
     ],
   },
   {
@@ -1288,7 +1286,6 @@ export const costGuides: GuideDef[] = [
         "Hire out what is hard. HomeGuide says walls over 4 feet require more skilled labor, deeper excavation, and sometimes heavy equipment. Under the permit rules above, a wall that holds a slope, a driveway, or a building needs an engineered design at any height.",
       ] },
       { type: "p", text: "Whoever builds it, get at least three itemized quotes and ask which of these lines each one includes: excavation, footing, rebar, drain pipe and gravel, fabric, delivery, permit, engineering, and haul-away. [[homeguide-retaining-timber]] [[homeguide-retaining-concrete]] [[fixr-retaining]] [[angi-retaining]] [[angi-retaining-concrete]] [[bobvila-retaining-2022]] [[homeguide-retaining]]" },
-      { type: "note", text: "How this page was made: BuildItCost prices are AI-assisted estimates built from public sources. Every dollar figure on this page is a published range from the source named, quoted with that source’s date, or labeled arithmetic on one of those ranges. The sources were read on December 5, 2026. Prices change, and none of these is a quote. The ranges are shown side by side and not averaged. Bob Vila’s article was last modified in July 2022 and is used only where noted. Angi’s concrete guide says it was created using automation technology and edited by an Angi editor. BuildItCost’s own retaining wall estimate is a materials list for a short garden wall. It does not include footings, excavation, engineering, or permits. Questions or corrections: info@builditcost.com." },
     ],
   },
   {
@@ -1569,7 +1566,6 @@ export const costGuides: GuideDef[] = [
       { type: "p", text: "EPA says about three-quarters of U.S. homes built before 1978 still contain some lead-based paint. Its Renovation, Repair and Painting rule requires anyone paid to disturb paint in a pre-1978 home to be certified in lead-safe work practices, and EPA recommends homeowners hire a certified contractor. The rule generally does not cover homeowners working on their own pre-1978 home, but it does cover rentals and houses bought to renovate and sell. Angi lists a lead inspection at $200–$400 and a risk assessment up to $2,000 for homes built before 1980. Ask a painter whether the firm is certified before you accept a bid on an older house. [[epa-rrp-lead-safe]] [[angi-paint-room]]" },
       { type: "h2", text: "What painters are paid" },
       { type: "p", text: "The Bureau of Labor Statistics’ May 2025 national wages for painters, construction and maintenance (47-2141) are $18.00 an hour at the 10th percentile, $23.75 at the median, and $37.89 at the 90th. Those are wages employers pay workers, so a quote also has to cover the contractor’s own costs. The surveys’ $20–$50 an hour is a price, not a wage. [[bls-oews-painters]]" },
-      { type: "note", text: "How this page was made: BuildItCost prices are AI-assisted estimates built from public sources. Every dollar figure on this page is a published range from the source named, quoted with that source’s date, a BuildItCost price-file figure labeled as such, or labeled arithmetic on one of those figures. The sources were read on December 6, 2026. Prices change, and none of these is a quote. HomeGuide and Angi are shown side by side and not averaged. BuildItCost’s own painting estimate is a materials list. Labor is shown separately on that page and is not quoted here. Questions or corrections: info@builditcost.com." },
     ],
   },
   {
@@ -1826,7 +1822,6 @@ export const costGuides: GuideDef[] = [
           "Permit, disposal, and warranty terms, each with a number. [[homeguide-hvac]] [[homeguide-heat-pump]]",
         ],
       },
-      { type: "note", text: "How this page was made: BuildItCost prices are AI-assisted estimates built from public sources. Every dollar figure on this page is a published range from the source named, quoted with that source’s date, or labeled arithmetic on one of those ranges. The sources were read on December 6, 2026. Prices change, and none of these is a quote. The two cost sites are shown side by side and not averaged. BuildItCost does not have an HVAC calculator or price file, so this guide has no BuildItCost estimate in it. It is not tax or legal advice. Questions or corrections: info@builditcost.com." },
     ],
   },
   {
@@ -2123,7 +2118,6 @@ export const costGuides: GuideDef[] = [
           "More on reading a quote is at [[guide:how-to-read-a-quote]], and permit basics at [[guide:permit-basics]].",
         ],
       },
-      { type: "note", text: "How this page was made: BuildItCost prices are AI-assisted estimates built from public sources. Every dollar figure is a published range from the source named, quoted with that source’s date, or labeled arithmetic on one of those ranges. The BuildItCost materials estimate uses the price file and quantity rules on this site as of December 6, 2026, and is materials only. The sources were read on December 6, 2026. The two cost sites and the resale report use different scopes and years, so they are shown side by side and not averaged. None of this is a quote. Questions or corrections: info@builditcost.com." },
     ],
   },
   {
@@ -2449,7 +2443,6 @@ export const costGuides: GuideDef[] = [
           "More on reading a quote is at [[guide:how-to-read-a-quote]], and permit basics at [[guide:permit-basics]]. Paint is priced at [[guide:interior-painting-cost-by-room]], and the bathroom version of this page is [[guide:bathroom-remodel-cost-breakdown]].",
         ],
       },
-      { type: "note", text: "How this page was made: BuildItCost prices are AI-assisted estimates built from public sources. Every dollar figure is a published range from the source named, quoted with that source’s date, or labeled arithmetic on one of those ranges. The BuildItCost materials estimate uses the price file and quantity rules on this site as of December 6, 2026, and is materials only. The sources were read on December 6, 2026. The two cost sites and the resale report use different scopes and years, so they are shown side by side and not averaged. None of this is a quote. Questions or corrections: info@builditcost.com." },
     ],
   },
   {
@@ -2583,7 +2576,6 @@ export const costGuides: GuideDef[] = [
         "Whether the permit is in the price. Tuff Shed’s customers pay it themselves. [[tuffshed-prepurchase]]",
         "Power, as a separate line with an electrical permit. More on quotes is at [[guide:how-to-read-a-quote]], and permit basics at [[guide:permit-basics]].",
       ] },
-      { type: "note", text: "How this page was made: BuildItCost prices are AI-assisted estimates built from public sources. Every dollar figure is a published range from the source named, quoted with that source’s date, a fee from an official schedule, or labeled arithmetic on one of those numbers. The BuildItCost shed figures come from the estimator and price file on this site as of December 8, 2026, and are materials only. The sources were read in early December 2026. HomeGuide and Angi use different scopes and dates, so they are shown side by side and not averaged. No manufacturer list price for a specific kit is quoted, because none could be read from the manufacturer’s own page. None of this is a quote. Questions or corrections: info@builditcost.com." },
     ],
   },
   {
@@ -2741,7 +2733,6 @@ export const costGuides: GuideDef[] = [
         "Venting, gas line, circuit, and expansion tank work, each as its own line or marked not needed. [[homeguide-water-heater]]",
         "The labor warranty and the unit warranty. More on reading a bid is at [[guide:how-to-read-a-quote]].",
       ] },
-      { type: "note", text: "How this page was made: BuildItCost prices are AI-assisted estimates built from public sources. Every dollar figure is a published range from the source named, quoted with that source’s date, a fee from an official schedule, or labeled arithmetic on one of those numbers. The sources were read on December 10, 2026. HomeGuide and Angi use different scopes and dates, so they are shown side by side and not averaged. No manufacturer or retailer list price for a specific water heater is quoted, because none could be read from the seller’s own page. None of this is a quote. Questions or corrections: info@builditcost.com." },
     ],
   },
   homeProjectCostReport,
