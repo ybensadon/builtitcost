@@ -519,6 +519,16 @@ function isZipNote(note: string): boolean {
   return /ZIP code does not change it/i.test(note)
 }
 
+/** Engine notes about the location lookup (e.g. a ZIP that is not in the Census file). They are not extras. */
+function isLocationNote(note: string): boolean {
+  return !isZipNote(note) && /\bZIP\b|ZCTA|location/i.test(note)
+}
+
+/** Location notes, shown under the basis line. */
+export function basisNotes(result: Pick<EstimateResult, "notes">): string[] {
+  return result.notes.filter(isLocationNote)
+}
+
 /**
  * Review 9: one line for "How we got this" when the result's per-unit range differs from the option's national
  * per-unit range shown in the picker. The result covers the whole job (tear-off, removal, decking or subfloor
@@ -616,7 +626,7 @@ export function possibleExtras(state: UiState, result: Pick<EstimateResult, "not
     const parts = [sky > 0 ? sky + (sky === 1 ? " skylight" : " skylights") : "", chim > 0 ? chim + (chim === 1 ? " chimney" : " chimneys") : ""].filter(Boolean)
     lines.push({ text: "Skylight or chimney flashing: priced by your roofer (" + (parts.length ? parts.join(", ") : "none entered") + ")" })
   }
-  for (const note of result?.notes ?? []) if (!isZipNote(note)) lines.push({ text: note })
+  for (const note of result?.notes ?? []) if (!isZipNote(note) && !isLocationNote(note)) lines.push({ text: note })
   return lines
 }
 

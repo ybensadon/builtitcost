@@ -343,6 +343,16 @@ describe("review round 2 (#53)", () => {
     expect(page).not.toContain("Cost estimates")
   })
 
+  it("location notes (unknown ZIP) sit under the basis line, not in Possible extras", () => {
+    const state = typed("roofing", "2020", { zip: "00000" })
+    const result = run(state)
+    expect(result.notes.some((n) => /ZCTA|ZIP/.test(n))).toBe(true)
+    expect(possibleExtras(state, result, getJobCatalog("roofing")).some((l) => /ZCTA|ZIP 00000/.test(l.text))).toBe(false)
+    expect(card(state)).toMatch(/data-testid="basis-note">[^<]*00000/)
+    const paint = typed("painting", "4")
+    expect(possibleExtras(paint, run(paint), getJobCatalog("painting")).some((l) => /minimum/i.test(l.text))).toBe(true)
+  })
+
   it("hides the painting room-type note once the room list is used", () => {
     expect(readFileSync("components/estimator/estimator.tsx", "utf8")).toContain('source && !(job === "painting" && ui.rooms) ?')
   })

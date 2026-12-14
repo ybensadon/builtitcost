@@ -7,6 +7,7 @@ import type { JobCatalog } from "@/lib/estimator/jobs"
 import type { EstimateResult } from "@/lib/estimator/types"
 import {
   assumedRows,
+  basisNotes,
   installedOnly,
   levelBadge,
   moneyRange,
@@ -160,6 +161,9 @@ export function ResultCard({
           AI-assisted national average planning estimate. {ZIP_NO_CHANGE}
         </p>
       )}
+      {basisNotes(result).map((note) => (
+        <p className="basis" key={note} data-testid="basis-note">{note}</p>
+      ))}
       {result.basis.reason === "no-location" && zipMatters ? (
         <div className="nudge">
           <span>Add your ZIP code to use local labor rates.</span>
