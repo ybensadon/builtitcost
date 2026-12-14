@@ -93,7 +93,7 @@ export default async function HomePage() {
               <div className="relative aspect-[5/6] max-h-[640px] w-full overflow-hidden rounded-[1.75rem] shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)] lg:aspect-[4/5]">
                 <UnsplashPhoto photo={unsplashPhotos.shed2} width={1100} height={1300} className="size-full object-cover" linked corner="start" alt="A small blue backyard shed" />
               </div>
-              <div className="absolute -left-2 bottom-8 w-[320px] -rotate-2 lg:-left-10 lg:w-[390px]">
+              <div className="absolute -left-2 bottom-8 w-[min(320px,calc(100%-8px))] -rotate-2 lg:-left-10 lg:w-[390px]">
                 <div className="receipt mt-[9px] rounded-b-md px-5 pt-5 pb-4 shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)]">
                   <div className="flex items-center justify-between">
                     <div className="font-display text-[15px] font-bold">Your shopping list</div>
@@ -117,7 +117,7 @@ export default async function HomePage() {
                   </div>
                 </div>
               </div>
-              <div className="absolute right-2 top-10 rotate-2 rounded-2xl border border-line bg-white px-4 py-3 shadow-sm lg:-right-3">
+              <div className="absolute right-2 top-10 hidden rotate-2 rounded-2xl border border-line bg-white px-4 py-3 shadow-sm sm:block lg:right-2">
                 <div className="text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">Plan for</div>
                 <div className="font-display text-[22px] leading-tight font-bold">2–4 days</div>
                 <div className="text-[12px] text-ink-soft">two people stand the walls</div>
