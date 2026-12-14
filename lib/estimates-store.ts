@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache"
 import type { Estimate } from "@prisma/client"
+import { sitemapEstimateSlugs } from "@/data/noindex-estimate-slugs"
 import { prisma } from "@/lib/db"
 import { RELATED_COUNT, relatedSlugs } from "@/lib/related"
 import type { EstimateInput, EstimateLine, FaqItem, FloorMaterial, ProjectType, PublishedEstimate, SketchModel, Tier } from "@/lib/types"
@@ -336,16 +337,30 @@ export async function listLocations(): Promise<LocationSummary[]> {
   return [...map.values()].sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city))
 }
 
-export async function listSitemapEstimates(): Promise<{ slug: string; updatedAt: string }[]> {
-  "use cache"
-  cacheTag("estimates")
-  cacheLife("minutes")
-  const rows = await readDb(() =>
+async function queryPublishedEstimates(): Promise<{ slug: string; updatedAt: Date }[]> {
+  return readDb(() =>
     prisma.estimate.findMany({
       where: PUBLIC_WHERE,
       select: { slug: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
     }),
   )
+}
+
+/** Every public estimate, including the committed noindex list. Used to prerender pages that stay reachable. */
+export async function listPublishedEstimates(): Promise<{ slug: string; updatedAt: string }[]> {
+  "use cache"
+  cacheTag("estimates")
+  cacheLife("minutes")
+  const rows = await queryPublishedEstimates()
   return rows.map((row) => ({ slug: row.slug, updatedAt: row.updatedAt.toISOString() }))
+}
+
+/** Sitemap rows. The committed noindex list is omitted; hubs and cards still list those pages. */
+export async function listSitemapEstimates(): Promise<{ slug: string; updatedAt: string }[]> {
+  "use cache"
+  cacheTag("estimates")
+  cacheLife("minutes")
+  const rows = await queryPublishedEstimates()
+  return sitemapEstimateSlugs(rows.map((row) => ({ slug: row.slug, updatedAt: row.updatedAt.toISOString() })))
 }

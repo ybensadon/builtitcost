@@ -4,7 +4,7 @@
  * the page head; the existing guide copy and any sample estimates follow in the 8-column content column.
  */
 import Link from "next/link"
-import { guidePath, projectMeta } from "@/data/projects"
+import { guidePath, projectLinkLabel, projectMeta } from "@/data/projects"
 import { RELATED_TYPES } from "@/data/related-types"
 import { hubCopy } from "@/data/hub-copy"
 import { CostsByCity } from "@/components/costs-by-city"
@@ -93,7 +93,7 @@ export async function EstimatorPage({
           <div className="wrap">
             <div className="g12">
               <nav className="crumbs s12" aria-label="Breadcrumb">
-                <Link href="/">Home</Link> / <Link href="/estimate">Cost estimates</Link> / {catalog.job.label}
+                <Link href="/">Home</Link> / <Link href="/estimates">Cost estimates</Link> / {catalog.job.label}
               </nav>
               <div className="page-head s8">
                 <h1>{copy.h1}</h1>
@@ -113,7 +113,7 @@ export async function EstimatorPage({
             <div className="card aside">
               <h3>Related</h3>
               {RELATED_TYPES[type].slice(0, 4).map((related) => (
-                <Link key={related} href={guidePath(related)}>{projectMeta(related).guideTitle} →</Link>
+                <Link key={related} href={guidePath(related)}>{projectLinkLabel(projectMeta(related))} →</Link>
               ))}
               <Link href="/guides/how-to-read-a-quote">How to read a contractor&apos;s quote →</Link>
               <Link href="/methodology">How we estimate →</Link>

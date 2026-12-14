@@ -22,6 +22,8 @@ export interface ProjectMeta {
   guideTitle: string
   /** Title tag when it should be longer than the H1 (`guideTitle`). */
   seoTitle?: string
+  /** Inbound link text when it should differ from the H1. */
+  linkLabel?: string
   guideDescription: string
   lede: string
   blurb: string
@@ -41,7 +43,8 @@ export const projectList: ProjectMeta[] = [
     name: "Kitchen",
     noun: "kitchen remodel",
     guideSlug: "kitchen-remodel-cost",
-    guideTitle: "2026 kitchen remodel cost by size and tier",
+    guideTitle: "Kitchen remodel cost by size and tier (2026)",
+    linkLabel: "Kitchen remodel cost by size and tier",
     guideDescription:
       "Mid-range 168 sq ft kitchen: $20,678.21 in materials and $21,000–$31,080 in labor, national, November 2026. Cited public sources, not quotes.",
     lede: "Cabinets, counters, tile, and the boxes of backsplash you will actually order.",
@@ -65,9 +68,10 @@ export const projectList: ProjectMeta[] = [
     name: "Bathroom",
     noun: "bathroom remodel",
     guideSlug: "bathroom-remodel-cost",
-    guideTitle: "Bathroom remodel material cost",
+    guideTitle: "Bathroom remodel cost: materials list",
+    linkLabel: "Bathroom remodel cost",
     guideDescription:
-      "Bathroom material quantities for floor tile, wet-wall tile, cement board, a vanity, and fixtures. Labor is shown separately.",
+      "Bathroom remodel cost starts with a materials list: floor and wet-wall tile, cement board, a vanity and fixtures. Labor is shown separately.",
     lede: "Tile, cement board, a vanity, and the fixture set — counted before you open a wall.",
     blurb: "Wet-wall tile, floor tile, vanity, toilet, and a shower enclosure.",
     includes: [
@@ -209,10 +213,10 @@ export const projectList: ProjectMeta[] = [
     name: "Basement",
     noun: "basement finish",
     guideSlug: "basement-finishing-cost",
-    guideTitle: "Basement finishing material cost",
+    guideTitle: "Basement finishing and remodel cost",
     guideDescription:
-      "Basement finish materials: studs, insulation, drywall, flooring, paint, and a rough electrical device count.",
-    lede: "Studs, insulation, drywall, a floor, and a device count for finishing an existing basement.",
+      "Basement finishing and remodel cost: studs, insulation, drywall, flooring, paint and a rough electrical device count. Labor is shown separately.",
+    lede: "Studs, insulation, drywall, a floor, and a device count for finishing an existing basement. People also search for this as basement remodel cost; it is the same job as finishing a basement.",
     blurb: "Framing, insulation, drywall, flooring, paint, and rough electrical.",
     includes: [
       "2×4 studs and plates",
@@ -259,6 +263,25 @@ export const floorMaterialLabel: Record<FloorMaterial, string> = {
 
 export function guidePath(type: ProjectType): string {
   return `/${projects[type].guideSlug}`
+}
+
+/** Visible text of a link to a cost page. The page's own H1 stays `guideTitle`. */
+export function projectLinkLabel(project: ProjectMeta): string {
+  return project.linkLabel ?? project.guideTitle
+}
+
+/**
+ * Anchor in the city page "Cost pages for projects in {city}" block.
+ * Only kitchen, bathroom, and basement use a remodel phrase. Every other type stays "{name} cost".
+ */
+const CITY_COST_ANCHOR: Partial<Record<ProjectType, string>> = {
+  kitchen: "Kitchen remodel cost",
+  bathroom: "Bathroom remodel cost",
+  basement: "Basement finishing and remodel cost",
+}
+
+export function cityCostAnchor(type: ProjectType): string {
+  return CITY_COST_ANCHOR[type] ?? `${projects[type].name} cost`
 }
 
 export function defaultVariant(type: ProjectType): string {

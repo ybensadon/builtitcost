@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { projectLinkLabel } from "@/data/projects"
 import { costHubsForGuide, getGuide, guideList } from "@/data/resources"
 import { GUIDE_LINK_NOTES } from "@/data/resources/link-notes"
 import { sourceById } from "@/data/resources/sources"
@@ -138,7 +139,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
               <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">Cost estimates</div>
               <ul className="mt-3 space-y-2 text-[15px] font-medium">
                 {hubs.map((item) => (
-                  <li key={item.guideSlug}><Link href={`/${item.guideSlug}`} className="hover:text-brick">{item.guideTitle} →</Link></li>
+                  <li key={item.guideSlug}><Link href={`/${item.guideSlug}`} className="hover:text-brick">{projectLinkLabel(item)} →</Link></li>
                 ))}
               </ul>
             </div>

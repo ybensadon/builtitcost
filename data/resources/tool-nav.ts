@@ -1,4 +1,4 @@
-import { guidePath, projectMeta } from "@/data/projects"
+import { guidePath, projectLinkLabel, projectMeta } from "@/data/projects"
 import { toolList } from "@/data/resources/tools"
 import type { ToolDef, ToolGroup } from "@/data/resources/types"
 import { CALCULATOR_LINKS_UPDATED, TOOLS_UPDATED } from "@/lib/dates"
@@ -120,7 +120,7 @@ export function toolPageLinks(tool: ToolDef): { href: string; label: string }[] 
   const links = [...(tool.links ?? [])]
   for (const type of tool.costPages) {
     const href = guidePath(type)
-    if (!links.some((link) => link.href === href)) links.push({ href, label: projectMeta(type).guideTitle })
+    if (!links.some((link) => link.href === href)) links.push({ href, label: projectLinkLabel(projectMeta(type)) })
   }
   return links
 }
