@@ -51,10 +51,14 @@ export default function PrivacyPage() {
 
       {visualizerEnabled() ? (
         <>
-          <h2>AI previews (&ldquo;See it on your home&rdquo;)</h2>
+          <h2 id="ai-previews">AI previews (&ldquo;See it on your home&rdquo;)</h2>
           <ul>
             <li>Photos you upload for AI previews are private, stripped of location data, used only to create your previews, and deleted 24 hours after upload. Download any preview you want to keep.</li>
             <li>To make a preview, the photo is sent to the AI image provider the site is set up with (OpenAI). It is not sent for any other purpose, never made public, and never used for samples or marketing.</li>
+            <li>
+              OpenAI handles its copy under its own data policy. Its{" "}
+              <a href="https://platform.openai.com/docs/guides/your-data" rel="noopener">API data controls page</a> (read December 13, 2026) says data sent to its API is not used to train its models unless the account opts in, and that abuse-monitoring logs, which can include the images sent, are kept for up to 30 days unless the law requires longer. Our 24-hour deletion covers our copies.
+            </li>
             <li>The 24 hours start at your first upload and are not extended. Delete now removes your photos, previews and the estimate inputs saved with them right away.</li>
             <li>A cookie named <code>bic_viz</code> ties your photos to this browser for those 24 hours. It holds a random code, not your name, email or IP address. There are no share links to your photos or previews; sharing sends copies from your own device.</li>
           </ul>

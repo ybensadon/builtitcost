@@ -132,6 +132,7 @@
 .est .btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--field)}
 .est .btn.sm{min-height:44px;font-size:15px;padding:0 16px}
 .est .btn.block{width:100%}
+.est .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .est .mobile-only{display:none}
 @media (max-width:1023px){.est .mobile-only{display:flex}
 .est .desk-only{display:none!important}}
@@ -232,7 +233,9 @@
 @media (max-width:479px){.est .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .est .tips{margin-top:16px;background:var(--sand);border-radius:var(--r);padding:14px 16px}
 .est .tips h3{font-size:14px;font-family:var(--font-sans),sans-serif;letter-spacing:0;font-weight:700}
-.est .tips ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-soft)}
+.est .tips ul{margin:6px 0 0;padding-left:20px;list-style:disc outside;font-size:13.5px;color:var(--ink-soft)}
+.est .tips li{margin-top:4px;padding-left:2px}
+.est .tips li::marker{color:var(--ink-mute)}
 .est .swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 @media (max-width:479px){.est .swatches{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .est .sw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-soft);text-align:center;line-height:1.2;cursor:pointer;min-height:44px}
@@ -304,7 +307,7 @@
 .est .sharetext .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute)}
 .est .sharetext .t{margin-top:6px;font-size:14.5px}
 .est .sharetext .u{margin-top:4px;font:500 13px var(--font-plex),ui-monospace,monospace;color:var(--brick);overflow-wrap:anywhere}
-.est .steps2{margin:20px 0 0;padding-left:22px}
+.est .steps2{margin:20px 0 0;padding-left:0;list-style:none}
 .est .steps2 li{margin-top:12px;font-size:15.5px}
 .est .steps2 .acts{margin-top:8px}
 .est .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:50;background:var(--night);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}

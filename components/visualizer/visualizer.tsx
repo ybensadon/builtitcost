@@ -74,7 +74,6 @@ export function Visualizer({
   openShare,
   estimate,
   estimateHref,
-  estimatorTitle,
   priceHrefBase,
   estimatorOptions,
 }: {
@@ -91,7 +90,7 @@ export function Visualizer({
 }) {
   const hasRenders = (v: SessionView | null) => Boolean(v?.photos.some((p) => p.renders.length > 0))
   const [view, setView] = useState<SessionView | null>(initialView)
-  const [status, setStatus] = useState(initialStatus)
+  const [status, setStatus] = useState<"ok" | "expired" | "other-browser" | "deleted">(initialStatus)
   const [stage, setStage] = useState<"pick" | "gallery" | "share">(hasRenders(initialView) ? (openShare ? "share" : "gallery") : "pick")
   const [selPhoto, setSelPhoto] = useState<string | null>(initialView?.photos[0]?.id ?? null)
   const [selRender, setSelRender] = useState<string | null>(initialView?.photos[0]?.renders[0]?.id ?? null)
@@ -285,6 +284,7 @@ export function Visualizer({
     setStage("pick")
     setSelPhoto(null)
     setSelRender(null)
+    setStatus("deleted")
     setLive("Deleted.")
   }
 
@@ -488,23 +488,27 @@ export function Visualizer({
           <div className="s8">
             <section className="card viz expired" aria-labelledby="ex-t">
               <div className="ex-ill" aria-hidden="true">🗑</div>
-              <h2 id="ex-t" className="ex-title">{status === "expired" ? "These previews were deleted after 24 hours." : "These previews are only available on the browser that made them."}</h2>
-              <p className="sub">
+              <h2 id="ex-t" className="ex-title">
+                {status === "expired"
+                  ? "These previews were deleted after 24 hours."
+                  : status === "deleted"
+                    ? "Your photos and previews are deleted."
+                    : "These previews are only available on the browser that made them."}
+              </h2>
+              <p className="sub" data-testid="expired-copy">
                 {status === "expired"
                   ? "For privacy, photos and AI previews are deleted 24 hours after upload. Nothing is wrong with your browser. If you downloaded a preview, it's still in your downloads."
-                  : "Photos and AI previews are private to the browser that uploaded them, and there's no link to them. If you downloaded a preview, it's still in your downloads."}
+                  : status === "deleted"
+                    ? "You chose Delete now, so we deleted your photos, previews and saved estimate inputs. If you downloaded a preview, it's still in your downloads."
+                    : "Photos and AI previews are private to the browser that uploaded them, and there's no link to them. If you downloaded a preview, it's still in your downloads."}
               </p>
+              {status === "expired" ? (
+                <p className="sub" data-testid="other-browser-line">Opened this on another browser or device? Previews are only available on the browser that made them.</p>
+              ) : null}
               <div className="acts">
                 <button type="button" className="btn pri" onClick={() => { setStatus("ok"); setStage("pick"); setView(null) }}>Start again</button>
                 <Link className="btn sec" href={estimateHref}>Back to the {job === "painting" ? "painting" : job} estimate</Link>
               </div>
-            </section>
-          </div>
-          <div className="s4 sticky">
-            <section className="card viz" aria-labelledby="vs2">
-              <h2 id="vs2" style={{ fontSize: 20 }}>{estimatorTitle}</h2>
-              <p className="sub">Get a fresh installed-cost range for your {noun}. Your estimate inputs aren&apos;t kept after the previews expire.</p>
-              <Link className="btn sec block" style={{ marginTop: 16 }} href={estimateHref}>Open the estimator →</Link>
             </section>
           </div>
         </div>
@@ -561,13 +565,16 @@ export function Visualizer({
                 {msg ? (
                   <p className={"msg " + msg.kind} role={msg.kind === "err" ? "alert" : "status"}><span className="ic">!</span>{msg.text}</p>
                 ) : null}
-                <div className="tips">
+                <div className="tips" data-testid="viz-tips">
                   <h3>Tips for a good preview</h3>
                   <ul>{options.tips.map((t) => <li key={t}>{t}</li>)}</ul>
                 </div>
                 <div className="privacy">
                   <span aria-hidden="true">🔒</span>
-                  <span><b>Your photos stay private.</b> They&apos;re never public, and they go only to the AI service that makes your previews. We remove location data, and delete photos and previews 24 hours after upload. Download any preview you want to keep. No account or email needed.</span>
+                  <span data-testid="viz-privacy">
+                    <b>Your photos stay private:</b> never public, never used for marketing. To make your previews we send them to OpenAI&apos;s image service, and nowhere else. We strip location data first and delete our copies 24 hours after upload; OpenAI handles its copy under its own data policy. Download any preview you want to keep. No account or email needed.{" "}
+                    <Link href="/privacy#ai-previews">How we handle AI preview photos</Link>
+                  </span>
                 </div>
               </section>
             </div>
@@ -618,10 +625,10 @@ export function Visualizer({
                   </div>
                   {options.colorNote ? <p className="src-note">{options.colorNote}</p> : null}
                 </fieldset>
-                <button type="button" className="btn pri block" style={{ marginTop: 24 }} disabled={!photo || previewsLeft === 0} onClick={create}>
+                <button type="button" className="btn pri block" style={{ marginTop: 24 }} disabled={!photo || previewsLeft === 0} aria-describedby={!photo ? "viz-need-photo" : undefined} onClick={create}>
                   Create {variants.length} {variants.length === 1 ? "preview" : "previews"}
                 </button>
-                {!photo ? <p className="hint">Add a photo first.</p> : null}
+                {!photo ? <p className="hint" id="viz-need-photo">Add a photo first.</p> : null}
                 <p className="quota">You can create 12 previews in this session. {previewsLeft} left.</p>
                 {hasRenders(view) ? <p><button type="button" className="linkbtn" onClick={() => setStage("gallery")}>Back to your previews</button></p> : null}
                 <p className="fine">AI previews show roughly how it could look. They are not an exact result or a product match, and they don&apos;t change your price estimate.</p>
@@ -781,16 +788,22 @@ export function Visualizer({
                 ) : (
                   <ol className="steps2">
                     <li>
-                      <b>Download images</b>
+                      <b>1. {picks.length === 1 ? "Download the image" : "Download images"}</b>
                       <div className="acts">
-                        <button type="button" className="btn pri" disabled={!files || picks.length === 0} onClick={() => void downloadZip()}>
-                          Download {picks.length} {picks.length === 1 ? "image" : "images"} (.zip)
-                        </button>
-                        <button type="button" className="btn sec" disabled={!files || picks.length === 0} onClick={downloadEach}>Download separately</button>
+                        {picks.length === 1 ? (
+                          <button type="button" className="btn pri" disabled={!files} onClick={downloadEach}>Download image</button>
+                        ) : (
+                          <>
+                            <button type="button" className="btn pri" disabled={!files || picks.length === 0} onClick={() => void downloadZip()}>
+                              Download {picks.length} images (.zip)
+                            </button>
+                            <button type="button" className="btn sec" disabled={!files || picks.length === 0} onClick={downloadEach}>Download separately</button>
+                          </>
+                        )}
                       </div>
                     </li>
                     <li>
-                      <b>Copy estimate summary</b>
+                      <b>2. Copy estimate summary</b>
                       <div className="acts">
                         <button type="button" className="btn sec" disabled={!estimate} onClick={() => void copySummary()}>Copy estimate summary</button>
                       </div>
