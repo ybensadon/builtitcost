@@ -42,10 +42,10 @@ export function SiteFooter({ leaveBarRoom = false }: { leaveBarRoom?: boolean } 
             {SITE_NAME}
           </div>
           <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/65">
-            Price the job, count the materials, and take a shopping list to the store. No account.
+            Sketch the work, count the materials, and take a shopping list to the store. Free, and no account.
           </p>
           <p className="mt-4 max-w-[320px] text-[12px] text-white/45">
-            AI-assisted planning estimates from a dated price file and BLS wage data. Not quotes.
+            Material prices are planning averages from a dated price file, not supplier or contractor quotes. Labor is a separate range.
           </p>
         </div>
         <FooterCol title="Plan" links={[

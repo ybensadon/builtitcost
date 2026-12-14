@@ -71,7 +71,7 @@ export default async function HomePage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-tape/50 bg-tape-soft px-3.5 py-1.5 text-[13px] font-medium text-tape-deep">
                 <span className="size-1.5 rounded-full bg-tape" />
-                No account · Prices dated {PRICE_AS_OF}
+                Free · No account · Prices dated {PRICE_AS_OF}
               </div>
               <h1 className="mt-5 font-display text-[44px] leading-[1.02] font-extrabold text-balance sm:text-[56px] lg:text-[68px]">
                 Count the materials before you <span className="tick-under">spend a dime.</span>
@@ -129,10 +129,10 @@ export default async function HomePage() {
         <section className="border-y border-line bg-white/60">
           <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-8 gap-y-4 px-5 py-5 text-[14px] lg:grid-cols-4 lg:px-10">
             {[
-              ["No account", "A draft stays in your browser"],
-              ["Dated prices, AI-assisted", `${PRICE_AS_OF} price file`],
-              ["Labor adjusted by ZIP", "BLS wage data for your area"],
-              ["No contact info needed", "No name or email for an estimate"],
+              ["Free, no account", "A draft stays in your browser"],
+              ["Dated price file", `${PRICE_AS_OF}, by region`],
+              ["Waste counted per line", "Rounded to boxes, sheets, bundles"],
+              ["No contact info needed", "No name or email for the quick estimate"],
             ].map(([title, copy]) => (
               <div key={title} className="flex items-center gap-3">
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sage-soft text-sage">✓</span>

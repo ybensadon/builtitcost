@@ -1,16 +1,14 @@
 /**
  * Server layout for the three estimator job pages (/roofing-cost, /interior-painting-cost, /flooring-cost).
  * The URLs, titles, descriptions and canonicals stay the same (guideMetadata). The estimator sits right under
- * the page head; the existing guide copy, FAQ and sample estimates follow in the 8-column content column.
+ * the page head; the existing guide copy and any sample estimates follow in the 8-column content column.
  */
 import Link from "next/link"
-import { PRICE_AS_OF } from "@/data/prices"
 import { guidePath, projectMeta } from "@/data/projects"
 import { RELATED_TYPES } from "@/data/related-types"
 import { hubCopy } from "@/data/hub-copy"
 import { Disclaimer } from "@/components/disclaimer"
 import { EstimateCards } from "@/components/estimate-cards"
-import { FaqSection } from "@/components/faq-section"
 import { PlanYourself } from "@/components/resources/plan-yourself"
 import { RichText } from "@/components/resources/rich-text"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
@@ -19,9 +17,8 @@ import { getJobCatalog } from "@/lib/estimator/jobs"
 import { listStates } from "@/lib/estimator/location"
 import { inputFromQuery } from "@/lib/estimator/query"
 import type { EstimateResult } from "@/lib/estimator/types"
-import { apiParams, canEstimate, initialState, monthYear, unitHint, type JobId, type UiState } from "@/lib/estimator/ui"
+import { apiParams, canEstimate, initialState, monthYear, reconcileResult, unitHint, type JobId, type UiState } from "@/lib/estimator/ui"
 import { listEstimates } from "@/lib/estimates-store"
-import { guideFaqs } from "@/lib/guide-faq"
 import { siteUrl } from "@/lib/site"
 import type { ProjectType } from "@/lib/types"
 import { JOB_COPY } from "./copy"
@@ -33,7 +30,7 @@ export type PageParams = Record<string, string | string[] | undefined>
 export function serverResult(state: UiState, catalog: ReturnType<typeof getJobCatalog>): EstimateResult | null {
   if (!canEstimate(state, catalog)) return null
   try {
-    return estimate(inputFromQuery(apiParams(state)))
+    return reconcileResult(estimate(inputFromQuery(apiParams(state))))
   } catch {
     return null
   }
@@ -58,14 +55,13 @@ export async function EstimatorPage({
   const initial = initialOverride ?? initialState(job, catalog)
   const initialResult = serverResult(initial, catalog)
   const priceMonth = monthYear(catalog.sources[0]?.retrieved ?? "")
-  const faqs = guideFaqs(type)
   const hub = hubCopy[type]
   let estimates: Awaited<ReturnType<typeof listEstimates>> = []
-  let dbError = false
   try {
     estimates = await listEstimates({ projectType: type, indexableOnly: true, caps: "hub", take: 40 })
   } catch {
-    dbError = true
+    // Library unavailable: the section is simply left out (review B1).
+    estimates = []
   }
   const unit = job === "painting" ? "room" : "sq ft"
   const tableRows =
@@ -86,7 +82,7 @@ export async function EstimatorPage({
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Home", item: siteUrl() + "/" },
-                { "@type": "ListItem", position: 2, name: project.guideTitle, item: siteUrl() + "/" + project.guideSlug },
+                { "@type": "ListItem", position: 2, name: catalog.job.label, item: siteUrl() + "/" + project.guideSlug },
               ],
             }),
           }}
@@ -165,23 +161,16 @@ export async function EstimatorPage({
               ))}
             </ul>
           </section>
-          <FaqSection
-            title="Questions about the materials list"
-            intro={"Answers about the materials list for this project, from the price file dated " + PRICE_AS_OF + ". The installed estimate above is worked out separately."}
-            items={faqs}
-          />
-          <section>
-            <h2>Sample estimates</h2>
-            {dbError ? (
-              <p className="hint">The library is unavailable right now.</p>
-            ) : estimates.length === 0 ? (
-              <p className="hint">No estimates in the library yet.</p>
-            ) : (
+          {/* Review B1: the old materials-list FAQ (sample size, subtotal, regional factor) is not shown under the
+              estimator; it stays on the other guide pages. Sample estimates show only when the library has some. */}
+          {estimates.length > 0 ? (
+            <section>
+              <h2>Sample estimates</h2>
               <div style={{ marginTop: 16 }}>
                 <EstimateCards estimates={estimates} />
               </div>
-            )}
-          </section>
+            </section>
+          ) : null}
           <PlanYourself projectType={type} />
           <Disclaimer />
         </Estimator>

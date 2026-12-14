@@ -483,6 +483,65 @@ export function unitHint(low: number, high: number): string {
   return "$" + f(low) + "–" + f(high)
 }
 
+// ------------------------------------------------------------------------------------- reconciled totals (review 8)
+
+/**
+ * The headline equals the sum of the parts shown under it. The engine rounds the total and each part to $10
+ * separately, so they could differ by $10; the UI derives the total (and the per-unit figures) from the parts.
+ */
+export function reconcileResult<T extends Pick<EstimateResult, "low" | "high" | "perUnit" | "split" | "size">>(result: T): T {
+  const s = result.split
+  const low = s.materials.low + s.labor.low + s.installedNoSplit.low
+  const high = s.materials.high + s.labor.high + s.installedNoSplit.high
+  if (!(high > 0) || (low === result.low && high === result.high)) return result
+  const n = result.size.value
+  const perUnit = n > 0 ? { ...result.perUnit, low: Math.round((low / n) * 100) / 100, high: Math.round((high / n) * 100) / 100 } : result.perUnit
+  return { ...result, low, high, perUnit }
+}
+
+/**
+ * False when the source publishes only an installed price for the main option (no labor share). The engine then
+ * applies no local labor at all, so a ZIP code cannot change the price (review B3).
+ */
+export function zipChangesPrice(result: Pick<EstimateResult, "lineItems">): boolean {
+  return !result.lineItems.some((item) => item.id === "installed")
+}
+
+/** True when the main option has no materials/labor split (review B2: no bar, no part tiles). */
+export function installedOnly(result: Pick<EstimateResult, "lineItems">): boolean {
+  return !zipChangesPrice(result)
+}
+
+export const ZIP_NO_CHANGE = "ZIP won't change this price: the source publishes an installed price only for this option, with no labor share to adjust."
+
+/** The engine's own "ZIP does not change it" note; shown next to the basis line, not in Possible extras. */
+function isZipNote(note: string): boolean {
+  return /ZIP code does not change it/i.test(note)
+}
+
+/**
+ * Review 9: one line for "How we got this" when the result's per-unit range differs from the option's national
+ * per-unit range shown in the picker. The result covers the whole job (tear-off, removal, decking or subfloor
+ * lines) and local labor; the picker range is the option alone, national. Null when they match.
+ */
+export function perUnitNote(state: UiState, result: Pick<EstimateResult, "perUnit" | "lineItems" | "basis" | "location" | "choices" | "option" | "size">, catalog: JobCatalog): string | null {
+  if (state.job === "painting" && state.rooms) return null
+  const ref = referenceRange(catalog, state.job === "painting" ? state.option : (result.option?.id ?? state.option))
+  if (!ref) return null
+  const close = (a: number, b: number) => Math.abs(a - b) < (state.job === "painting" ? 5 : 0.05)
+  if (close(result.perUnit.low, ref.low) && close(result.perUnit.high, ref.high)) return null
+  const reasons: string[] = []
+  const extras = result.lineItems.filter((item) => !["materials", "labor", "installed"].includes(item.id)).map((item) => item.label.replace(/^./, (c) => c.toLowerCase()))
+  if (extras.length) reasons.push(extras.join(" and "))
+  const high = result.choices.find((c) => c.id === "highCeilings")
+  if (high && (high.value === "true" || high.value === "1")) reasons.push("ceilings over 10 ft")
+  const local = result.basis.level !== "national" && result.basis.trades.some((t) => Math.abs(t.factor - 1) > 0.0005)
+  if (local) reasons.push("local labor rates for " + (result.location.cbsa?.title ?? result.location.state?.name ?? result.location.label))
+  const unit = ref.unitLabel
+  const lead = "The per-" + unit + " range in your result is the whole estimate divided by " + result.size.display + ", so it differs from the " + ref.label.replace(/^./, (c) => c.toLowerCase()) + " national " + unitHint(ref.low, ref.high) + " per " + unit + " in the picker"
+  return reasons.length ? lead + ": it also includes " + reasons.join(", plus ") + "." : lead + " only by rounding to $10."
+}
+
 export interface ReferenceRange {
   label: string
   low: number
@@ -557,7 +616,7 @@ export function possibleExtras(state: UiState, result: Pick<EstimateResult, "not
     const parts = [sky > 0 ? sky + (sky === 1 ? " skylight" : " skylights") : "", chim > 0 ? chim + (chim === 1 ? " chimney" : " chimneys") : ""].filter(Boolean)
     lines.push({ text: "Skylight or chimney flashing: priced by your roofer (" + (parts.length ? parts.join(", ") : "none entered") + ")" })
   }
-  for (const note of result?.notes ?? []) lines.push({ text: note })
+  for (const note of result?.notes ?? []) if (!isZipNote(note)) lines.push({ text: note })
   return lines
 }
 
