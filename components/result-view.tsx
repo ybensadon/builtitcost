@@ -89,7 +89,8 @@ export function ResultView({
         <div className="flex items-center gap-5">
           {photo ? (
             <div className="relative hidden size-[92px] shrink-0 overflow-hidden rounded-2xl shadow-sm sm:block">
-              <UnsplashPhoto photo={photo} width={300} height={300} className="size-full object-cover" alt="" linked />
+              {/* Too small for a readable credit; the footer credits every Unsplash photo on the page. */}
+              <UnsplashPhoto photo={photo} width={300} height={300} className="size-full object-cover" alt="" />
             </div>
           ) : null}
           <div>

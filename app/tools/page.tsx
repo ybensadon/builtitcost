@@ -23,13 +23,13 @@ export const metadata: Metadata = {
 function ToolCard({ tool }: { tool: ToolDef }) {
   const job = TOOL_JOB_PAGE[tool.slug]
   return (
-    <li className="flex min-w-0 flex-col">
-      <Link href={`/tools/${tool.slug}`} className="flex h-full min-h-11 flex-col rounded-2xl border border-border bg-card p-4 hover:border-primary/40">
+    <li className="flex h-full min-w-0 flex-col rounded-2xl border border-border bg-card p-4 hover:border-primary/40">
+      <Link href={`/tools/${tool.slug}`} className="flex min-h-11 flex-1 flex-col">
         <h3 className="text-2xl">{tool.name}</h3>
         <p className="mt-2 text-base leading-7 text-muted-foreground">{tool.summary}</p>
       </Link>
       {job ? (
-        <Link href={job.href} className="btn-tertiary text-[14px]">
+        <Link href={job.href} className="btn-tertiary mt-2 self-start text-[14px]">
           {job.label} estimate →
         </Link>
       ) : null}
