@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react"
 
 /** CLEANUP item 2: four plain nav items and one CTA. Sample estimates moved to the hub and the footer. */
 export const NAV_LINKS = [
-  { href: "/estimate", label: "Cost estimates", match: ["/estimate"] },
+  { href: "/estimates", label: "Cost estimates", match: ["/estimates"] },
   { href: "/guides", label: "Guides", match: ["/guides", "/methodology"] },
   { href: "/tools", label: "Calculators", match: ["/tools"] },
   { href: "/quote-checker", label: "Check a quote", match: ["/quote-checker"] },
@@ -81,7 +81,7 @@ export function SiteNav() {
               </Link>
             ))}
             {cta ? (
-              <Link href="/estimate" className="btn-primary mt-2 min-h-11" onClick={() => setOpen(false)}>
+              <Link href="/estimates" className="btn-primary mt-2 min-h-11" onClick={() => setOpen(false)}>
                 Estimate a project <span aria-hidden>→</span>
               </Link>
             ) : null}
@@ -89,7 +89,7 @@ export function SiteNav() {
         </div>
       ) : null}
       {cta ? (
-        <Link href="/estimate" className="btn-primary header-cta hidden min-h-11 px-5 text-[15px] whitespace-nowrap sm:inline-flex md:max-lg:px-4">
+        <Link href="/estimates" className="btn-primary header-cta hidden min-h-11 px-5 text-[15px] whitespace-nowrap sm:inline-flex md:max-lg:px-4">
           Estimate a project <span aria-hidden>→</span>
         </Link>
       ) : null}

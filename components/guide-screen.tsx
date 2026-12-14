@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { PRICE_AS_OF } from "@/data/prices"
-import { defaultVariant, guidePath, projectMeta } from "@/data/projects"
+import { defaultVariant, guidePath, projectLinkLabel, projectMeta } from "@/data/projects"
 import { RELATED_TYPES } from "@/data/related-types"
 import { hubCopy } from "@/data/hub-copy"
 import { photoForProject } from "@/data/photos"
@@ -246,7 +246,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
                 {RELATED_TYPES[type].map((related) => (
                   <li key={related} className="border-t border-line first:border-t-0">
                     <Link href={guidePath(related)} className="flex min-h-11 items-center text-[15px] font-medium hover:text-brick">
-                      {projectMeta(related).guideTitle} →
+                      {projectLinkLabel(projectMeta(related))} →
                     </Link>
                   </li>
                 ))}

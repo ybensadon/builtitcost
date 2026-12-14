@@ -11,7 +11,7 @@ const read = (path: string) => readFileSync(path, "utf8")
 describe("CLEANUP 2: header nav", () => {
   it("has four plain items and no Sample estimates or Projects item", () => {
     expect(NAV_LINKS.map((link) => link.label)).toEqual(["Cost estimates", "Guides", "Calculators", "Check a quote"])
-    expect(NAV_LINKS.find((link) => link.label === "Cost estimates")?.href).toBe("/estimate")
+    expect(NAV_LINKS.find((link) => link.label === "Cost estimates")?.href).toBe("/estimates")
   })
   it("shows one CTA, hidden where an estimator is already on screen", () => {
     expect(showHeaderCta("/")).toBe(true)

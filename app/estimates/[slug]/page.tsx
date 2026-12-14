@@ -1,7 +1,8 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import { guidePath, projectMeta } from "@/data/projects"
+import { estimateIsSearchIndexed } from "@/data/noindex-estimate-slugs"
+import { guidePath, projectLinkLabel, projectMeta } from "@/data/projects"
 import { PlanYourself } from "@/components/resources/plan-yourself"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { EstimateCards } from "@/components/estimate-cards"
@@ -17,8 +18,8 @@ import { OWNER_NAME, siteUrl } from "@/lib/site"
 
 export async function generateStaticParams() {
   try {
-    const { listSitemapEstimates } = await import("@/lib/estimates-store")
-    const rows = await listSitemapEstimates()
+    const { listPublishedEstimates } = await import("@/lib/estimates-store")
+    const rows = await listPublishedEstimates()
     return rows.map((row) => ({ slug: row.slug }))
   } catch {
     return []
@@ -30,7 +31,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   try {
     const estimate = await getEstimate(slug)
     if (!estimate || estimate.unpublishedAt) notFound()
-    const listed = estimate.visibility === "public" && estimate.indexable
+    const listed = estimateIsSearchIndexed(estimate)
     return {
       // Titles are 60 characters or fewer already, so the " · BuildItCost" suffix is skipped.
       title: { absolute: estimate.title },
@@ -94,7 +95,7 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
   const crumbs = [
     { href: "/", label: "Home" },
     { href: "/estimates", label: "Estimates" },
-    { href: guidePath(estimate.projectType), label: project.guideTitle },
+    { href: guidePath(estimate.projectType), label: projectLinkLabel(project) },
     ...(estimate.locationSlug
       ? [{ href: locationHref, label: `${estimate.city}, ${estimate.state}` }]
       : []),

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { projectByGuideSlug } from "@/data/projects"
+import { projectByGuideSlug, projectLinkLabel } from "@/data/projects"
 import { getGuide } from "@/data/resources"
 import { sourceById } from "@/data/resources/sources"
 import { navToolBySlug } from "@/data/resources/tool-nav"
@@ -43,7 +43,7 @@ export function parseRichText(text: string): RichPart[] {
     if (kind === "hub") {
       const project = projectByGuideSlug(id)
       if (!project) throw new Error(`Unknown hub ${id}`)
-      return { kind: "link" as const, href: `/${project.guideSlug}`, label: label ?? project.guideTitle }
+      return { kind: "link" as const, href: `/${project.guideSlug}`, label: label ?? projectLinkLabel(project) }
     }
     if (kind === "tool") {
       const tool = getTool(id)

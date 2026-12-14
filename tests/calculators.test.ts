@@ -238,8 +238,8 @@ describe("BLS state labor index for kitchen trades", () => {
 describe("/kitchen-remodel-cost title and description", () => {
   it("uses the approved strings and links the calculator from the hub copy", () => {
     const kitchen = projectMeta("kitchen")
-    expect(kitchen.guideTitle).toBe("2026 kitchen remodel cost by size and tier")
-    expect(`${kitchen.guideTitle} · BuildItCost`.length).toBe(56)
+    expect(kitchen.guideTitle).toBe("Kitchen remodel cost by size and tier (2026)")
+    expect(`${kitchen.guideTitle} · BuildItCost`.length).toBe(58)
     expect(kitchen.guideTitle.toLowerCase()).not.toContain("calculator")
     expect(kitchen.guideDescription).toBe(
       "Mid-range 168 sq ft kitchen: $20,678.21 in materials and $21,000–$31,080 in labor, national, November 2026. Cited public sources, not quotes.",

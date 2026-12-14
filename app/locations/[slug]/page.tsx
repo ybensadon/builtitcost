@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { guidePath, projectMeta } from "@/data/projects"
+import { cityCostAnchor, guidePath, projectMeta } from "@/data/projects"
 import { listEstimates, listLocations } from "@/lib/estimates-store"
 import { isIndexedLocation } from "@/lib/location-index"
 import { formatMoney } from "@/lib/format"
@@ -125,7 +125,7 @@ function CityProjectLinks({
           return (
             <li key={type}>
               <Link href={guidePath(project.type)} className="font-medium text-primary underline-offset-4 hover:underline">
-                {`${project.name} cost`}
+                {cityCostAnchor(project.type)}
               </Link>
             </li>
           )
