@@ -154,6 +154,7 @@ describe("remodel wording", () => {
     expect(laundry.seoTitle).toHaveLength(40)
     expect(titled(laundry.seoTitle!)).toHaveLength(54)
     expect(laundry.guideDescription).toContain("A laundry room remodel runs $1,500–$5,000")
+    expect(laundry.guideDescription.length, laundry.guideSlug).toBeLessThanOrEqual(155)
 
     for (const project of [bathroom, kitchen, basement]) {
       const title = project.seoTitle ?? project.guideTitle

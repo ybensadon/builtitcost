@@ -13,7 +13,7 @@ import { toolsShareImages } from "@/lib/share-image"
 const title = "Home improvement and construction loan calculator"
 const heading = "Loan calculator for home projects"
 const description =
-  "Estimate the monthly payment on a home improvement, renovation, addition or construction loan. You type the rate; nothing is assumed and no lender referral."
+  "Estimate the monthly payment on a home improvement, renovation, addition or construction loan. You type the rate; nothing assumed and no lender referral."
 
 export const metadata: Metadata = {
   title,
