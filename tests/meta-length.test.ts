@@ -40,7 +40,6 @@ vi.mock("next/font/google", () => ({
  * The cap is their current length, so they cannot grow.
  */
 const ALREADY_OVER: Record<string, number> = {
-  "/paver-patio-cost": 192,
   "/about": 159,
   "/privacy": 172,
   "/terms": 156,
