@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { Suspense } from "react"
 import { projectList } from "@/data/projects"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
@@ -14,14 +15,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-export default async function EstimateHub({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const params = await searchParams
-  const job = typeof params.job === "string" ? params.job : ""
-  const picked = projectList.find((project) => project.type === job)
-  if (picked) redirect(`/${picked.guideSlug}`)
-
+export default function EstimateHub(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
     <>
+      <Suspense fallback={null}>
+        <JobRedirect searchParams={props.searchParams} />
+      </Suspense>
       <SiteHeader />
       <main className="mx-auto grid max-w-[1280px] min-w-0 gap-6 px-5 py-10 lg:grid-cols-12 lg:px-10 [&>*]:min-w-0">
         <div className="lg:col-span-12">
@@ -49,4 +48,13 @@ export default async function EstimateHub({ searchParams }: { searchParams: Prom
       <SiteFooter />
     </>
   )
+}
+
+/** No-JS job picker lands on /estimate?job=.... The read stays inside Suspense so the hub can prerender. */
+async function JobRedirect({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const params = await searchParams
+  const job = typeof params.job === "string" ? params.job : ""
+  const picked = projectList.find((project) => project.type === job)
+  if (picked) redirect(`/${picked.guideSlug}`)
+  return null
 }
