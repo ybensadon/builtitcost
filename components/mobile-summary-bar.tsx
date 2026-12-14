@@ -21,13 +21,13 @@ export function MobileSummaryBar({
       role="region"
       aria-label={label}
       data-testid={testId}
-      className="mobile-summary-bar fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-3 bg-night px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-white shadow-[0_-6px_20px_rgba(0,0,0,.18)] lg:hidden"
+      className="mobile-summary-bar fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-3 bg-night px-5 max-[359px]:gap-2 max-[359px]:px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-white shadow-[0_-6px_20px_rgba(0,0,0,.18)] lg:hidden"
     >
       <div className="min-w-0">
         <div className="text-[11px] tracking-wider text-white/60 uppercase">{label}</div>
-        <div className="mono font-display text-[22px] leading-none font-extrabold whitespace-nowrap sm:text-[26px]">{value}</div>
+        <div className="mono font-display text-[22px] leading-none font-extrabold whitespace-nowrap max-[360px]:text-[16px] sm:text-[26px]">{value}</div>
       </div>
-      <a href={href} className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-tape px-5 py-3 text-[15px] font-semibold text-ink">{action}</a>
+      <a href={href} className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-tape px-5 py-3 text-[15px] font-semibold text-ink max-[360px]:px-3">{action}</a>
     </div>
   )
 }
