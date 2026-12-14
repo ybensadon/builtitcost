@@ -1,6 +1,6 @@
 /** Alt for the site-wide share image at app/opengraph-image.png. */
 export const SHARE_IMAGE_ALT =
-  "BuildItCost: Count the materials before you spend a dime. Pick a project, tell us the size and your city, and get a shopping list with the waste already counted, plus a planning price."
+  "BuildItCost: Count all costs before you spend a dime. Pick a project, then enter the size and your ZIP to see materials plus labor adjusted to your area, with a shopping list that already counts the waste."
 
 /**
  * Default Open Graph / Twitter image for pages that set `openGraph` without
