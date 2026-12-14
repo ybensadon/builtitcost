@@ -7,14 +7,19 @@ import type { JobCatalog } from "@/lib/estimator/jobs"
 import type { EstimateResult } from "@/lib/estimator/types"
 import {
   assumedRows,
+  basisNotes,
+  installedOnly,
   levelBadge,
   moneyRange,
+  perUnitNote,
   possibleExtras,
   readDate,
   referenceRange,
   subLine,
   unitHint,
   unitTiles,
+  zipChangesPrice,
+  ZIP_NO_CHANGE,
   type UiState,
 } from "@/lib/estimator/ui"
 import { JOB_COPY } from "./copy"
@@ -109,6 +114,9 @@ export function ResultCard({
   const assumed = assumedRows(state, result, catalog)
   const split = result.split
   const parts = splitParts(split)
+  const zipMatters = zipChangesPrice(result)
+  const noSplit = installedOnly(result)
+  const unitNote = perUnitNote(state, result, catalog)
   const included = result.lineItems.map((item) => item.label)
 
   return (
@@ -146,8 +154,17 @@ export function ResultCard({
         </span>
         <span className="badge ai">AI-assisted estimate</span>
       </div>
-      <p className="basis" data-testid="basis-line">{result.labels.basisLine}</p>
-      {result.basis.reason === "no-location" ? (
+      {zipMatters ? (
+        <p className="basis" data-testid="basis-line">{result.labels.basisLine}</p>
+      ) : (
+        <p className="basis" data-testid="basis-line">
+          AI-assisted national average planning estimate. {ZIP_NO_CHANGE}
+        </p>
+      )}
+      {basisNotes(result).map((note) => (
+        <p className="basis" key={note} data-testid="basis-note">{note}</p>
+      ))}
+      {result.basis.reason === "no-location" && zipMatters ? (
         <div className="nudge">
           <span>Add your ZIP code to use local labor rates.</span>
           {onAddZip ? (
@@ -162,21 +179,26 @@ export function ResultCard({
 
       <div className="split">
         <h3 className="eyebrow">What makes up the range</h3>
-        {parts.length > 1 ? (
+        {noSplit ? (
+          <p className="hint" data-testid="installed-only">Source publishes an installed price only.</p>
+        ) : null}
+        {!noSplit && parts.length > 1 ? (
           <div className="bar" aria-hidden="true">
             {parts.map((part) => (
               <span key={part.key} style={{ width: part.pct + "%", background: part.color }} />
             ))}
           </div>
         ) : null}
-        <div className="legend" style={parts.length === 1 ? { gridTemplateColumns: "1fr" } : undefined}>
-          {parts.map((part) => (
-            <div key={part.key}>
-              <div className="k">{parts.length > 1 ? <span className="sw" style={{ background: part.color }} /> : null}{part.label}</div>
-              <div className="v">{moneyRange(part.low, part.high)}</div>
-            </div>
-          ))}
-        </div>
+        {!noSplit ? (
+          <div className="legend" style={parts.length === 1 ? { gridTemplateColumns: "1fr" } : undefined}>
+            {parts.map((part) => (
+              <div key={part.key}>
+                <div className="k">{parts.length > 1 ? <span className="sw" style={{ background: part.color }} /> : null}{part.label}</div>
+                <div className="v">{moneyRange(part.low, part.high)}</div>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
 
       <div className="sect cols2">
@@ -235,6 +257,7 @@ export function ResultCard({
           How we got this <span className="chev" aria-hidden="true">▾</span>
         </summary>
         <ul>
+          {unitNote ? <li data-testid="per-unit-note">{unitNote}</li> : null}
           {result.sources.map((source) => (
             <li key={source.id}>
               <a href={source.url} rel="noopener" target="_blank">{source.publisher}: {source.title}</a> (read {readDate(source.retrieved)})

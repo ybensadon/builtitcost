@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
@@ -17,7 +18,10 @@ import {
   initialState,
   levelBadge,
   paintingMode,
+  moneyRange,
+  perUnitNote,
   possibleExtras,
+  reconcileResult,
   referenceRange,
   roofAreaFromHouse,
   shareParams,
@@ -39,7 +43,8 @@ function typed(job: JobId, sizeText: string, extra: Partial<UiState> = {}): UiSt
 
 function card(state: UiState) {
   const catalog = getJobCatalog(state.job)
-  const result = run(state)
+  // The estimator reconciles every engine result before showing it (review 8).
+  const result = reconcileResult(run(state))
   return renderToStaticMarkup(
     createElement(ResultCard, {
       state,
@@ -252,14 +257,103 @@ describe("helpers and parameters", () => {
   it("cost pages stay static: the server never reads searchParams, so no URL size is rendered on the server", async () => {
     const fs = await import("node:fs")
     for (const dir of ["roofing-cost", "interior-painting-cost", "flooring-cost"]) {
-      expect(fs.readFileSync("app/" + dir + "/page.tsx", "utf8"), dir).not.toContain("searchParams")
+      expect(readFileSync("app/" + dir + "/page.tsx", "utf8"), dir).not.toContain("searchParams")
     }
-    expect(fs.readFileSync("components/estimator/estimator-page.tsx", "utf8")).toContain("initialState(job, catalog)")
+    expect(readFileSync("components/estimator/estimator-page.tsx", "utf8")).toContain("initialState(job, catalog)")
   })
 
   it("page H1s use full search phrases", () => {
     expect(JOB_COPY.roofing.h1).toContain("Roof replacement cost")
     expect(JOB_COPY.painting.h1).toContain("Interior painting cost")
     expect(JOB_COPY.flooring.h1).toMatch(/Flooring (installation )?cost/)
+  })
+})
+
+describe("review round 2 (#53)", () => {
+  const sum = (r: ReturnType<typeof run>, end: "low" | "high") => r.split.materials[end] + r.split.labor[end] + r.split.installedNoSplit[end]
+
+  it("8: the headline total is the sum of the rounded parts, for every job, with and without a ZIP", () => {
+    const cases: UiState[] = []
+    for (const zip of ["", "94110", "10001", "75214", "59801"]) {
+      for (const option of getJobCatalog("roofing").options.map((o) => o.id)) cases.push(typed("roofing", "2020", { option, zip }))
+      for (const option of getJobCatalog("flooring").options.map((o) => o.id)) cases.push(typed("flooring", "640", { option, zip }))
+      for (const room of getJobCatalog("painting").rooms ?? []) for (const n of ["1", "4", "7"]) cases.push(typed("painting", n, { option: room.id, zip }))
+    }
+    let fixed = 0
+    for (const state of cases) {
+      const raw = run(state)
+      const shown = reconcileResult(raw)
+      expect(shown.low, JSON.stringify(apiParams(state).toString())).toBe(sum(raw, "low"))
+      expect(shown.high).toBe(sum(raw, "high"))
+      expect(Math.abs(shown.low - raw.low)).toBeLessThanOrEqual(20)
+      if (shown.low !== raw.low || shown.high !== raw.high) fixed++
+    }
+    expect(fixed).toBeGreaterThan(0)
+  })
+
+  it("8: painting, 4 bedrooms in ZIP 94110: the headline matches paint + labor", () => {
+    const state = typed("painting", "4", { option: "bedroom", zip: "94110" })
+    const raw = run(state)
+    const html = card(state)
+    expect(html).toContain(moneyRange(sum(raw, "low"), sum(raw, "high")))
+  })
+
+  it("B2: an installed-only material shows no bar and no part tiles, and says so", () => {
+    const html = card(typed("roofing", "2020", { option: "metal-standing-seam" }))
+    expect(html).toContain("Source publishes an installed price only.")
+    expect(html).not.toContain('class="bar"')
+    expect(html).not.toContain('class="legend"')
+    expect(html).not.toContain("$0 – $0")
+  })
+
+  it("B3: no ZIP nudge where a ZIP cannot change the price; the sentence sits by the basis line", () => {
+    const seam = card(typed("roofing", "2020", { option: "metal-standing-seam" }))
+    expect(seam).not.toContain("Add your ZIP code to use local labor rates")
+    expect(seam).toMatch(/data-testid="basis-line">[^<]*ZIP won&#x27;t change this price/)
+    const extras = possibleExtras(typed("roofing", "2020", { option: "metal-standing-seam" }), run(typed("roofing", "2020", { option: "metal-standing-seam" })), getJobCatalog("roofing"))
+    expect(extras.some((line) => /ZIP code does not change/i.test(line.text))).toBe(false)
+    const shingles = card(typed("roofing", "2020", { option: "asphalt-architectural" }))
+    expect(shingles).toContain("Add your ZIP code to use local labor rates")
+    expect(shingles).not.toContain("ZIP won&#x27;t change")
+  })
+
+  it("9: explains why the result's per-unit range differs from the picker's national range", () => {
+    const catalog = getJobCatalog("roofing")
+    const national = typed("roofing", "2020", { option: "asphalt-architectural" })
+    const note = perUnitNote(national, reconcileResult(run(national)), catalog)
+    expect(note).toMatch(/tear off/i)
+    expect(note).toContain("$4–6")
+    const local = typed("roofing", "2020", { option: "asphalt-architectural", zip: "94110" })
+    expect(perUnitNote(local, reconcileResult(run(local)), catalog)).toMatch(/local labor rates for/)
+    const roofOver = typed("roofing", "2020", { option: "asphalt-architectural", details: { ...national.details, tearOff: "none" } })
+    expect(perUnitNote(roofOver, reconcileResult(run(roofOver)), catalog)).toBeNull()
+    const bedrooms = typed("painting", "4", { option: "bedroom" })
+    expect(perUnitNote(bedrooms, reconcileResult(run(bedrooms)), getJobCatalog("painting"))).toBeNull()
+    const bedroomsSf = typed("painting", "4", { option: "bedroom", zip: "94110" })
+    expect(perUnitNote(bedroomsSf, reconcileResult(run(bedroomsSf)), getJobCatalog("painting"))).toMatch(/local labor rates/)
+    expect(card(local)).toContain('data-testid="per-unit-note"')
+  })
+
+  it("B1 and 7: no materials FAQ or empty-library line under the estimator; breadcrumb is Home / job", () => {
+    const page = readFileSync("components/estimator/estimator-page.tsx", "utf8")
+    expect(page).not.toContain("FaqSection")
+    expect(page).not.toContain("library is unavailable")
+    expect(page).not.toContain("No estimates in the library yet")
+    expect(page).toContain('<Link href="/">Home</Link> / {catalog.job.label}')
+    expect(page).not.toContain("Cost estimates")
+  })
+
+  it("location notes (unknown ZIP) sit under the basis line, not in Possible extras", () => {
+    const state = typed("roofing", "2020", { zip: "00000" })
+    const result = run(state)
+    expect(result.notes.some((n) => /ZCTA|ZIP/.test(n))).toBe(true)
+    expect(possibleExtras(state, result, getJobCatalog("roofing")).some((l) => /ZCTA|ZIP 00000/.test(l.text))).toBe(false)
+    expect(card(state)).toMatch(/data-testid="basis-note">[^<]*00000/)
+    const paint = typed("painting", "4")
+    expect(possibleExtras(paint, run(paint), getJobCatalog("painting")).some((l) => /minimum/i.test(l.text))).toBe(true)
+  })
+
+  it("hides the painting room-type note once the room list is used", () => {
+    expect(readFileSync("components/estimator/estimator.tsx", "utf8")).toContain('source && !(job === "painting" && ui.rooms) ?')
   })
 })

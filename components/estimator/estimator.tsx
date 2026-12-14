@@ -25,6 +25,7 @@ import {
   labelForRoom,
   moneyRange,
   normalizeZip,
+  reconcileResult,
   NOTED_FIELDS,
   paintingMode,
   parseSize,
@@ -70,7 +71,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
   const job = initial.job
   const copy = JOB_COPY[job]
   const [ui, setUi] = useState<UiState>(initial)
-  const [result, setResult] = useState<EstimateResult | null>(initialResult)
+  const [result, setResult] = useState<EstimateResult | null>(initialResult ? reconcileResult(initialResult) : null)
   const [fetchState, setFetchState] = useState<Fetch>({ status: "idle" })
   const [sizeBlurred, setSizeBlurred] = useState(Boolean(initial.sizeText))
   const [zipBlurred, setZipBlurred] = useState(Boolean(initial.zip))
@@ -154,7 +155,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
           if (!response.ok) throw new Error("engine")
           setFieldError(null)
           setLookupFailed(false)
-          setResult(body as EstimateResult)
+          setResult(reconcileResult(body as EstimateResult))
           setFetchState({ status: "ok" })
         })
         .catch((error: unknown) => {
@@ -171,7 +172,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
             fetch("/api/estimate?" + params.toString())
               .then((r) => (r.ok ? r.json() : Promise.reject(new Error("engine"))))
               .then((body) => {
-                setResult(body as EstimateResult)
+                setResult(reconcileResult(body as EstimateResult))
                 setFetchState({ status: "ok" })
               })
               .catch(() => setFetchState({ status: "error", kind: "network" }))
@@ -503,7 +504,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                     ) : null}
                   </>
                 )}
-                {source ? <p className="src-note">{copy.optionNote(source.publisher, readable(source.retrieved))}</p> : null}
+                {source && !(job === "painting" && ui.rooms) ? <p className="src-note">{copy.optionNote(source.publisher, readable(source.retrieved))}</p> : null}
               </fieldset>
 
               {/* 3. Location */}
