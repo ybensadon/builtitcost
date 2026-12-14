@@ -14,7 +14,8 @@ import {
   indexNowSeedUrls,
   submitIndexNow,
 } from "@/lib/indexnow"
-import { shouldBypassSlugCheck } from "@/proxy"
+import { NextRequest } from "next/server"
+import { proxy, shouldBypassSlugCheck } from "@/proxy"
 import { shouldAutoPing, syncIndexNow, type IndexNowRuntime } from "@/lib/indexnow-startup"
 
 const ROOT = process.cwd()
@@ -41,8 +42,48 @@ describe("proxy slug checks and the key file", () => {
     expect(matcher![1]).not.toMatch(/\\.txt/)
     expect(matcher![1]).not.toContain("/:path")
     expect(matcher![1]).toContain("/guides/:slug")
+    expect(matcher![1]).toContain("/estimates/:slug")
+    expect(matcher![1]).toContain("/tools/:slug")
+    expect(matcher![1]).toContain("/locations/:slug")
+  })
+
+  it("lets section share images through and still 404s an unknown slug", async () => {
+    const images = [
+      "/estimates/opengraph-image.png",
+      "/guides/opengraph-image.png",
+      "/tools/opengraph-image.png",
+      "/estimates/opengraph-image.png?opengraph-image.1_jsy0h7hycl4.png",
+      "/guides/twitter-image.png",
+      "/tools/icon.ico",
+      "/estimates/apple-icon.png",
+    ]
+    for (const path of images) {
+      const response = await runProxy(path)
+      expect(response.headers.get("x-middleware-next"), path).toBe("1")
+      expect(response.status, path).not.toBe(404)
+    }
+
+    const known = await runProxy("/guides/interior-painting-cost-by-room")
+    expect(known.headers.get("x-middleware-next")).toBe("1")
+
+    const missingGuide = await runProxy("/guides/not-a-real-guide-slug")
+    expect(missingGuide.status).toBe(404)
+    expect(await missingGuide.text()).toContain("Page not found")
+
+    const missingTool = await runProxy("/tools/not-a-real-tool-slug")
+    expect(missingTool.status).toBe(404)
+    expect(shouldBypassSlugCheck("/guides/not-a-real-guide-slug")).toBe(false)
+
+    const dotted = await runProxy("/guides/not-a-real-guide.png")
+    expect(dotted.status).toBe(404)
+    expect(await dotted.text()).toContain("Page not found")
   })
 })
+
+function runProxy(path: string) {
+  const request = new NextRequest(new URL(path, "https://builditcost.com"))
+  return proxy(request, { waitUntil() {} } as never)
+}
 
 describe("canonicalIndexNowUrl", () => {
   it("rewrites paths, www, and localhost to the apex host", () => {

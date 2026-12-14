@@ -11,10 +11,20 @@ import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } fro
  * Guide and tool slugs come from the in-repo catalogs. Estimate and location slugs come from a
  * short-lived in-process snapshot read from the database, so a valid page does not call this server.
  */
+/** Next metadata image routes that share the :slug matcher. */
+const METADATA_IMAGE =
+  /^(?:opengraph-image|twitter-image|apple-icon|icon)\d?(?:-[a-z0-9_]{6})?\.(?:gif|ico|jpe?g|png|svg)$/i
+
 export function shouldBypassSlugCheck(pathname: string): boolean {
   // IndexNow and other root text files must never hit the slug 404 logic,
   // even if the matcher is later widened.
-  return pathname.endsWith(".txt")
+  if (pathname.endsWith(".txt")) return true
+  // :slug matches a dotted segment, so opengraph-image.png was treated as
+  // an unknown slug. The hashed ?opengraph-image.*.png URL uses that same
+  // pathname. Pass Next's metadata image names only. Any other dotted path,
+  // such as /guides/not-a-real-guide.png, stays a hard 404.
+  const segment = pathname.split("/").pop() ?? ""
+  return METADATA_IMAGE.test(segment)
 }
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
