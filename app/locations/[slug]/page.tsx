@@ -4,7 +4,8 @@ import type { Metadata } from "next"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { listEstimates, listLocations, MIN_INDEXED_LOCATION_ESTIMATES } from "@/lib/estimates-store"
+import { listEstimates, listLocations } from "@/lib/estimates-store"
+import { isIndexedLocation } from "@/lib/location-index"
 import { formatMoney } from "@/lib/format"
 import { regionById, regions } from "@/lib/regions"
 import { siteUrl } from "@/lib/site"
@@ -28,12 +29,13 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const title = `Remodel estimates in ${location.city}, ${location.state}`
   const regionId = (await listEstimates({ locationSlug: slug, indexableOnly: true, take: 1 }).catch(() => []))[0]?.regionId
   const description = locationMeta(location.city, location.state, regionById(regionId).multiplier)
-  const indexed = location.count >= MIN_INDEXED_LOCATION_ESTIMATES
+  const indexed = isIndexedLocation(location)
   return {
     title,
     description,
     alternates: { canonical: `/locations/${slug}` },
-    // Thin location hubs stay out of the index (but links still count) until they hold enough public estimates.
+    // Thin location hubs stay out of the index (but links still count) until they hold enough public estimates,
+    // unless they already earn Search Console impressions (lib/location-index.ts).
     robots: indexed ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: { title, description, url: `/locations/${slug}`, images: defaultShareImages },
   }

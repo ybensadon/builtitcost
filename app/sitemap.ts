@@ -3,7 +3,8 @@ import { projectList } from "@/data/projects"
 import { guideList } from "@/data/resources"
 import { toolList } from "@/data/resources/tools"
 import { CALCULATOR_LINKS_UPDATED, HOME_AND_TOOLS_INDEX_UPDATED, projectPageUpdated, SITE_PAGES_UPDATED, PROJECT_PAGES_UPDATED, TOOLS_UPDATED, toIsoDate } from "@/lib/dates"
-import { listLocations, listSitemapEstimates, MIN_INDEXED_LOCATION_ESTIMATES } from "@/lib/estimates-store"
+import { listLocations, listSitemapEstimates } from "@/lib/estimates-store"
+import { isIndexedLocation } from "@/lib/location-index"
 import { siteUrl } from "@/lib/site"
 
 type Entry = MetadataRoute.Sitemap[number]
@@ -66,9 +67,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
-    // Locations with fewer than three public estimates are noindex, so they stay out of the sitemap.
+    // Locations below the three-estimate floor are noindex and stay out, unless they earn impressions.
     ...locations
-      .filter((location) => location.count >= MIN_INDEXED_LOCATION_ESTIMATES)
+      .filter((location) => isIndexedLocation(location))
       .map((location) => ({
         url: url(`/locations/${location.slug}`),
         lastModified: location.updatedAt,
