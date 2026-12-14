@@ -9,7 +9,7 @@ import type { ProjectType } from "@/lib/types"
 export const metadata = {
   title: "Remodel estimate library",
   description:
-    "Browse remodel material estimates by project type and city. Each page is an itemized materials list with quantities, waste, and a labor range kept separate.",
+    "Browse remodel material estimates by project type and city. Each page is an itemized materials list with quantities, waste, and labor range kept separate.",
   alternates: { canonical: "/estimates" },
 }
 

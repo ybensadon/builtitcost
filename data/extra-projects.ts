@@ -57,7 +57,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "paver-patio-cost",
     guideTitle: "Paver patio cost per square foot",
     guideDescription:
-      "Materials for a rectangular paver patio — pavers, gravel base, bedding sand, and joint sand — plus the published installed ranges of $10–$17 or $10–$30 per sq ft, depending on the source page.",
+      "Paver patio cost per square foot: published installed ranges of $10–$17 or $10–$30, plus the pavers, gravel base and sand a rectangular patio needs.",
     lede: "Bundles of pavers, a gravel base, and the sand that locks the joints. Installed prices on the linked guide are $10–$17 or $10–$30 per square foot.",
     blurb: "Field pavers, base, bedding sand, and edge restraint.",
     includes: ["Pavers with waste", "4 or 6 inches of gravel", "1 inch of bedding sand", "Polymeric sand", "Edge restraint"],
@@ -333,7 +333,7 @@ export const extraProjects: ProjectMeta[] = [
     guideTitle: "Laundry room renovation and remodel cost",
     seoTitle: "Laundry room renovation and remodel cost",
     linkLabel: "Laundry room renovation cost",
-    guideDescription: "A laundry room remodel runs $1,500–$5,000 for a minor refresh and $5,000–$15,000 on average (HomeGuide). Ranges by size, upgrade costs, and a materials list.",
+    guideDescription: "A laundry room remodel runs $1,500–$5,000 for a minor refresh and $5,000–$15,000 on average (HomeGuide). Ranges by size, upgrade costs, and materials list.",
     lede: "Published ranges by scope and room size, what each upgrade adds, and a materials list for a basic refresh.",
     blurb: "Sink, faucet, base cabinets, floor, and paint.",
     includes: ["Utility sink and faucet", "Supply lines", "A short base cabinet run", "Floor and underlayment", "Paint and baseboard"],
