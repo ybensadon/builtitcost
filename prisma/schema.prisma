@@ -151,3 +151,49 @@ model IndexNowSnapshot {
   updatedAt DateTime @updatedAt
 }
 
+/** AI visualizer session (DESIGN 11.9). Keyed by a SHA-256 of the bic_viz cookie token. No IP, email or user agent. Deleted with its images at expiresAt (first upload + 24 h, never extended). */
+model VizSession {
+  id          String     @id @default(cuid())
+  tokenHash   String     @unique
+  createdAt   DateTime   @default(now())
+  expiresAt   DateTime
+  rendersUsed Int        @default(0)
+  uploads     Int        @default(0)
+  /** The visitor's own estimate inputs, keyed by job, restored on return within 24 h. */
+  inputs      Json?
+  images      VizImage[]
+
+  @@index([expiresAt])
+}
+
+/** An uploaded photo or an AI render. The bytes live in private storage under storageKey. */
+model VizImage {
+  id         String     @id @default(uuid())
+  sessionId  String
+  session    VizSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  /** "photo" or "render". */
+  kind       String
+  job        String
+  storageKey String     @unique
+  photoId    String?
+  materialId String     @default("")
+  colorId    String     @default("")
+  label      String     @default("")
+  seed       Int        @default(0)
+  /** "pending", "done" or "failed". */
+  status     String     @default("done")
+  width      Int        @default(0)
+  height     Int        @default(0)
+  createdAt  DateTime   @default(now())
+
+  @@index([sessionId])
+}
+
+/** Renders and spend per UTC day, for the daily spend cap and the admin usage view. */
+model VizDailyUsage {
+  day       String   @id
+  renders   Int      @default(0)
+  failed    Int      @default(0)
+  spentUsd  Float    @default(0)
+  updatedAt DateTime @default(now()) @updatedAt
+}

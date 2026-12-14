@@ -15,6 +15,7 @@ import {
   apiParams,
   assumedRows,
   canEstimate,
+  shareParams,
   initialState,
   urlHasInputs,
   floorAreaFromRooms,
@@ -42,6 +43,8 @@ import {
   type UiState,
 } from "@/lib/estimator/ui"
 import { planningInput } from "@/lib/planning"
+import { fetchVizSession } from "@/lib/visualizer/client-session"
+import { restoredState } from "@/lib/visualizer/inputs"
 import { listHref } from "@/lib/saved-projects"
 import type { ProjectType } from "@/lib/types"
 import { JOB_COPY, OPTION_DESCRIPTIONS } from "./copy"
@@ -59,9 +62,11 @@ export interface EstimatorProps {
   children?: ReactNode
   aside?: ReactNode
   priceMonth: string
+  /** AI visualizer entry, only when VISUALIZER_ENABLED is on for this job (set by the server at render time). */
+  viz?: { path: string } | null
 }
 
-export function Estimator({ catalog, states, initial, initialResult, children, aside, priceMonth }: EstimatorProps) {
+export function Estimator({ catalog, states, initial, initialResult, children, aside, priceMonth, viz }: EstimatorProps) {
   const job = initial.job
   const copy = JOB_COPY[job]
   const [ui, setUi] = useState<UiState>(initial)
@@ -92,20 +97,41 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
   }, [job])
 
   // A shared link carries the visitor's inputs in the URL. The page itself is static, so read them here once.
+  // With the visualizer on, a live session can bring back the visitor's own inputs (the URL wins, DESIGN 11.9).
   const urlRead = useRef(false)
+  const [vizSession, setVizSession] = useState<{ live: boolean; hasPreviews: boolean }>({ live: false, hasPreviews: false })
+  const vizPath = viz?.path ?? null
   useEffect(() => {
+    let stop = false
+    const apply = (state: UiState) => {
+      setUi(state)
+      setSizeBlurred(Boolean(state.sizeText))
+      setZipBlurred(Boolean(state.zip))
+    }
     const handle = setTimeout(() => {
       const params = Object.fromEntries(new URLSearchParams(window.location.search).entries())
-      if (urlHasInputs(params)) {
-        const fromUrl = initialState(job, catalog, params)
-        setUi(fromUrl)
-        setSizeBlurred(Boolean(fromUrl.sizeText))
-        setZipBlurred(Boolean(fromUrl.zip))
+      const fromUrl = urlHasInputs(params)
+      if (fromUrl) apply(initialState(job, catalog, params))
+      if (!vizPath) {
+        urlRead.current = true
+        return
       }
-      urlRead.current = true
+      void fetchVizSession().then((session) => {
+        if (stop) return
+        if (session) {
+          const mine = session.photos.filter((p) => p.job === job)
+          setVizSession({ live: true, hasPreviews: mine.some((p) => p.renders.length > 0) })
+          const restored = fromUrl ? null : restoredState(job, catalog, session.inputs, params)
+          if (restored) apply(restored)
+        }
+        urlRead.current = true
+      })
     }, 0)
-    return () => clearTimeout(handle)
-  }, [job, catalog])
+    return () => {
+      stop = true
+      clearTimeout(handle)
+    }
+  }, [job, catalog, vizPath])
 
   // Live pricing: debounce 300 ms after the last change, abort stale requests, time out after 5 s.
   useEffect(() => {
@@ -168,6 +194,16 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
     }, 400)
     return () => clearTimeout(handle)
   }, [ui, catalog])
+
+  // With a live visualizer session, save the visitor's own inputs with it (debounced) so they come back within 24 h.
+  useEffect(() => {
+    if (!vizSession.live || !canEstimate(ui, catalog)) return
+    const handle = setTimeout(() => {
+      const inputs = Object.fromEntries(shareParams(ui, catalog).entries())
+      void fetch("/api/visualizer/inputs", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ job, inputs }) }).catch(() => undefined)
+    }, 1500)
+    return () => clearTimeout(handle)
+  }, [ui, catalog, vizSession.live, job])
 
   // Announce one summary sentence per settled change (debounced 800 ms), and report the shown estimate.
   useEffect(() => {
@@ -648,6 +684,16 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                   quoteHref: "/quote-checker?type=" + catalog.job.legacyType,
                   copyLabel: /^\d{5}$/.test(ui.zip) && ui.locMode === "zip" ? "Copy link (includes ZIP)" : "Copy link",
                   onCopy,
+                  visualizer: vizPath ? (
+                    <div className="vgen" data-testid="viz-entry">
+                      <a className="btn sec block" rel="nofollow" href={vizHref(vizPath, ui, catalog)}>
+                        {vizSession.hasPreviews ? "See your saved previews" : "See it on your home (AI preview) →"}
+                      </a>
+                      {vizSession.hasPreviews ? (
+                        <a className="btn sec" rel="nofollow" href={vizHref(vizPath, ui, catalog, "share=1")}>Share previews</a>
+                      ) : null}
+                    </div>
+                  ) : undefined,
                 }}
               />
             )}
@@ -1107,3 +1153,8 @@ function summarizeTypes(rows: RoomRow[]): string {
   return [...counts.entries()].map(([t, n]) => n + " × " + labelForRoom(t).toLowerCase()).join(", ")
 }
 
+/** The visualizer link carries only the estimate inputs (never photos or a token). */
+function vizHref(path: string, ui: UiState, catalog: JobCatalog, extra = ""): string {
+  const q = [shareParams(ui, catalog).toString(), extra].filter(Boolean).join("&")
+  return path + (q ? "?" + q : "")
+}

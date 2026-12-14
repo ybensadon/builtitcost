@@ -31,7 +31,8 @@ describe("robots.txt", () => {
   it("allows the homepage and only disallows workspace, photo, admin, and estimate API paths", () => {
     const rules = rulesOf(robots())
     expect(rules.allow).toBe("/")
-    expect(rules.disallow).toEqual(["/workspace", "/api/photos", "/api/admin", "/api/estimate", "/admin"])
+    // The last two are the feature-flagged AI visualizer (private, noindex): no existing page path matches them.
+    expect(rules.disallow).toEqual(["/workspace", "/api/photos", "/api/admin", "/api/estimate", "/admin", "/api/visualizer", "/*/visualize"])
   })
 })
 
