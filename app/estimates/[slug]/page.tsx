@@ -7,7 +7,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { EstimateCards } from "@/components/estimate-cards"
 import { ResultView } from "@/components/result-view"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { getEstimate, listRelated } from "@/lib/estimates-store"
+import { getEstimate, listLocations, listRelated } from "@/lib/estimates-store"
+import { isIndexedLocation } from "@/lib/location-index"
 import { estimatesShareImages } from "@/lib/share-image"
 import { shortCrumb } from "@/lib/size-label"
 import { formatDisplayDate } from "@/lib/dates"
@@ -87,12 +88,15 @@ export default async function EstimatePage(props: { params: Promise<{ slug: stri
 async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getEstimate>>>) {
   const project = projectMeta(estimate.projectType)
   const related = await listRelated(estimate).catch(() => [])
+  const locations = estimate.locationSlug ? await listLocations().catch(() => []) : []
+  const location = locations.find((item) => item.slug === estimate.locationSlug)
+  const locationHref = location && isIndexedLocation(location) ? `/locations/${location.slug}` : undefined
   const crumbs = [
     { href: "/", label: "Home" },
     { href: "/estimates", label: "Estimates" },
     { href: guidePath(estimate.projectType), label: project.guideTitle },
     ...(estimate.locationSlug
-      ? [{ href: `/locations/${estimate.locationSlug}`, label: `${estimate.city}, ${estimate.state}` }]
+      ? [{ href: locationHref, label: `${estimate.city}, ${estimate.state}` }]
       : []),
     { label: shortCrumb(estimate.input) },
   ]
@@ -105,7 +109,11 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
           "@type": "ListItem",
           position: index + 1,
           name: crumb.label,
-          item: crumb.href ? `${siteUrl()}${crumb.href}` : `${siteUrl()}/estimates/${estimate.slug}`,
+          ...(crumb.href
+            ? { item: `${siteUrl()}${crumb.href}` }
+            : index === crumbs.length - 1
+              ? { item: `${siteUrl()}/estimates/${estimate.slug}` }
+              : {}),
         })),
       },
       {

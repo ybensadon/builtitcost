@@ -162,15 +162,36 @@ export const sources: Source[] = [
     id: "homeguide-drywall",
     name: "HomeGuide, drywall installation cost",
     url: "https://homeguide.com/costs/drywall-installation-cost",
-    published: "September 8, 2025",
-    accessed: ACCESSED,
+    published: "September 8, 2025 (page title says 2026)",
+    accessed: "December 14, 2026",
   },
   {
     id: "homeguide-asphalt",
     name: "HomeGuide, asphalt driveway cost",
     url: "https://homeguide.com/costs/asphalt-driveway-cost",
     published: "May 28, 2025",
-    accessed: ACCESSED,
+    accessed: "December 14, 2026",
+  },
+  {
+    id: "homeguide-laundry-remodel",
+    name: "HomeGuide, laundry room remodel cost",
+    url: "https://homeguide.com/costs/laundry-room-remodel-cost",
+    published: "January 8, 2025 (page title says 2026)",
+    accessed: "December 14, 2026",
+  },
+  {
+    id: "homeguide-concrete-slab",
+    name: "HomeGuide, concrete slab cost",
+    url: "https://homeguide.com/costs/concrete-slab-cost",
+    published: "February 3, 2026",
+    accessed: "December 14, 2026",
+  },
+  {
+    id: "homeguide-concrete-driveway",
+    name: "HomeGuide, concrete driveway cost",
+    url: "https://homeguide.com/costs/concrete-driveway-cost",
+    published: "June 3, 2025",
+    accessed: "December 14, 2026",
   },
   {
     id: "homeguide-paint",
@@ -857,6 +878,13 @@ export const sources: Source[] = [
     url: "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUN000000000000047403108",
     published: "May 2025 estimates",
     accessed: "December 10, 2026",
+  },
+  {
+    id: "cfpb-reg-z-appendix-d",
+    name: "CFPB, Regulation Z, Appendix D to Part 1026, multiple-advance construction loans",
+    url: "https://www.consumerfinance.gov/rules-policy/regulations/1026/d/",
+    published: "Appendix D to 12 CFR Part 1026",
+    accessed: "December 14, 2026",
   },
 ]
 

@@ -3,6 +3,8 @@ import { financingFaq, remodelRoiFaq } from "@/data/planning-copy"
 import {
   FinanceInputError,
   amortize,
+  constructionInterest,
+  costWithContingency,
   laborMidpoint,
   monthlyPayment,
 } from "@/lib/financing"
@@ -133,6 +135,34 @@ describe("amortization", () => {
     expect(() =>
       amortize({ projectCost: 1000, downPayment: 0, downIsPercent: false, annualRatePercent: -1, termMonths: 12 }),
     ).toThrow(FinanceInputError)
+  })
+
+  it("matches the published test vectors for payment, fee, and a construction draw", () => {
+    const fifty = amortize({ projectCost: 50_000, downPayment: 0, downIsPercent: false, annualRatePercent: 10, termMonths: 120 })
+    expect(fifty.monthlyPayment).toBe(660.75)
+    expect(fifty.totalOfPayments).toBe(79290)
+    expect(fifty.totalInterest).toBe(29290)
+
+    const twentyFive = amortize({ projectCost: 25_000, downPayment: 0, downIsPercent: false, annualRatePercent: 6, termMonths: 60 })
+    expect(twentyFive.monthlyPayment).toBe(483.32)
+
+    const zero = amortize({ projectCost: 12_000, downPayment: 0, downIsPercent: false, annualRatePercent: 0, termMonths: 24 })
+    expect(zero.monthlyPayment).toBe(500)
+
+    const fee = amortize({ projectCost: 25_000, downPayment: 0, downIsPercent: false, annualRatePercent: 6, termMonths: 60, upfrontFeePercent: 3 })
+    expect(fee.upfrontFee).toBe(750)
+    expect(fee.cashReceived).toBe(24250)
+    expect(fee.totalCostOfBorrowing).toBeCloseTo(fee.totalInterest + 750, 2)
+
+    const build = constructionInterest({ loanAmount: 200_000, buildMonths: 6, annualRatePercent: 8 })
+    expect(build.months.map((row) => row.drawnToDate)).toEqual([33333.33, 66666.67, 100000, 133333.33, 166666.67, 200000])
+    expect(build.months.map((row) => row.interest)).toEqual([222.22, 444.44, 666.67, 888.89, 1111.11, 1333.33])
+    expect(build.totalInterest).toBe(4666.66)
+    expect(build.largestInterest).toBe(1333.33)
+
+    const converted = amortize({ projectCost: 200_000, downPayment: 0, downIsPercent: false, annualRatePercent: 6, termMonths: 180 })
+    expect(converted.monthlyPayment).toBe(1687.71)
+    expect(costWithContingency(10_000, 10)).toBe(11000)
   })
 
   it("averages the labor range without adding it unless asked", () => {

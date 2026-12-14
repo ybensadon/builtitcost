@@ -97,11 +97,19 @@ export const toolList: ToolDef[] = [
         answer: "Footing sections are usually talked about in inches (a 16 by 8, for example) while the run of the wall is in feet. The formula converts inches to feet before dividing by 27.",
       },
     ],
+    sections: [
+      {
+        heading: "Where this count is used",
+        paragraphs: [
+          "Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]] and [[guide:retaining-wall-cost-by-material|retaining wall cost by material]]. The parent cost page for a slab is [[hub:concrete-slab-cost|concrete slab cost]]. A deck that sits on footings is [[hub:deck-building-cost|deck building cost]].",
+        ],
+      },
+    ],
     projectTypes: ["concrete", "addition", "retaining"],
     guideSlugs: ["concrete-cost-per-yard", "bags-vs-ready-mix", "permit-basics"],
     workspaceType: "concrete",
     group: "concrete",
-    costPages: ["concrete", "retaining", "addition"],
+    costPages: ["concrete", "retaining", "addition", "deck"],
     related: ["concrete-slab", "concrete-column", "concrete-post-holes", "cubic-yard-converter"],
     sources: ["quikrete-1101"],
   },
@@ -225,6 +233,14 @@ export const toolList: ToolDef[] = [
         answer: "The volume is the same. The weight may not be. HomeGuide treats pea gravel as a poor driveway surface because the stones roll, and prices it separately from crushed stone.",
       },
     ],
+    sections: [
+      {
+        heading: "Driveways and walls",
+        paragraphs: [
+          "The parent cost page is [[hub:driveway-cost|driveway cost]]. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
+        ],
+      },
+    ],
     projectTypes: ["driveway", "concrete", "patio"],
     guideSlugs: ["gravel-driveway-cost", "paver-base-sand-and-cost", "concrete-vs-asphalt-driveway"],
     workspaceType: "driveway",
@@ -316,7 +332,7 @@ export const toolList: ToolDef[] = [
     guideSlugs: ["concrete-cost-per-yard", "bags-vs-ready-mix", "mulch-and-topsoil-coverage"],
     workspaceType: "concrete",
     group: "concrete",
-    costPages: ["gutters"],
+    costPages: ["concrete", "gutters"],
     related: ["concrete-slab", "gravel-calculator", "mulch-calculator", "soil-calculator", "asphalt-calculator"],
     sources: ["quikrete-1101", "uf-mulch"],
   },

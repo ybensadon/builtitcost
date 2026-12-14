@@ -1,4 +1,6 @@
 import type { ProjectType } from "@/lib/types"
+import type { Block } from "@/data/resources/types"
+import { laundryBlocks, laundryFaqs, retainingBlocks, retainingFaqs, slabBlocks, slabFaqs } from "@/data/hub-published"
 
 export interface HubFaq {
   question: string
@@ -6,9 +8,14 @@ export interface HubFaq {
 }
 
 export interface HubCopy {
-  heading: string
-  paragraphs: string[]
+  /** Omitted when the page leads with `blocks` and keeps the materials list as the next section. */
+  heading?: string
+  paragraphs?: string[]
   faqs?: HubFaq[]
+  /** Published-range sections, rendered above the materials list. */
+  blocks?: Block[]
+  materialsHeading?: string
+  materialsIntro?: string
 }
 
 /** Optional first-screen copy on cost hubs. Figures come from existing guides and sources. */
@@ -17,7 +24,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     heading: "Paver patio cost per square foot",
     paragraphs: [
       "Published installed ranges for a paver patio are $10–$17 per square foot on HomeGuide’s December 23, 2025 patio guide, or $10–$30 on its July 10, 2025 concrete patio guide. The $10 floor is shared. The ceiling is not. Those figures are on [[guide:concrete-vs-pavers]], which also lists paver materials at $4–$7 per square foot and labor at $6–$10 on the December page.",
-      "This page is a materials list, not an installed bid. It itemizes pavers, a gravel base, bedding sand, and joint sand for a rectangle, at this site’s file prices. That materials-only subtotal is not the same number as the installed $10–$17 or $10–$30 ranges. For poured concrete instead, see [[guide:concrete-patio-cost]]. How the base is built is on [[guide:paver-base-sand-and-cost]].",
+      "This page is a materials list, not an installed bid. It itemizes pavers, a gravel base, bedding sand, and joint sand for a rectangle, at this site’s file prices. That materials-only subtotal is not the same number as the installed $10–$17 or $10–$30 ranges. For poured concrete instead, see [[guide:concrete-patio-cost]]. How the base is built is on [[guide:paver-base-sand-and-cost]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
     ],
     faqs: [
       {
@@ -35,33 +42,50 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   driveway: {
     heading: "Asphalt vs. concrete, and the gravel split",
     paragraphs: [
-      "HomeGuide’s asphalt guide prices a standard driveway at $5–$12+ per square foot installed and a concrete driveway at $6–$15. The side-by-side, including why gravel appears as both $1–$3 and $4–$10, is on [[guide:concrete-vs-asphalt-driveway]]. Ready-mix yards stay on [[guide:concrete-cost-per-yard]].",
+      "HomeGuide’s asphalt guide prices a standard driveway at $5–$12+ per square foot installed and a concrete driveway at $6–$15. The side-by-side, including why gravel appears as both $1–$3 and $4–$10, is on [[guide:concrete-vs-asphalt-driveway|asphalt vs concrete driveway]]. Ready-mix yards stay on [[guide:concrete-cost-per-yard]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall beside the drive? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
       "This page is a materials list for a concrete or asphalt rectangle plus the gravel under it. For a patio rather than a drive, see [[guide:concrete-patio-cost]] and the [[hub:paver-patio-cost]] materials list.",
     ],
   },
   concrete: {
+    blocks: slabBlocks,
     heading: "From a truck ticket to a patio or drive",
     paragraphs: [
-      "This page prices a rectangular slab as a materials list. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons are on [[guide:concrete-vs-asphalt-driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]].",
+      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons are on [[guide:concrete-vs-asphalt-driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
     ],
+    faqs: slabFaqs,
+    materialsIntro: "The list below prices the concrete, base, and forms only. For the installed price, use the ranges above.",
+  },
+  laundry: {
+    blocks: laundryBlocks,
+    faqs: laundryFaqs,
+    materialsHeading: "A materials list for a basic refresh",
+    materialsIntro:
+      "The list below is a materials-only starting point for a refresh with a utility sink, a short cabinet run, waterproof flooring, and paint. Appliances are not in it. Labor and permits are separate. BuildItCost’s figures on this page are AI-assisted planning estimates, not quotes.",
+  },
+  retaining: {
+    blocks: retainingBlocks,
+    faqs: retainingFaqs,
+    materialsHeading: "A materials list for a straight garden wall",
+    materialsIntro:
+      "The list below prices the block, cap, drain pipe, gravel, and fabric only, for a straight wall under 4 feet. Labor, excavation, footing, and permits are separate. BuildItCost’s own figures here are AI-assisted planning estimates, not quotes.",
   },
   deck: {
     heading: "A new deck, or new boards on the old frame",
     paragraphs: [
-      "This page is a materials list for a new deck — boards, joists, and hardware. If you are replacing boards on an existing frame, use [[hub:deck-board-cost]]. Published installed ranges for pine, cedar, and composite are on [[guide:wood-vs-composite-deck]] and [[guide:deck-boards-joists-and-cost]].",
+      "This page is a materials list for a new deck — boards, joists, and hardware. It prices a new deck, not replacement boards on a frame you already have. If you are replacing boards on an existing frame, use [[hub:deck-board-cost]]. Published installed ranges for pine, cedar, and composite are on [[guide:wood-vs-composite-deck]] and [[guide:deck-boards-joists-and-cost]]. Footings under the posts are on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall at the grade change? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
     ],
   },
   decking: {
     heading: "Replacing deck boards on an existing frame",
     paragraphs: [
-      "This page itemizes new boards, fasteners, and related materials on a frame you already have. For a new deck, including joists and posts, use [[hub:deck-building-cost]]. Published installed ranges, and a 16×12 board count, are on [[guide:deck-boards-joists-and-cost]].",
+      "This page prices new boards on a frame you already have. It does not price a new deck. For a new deck, including joists and posts, use [[hub:deck-building-cost]]. Published installed ranges, and a 16×12 board count, are on [[guide:deck-boards-joists-and-cost]].",
     ],
   },
   kitchen: {
     heading: "Kitchen, counters, and cabinets",
     paragraphs: [
       "This page itemizes a kitchen remodel. Installed countertop prices by material are on [[guide:countertop-cost-by-material]]. Refacing versus new doors is on [[guide:cabinet-refacing-vs-new-doors]]. Matching materials lists are [[hub:countertop-replacement-cost]], [[hub:cabinet-refacing-cost]], [[hub:tile-backsplash-cost]], and [[hub:flooring-cost]].",
-      "To add labor adjusted by state, permits, and a 5% contingency to this materials list, use the [[tool:kitchen-remodel-cost-calculator|kitchen remodel cost calculator]].",
+      "To add labor adjusted by state, permits, and a 5% contingency to this materials list, use the [[tool:kitchen-remodel-cost-calculator|kitchen remodel cost calculator]]. Paying for the remodel? See the [[tool:financing-calculator|home improvement loan calculator]].",
     ],
   },
   counters: {
@@ -73,31 +97,73 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   bathroom: {
     heading: "Bathroom remodel, and the rooms next to it",
     paragraphs: [
-      "This page itemizes a bathroom remodel. Flooring comparisons are on [[guide:lvp-vs-laminate-vs-hardwood]]. Paint planning is on [[guide:interior-paint-planning]]. A vanity materials list is on [[hub:vanity-replacement-cost]].",
+      "This page itemizes a bathroom remodel. Flooring comparisons are on [[guide:lvp-vs-laminate-vs-hardwood]]. Paint planning is on [[guide:interior-paint-planning]]. A vanity materials list is on [[hub:vanity-replacement-cost]]. Related: [[hub:laundry-room-cost|laundry room renovation cost]]. Paying for the remodel? See the [[tool:financing-calculator|home improvement loan calculator]].",
     ],
   },
   flooring: {
     heading: "Flooring materials, and where they land",
     paragraphs: [
-      "This page itemizes field material, underlayment, and baseboard. The published LVP, laminate, and hardwood ranges, including where two HomeGuide pages disagree, are on [[guide:lvp-vs-laminate-vs-hardwood]]. Those floors also show up in [[hub:kitchen-remodel-cost]], [[hub:bathroom-remodel-cost]], and [[hub:basement-finishing-cost]].",
+      "This page itemizes field material, underlayment, and baseboard. The published LVP, laminate, and hardwood ranges, including where two HomeGuide pages disagree, are on [[guide:lvp-vs-laminate-vs-hardwood]]. Those floors also show up in [[hub:kitchen-remodel-cost]], [[hub:bathroom-remodel-cost]], and [[hub:basement-finishing-cost]]. Tiling or re-flooring a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]].",
     ],
   },
   painting: {
     heading: "Interior paint, and the walls under it",
     paragraphs: [
-      "This page is a materials list for interior paint. Coverage and room ranges are on [[guide:interior-paint-planning]]. If the walls are new or patched first, see [[guide:drywall-cost-and-quantities]] and [[hub:drywall-cost]].",
+      "This page is a materials list for interior paint. Coverage and room ranges are on [[guide:interior-paint-planning]]. If the walls are new or patched first, see [[guide:drywall-cost-and-quantities|drywall cost]] and [[hub:drywall-cost]]. Painting new drywall is the usual next step after that guide. Painting a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]].",
     ],
   },
   drywall: {
     heading: "Drywall quantities, then paint",
     paragraphs: [
-      "This page itemizes sheets and mud. Installed ranges and sheet coverage are on [[guide:drywall-cost-and-quantities]]. Paint follows on [[hub:interior-painting-cost]] and [[guide:interior-paint-planning]]. In a basement, see also [[hub:basement-finishing-cost]] and [[guide:basement-egress-window-cost]].",
+      "This page is a materials list. For what drywall costs installed, per sheet and per room, see [[guide:drywall-cost-and-quantities]]. Paint follows on [[hub:interior-painting-cost]] and [[guide:interior-paint-planning]]. In a basement, see also [[hub:basement-finishing-cost]] and [[guide:basement-egress-window-cost]].",
     ],
   },
   basement: {
     heading: "Finishing a basement, including the egress line",
     paragraphs: [
-      "This page itemizes a basement finish. The egress window, well, and permit line is a separate job, priced on [[guide:basement-egress-window-cost]]. Drywall and paint lists are on [[hub:drywall-cost]] and [[hub:interior-painting-cost]].",
+      "This page itemizes a basement finish. The egress window, well, and permit line is a separate job, priced on [[guide:basement-egress-window-cost]]. Drywall and paint lists are on [[hub:drywall-cost]] and [[hub:interior-painting-cost]]. A laundry in the basement is on [[hub:laundry-room-cost|laundry room renovation cost]]. Paying for the finish? See the [[tool:financing-calculator|home improvement loan calculator]].",
+    ],
+  },
+  roofing: {
+    heading: "Roof replacement, and how to check a bid",
+    paragraphs: [
+      "This page is the roof replacement cost estimator. Count squares in the [[tool:roofing-calculator|roofing calculator]].",
+    ],
+  },
+  addition: {
+    heading: "Adding floor area",
+    paragraphs: [
+      "This page is a materials list for a room addition. A laundry room that already exists is a different job: [[hub:laundry-room-cost|laundry room renovation cost]]. Paying for an addition? See the [[tool:financing-calculator|home addition loan calculator]].",
+    ],
+  },
+  fence: {
+    heading: "A fence, and the wall beside it",
+    paragraphs: [
+      "This page is a materials list for a wood fence. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
+    ],
+  },
+  vanity: {
+    heading: "A vanity, and the laundry next door",
+    paragraphs: [
+      "This page is a materials list for a vanity replacement. Related: [[hub:laundry-room-cost|laundry room renovation cost]].",
+    ],
+  },
+  closet: {
+    heading: "A closet system, and the laundry next to it",
+    paragraphs: [
+      "This page is a materials list for rods, shelves, and brackets. Related: [[hub:laundry-room-cost|laundry room renovation cost]] and [[guide:drywall-cost-and-quantities|drywall cost]].",
+    ],
+  },
+  siding: {
+    heading: "Siding materials",
+    paragraphs: [
+      "This page is a materials list for siding. Count the squares in the [[tool:siding-calculator|siding calculator]].",
+    ],
+  },
+  shed: {
+    heading: "A shed, and the slab under it",
+    paragraphs: [
+      "This page is a materials list for a shed. Slab cost by size, including a shed foundation, is on [[hub:concrete-slab-cost|concrete slab cost]].",
     ],
   },
 }

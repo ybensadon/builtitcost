@@ -64,6 +64,28 @@ export const financingFaq: FaqEntry[] = [
     answer:
       "No. There is no application, no contact form, and no lender referral. The notes describe personal loans, HELOCs, home equity loans, cash-out refinances, and credit cards in general terms, and they link to the Consumer Financial Protection Bureau for the secured options.",
   },
+  {
+    question: "How is the payment on a construction loan calculated?",
+    answer:
+      "During the build, each month’s interest is the amount drawn so far times the annual rate divided by 12. Interest is paid monthly and the balance does not shrink. After the build, if you enter a term and a rate, the payment follows the standard fixed-rate formula on the balance. The calculator shows both.",
+  },
+  {
+    question: "What is the difference between a home improvement loan and a HELOC?",
+    answer:
+      "A home improvement loan, as this page describes it, is paid as a lump sum at a fixed rate. A HELOC is revolving credit secured by the home, and the rate is often variable. The notes above link to the Consumer Financial Protection Bureau for both.",
+  },
+  {
+    question: "How much does a home addition loan cost per month?",
+    answer: "It depends on the loan amount, the rate you enter, and the term. Enter your numbers. The page does not assume a rate.",
+  },
+  {
+    question: "What is a rehab loan calculator?",
+    answer: "A payment calculator for money borrowed to repair or improve a home. Enter the amount, your rate, and the term. This page treats that amount as a single fixed-rate loan.",
+  },
+  {
+    question: "Does the calculator include fees?",
+    answer: "Only the optional upfront fee you type. It leaves out taxes, insurance, points, closing costs, and inspection charges.",
+  },
 ]
 
 export const remodelRoiFaq: FaqEntry[] = [

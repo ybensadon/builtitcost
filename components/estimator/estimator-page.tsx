@@ -7,6 +7,7 @@ import Link from "next/link"
 import { guidePath, projectMeta } from "@/data/projects"
 import { RELATED_TYPES } from "@/data/related-types"
 import { hubCopy } from "@/data/hub-copy"
+import { CostsByCity } from "@/components/costs-by-city"
 import { Disclaimer } from "@/components/disclaimer"
 import { EstimateCards } from "@/components/estimate-cards"
 import { PlanYourself } from "@/components/resources/plan-yourself"
@@ -146,7 +147,7 @@ export async function EstimatorPage({
           {hub ? (
             <section>
               <h2>{hub.heading}</h2>
-              {hub.paragraphs.map((paragraph) => (
+              {(hub.paragraphs ?? []).map((paragraph) => (
                 <p key={paragraph}>
                   <RichText text={paragraph} />
                 </p>
@@ -171,6 +172,7 @@ export async function EstimatorPage({
               </div>
             </section>
           ) : null}
+          <CostsByCity projectType={type} />
           <PlanYourself projectType={type} />
           <Disclaimer />
         </Estimator>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { CVV_SOURCE } from "@/data/cost-vs-value-2025"
 import { NAR_SOURCE, narRecovery } from "@/data/nar-remodeling-2025"
 import { remodelRoiFaq } from "@/data/planning-copy"
@@ -35,7 +36,10 @@ export default function RemodelRoiPage() {
         <header className="max-w-3xl">
           <h1 className="text-4xl">What published reports say a remodel recoups</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            Every dollar and percent below is copied from a named report. Projects this site cannot match to a category are left off the estimate pages rather than given a made-up rate.
+            Every dollar and percent below is copied from a named report. Projects this site cannot match to a category are left off the estimate pages rather than given a made-up rate. Cost recouped is not the same as what financing costs. See the{" "}
+            <Link href="/tools/financing-calculator" className="font-medium text-primary underline-offset-4 hover:underline">home improvement loan calculator</Link>
+            {" "}and the{" "}
+            <Link href="/quote-checker" className="font-medium text-primary underline-offset-4 hover:underline">quote checker</Link>.
           </p>
           <p className="mt-2 text-base text-muted-foreground">Updated {CALCULATOR_LINKS_UPDATED}</p>
         </header>

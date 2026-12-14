@@ -2,6 +2,7 @@ import Link from "next/link"
 import { projectByGuideSlug } from "@/data/projects"
 import { getGuide } from "@/data/resources"
 import { sourceById } from "@/data/resources/sources"
+import { navToolBySlug } from "@/data/resources/tool-nav"
 import { getTool } from "@/data/resources/tools"
 
 /**
@@ -30,8 +31,14 @@ export function parseRichText(text: string): RichPart[] {
     const [, kind, id, label] = match
     if (kind === "guide") {
       const guide = getGuide(id)
-      if (!guide) throw new Error(`Unknown guide ${id}`)
-      return { kind: "link" as const, href: `/guides/${guide.slug}`, label: label ?? guide.title }
+      if (guide) return { kind: "link" as const, href: `/guides/${guide.slug}`, label: label ?? guide.title }
+      const extra: Record<string, { href: string; title: string }> = {
+        glossary: { href: "/guides/glossary", title: "Glossary" },
+        checklists: { href: "/guides/checklists", title: "Planning checklists" },
+      }
+      const page = extra[id]
+      if (!page) throw new Error(`Unknown guide ${id}`)
+      return { kind: "link" as const, href: page.href, label: label ?? page.title }
     }
     if (kind === "hub") {
       const project = projectByGuideSlug(id)
@@ -40,8 +47,10 @@ export function parseRichText(text: string): RichPart[] {
     }
     if (kind === "tool") {
       const tool = getTool(id)
-      if (!tool) throw new Error(`Unknown tool ${id}`)
-      return { kind: "link" as const, href: `/tools/${tool.slug}`, label: label ?? tool.name }
+      if (tool) return { kind: "link" as const, href: `/tools/${tool.slug}`, label: label ?? tool.name }
+      const nav = navToolBySlug(id)
+      if (!nav) throw new Error(`Unknown tool ${id}`)
+      return { kind: "link" as const, href: nav.href, label: label ?? nav.name }
     }
     const source = sourceById(id)
     return { kind: "link" as const, href: source.url, label: label ?? source.name, external: true }

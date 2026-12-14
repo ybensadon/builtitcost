@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { listLocations } from "@/lib/estimates-store"
+import { isIndexedLocation } from "@/lib/location-index"
 
 export const metadata = {
   title: "Estimates by location",
@@ -26,14 +27,25 @@ export default async function LocationsPage() {
         </p>
         {error ? <p className="mt-6 text-sm">The estimate library isn&apos;t available right now. Please try again later.</p> : null}
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {locations.map((location) => (
-            <li key={location.slug}>
-              <Link href={`/locations/${location.slug}`} className="block rounded-xl border border-border bg-card px-4 py-3 hover:border-primary/40">
+          {locations.map((location) => {
+            const label = (
+              <>
                 <p className="font-display text-lg">{location.city}, {location.state}</p>
                 <p className="text-sm text-muted-foreground">{location.count} estimate{location.count === 1 ? "" : "s"}</p>
-              </Link>
-            </li>
-          ))}
+              </>
+            )
+            return (
+              <li key={location.slug}>
+                {isIndexedLocation(location) ? (
+                  <Link href={`/locations/${location.slug}`} className="block rounded-xl border border-border bg-card px-4 py-3 hover:border-primary/40">
+                    {label}
+                  </Link>
+                ) : (
+                  <div className="block rounded-xl border border-border bg-card px-4 py-3">{label}</div>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </main>
       <SiteFooter />

@@ -32,7 +32,12 @@ function allGuideTexts(): { from: string; text: string }[] {
     }
   }
   for (const [type, copy] of Object.entries(hubCopy)) {
-    for (const text of copy.paragraphs) rows.push({ from: `hub ${type}`, text })
+    for (const text of copy.paragraphs ?? []) rows.push({ from: `hub ${type}`, text })
+    for (const block of copy.blocks ?? []) {
+      if (block.type === "p" || block.type === "note") rows.push({ from: `hub ${type}`, text: block.text })
+      if (block.type === "ul") for (const text of block.items) rows.push({ from: `hub ${type}`, text })
+      if (block.type === "table") for (const row of block.rows) for (const text of row) rows.push({ from: `hub ${type}`, text })
+    }
     for (const item of copy.faqs ?? []) rows.push({ from: `hub ${type} FAQ`, text: item.answer })
   }
   return rows
@@ -57,7 +62,8 @@ describe("guide refresh titles and answers", () => {
 
   it("puts cost in the asphalt vs. concrete title and H1", () => {
     const guide = getGuide("concrete-vs-asphalt-driveway")!
-    expect(guide.title).toBe("Asphalt vs. concrete driveway cost")
+    expect(guide.title).toBe("Asphalt vs. concrete driveway: cost and lifespan")
+    expect(guide.h1).toBe("Asphalt vs. concrete driveway cost")
     expect(guide.slug).toBe("concrete-vs-asphalt-driveway")
     expect(guide.faq.map((item) => item.question)).toContain("Is asphalt cheaper than concrete?")
     expect(guide.blocks.some((block) => block.type === "h2" && block.text === "Which is cheaper?")).toBe(true)

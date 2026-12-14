@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { glossary } from "@/data/resources"
+import { glossaryAnchor } from "@/components/resources/blocks"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { guidesShareImages } from "@/lib/share-image"
@@ -28,7 +29,7 @@ export default function GlossaryPage() {
         </header>
         <dl className="grid gap-5">
           {glossary.map((entry) => (
-            <div key={entry.term}>
+            <div key={entry.term} id={glossaryAnchor(entry.term)}>
               <dt className="text-xl">{entry.term}</dt>
               <dd className="mt-1 text-base leading-7">{entry.definition}</dd>
             </div>
