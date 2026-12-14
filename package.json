@@ -13,7 +13,9 @@
     "db:seed": "tsx prisma/seed.ts",
     "audit:flag-test": "tsx scripts/flag-test-estimates.ts",
     "postinstall": "prisma generate",
-    "indexnow": "tsx scripts/indexnow-ping.ts"
+    "indexnow": "tsx scripts/indexnow-ping.ts",
+    "check:sources": "SOURCE_URL_CHECK=1 vitest run tests/estimator-source-urls.test.ts",
+    "gen:location": "python3 scripts/gen-estimator-location-data.py"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
