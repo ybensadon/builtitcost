@@ -70,11 +70,10 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
     return { ...size, budget: priced("budget"), mid: priced("midrange"), premium: priced("premium") }
   })
   let estimates: Awaited<ReturnType<typeof listEstimates>> = []
-  let dbError = false
   try {
     estimates = await listEstimates({ projectType: type, indexableOnly: true, caps: "hub", take: 40 })
   } catch {
-    dbError = true
+    estimates = []
   }
 
   const faqs = guideFaqs(type)
@@ -196,18 +195,15 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             intro={`Answers use the mid-range national estimate for ${middle.label.toLowerCase()}, the same size as the middle row above. Price file dated ${PRICE_AS_OF}. Labor is not in the material subtotal.`}
             items={faqs}
           />
-          <section>
-            <h2 className="text-2xl">Estimates of this type</h2>
-            {dbError ? (
-              <p className="mt-3 text-sm text-muted-foreground">The library is unavailable. Run npm run db:setup.</p>
-            ) : estimates.length === 0 ? (
-              <p className="mt-3 text-sm text-muted-foreground">No estimates in the library yet.</p>
-            ) : (
+          {/* Review follow-up 8: the section is left out when the library is empty or unavailable. */}
+          {estimates.length > 0 ? (
+            <section>
+              <h2 className="text-2xl">Estimates of this type</h2>
               <div className="mt-4">
                 <EstimateCards estimates={estimates} />
               </div>
-            )}
-          </section>
+            </section>
+          ) : null}
           {/* CLEANUP item 13: financing sits below the guide content, collapsed. */}
           <details className="group rounded-[1.25rem] border border-line bg-white p-5" data-testid="financing-panel">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-[20px] font-bold [&::-webkit-details-marker]:hidden">

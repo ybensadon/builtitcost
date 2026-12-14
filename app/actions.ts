@@ -192,7 +192,7 @@ export async function publishEstimate(raw: unknown, meta?: { formEngagedMs?: num
       console.error(error instanceof Error ? error.message : "publish failed")
       return {
         ok: false,
-        error: "The estimate could not be saved. If this is a new checkout, run npm run db:setup and try again.",
+        error: "The estimate could not be saved right now. Please try again in a moment.",
       }
     }
   }
@@ -243,6 +243,6 @@ export async function submitQuoteRequest(raw: {
     return { ok: true }
   } catch (error) {
     console.error(error)
-    return { ok: false, error: "The request could not be saved. If this is a new checkout, run npm run db:setup." }
+    return { ok: false, error: "The request could not be saved right now. Please try again in a moment." }
   }
 }

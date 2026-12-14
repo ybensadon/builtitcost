@@ -524,9 +524,17 @@ function isLocationNote(note: string): boolean {
   return !isZipNote(note) && /\bZIP\b|ZCTA|location/i.test(note)
 }
 
-/** Location notes, shown under the basis line. */
-export function basisNotes(result: Pick<EstimateResult, "notes">): string[] {
-  return result.notes.filter(isLocationNote)
+/**
+ * Location notes, shown under the basis line. The engine's Census-file wording for an unknown ZIP is shown as
+ * plain copy (review follow-up 7); other location notes pass through unchanged.
+ */
+export function basisNotes(result: Pick<EstimateResult, "notes" | "basis">): string[] {
+  return result.notes.filter(isLocationNote).map((note) => {
+    const m = /^ZIP (\d{5}) is not in the Census ZIP \(ZCTA\) file\.$/.exec(note)
+    if (!m) return note
+    const where = result.basis.level === "state" ? "state" : "national"
+    return "We couldn't find ZIP " + m[1] + ". Showing the " + where + " average, or pick your state."
+  })
 }
 
 /**
