@@ -28,10 +28,10 @@ function toolsTo(slug: string): string[] {
 }
 
 describe("robots.txt", () => {
-  it("allows the homepage and only disallows workspace, photo, and admin paths", () => {
+  it("allows the homepage and only disallows workspace, photo, admin, and estimate API paths", () => {
     const rules = rulesOf(robots())
     expect(rules.allow).toBe("/")
-    expect(rules.disallow).toEqual(["/workspace", "/api/photos", "/api/admin", "/admin"])
+    expect(rules.disallow).toEqual(["/workspace", "/api/photos", "/api/admin", "/api/estimate", "/admin"])
   })
 })
 
