@@ -84,6 +84,9 @@ describe("noindex estimate slugs", () => {
     expect(read("lib/estimates-store.ts")).toContain("sitemapEstimateSlugs")
     expect(read("app/estimates/[slug]/page.tsx")).toContain("estimateIsSearchIndexed")
     expect(read("app/estimates/[slug]/page.tsx")).toContain("listPublishedEstimates")
+    const crawl = read("scripts/check-inbound-links.py")
+    expect(crawl).toContain("NOINDEX_ESTIMATE_SLUGS")
+    expect(crawl).toContain("noindex,follow")
   })
 })
 

@@ -10,9 +10,10 @@ Fails when any sitemap URL other than /about, /contact, /terms, and /privacy
 has fewer than 3 contextual inbound links (links inside <main>), or when any
 link target is a redirect or a noindex page outside the allowed list.
 
-Allowed noindex targets (link-fixes.csv, "leave" rows, plus the header link
-that is still held): /estimate, /my-projects, and /workspace (including query
-strings). Noindex city pages are not allowed.
+Allowed noindex targets: /estimate, /my-projects, /workspace (including query
+strings), and the estimate slugs in data/noindex-estimate-slugs.ts. Those
+estimates stay linked and noindex,follow, so links on them still count.
+Noindex city pages are not allowed.
 """
 
 from __future__ import annotations
@@ -26,10 +27,19 @@ import sys
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from urllib.parse import urlsplit
 
 WEAK_EXEMPT = {"/about", "/contact", "/terms", "/privacy"}
 ALLOWED_NOINDEX = {"/estimate", "/my-projects", "/workspace"}
+SLUG_FILE = Path(__file__).resolve().parents[1] / "data" / "noindex-estimate-slugs.ts"
+
+
+def noindex_estimate_paths() -> set[str]:
+    """The committed noindex estimate list. Links to these pages are allowed, and their own links still count."""
+    text = SLUG_FILE.read_text()
+    block = text.split("NOINDEX_ESTIMATE_SLUGS = [", 1)[1].split("]", 1)[0]
+    return {f"/estimates/{slug}" for slug in re.findall(r'"([^"]+)"', block)}
 ASSET = re.compile(r"\.(png|jpg|jpeg|svg|ico|webp|css|js|xml|txt|pdf)$", re.I)
 
 
@@ -93,9 +103,9 @@ def path_only(target: str) -> str:
     return target.split("?")[0].rstrip("/") or "/"
 
 
-def allowed_noindex(target: str) -> bool:
+def allowed_noindex(target: str, held: set[str]) -> bool:
     path = path_only(target)
-    return path in ALLOWED_NOINDEX or target.startswith("/workspace?")
+    return path in ALLOWED_NOINDEX or path in held or target.startswith("/workspace?")
 
 
 def main() -> int:
@@ -104,6 +114,7 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
     origin = args.base.rstrip("/")
+    held = noindex_estimate_paths()
     opener = urllib.request.build_opener(NoRedirect)
 
     status, _headers, body = fetch(opener, origin + "/sitemap.xml")
@@ -151,10 +162,24 @@ def main() -> int:
 
     def check(path: str):
         status, headers, body = fetch(opener, origin + path)
-        record = {"status": status, "location": headers.get("location") or headers.get("Location"), "robots": "", "extra": True}
+        record = {
+            "status": status,
+            "location": headers.get("location") or headers.get("Location"),
+            "robots": "",
+            "main_links": [],
+            "chrome_links": [],
+            "extra": True,
+        }
         if status == 200:
             robots = re.search(r'<meta name="robots" content="([^"]*)"', body)
             record["robots"] = robots.group(1) if robots else ""
+            # Held estimates stay noindex,follow. Their in-body links still pass, so record them.
+            if path in held:
+                main_match = re.search(r"<main[\s\S]*?</main>", body)
+                main = main_match.group(0) if main_match else body
+                record["main_links"] = hrefs(main, origin)
+                chrome = body.replace(main, "") if main_match else ""
+                record["chrome_links"] = hrefs(chrome, origin)
         pages[path] = record
 
     with ThreadPoolExecutor(args.workers) as pool:
@@ -163,7 +188,11 @@ def main() -> int:
     inbound = collections.defaultdict(set)
     problems = []
     for source, record in pages.items():
-        if record.get("extra") or record.get("status") != 200:
+        # Sitemap pages count. So do the held noindex estimates: they stay public with noindex,follow,
+        # and a link on one of them still passes. Other extras (noindex city pages) do not count.
+        if record.get("status") != 200:
+            continue
+        if record.get("extra") and source not in held:
             continue
         for key in ("main_links", "chrome_links"):
             for target in record.get(key, []):
@@ -180,7 +209,7 @@ def main() -> int:
                     continue
                 if looked["status"] in (301, 302, 307, 308):
                     problems.append(f"{source} -> {target} is a {looked['status']} to {looked.get('location')}")
-                elif looked["status"] == 200 and "noindex" in (looked.get("robots") or "").lower() and not allowed_noindex(target):
+                elif looked["status"] == 200 and "noindex" in (looked.get("robots") or "").lower() and not allowed_noindex(target, held):
                     problems.append(f"{source} -> {target} is noindex")
                 elif looked["status"] not in (200,):
                     problems.append(f"{source} -> {target} returned {looked['status']}")
