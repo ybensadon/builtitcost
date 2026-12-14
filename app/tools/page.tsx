@@ -7,6 +7,7 @@ import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { toolsItemListLd } from "@/lib/jsonld"
 import { toolsShareImages } from "@/lib/share-image"
+import { TOOL_JOB_PAGE } from "@/lib/estimate-hub"
 
 const title = "Concrete calculator and project tools"
 const description =
@@ -20,12 +21,18 @@ export const metadata: Metadata = {
 }
 
 function ToolCard({ tool }: { tool: ToolDef }) {
+  const job = TOOL_JOB_PAGE[tool.slug]
   return (
-    <li>
+    <li className="flex min-w-0 flex-col">
       <Link href={`/tools/${tool.slug}`} className="flex h-full min-h-11 flex-col rounded-2xl border border-border bg-card p-4 hover:border-primary/40">
         <h3 className="text-2xl">{tool.name}</h3>
         <p className="mt-2 text-base leading-7 text-muted-foreground">{tool.summary}</p>
       </Link>
+      {job ? (
+        <Link href={job.href} className="btn-tertiary text-[14px]">
+          {job.label} estimate →
+        </Link>
+      ) : null}
     </li>
   )
 }
@@ -36,11 +43,12 @@ export default function ToolsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto grid max-w-6xl gap-8 px-4 py-10">
+      <main className="mx-auto grid max-w-[1280px] gap-8 px-5 lg:px-10 py-10">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsItemListLd(navTools)) }} />
         <ResourceCrumbs items={[{ href: "/", label: "Home" }, { label: "Calculators" }]} />
         <header className="max-w-3xl">
           <h1 className="text-4xl">{title}</h1>
+          <p className="mt-2 text-[13px] font-semibold tracking-[.08em] text-brick uppercase">Quantity calculators (materials only)</p>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
             Start with the concrete calculator for a slab, a footing, piers, or fence post holes. For the yard, the gravel calculator, mulch calculator, and soil calculator turn a bed or a drive into cubic yards. For framing and exteriors, use the lumber calculator, roofing calculator, or stair calculator, and the paint calculator when the walls are ready. Volumes use the same yard conversion as the materials list, and bags, boxes, bundles, and sheets round up. A payment calculator and published resale figures sit with the quote checker.
           </p>

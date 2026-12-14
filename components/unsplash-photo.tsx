@@ -14,14 +14,15 @@ export function PhotoScrim({ corner = "end" }: { corner?: "end" | "start" }) {
 
 export function PhotoCredit({ photo, className = "", corner = "end" }: { photo: ProjectPhotoCredit; className?: string; corner?: "end" | "start" }) {
   const label = creditLabel(photo)
-  const edge = corner === "start" ? "ml-2 mt-2" : "mr-2 mt-2"
+  // CLEANUP item 7: small, faint, text-only credit (no pill), still a real link with a 24 px hit area.
+  const edge = corner === "start" ? "ml-1.5 mt-1.5" : "mr-1.5 mt-1.5"
   return (
-    <span className={`z-30 inline-flex max-w-[calc(100%-0.75rem)] items-center rounded-full bg-black/55 px-2 shadow-[0_1px_2px_rgba(0,0,0,0.45)] backdrop-blur-[2px] ${edge} ${className}`}>
-      <a href={creditHref(photo)} title={label} className="inline-flex min-h-6 min-w-0 items-center text-[11px] leading-none font-medium text-white">
+    <span className={`photo-credit z-30 inline-flex max-w-[calc(100%-0.75rem)] items-center text-white/70 [text-shadow:0_1px_1px_rgba(0,0,0,.4)] ${edge} ${className}`}>
+      <a href={creditHref(photo)} title={label} className="inline-flex min-h-6 min-w-0 items-center text-[10px] leading-none font-medium">
         <span className="min-w-0 truncate">{creditPillName(photo)}</span>
       </a>
-      <span aria-hidden="true" className="inline-flex min-h-6 shrink-0 items-center px-[3px] text-[11px] leading-none text-white/80">/</span>
-      <a href={unsplashHref()} title="Unsplash" className="inline-flex min-h-6 shrink-0 items-center text-[11px] leading-none font-medium text-white">
+      <span aria-hidden="true" className="inline-flex min-h-6 shrink-0 items-center px-[3px] text-[10px] leading-none">/</span>
+      <a href={unsplashHref()} title="Unsplash" className="inline-flex min-h-6 shrink-0 items-center text-[10px] leading-none font-medium">
         Unsplash
       </a>
     </span>

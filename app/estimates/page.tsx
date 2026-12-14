@@ -19,7 +19,7 @@ export default function EstimatesPage(props: {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-4 py-10">
+      <main className="mx-auto max-w-[1280px] px-5 lg:px-10 py-10">
         <h1 className="text-4xl">Estimate library</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Every project BuildItCost generates with its AI tools gets its own page, and projects visitors create are kept for others to use. Start from one close to your job, or open a blank workspace.

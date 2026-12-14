@@ -15,6 +15,7 @@ import { SharePanel } from "@/components/share-panel"
 import { ShoppingList } from "@/components/shopping-list"
 import { TierPreview } from "@/components/tier-preview"
 import { UnsplashPhoto } from "@/components/unsplash-photo"
+import { MobileSummaryBar } from "@/components/mobile-summary-bar"
 import { estimateToCsv } from "@/lib/csv"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
@@ -96,13 +97,13 @@ export function ResultView({
               {project.name} · {tierLabel[input.tier]} · {Math.round(estimate.floorArea).toLocaleString("en-US")} sq ft
             </div>
             <h1 className="mt-1 font-display text-[38px] leading-[1.02] font-extrabold lg:text-[52px]">{headline}</h1>
-            <p className="mt-1.5 text-[16px] text-ink-soft">Your shopping list, with the waste already counted. Prices from the {PRICE_AS_OF} price file.</p>
+            <p className="mt-1.5 text-[16px] text-ink-soft">Materials list, with the waste already counted. Prices from the {PRICE_AS_OF} price file.</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-[14.5px] font-semibold">
           <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-white">Print list</button>
           <button type="button" onClick={() => setShareOpen(true)} className="min-h-11 rounded-full border border-line bg-white px-5 py-2.5">Share link</button>
-          <Link href="/start" className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 py-2.5">Start over</Link>
+          <Link href={`/${project.guideSlug}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 py-2.5">Back to the cost page</Link>
         </div>
       </div>
 
@@ -113,134 +114,9 @@ export function ResultView({
         <Cue icon="permit" label="Permit" title={plan.permits[0]?.title ?? "Check locally"} detail={plan.permits[0]?.detail ?? "Ask your building department."} clamp={!permitOpen} onMore={() => setPermitOpen(true)} href="#permits" />
       </div>
 
-      <div className="mt-9 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_468px] xl:gap-12">
-        <div className="min-w-0 space-y-8">
-          <section className="overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-sm">
-            <div className="flex items-center justify-between px-5 pt-4">
-              <div className="inline-flex rounded-full bg-sand p-1 text-[14px] font-semibold">
-                {(["sketch", "preview", "photos"] as const).map((item) => (
-                  <button key={item} type="button" onClick={() => setTab(item)} className={`min-h-11 rounded-full px-4 py-1.5 ${tab === item ? "bg-white shadow-sm" : "text-ink-soft"}`}>
-                    {item === "sketch" ? "Sketch" : item === "preview" ? "3D preview" : "Photos"}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="m-4 overflow-hidden rounded-2xl border border-line">
-              {tab === "sketch" ? <DimensionSketch subject={subject} compact /> : null}
-              {tab === "preview" ? <IsoPreview input={input} /> : null}
-              {tab === "photos" ? (
-                photo ? <UnsplashPhoto photo={photo} width={1400} height={900} className="aspect-[16/10] w-full object-cover" linked /> : <p className="p-6 text-sm text-ink-soft">No photo for this project type yet.</p>
-              ) : null}
-            </div>
-            {tab === "sketch" ? <p className="px-5 pb-4 text-[12.5px] text-ink-mute">Planning sketch, not a survey.</p> : <div className="pb-4" />}
-          </section>
-
-          <section className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm lg:p-7">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display text-[26px] font-bold">Adjust your project</h2>
-              <Link href={workspaceHref(input)} className="text-[13px] font-semibold text-brick">Advanced</Link>
-            </div>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              <NumberField label="Length" value={input.lengthFt} onChange={(lengthFt) => setInput({ ...input, lengthFt })} />
-              <NumberField label="Width" value={input.widthFt} onChange={(widthFt) => setInput({ ...input, widthFt })} />
-              <div>
-                <div className="text-[14px] font-semibold">Finish level</div>
-                <div className="mt-2.5 grid grid-cols-3 rounded-full bg-sand p-1 text-[14px] font-semibold">
-                  {(["budget", "midrange", "premium"] as const).map((tier) => (
-                    <button key={tier} type="button" onClick={() => setInput({ ...input, tier })} className={`min-h-11 rounded-full py-2 ${input.tier === tier ? "bg-white shadow-sm" : "text-ink-soft"}`}>
-                      {tierLabel[tier]}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <div className="text-[14px] font-semibold">Where is it?</div>
-                <p className="mt-2.5 flex min-h-11 items-center justify-between rounded-full border border-line bg-paper px-4 py-2.5 text-[15px] font-medium">
-                  {input.city && input.state ? `${input.city}, ${input.state}` : "National average"}
-                  <span className="mono text-[12px] text-ink-mute">{estimate.regionLabel} · {estimate.multiplier}×</span>
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <BuildChecklist steps={plan.steps} lines={estimate.lines} storageKey={storageKey} />
-
-          <section id="tools" className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm lg:p-7">
-            <h2 className="font-display text-[26px] font-bold">Tools you’ll need</h2>
-            <p className="mt-1 text-[14.5px] text-ink-soft">Tick what you already own. The rest is to buy or rent, and none of it is in the materials total.</p>
-            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-[15px] font-medium md:grid-cols-3">
-              {plan.tools.map((tool) => (
-                <li key={tool}>
-                  <label className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-paper px-3.5 py-3">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(ownedTools[tool])}
-                      onChange={() => {
-                        setOwnedTools((current) => {
-                          const next = { ...current, [tool]: !current[tool] }
-                          localStorage.setItem(`builditcost.tools.${storageKey}`, JSON.stringify(next))
-                          return next
-                        })
-                      }}
-                      className="size-5 accent-sage"
-                    />
-                    <span className={ownedTools[tool] ? "text-ink-mute line-through" : ""}>{tool}</span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-[14px] text-ink-soft">To buy or rent: {plan.tools.filter((tool) => !ownedTools[tool]).join(", ") || "nothing else"}.</p>
-          </section>
-
-          <section className="grid gap-6 md:grid-cols-2">
-            <div id="permits" className="rounded-[1.75rem] border border-line bg-sand p-6">
-              <h3 className="font-display text-[20px] font-bold">Check before you build</h3>
-              <ul className="mt-3 space-y-3 text-[14.5px] leading-relaxed text-ink-soft">
-                {plan.permits.map((item) => (
-                  <li key={item.id}><b className="text-ink">{item.title}.</b> {item.detail}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-[1.75rem] border border-tape/50 bg-tape-soft p-6">
-              <h3 className="font-display text-[20px] font-bold">Watch out</h3>
-              <ul className="mt-3 space-y-3 text-[14.5px] leading-relaxed text-ink-soft">
-                {plan.watchouts.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-          </section>
-
-          {paragraphs.length > 0 ? (
-            <section className="max-w-3xl space-y-4 text-[17px] leading-7 text-ink-soft">
-              <h2 className="font-display text-[34px] font-extrabold text-ink">The full note</h2>
-              {paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
-            </section>
-          ) : null}
-
-          {faq.length > 0 ? (
-            <section className="divide-y divide-line border-y border-line">
-              {faq.map((item) => (
-                <details key={item.question} className="group py-5">
-                  <summary className="flex items-center justify-between gap-6">
-                    <span className="font-display text-[21px] font-semibold">{item.question}</span>
-                    <span className="chev grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white">+</span>
-                  </summary>
-                  <p className="mt-3 max-w-[620px] text-[16.5px] leading-relaxed text-ink-soft">{item.answer}</p>
-                </details>
-              ))}
-            </section>
-          ) : null}
-
-          <DiyPanel type={input.projectType} />
-          <TierPreview input={input} />
-
-          <section className="grid gap-4 sm:grid-cols-3">
-            <NextCard kicker="Got a quote?" href="/quote-checker" title="Check a contractor’s total against this list" />
-            <NextCard kicker="Paying over time?" href="/tools/financing-calculator" title="Try the payment calculator" />
-            <NextCard kicker="Want the math?" href="/methodology" title="How this list was counted" />
-          </section>
-        </div>
-
-        <aside className="self-start lg:sticky lg:top-[88px]">
+      {/* CLEANUP item 8: the list leads (8 columns) with the summary beside it (4, sticky). How-to sections follow, collapsed. */}
+      <div className="mt-9 grid items-start gap-8 lg:grid-cols-12 lg:gap-6">
+        <div className="min-w-0 lg:col-span-8">
           <ShoppingList
             lines={estimate.lines}
             laborLow={estimate.laborLow}
@@ -265,16 +141,144 @@ export function ResultView({
             onShare={() => setShareOpen(true)}
             onCsv={downloadCsv}
           />
+        </div>
+
+        <aside className="min-w-0 self-start lg:sticky lg:top-[88px] lg:col-span-4">
+          <section className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm">
+            <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">Materials subtotal</div>
+            <div className="mono mt-1 font-display text-[34px] leading-none font-extrabold">{formatMoney(materialsTotal)}</div>
+            <p className="mt-2 text-[13.5px] text-ink-soft">
+              Materials only; installed cost is on the{" "}
+              <Link href={`/${project.guideSlug}`} className="font-semibold text-brick underline underline-offset-2">estimate →</Link>
+            </p>
+            <div className="mt-6 grid gap-6">
+              <NumberField label="Length" value={input.lengthFt} onChange={(lengthFt) => setInput({ ...input, lengthFt })} />
+              <NumberField label="Width" value={input.widthFt} onChange={(widthFt) => setInput({ ...input, widthFt })} />
+              <div>
+                <div className="text-[14px] font-semibold">Where is it?</div>
+                <p className="mt-2.5 flex min-h-11 items-center justify-between gap-2 rounded-full border border-line bg-paper px-4 py-2.5 text-[15px] font-medium">
+                  {input.city && input.state ? `${input.city}, ${input.state}` : "National average"}
+                  <span className="mono text-[12px] text-ink-mute">{estimate.regionLabel} · {estimate.multiplier}×</span>
+                </p>
+              </div>
+              <Link href={workspaceHref(input)} className="btn-tertiary text-[14px]">Advanced: sketch your layout</Link>
+            </div>
+          </section>
         </aside>
+
+        <div className="min-w-0 space-y-4 lg:col-span-8">
+          <Collapsed title="Is this a DIY job?">
+            <DiyPanel type={input.projectType} />
+          </Collapsed>
+          <Collapsed title="Build checklist">
+            <BuildChecklist steps={plan.steps} lines={estimate.lines} storageKey={storageKey} />
+          </Collapsed>
+          <Collapsed title="Tools and permits" id="tools">
+            <p className="text-[14.5px] text-ink-soft">Tick what you already own. The rest is to buy or rent, and none of it is in the materials total.</p>
+            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-[15px] font-medium md:grid-cols-3">
+              {plan.tools.map((tool) => (
+                <li key={tool}>
+                  <label className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-paper px-3.5 py-3">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(ownedTools[tool])}
+                      onChange={() => {
+                        setOwnedTools((current) => {
+                          const next = { ...current, [tool]: !current[tool] }
+                          localStorage.setItem(`builditcost.tools.${storageKey}`, JSON.stringify(next))
+                          return next
+                        })
+                      }}
+                      className="size-5 accent-sage"
+                    />
+                    <span className={ownedTools[tool] ? "text-ink-mute line-through" : ""}>{tool}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[14px] text-ink-soft">To buy or rent: {plan.tools.filter((tool) => !ownedTools[tool]).join(", ") || "nothing else"}.</p>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div id="permits" className="rounded-[1.25rem] border border-line bg-sand p-5">
+                <h3 className="font-display text-[20px] font-bold">Check before you build</h3>
+                <ul className="mt-3 space-y-3 text-[14.5px] leading-relaxed text-ink-soft">
+                  {plan.permits.map((item) => (
+                    <li key={item.id}><b className="text-ink">{item.title}.</b> {item.detail}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-[1.25rem] border border-tape/50 bg-tape-soft p-5">
+                <h3 className="font-display text-[20px] font-bold">Watch out</h3>
+                <ul className="mt-3 space-y-3 text-[14.5px] leading-relaxed text-ink-soft">
+                  {plan.watchouts.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+            </div>
+          </Collapsed>
+          <Collapsed title="Paying over time?">
+            <p className="text-[15px] text-ink-soft">
+              The <Link href="/tools/financing-calculator" className="font-semibold text-brick underline underline-offset-2">payment calculator</Link> shows monthly payments for any total.
+            </p>
+          </Collapsed>
+          <Collapsed title="Sketch and 3D preview">
+            <div className="inline-flex rounded-full bg-sand p-1 text-[14px] font-semibold">
+              {(["sketch", "preview", "photos"] as const).map((item) => (
+                <button key={item} type="button" onClick={() => setTab(item)} className={`min-h-11 rounded-full px-4 py-1.5 ${tab === item ? "bg-white shadow-sm" : "text-ink-soft"}`}>
+                  {item === "sketch" ? "Sketch" : item === "preview" ? "3D preview" : "Photos"}
+                </button>
+              ))}
+            </div>
+            <div className="mt-4 overflow-hidden rounded-2xl border border-line">
+              {tab === "sketch" ? <DimensionSketch subject={subject} compact /> : null}
+              {tab === "preview" ? <IsoPreview input={input} /> : null}
+              {tab === "photos" ? (
+                photo ? <UnsplashPhoto photo={photo} width={1400} height={900} className="aspect-[16/10] w-full object-cover" linked /> : <p className="p-6 text-sm text-ink-soft">No photo for this project type yet.</p>
+              ) : null}
+            </div>
+            {tab === "sketch" ? <p className="mt-2 text-[12.5px] text-ink-mute">Planning sketch, not a survey.</p> : null}
+          </Collapsed>
+          <Collapsed title="Compare quality levels">
+            <div className="text-[14px] font-semibold">Finish level</div>
+            <div className="mt-2.5 grid max-w-md grid-cols-3 rounded-full bg-sand p-1 text-[14px] font-semibold">
+              {(["budget", "midrange", "premium"] as const).map((tier) => (
+                <button key={tier} type="button" onClick={() => setInput({ ...input, tier })} className={`min-h-11 rounded-full py-2 ${input.tier === tier ? "bg-white shadow-sm" : "text-ink-soft"}`}>
+                  {tierLabel[tier]}
+                </button>
+              ))}
+            </div>
+            <div className="mt-4">
+              <TierPreview input={input} />
+            </div>
+          </Collapsed>
+
+          {paragraphs.length > 0 ? (
+            <section className="max-w-3xl space-y-4 pt-6 text-[17px] leading-7 text-ink-soft">
+              <h2 className="font-display text-[34px] font-extrabold text-ink">The full note</h2>
+              {paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
+            </section>
+          ) : null}
+
+          {faq.length > 0 ? (
+            <section className="divide-y divide-line border-y border-line">
+              {faq.map((item) => (
+                <details key={item.question} className="group py-5">
+                  <summary className="flex items-center justify-between gap-6">
+                    <span className="font-display text-[21px] font-semibold">{item.question}</span>
+                    <span className="chev grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white">+</span>
+                  </summary>
+                  <p className="mt-3 max-w-[620px] text-[16.5px] leading-relaxed text-ink-soft">{item.answer}</p>
+                </details>
+              ))}
+            </section>
+          ) : null}
+
+          <section className="grid gap-4 pt-4 sm:grid-cols-2">
+            <NextCard kicker="Got a quote?" href="/quote-checker" title="Check a contractor’s total against this list" />
+            <NextCard kicker="Want the math?" href="/methodology" title="How this list was counted" />
+          </section>
+        </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between bg-night px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-white lg:hidden">
-        <div>
-          <div className="text-[11px] tracking-wider text-white/60 uppercase">Materials total</div>
-          <div className="mono font-display text-[26px] leading-none font-extrabold">{formatMoney(materialsTotal)}</div>
-        </div>
-        <a href="#shopping-list" className="inline-flex min-h-11 items-center rounded-full bg-tape px-5 py-3 text-[15px] font-semibold text-ink">View list</a>
-      </div>
+      <MobileSummaryBar label="Materials total" value={formatMoney(materialsTotal)} href="#shopping-list" action="View list" testId="list-mobile-bar" />
       <SharePanel input={input} name={headline} materialTotal={estimate.materialTotal} open={shareOpen} onClose={() => setShareOpen(false)} />
     </div>
   )
@@ -346,5 +350,17 @@ function NextCard({ kicker, href, title }: { kicker: string; href: string; title
       <div className="text-[11.5px] font-semibold tracking-[.09em] text-brick uppercase">{kicker}</div>
       <div className="mt-1 font-display text-[20px] font-bold">{title} →</div>
     </Link>
+  )
+}
+
+function Collapsed({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
+  return (
+    <details id={id} className="group rounded-[1.25rem] border border-line bg-white p-5 shadow-sm lg:p-6">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-[21px] font-bold [&::-webkit-details-marker]:hidden">
+        {title}
+        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-sand text-sm transition group-open:rotate-180">▾</span>
+      </summary>
+      <div className="mt-4">{children}</div>
+    </details>
   )
 }

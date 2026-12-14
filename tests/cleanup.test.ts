@@ -1,0 +1,98 @@
+import { existsSync, readFileSync } from "node:fs"
+import { describe, expect, it } from "vitest"
+import { ESTIMATOR_PAGE_PATHS, NAV_LINKS, showHeaderCta } from "@/components/site-nav"
+import { projectList } from "@/data/projects"
+import { hubUnitLabel, TOOL_JOB_PAGE } from "@/lib/estimate-hub"
+import { planningPlaces } from "@/lib/planning"
+import { metadata as hubMetadata } from "@/app/estimate/page"
+
+const read = (path: string) => readFileSync(path, "utf8")
+
+describe("CLEANUP 2: header nav", () => {
+  it("has four plain items and no Sample estimates or Projects item", () => {
+    expect(NAV_LINKS.map((link) => link.label)).toEqual(["Cost estimates", "Guides", "Calculators", "Check a quote"])
+    expect(NAV_LINKS.find((link) => link.label === "Cost estimates")?.href).toBe("/estimate")
+  })
+  it("shows one CTA, hidden where an estimator is already on screen", () => {
+    expect(showHeaderCta("/")).toBe(true)
+    expect(showHeaderCta("/guides")).toBe(true)
+    for (const path of ESTIMATOR_PAGE_PATHS) expect(showHeaderCta(path)).toBe(false)
+    const nav = read("components/site-nav.tsx")
+    expect(nav).toContain("Estimate a project")
+    expect(nav).not.toContain("Start a project")
+    expect(nav).not.toContain('href="/start"')
+  })
+})
+
+describe("CLEANUP 3-5: home hero", () => {
+  const home = read("app/page.tsx")
+  it("uses one job picker and no /start links or Start a project band", () => {
+    expect(home).toContain("<QuickStart />")
+    expect(home).not.toContain('href="/start"')
+    expect(home).not.toContain("startHref")
+    expect(home).not.toContain("Start a project")
+  })
+  it("de-duplicates the city list", () => {
+    const labels = planningPlaces().map((place) => place.label)
+    expect(new Set(labels).size).toBe(labels.length)
+  })
+})
+
+describe("CLEANUP 6: estimate hub", () => {
+  it("is noindex and lists every project with a unit line", () => {
+    expect(hubMetadata.robots).toMatchObject({ index: false })
+    for (const project of projectList) expect(hubUnitLabel(project)).toMatch(/^per /)
+    expect(read("app/sitemap.ts")).not.toContain('"/estimate"')
+  })
+})
+
+describe("CLEANUP 7: photo credits", () => {
+  it("are small, faint and text-only", () => {
+    const src = read("components/unsplash-photo.tsx")
+    expect(src).not.toContain("bg-black/55")
+    expect(src).not.toContain("rounded-full bg-black")
+    expect(src).toContain("text-[10px]")
+    expect(src).toContain("text-white/70")
+    expect(src).toContain("min-h-6")
+  })
+})
+
+describe("CLEANUP 1, 11, 14, 15, 16: grid, footer, buttons, bars, spacing", () => {
+  it("public pages use the header container", () => {
+    for (const file of ["components/guide-screen.tsx", "app/tools/page.tsx", "app/guides/page.tsx", "app/guides/[slug]/page.tsx", "app/quote-checker/page.tsx", "app/estimates/page.tsx", "app/locations/page.tsx"]) {
+      const src = read(file)
+      expect(src, file).not.toContain("max-w-6xl")
+      expect(src, file).toContain("max-w-[1280px]")
+    }
+    expect(read("components/guide-screen.tsx")).toContain("lg:grid-cols-12")
+  })
+  it("footer sits on the 12-column grid", () => {
+    const src = read("components/site-chrome.tsx")
+    expect(src).toContain("lg:grid-cols-12")
+    expect(src).not.toContain("lg:grid-cols-[1.3fr_1fr_1fr_1.2fr_1.2fr]")
+  })
+  it("defines one primary, secondary and tertiary button", () => {
+    const css = read("app/globals.css")
+    for (const name of [".btn-primary", ".btn-secondary", ".btn-tertiary"]) expect(css).toContain(name)
+  })
+  it("the /list page uses the shared mobile summary bar", () => {
+    const src = read("components/result-view.tsx")
+    expect(src).toContain("<MobileSummaryBar")
+    expect(src).toContain("Compare quality levels")
+    expect(src).toContain("Materials only; installed cost is on the")
+  })
+  it("financing is a collapsed panel below the guide content", () => {
+    const src = read("components/guide-screen.tsx")
+    expect(src).toContain("Paying over time?")
+    expect(src.indexOf("<FaqSection")).toBeLessThan(src.indexOf("Paying over time?"))
+  })
+})
+
+describe("CLEANUP 9: calculators point to job estimates", () => {
+  it("only links to cost pages that exist", () => {
+    for (const { href } of Object.values(TOOL_JOB_PAGE)) {
+      expect(existsSync(`app${href}/page.tsx`), href).toBe(true)
+    }
+    expect(read("app/tools/page.tsx")).toContain("Quantity calculators (materials only)")
+  })
+})

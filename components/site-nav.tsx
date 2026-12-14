@@ -4,18 +4,26 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
+/** CLEANUP item 2: four plain nav items and one CTA. Sample estimates moved to the hub and the footer. */
 export const NAV_LINKS = [
-  { href: "/#projects", label: "Projects", match: ["/"] },
-  { href: "/estimates", label: "Sample estimates", match: ["/estimates", "/locations"] },
+  { href: "/estimate", label: "Cost estimates", match: ["/estimate"] },
+  { href: "/guides", label: "Guides", match: ["/guides", "/methodology"] },
   { href: "/tools", label: "Calculators", match: ["/tools"] },
   { href: "/quote-checker", label: "Check a quote", match: ["/quote-checker"] },
-  { href: "/guides", label: "Guides", match: ["/guides", "/methodology"] },
 ]
+
+/** Pages where an estimator is already on screen, so the header CTA is hidden. */
+export const ESTIMATOR_PAGE_PATHS: readonly string[] = ["/estimate", "/roofing-cost", "/interior-painting-cost", "/flooring-cost"]
+
+export function showHeaderCta(pathname: string | null): boolean {
+  return !ESTIMATOR_PAGE_PATHS.includes(pathname ?? "")
+}
 
 export function SiteNav() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const cta = showHeaderCta(pathname)
 
   useEffect(() => {
     if (!open) return
@@ -32,9 +40,7 @@ export function SiteNav() {
     <div className="ml-auto flex items-center gap-2">
       <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 text-[15px] font-medium md:flex">
         {NAV_LINKS.map((link) => {
-          const active = link.match.some((prefix) =>
-            prefix === "/" ? pathname === "/" : pathname === prefix || pathname.startsWith(`${prefix}/`),
-          )
+          const active = link.match.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
           return (
             <Link
               key={link.href}
@@ -74,20 +80,19 @@ export function SiteNav() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/my-projects" className="inline-flex min-h-11 items-center rounded-xl px-3 text-base font-medium" onClick={() => setOpen(false)}>
-              My projects
-            </Link>
-        </nav>
-      </div>
+            {cta ? (
+              <Link href="/estimate" className="btn-primary mt-2 min-h-11" onClick={() => setOpen(false)}>
+                Estimate a project <span aria-hidden>→</span>
+              </Link>
+            ) : null}
+          </nav>
+        </div>
       ) : null}
-      <Link
-        href="/start"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brick py-2.5 pr-4 pl-5 text-[15px] font-semibold text-white shadow-[inset_0_-2px_0_rgba(0,0,0,.2)]"
-      >
-        <span className="hidden sm:inline">Start a project</span>
-        <span className="sm:hidden">Start</span>
-        <span aria-hidden>→</span>
-      </Link>
+      {cta ? (
+        <Link href="/estimate" className="btn-primary header-cta hidden min-h-11 px-5 text-[15px] sm:inline-flex">
+          Estimate a project <span aria-hidden>→</span>
+        </Link>
+      ) : null}
     </div>
   )
 }
