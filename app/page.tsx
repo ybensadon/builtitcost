@@ -13,7 +13,7 @@ import { computeEstimate, createInput } from "@/lib/estimate"
 import { homeFaqs } from "@/lib/home-faq"
 import { formatMoney, formatQty } from "@/lib/format"
 import { getEstimate } from "@/lib/estimates-store"
-import { planningPlaces, startHref, startInput, typicalSizeRow } from "@/lib/planning"
+import { planningPlaces, startInput, typicalSizeRow } from "@/lib/planning"
 import type { ProjectType } from "@/lib/types"
 
 const headline = "Concrete calculator and material lists"
@@ -71,19 +71,19 @@ export default async function HomePage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-tape/50 bg-tape-soft px-3.5 py-1.5 text-[13px] font-medium text-tape-deep">
                 <span className="size-1.5 rounded-full bg-tape" />
-                Free · No account · Prices dated {PRICE_AS_OF}
+                No account · Prices dated {PRICE_AS_OF}
               </div>
               <h1 className="mt-5 font-display text-[44px] leading-[1.02] font-extrabold text-balance sm:text-[56px] lg:text-[68px]">
                 Count the materials before you <span className="tick-under">spend a dime.</span>
               </h1>
               <p className="mt-5 max-w-[540px] text-[18px] leading-relaxed text-ink-soft lg:text-[19px]">{lede}</p>
-              <QuickStart places={places} />
+              <QuickStart />
               <div className="mt-4 flex flex-wrap items-center gap-2 text-[14px]">
                 <span className="mr-1 text-ink-mute">Try:</span>
                 {(["deck", "fence", "shed", "kitchen", "bathroom"] as ProjectType[]).map((type) => (
-                  <Link key={type} href={startHref({ type })} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3.5 font-medium">{projectMeta(type).name}</Link>
+                  <Link key={type} href={`/${projectMeta(type).guideSlug}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3.5 font-medium">{projectMeta(type).name}</Link>
                 ))}
-                <Link href="#projects" className="inline-flex min-h-11 items-center px-3.5 font-semibold text-brick">All 26 projects →</Link>
+                <Link href="#projects" className="inline-flex min-h-11 items-center px-3.5 font-semibold text-brick">All projects →</Link>
               </div>
               <div className="mt-6 max-w-[680px]">
                 <PhotoStartEntry />
@@ -93,7 +93,7 @@ export default async function HomePage() {
               <div className="relative aspect-[5/6] max-h-[640px] w-full overflow-hidden rounded-[1.75rem] shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)] lg:aspect-[4/5]">
                 <UnsplashPhoto photo={unsplashPhotos.shed2} width={1100} height={1300} className="size-full object-cover" linked corner="start" alt="A small blue backyard shed" />
               </div>
-              <div className="absolute -left-2 bottom-8 w-[320px] -rotate-2 lg:-left-10 lg:w-[390px]">
+              <div className="absolute -left-2 bottom-8 w-[min(320px,calc(100%-8px))] -rotate-2 lg:-left-10 lg:w-[390px]">
                 <div className="receipt mt-[9px] rounded-b-md px-5 pt-5 pb-4 shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)]">
                   <div className="flex items-center justify-between">
                     <div className="font-display text-[15px] font-bold">Your shopping list</div>
@@ -117,7 +117,7 @@ export default async function HomePage() {
                   </div>
                 </div>
               </div>
-              <div className="absolute -right-2 top-10 rotate-2 rounded-2xl border border-line bg-white px-4 py-3 shadow-sm lg:-right-8">
+              <div className="absolute right-2 top-10 hidden rotate-2 rounded-2xl border border-line bg-white px-4 py-3 shadow-sm sm:block lg:right-2">
                 <div className="text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">Plan for</div>
                 <div className="font-display text-[22px] leading-tight font-bold">2–4 days</div>
                 <div className="text-[12px] text-ink-soft">two people stand the walls</div>
@@ -129,10 +129,10 @@ export default async function HomePage() {
         <section className="border-y border-line bg-white/60">
           <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-8 gap-y-4 px-5 py-5 text-[14px] lg:grid-cols-4 lg:px-10">
             {[
-              ["Free, no account", "A draft stays in your browser"],
-              ["Dated price file", `${PRICE_AS_OF}, by region`],
-              ["Waste counted per line", "Rounded to boxes, sheets, bundles"],
-              ["No contact info needed", "No name or email for the quick estimate"],
+              ["No account", "A draft stays in your browser"],
+              ["Dated prices, AI-assisted", `${PRICE_AS_OF} price file`],
+              ["Labor adjusted by ZIP", "BLS wage data for your area"],
+              ["No contact info needed", "No name or email for an estimate"],
             ].map(([title, copy]) => (
               <div key={title} className="flex items-center gap-3">
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sage-soft text-sage">✓</span>
@@ -142,7 +142,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section id="projects" className="mx-auto max-w-[1280px] px-5 pt-20 lg:px-10">
+        <section id="projects" className="mx-auto max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24">
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="text-[13px] font-semibold tracking-[.1em] text-brick uppercase">Step 1</div>
@@ -157,7 +157,7 @@ export default async function HomePage() {
               const estimate = computeEstimate(startInput({ type }))
               return (
                 <div key={type} className="relative overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-sm">
-                <Link href={startHref({ type })} className="block">
+                <Link href={`/${meta.guideSlug}`} className="block">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <UnsplashPhoto photo={unsplashPhotos[photo]} width={700} height={520} className="size-full object-cover" />
                   </div>
@@ -186,7 +186,7 @@ export default async function HomePage() {
 
         <HomeCalculators />
 
-        <section className="mx-auto max-w-[1280px] px-5 pt-24 lg:px-10">
+        <section className="mx-auto max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24">
           <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-sand px-6 py-12 lg:px-14 lg:py-16">
             <div className="ruler absolute top-0 right-0 left-0" />
             <div className="mx-auto max-w-[640px] text-center">
@@ -210,13 +210,13 @@ export default async function HomePage() {
         </section>
 
         {published.length > 0 ? (
-          <section className="mx-auto max-w-[1280px] px-5 pt-24 lg:px-10">
+          <section className="mx-auto max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24">
             <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="text-[13px] font-semibold tracking-[.1em] text-brick uppercase">From the library</div>
                 <h2 className="mt-1.5 font-display text-[38px] leading-[1.05] font-extrabold lg:text-[46px]">Start from a list that is already built</h2>
               </div>
-              <Link href="/estimates" className="font-semibold text-brick">Browse the library →</Link>
+              <Link href="/estimates" className="btn-tertiary">All sample estimates →</Link>
             </div>
             <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
               {published.map((item) => (
@@ -242,7 +242,7 @@ export default async function HomePage() {
           </section>
         ) : null}
 
-        <section className="mx-auto max-w-[1280px] px-5 pt-24 lg:px-10">
+        <section className="mx-auto max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24">
           <FaqSection
             title="What people ask first"
             intro="Straight answers, no sales pitch."
@@ -250,14 +250,11 @@ export default async function HomePage() {
           />
         </section>
 
-        <section className="mx-auto max-w-[1280px] px-5 pt-24 lg:px-10">
-          <div className="relative flex flex-col items-start justify-between gap-8 overflow-hidden rounded-[1.75rem] bg-tape px-7 py-12 lg:flex-row lg:items-center lg:px-16 lg:py-16">
+        <section className="mx-auto max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24">
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-tape px-7 py-12 lg:px-16 lg:py-16">
             <div className="ruler absolute right-0 bottom-0 left-0 rotate-180 opacity-40" />
-            <div>
-              <h2 className="max-w-[640px] font-display text-[36px] leading-[1.03] font-extrabold lg:text-[48px]">Know what to buy before you walk into the store.</h2>
-              <p className="mt-3 text-[17px] text-ink/75">Three questions. One shopping list. Free.</p>
-            </div>
-            <Link href="/start" className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-ink px-8 py-4 text-[17px] font-semibold text-white">Start a project →</Link>
+            <h2 className="max-w-[640px] font-display text-[36px] leading-[1.03] font-extrabold lg:text-[48px]">Know what it costs before you call a contractor.</h2>
+            <QuickStart id="footer-job" />
           </div>
         </section>
       </main>

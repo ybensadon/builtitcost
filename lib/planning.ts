@@ -300,7 +300,8 @@ export function planningPlaces(): PlanningPlace[] {
   const seen = new Set<string>()
   const cities: PlanningPlace[] = []
   for (const sample of samples) {
-    const key = `${sample.regionId}|${sample.city}|${sample.state}`
+    // One entry per city: the same city can appear on samples from two regions (CLEANUP item 5).
+    const key = `${sample.city}|${sample.state}`
     if (seen.has(key)) continue
     seen.add(key)
     cities.push({

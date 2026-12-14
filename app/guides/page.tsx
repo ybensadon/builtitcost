@@ -19,7 +19,7 @@ export default function GuidesPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto grid max-w-6xl gap-10 px-4 py-10">
+      <main className="mx-auto grid max-w-[1280px] gap-10 px-5 lg:px-10 py-10">
         <ResourceCrumbs items={[{ href: "/", label: "Home" }, { label: "Guides" }]} />
         <header className="max-w-3xl">
           <h1 className="text-4xl">Guides</h1>

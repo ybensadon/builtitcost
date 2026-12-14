@@ -35,17 +35,17 @@ export function SiteFooter({ leaveBarRoom = false }: { leaveBarRoom?: boolean } 
   const photos = Object.values(unsplashPhotos)
   return (
     <footer className={`no-print mt-24 bg-night text-white${leaveBarRoom ? " max-lg:pb-[calc(7rem+env(safe-area-inset-bottom))]" : ""}`}>
-      <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 md:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr_1.2fr] lg:px-10">
-        <div>
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 md:grid-cols-3 lg:grid-cols-12 lg:gap-6 lg:px-10 [&>*]:min-w-0 lg:[&>*]:col-span-2">
+        <div className="lg:!col-span-4">
           <div className="flex items-center gap-2.5 font-display text-[21px] font-bold">
             <LogoMark />
             {SITE_NAME}
           </div>
           <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/65">
-            Sketch the work, count the materials, and take a shopping list to the store. Free, and no account.
+            Price the job, count the materials, and take a shopping list to the store. No account.
           </p>
           <p className="mt-4 max-w-[320px] text-[12px] text-white/45">
-            Material prices are planning averages from a dated price file, not supplier or contractor quotes. Labor is a separate range.
+            AI-assisted planning estimates from a dated price file and BLS wage data. Not quotes.
           </p>
         </div>
         <FooterCol title="Plan" links={[
@@ -61,6 +61,7 @@ export function SiteFooter({ leaveBarRoom = false }: { leaveBarRoom?: boolean } 
           ["/guides/checklists", "Checklists"],
           ["/guides/permit-basics", "Permit basics"],
           ["/guides/how-to-read-a-quote", "How to read a quote"],
+          ["/estimates", "Sample estimates"],
           ["/my-projects", "My projects"],
         ]} />
         <FooterCol title="Popular calculators" links={footerTools().map((tool): [string, string] => [tool.href, tool.name])} />

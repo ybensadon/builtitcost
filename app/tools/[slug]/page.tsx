@@ -62,7 +62,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10">
+      <main className="mx-auto grid min-w-0 max-w-[1280px] gap-8 px-5 lg:px-10 py-10">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }} />
         <ResourceCrumbs items={crumbs} />

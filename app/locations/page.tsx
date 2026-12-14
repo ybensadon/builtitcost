@@ -19,7 +19,7 @@ export default async function LocationsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-4 py-10">
+      <main className="mx-auto max-w-[1280px] px-5 lg:px-10 py-10">
         <h1 className="text-4xl">Estimates by location</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           City and state are optional. When someone includes them, the estimate is listed here and linked from the project page.

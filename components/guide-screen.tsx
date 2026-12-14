@@ -84,7 +84,8 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10 [&>*]:min-w-0">
+      {/* CLEANUP item 1: the header's container (1280 px, 20/40 px padding) and one 12-column grid. */}
+      <main className="mx-auto grid max-w-[1280px] min-w-0 gap-8 px-5 py-10 lg:grid-cols-12 lg:gap-x-6 lg:px-10 [&>*]:min-w-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -98,9 +99,11 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             }),
           }}
         />
-        <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: project.guideTitle }]} />
+        <div className="lg:col-span-12">
+          <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: project.guideTitle }]} />
+        </div>
         {photoForProject(type) ? (
-          <div className="relative min-h-[280px] overflow-hidden rounded-[1.75rem]">
+          <div className="relative min-h-[280px] overflow-hidden rounded-[1.75rem] lg:col-span-12">
             <UnsplashPhoto photo={photoForProject(type)!} width={1600} height={800} className="absolute inset-0 size-full object-cover" alt="" linked />
             <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
             <div className="relative z-20 flex min-h-[280px] items-end p-7 text-white lg:p-12">
@@ -112,116 +115,142 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             </div>
           </div>
         ) : (
-          <header className="max-w-3xl">
+          <header className="lg:col-span-8">
             <h1 className="text-4xl leading-tight">{project.guideTitle}</h1>
             <p className="mt-3 text-lg leading-8 text-muted-foreground">{project.lede}</p>
             <p className="mt-2 text-sm text-muted-foreground">Updated {projectPageUpdated(type)}</p>
             <p className="mt-3 text-sm leading-6">{project.dimensionHint}</p>
           </header>
         )}
-        {copy ? (
+        <div className="grid min-w-0 content-start gap-8 lg:col-span-8 lg:col-start-1 [&>*]:min-w-0">
+          {copy ? (
+            <section>
+              <h2 className="text-2xl">{copy.heading}</h2>
+              {copy.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="mt-3 text-base leading-7">
+                  <RichText text={paragraph} />
+                </p>
+              ))}
+            </section>
+          ) : null}
           <section>
-            <h2 className="text-2xl">{copy.heading}</h2>
-            {copy.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mt-3 max-w-3xl text-base leading-7">
-                <RichText text={paragraph} />
-              </p>
-            ))}
+            <h2 className="text-2xl">What the materials list includes</h2>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {project.includes.map((item) => (
+                <li key={item} className="rounded-lg border border-border bg-card px-3 py-2 text-sm">{item}</li>
+              ))}
+            </ul>
           </section>
-        ) : null}
-        <section>
-          <h2 className="text-2xl">What the materials list includes</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {project.includes.map((item) => (
-              <li key={item} className="rounded-lg border border-border bg-card px-3 py-2 text-sm">{item}</li>
-            ))}
-          </ul>
-        </section>
-        <section>
-          <h2 className="text-2xl">Typical material ranges</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-            National average from the price file dated {PRICE_AS_OF}, for a single rectangle with standard openings. Labor is not included. Your sketch, tier, and region will move these numbers.
-          </p>
-          <div className="mt-4 max-w-full min-w-0 overflow-x-auto rounded-xl border border-border">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <caption className="sr-only">Material subtotals by size and tier</caption>
-              <thead className="bg-muted/70 text-xs tracking-wide text-muted-foreground uppercase">
-                <tr>
-                  <th className="px-3 py-2 font-medium">Size</th>
-                  <th className="px-3 py-2 font-medium">Budget</th>
-                  <th className="px-3 py-2 font-medium">Mid-range</th>
-                  <th className="px-3 py-2 font-medium">Premium</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ranges.map((row) => (
-                  <tr key={row.label} className="border-t border-border">
-                    <td className="px-3 py-3">{row.label}</td>
-                    <td className="px-3 py-3">{formatMoney(row.budget)}</td>
-                    <td className="px-3 py-3">{formatMoney(row.mid)}</td>
-                    <td className="px-3 py-3">{formatMoney(row.premium)}</td>
+          <section>
+            <h2 className="text-2xl">Typical material ranges</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              National average from the price file dated {PRICE_AS_OF}, for a single rectangle with standard openings. Labor is not included. Your sketch, tier, and region will move these numbers.
+            </p>
+            {/* CLEANUP item 12: stacked cards below 640 px, a scrolling table with an edge fade above. */}
+            <ul className="mt-4 grid gap-3 sm:hidden" data-testid="ranges-cards">
+              {ranges.map((row) => (
+                <li key={row.label} className="rounded-xl border border-border bg-card p-3 text-sm">
+                  <div className="font-semibold">{row.label}</div>
+                  <dl className="mt-2 grid grid-cols-3 gap-2">
+                    <div><dt className="text-xs text-muted-foreground">Budget</dt><dd className="mono">{formatMoney(row.budget)}</dd></div>
+                    <div><dt className="text-xs text-muted-foreground">Mid-range</dt><dd className="mono">{formatMoney(row.mid)}</dd></div>
+                    <div><dt className="text-xs text-muted-foreground">Premium</dt><dd className="mono">{formatMoney(row.premium)}</dd></div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="table-scroll mt-4 hidden max-w-full min-w-0 overflow-x-auto rounded-xl border border-border sm:block">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <caption className="sr-only">Material subtotals by size and tier</caption>
+                <thead className="bg-muted/70 text-xs tracking-wide text-muted-foreground uppercase">
+                  <tr>
+                    <th className="px-3 py-2 font-medium">Size</th>
+                    <th className="px-3 py-2 font-medium">Budget</th>
+                    <th className="px-3 py-2 font-medium">Mid-range</th>
+                    <th className="px-3 py-2 font-medium">Premium</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <FinancingCalculator
-          mode="compact"
-          materialsSubtotal={sampleEstimate.materialTotal}
-          laborLow={sampleEstimate.laborLow}
-          laborHigh={sampleEstimate.laborHigh}
-          costHint={`Starts as the mid-range material subtotal for ${sampleSize.label}, at national prices. Change it if you want a different amount.`}
-        />
-        <RemodelRoiPanel
-          projectType={type}
-          tier="midrange"
-          variant={sampleVariant}
-          priceRegionId="national"
-          illustrativeCost={sampleEstimate.materialTotal}
-          illustrativeLabel={`the mid-range material subtotal for ${sampleSize.label}`}
-        />
-        <FaqSection
-          title="Questions about this estimate"
-          intro={`Answers use the mid-range national estimate for ${middle.label.toLowerCase()}, the same size as the middle row above. Price file dated ${PRICE_AS_OF}. Labor is not in the material subtotal.`}
-          items={faqs}
-        />
-        <p className="text-base">
-          <Link href={`/quote-checker?type=${type}`} className="font-medium text-primary underline-offset-4 hover:underline">
-            Check a contractor quote for this project
-          </Link>
-        </p>
-        <section>
-          <h2 className="text-2xl">Estimates of this type</h2>
-          {dbError ? (
-            <p className="mt-3 text-sm text-muted-foreground">The library is unavailable. Run npm run db:setup.</p>
-          ) : estimates.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">No estimates in the library yet.</p>
-          ) : (
-            <div className="mt-4">
-              <EstimateCards estimates={estimates} />
+                </thead>
+                <tbody>
+                  {ranges.map((row) => (
+                    <tr key={row.label} className="border-t border-border">
+                      <td className="px-3 py-3">{row.label}</td>
+                      <td className="px-3 py-3">{formatMoney(row.budget)}</td>
+                      <td className="px-3 py-3">{formatMoney(row.mid)}</td>
+                      <td className="px-3 py-3">{formatMoney(row.premium)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          )}
-        </section>
-        <section>
-          <h2 className="text-2xl">Related project guides</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {RELATED_TYPES[type].map((related) => (
-              <li key={related}>
-                <Link href={guidePath(related)} className="inline-flex rounded-full border border-border px-3 py-1.5 text-sm hover:border-primary/40">
-                  {projectMeta(related).guideTitle}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <PlanYourself projectType={type} />
-        <div>
-          <Link href={`/workspace?type=${type}`} className="inline-flex h-11 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">
-            Start your own {project.name.toLowerCase()} estimate
-          </Link>
+          </section>
+          <RemodelRoiPanel
+            projectType={type}
+            tier="midrange"
+            variant={sampleVariant}
+            priceRegionId="national"
+            illustrativeCost={sampleEstimate.materialTotal}
+            illustrativeLabel={`the mid-range material subtotal for ${sampleSize.label}`}
+          />
+          <FaqSection
+            title="Questions about this estimate"
+            intro={`Answers use the mid-range national estimate for ${middle.label.toLowerCase()}, the same size as the middle row above. Price file dated ${PRICE_AS_OF}. Labor is not in the material subtotal.`}
+            items={faqs}
+          />
+          <section>
+            <h2 className="text-2xl">Estimates of this type</h2>
+            {dbError ? (
+              <p className="mt-3 text-sm text-muted-foreground">The library is unavailable. Run npm run db:setup.</p>
+            ) : estimates.length === 0 ? (
+              <p className="mt-3 text-sm text-muted-foreground">No estimates in the library yet.</p>
+            ) : (
+              <div className="mt-4">
+                <EstimateCards estimates={estimates} />
+              </div>
+            )}
+          </section>
+          {/* CLEANUP item 13: financing sits below the guide content, collapsed. */}
+          <details className="group rounded-[1.25rem] border border-line bg-white p-5" data-testid="financing-panel">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-[20px] font-bold [&::-webkit-details-marker]:hidden">
+              Paying over time?
+              <span aria-hidden className="grid size-8 place-items-center rounded-full bg-sand text-sm transition group-open:rotate-180">▾</span>
+            </summary>
+            <div className="mt-4">
+              <FinancingCalculator
+                mode="compact"
+                materialsSubtotal={sampleEstimate.materialTotal}
+                laborLow={sampleEstimate.laborLow}
+                laborHigh={sampleEstimate.laborHigh}
+                costHint={`Starts as the mid-range material subtotal for ${sampleSize.label}, at national prices. Change it if you want a different amount.`}
+              />
+            </div>
+          </details>
+          <PlanYourself projectType={type} />
+          <div>
+            <Link href={`/workspace?type=${type}`} className="btn-primary">
+              Start your own {project.name.toLowerCase()} estimate
+            </Link>
+          </div>
+          <Disclaimer />
         </div>
-        <Disclaimer />
+        <aside className="min-w-0 lg:col-span-4">
+          <div className="grid gap-4 lg:sticky lg:top-[92px]">
+            <section className="rounded-[1.25rem] border border-line bg-white p-5">
+              <h2 className="text-lg font-semibold">Related project guides</h2>
+              <ul className="mt-2 grid">
+                {RELATED_TYPES[type].map((related) => (
+                  <li key={related} className="border-t border-line first:border-t-0">
+                    <Link href={guidePath(related)} className="flex min-h-11 items-center text-[15px] font-medium hover:text-brick">
+                      {projectMeta(related).guideTitle} →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <Link href={`/quote-checker?type=${type}`} className="btn-tertiary">
+              Check a contractor quote for this project
+            </Link>
+          </div>
+        </aside>
       </main>
       <SiteFooter />
     </>

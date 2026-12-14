@@ -1,75 +1,63 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { projectList, projectMeta } from "@/data/projects"
-import { listHref } from "@/lib/saved-projects"
-import { planningInput, planningPlaces, type PlanningPlace } from "@/lib/planning"
 import type { ProjectType } from "@/lib/types"
 
-export function QuickStart({ places }: { places: PlanningPlace[] }) {
+/**
+ * Home hero job picker (CLEANUP item 3): one typed choice that routes to the job's cost estimate page.
+ * Size and city are entered on the job page only (no canned-size or city dropdowns here).
+ * Without JavaScript the form posts to /estimate?job=..., which redirects to the same page.
+ */
+export function QuickStart({ id = "hero-job" }: { id?: string }) {
   const router = useRouter()
-  const [type, setType] = useState<ProjectType>("shed")
-  const project = projectMeta(type)
-  const [sizeIndex, setSizeIndex] = useState(1)
-  const [placeId, setPlaceId] = useState("national")
-  const size = project.typical[Math.min(sizeIndex, project.typical.length - 1)]
-  const preview = useMemo(() => `${trim(size.length)} × ${trim(size.width)} ft`, [size])
+  const [type, setType] = useState<ProjectType | "">("")
+  const [error, setError] = useState(false)
 
   return (
     <form
+      action="/estimate"
+      method="get"
       className="mt-8 max-w-[680px]"
       onSubmit={(event) => {
         event.preventDefault()
-        const input = planningInput({ type, size: size.length * size.width, placeId, tier: "midrange" })
-        input.lengthFt = size.length
-        input.widthFt = size.width
-        if (size.variant) input.variant = size.variant
-        if (project.heightFromWidth) input.heightFt = size.width
-        router.push(listHref(input))
+        if (!type) {
+          setError(true)
+          document.getElementById(id)?.focus()
+          return
+        }
+        router.push(`/${projectMeta(type).guideSlug}`)
       }}
     >
-      <div className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-2.5 shadow-sm md:flex-row md:flex-wrap md:items-stretch">
-        <label className="min-w-[8.5rem] shrink-0 rounded-xl px-4 py-2.5 md:w-[11rem]">
-          <span className="block text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">Project</span>
-          <select value={type} onChange={(event) => { setType(event.target.value as ProjectType); setSizeIndex(1) }} className="mt-0.5 h-11 w-full bg-transparent text-[17px] font-semibold">
-            {projectList.map((item) => <option key={item.type} value={item.type}>{item.name}</option>)}
+      <div className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-2.5 shadow-sm md:flex-row md:items-stretch">
+        <label htmlFor={id} className="min-w-0 flex-1 rounded-xl px-4 py-2.5">
+          <span className="block text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">What are you planning?</span>
+          <select
+            id={id}
+            name="job"
+            value={type}
+            aria-invalid={error || undefined}
+            aria-describedby={error ? `${id}-error` : undefined}
+            onChange={(event) => {
+              setType(event.target.value as ProjectType | "")
+              setError(false)
+            }}
+            className="mt-0.5 h-11 w-full bg-transparent text-[17px] font-semibold"
+          >
+            <option value="">Choose a project</option>
+            {projectList.map((item) => (
+              <option key={item.type} value={item.type}>{item.name}</option>
+            ))}
           </select>
         </label>
-        <label className="shrink-0 rounded-xl px-4 py-2.5 md:w-[9.5rem]">
-          <span className="block text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">Size</span>
-          <select value={sizeIndex} onChange={(event) => setSizeIndex(Number(event.target.value))} className="mono mt-0.5 h-11 w-full bg-transparent text-[17px] font-semibold whitespace-nowrap">
-            {project.typical.map((item, index) => <option key={item.label} value={index}>{sizeOption(type, item)}</option>)}
-          </select>
-          <span className="sr-only">{preview}</span>
-        </label>
-        <label className="rounded-xl px-4 py-2.5 md:w-[180px]">
-          <span className="block text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">City</span>
-          <select value={placeId} onChange={(event) => setPlaceId(event.target.value)} className="mt-0.5 h-11 w-full bg-transparent text-[17px] font-semibold">
-            <option value="national">National average</option>
-            {places.map((place) => <option key={place.id} value={place.id}>{place.label}</option>)}
-          </select>
-        </label>
-        <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brick px-7 py-4 text-[16px] font-semibold whitespace-nowrap text-white shadow-[inset_0_-3px_0_rgba(0,0,0,.2)]">
-          Get my list <span aria-hidden>→</span>
+        <button type="submit" className="btn-primary whitespace-nowrap px-7">
+          See the cost <span aria-hidden>→</span>
         </button>
       </div>
+      {error ? (
+        <p id={`${id}-error`} role="alert" className="mt-2 text-[14px] font-medium text-[#9f2d2d]">Choose a project to see its cost.</p>
+      ) : null}
     </form>
   )
-}
-
-function trim(value: number): string {
-  return Number.isInteger(value) ? String(value) : String(value)
-}
-
-function sizeOption(type: ProjectType, row: { length: number; width: number; variant?: string }): string {
-  const { length, width } = row
-  if (type === "fence" || type === "retaining" || type === "closet") return `${trim(length)} ft`
-  if (type === "gutters") return `${trim(length * 2)} ft`
-  if (type === "windows") {
-    return row.variant === "slider" ? `${Math.max(1, Math.round(length / 6))} doors` : `${Math.max(1, Math.round(length / 4))} windows`
-  }
-  // Short labels: the select is narrow. The hero always prices mid-range, where a single vanity is the 48 in semi-custom cabinet, and a double is two of them.
-  if (type === "vanity") return row.variant === "double" ? "Double" : row.variant === "single-36" ? "36 in" : "48 in"
-  return `${trim(length)}×${trim(width)} ft`
 }

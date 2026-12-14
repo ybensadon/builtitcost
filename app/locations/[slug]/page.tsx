@@ -55,7 +55,7 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-4 py-10">
+      <main className="mx-auto max-w-[1280px] px-5 lg:px-10 py-10">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

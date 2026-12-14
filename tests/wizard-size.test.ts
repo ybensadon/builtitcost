@@ -197,10 +197,10 @@ describe("wizard source", () => {
   it("defaults to the national average everywhere and preselects no project", () => {
     expect(wizard).not.toContain("Missoula")
     expect(quick).not.toContain("Missoula")
-    expect(quick).toContain('useState("national")')
-    expect(quick).toContain("size.variant")
-    expect(quick).toContain("heightFromWidth")
-    expect(quick).toContain('row.variant === "single-36" ? "36 in"')
+    // CLEANUP items 3-5: the hero is a job picker only. No canned Size or City dropdowns.
+    expect(quick).not.toContain("project.typical")
+    expect(quick).not.toContain("planningPlaces")
+    expect(quick).toContain("guideSlug")
     expect(wizard).not.toMatch(/useState<ProjectType>\(/)
     expect(wizard).toContain("useState<ProjectType | null>")
     expect(wizard).toContain('id === "single-36"')

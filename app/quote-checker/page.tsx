@@ -30,7 +30,7 @@ export default function QuoteCheckerPage(props: {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto grid min-w-0 max-w-6xl gap-8 px-4 py-10 [&>*]:min-w-0">
+      <main className="mx-auto grid min-w-0 max-w-[1280px] gap-8 px-5 lg:px-10 py-10 [&>*]:min-w-0">
         <div className="no-print">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Quote checker" }]} />
         </div>
