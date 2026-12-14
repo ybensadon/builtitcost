@@ -9,7 +9,6 @@ import { RELATED_TYPES } from "@/data/related-types"
 import { hubCopy } from "@/data/hub-copy"
 import { CostsByCity } from "@/components/costs-by-city"
 import { Disclaimer } from "@/components/disclaimer"
-import { FinancingCalculator } from "@/components/financing-calculator"
 import { EstimateCards } from "@/components/estimate-cards"
 import { PlanYourself } from "@/components/resources/plan-yourself"
 import { RichText } from "@/components/resources/rich-text"
@@ -118,7 +117,6 @@ export async function EstimatorPage({
               ))}
               <Link href="/guides/how-to-read-a-quote">How to read a contractor&apos;s quote →</Link>
               <Link href="/methodology">How we estimate →</Link>
-              <Link href={"/quote-checker?type=" + type}>Check a contractor quote for this project →</Link>
             </div>
           }
         >
@@ -176,20 +174,6 @@ export async function EstimatorPage({
           ) : null}
           <CostsByCity projectType={type} />
           <PlanYourself projectType={type} />
-          {/* Same "Paying over time?" block the other cost hubs use. Placement is for UI/UX review:
-              the estimator also has its own result-gated panel, which this does not change. */}
-          <details className="group rounded-[1.25rem] border border-line bg-white p-5" data-testid="hub-financing-panel">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-[20px] font-bold [&::-webkit-details-marker]:hidden">
-              Paying over time?
-              <span aria-hidden className="grid size-8 place-items-center rounded-full bg-sand text-sm transition group-open:rotate-180">▾</span>
-            </summary>
-            <div className="mt-4">
-              <FinancingCalculator
-                mode="compact"
-                costHint="Type the project cost you want to plan. Nothing is filled in from the estimator above."
-              />
-            </div>
-          </details>
           <Disclaimer />
         </Estimator>
       </main>

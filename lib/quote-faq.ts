@@ -19,7 +19,7 @@ export function quoteCheckerFaqs(): FaqItem[] {
     },
     {
       question: "Where do the comparison numbers come from?",
-      answer: `They come from the price file dated ${PRICE_AS_OF}, adjusted by the regional multiplier for the city you pick. The methodology page at /methodology describes the file. The checker does not invent a cost.`,
+      answer: `They come from the price file dated ${PRICE_AS_OF}. The methodology page at /methodology describes the file. The checker does not invent a cost.`,
     },
     {
       question: "What should a quote list before I trust the comparison?",

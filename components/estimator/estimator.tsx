@@ -46,7 +46,7 @@ import { planningInput } from "@/lib/planning"
 import { listHref } from "@/lib/saved-projects"
 import type { ProjectType } from "@/lib/types"
 import { JOB_COPY, OPTION_DESCRIPTIONS } from "./copy"
-import { EmptyResult, ResultCard, ResultSkeleton } from "./result-card"
+import { EmptyResult, PlainJobLinks, ResultCard, ResultSkeleton } from "./result-card"
 import "./estimator.css"
 
 type Fetch = { status: "idle" } | { status: "loading" } | { status: "ok" } | { status: "error"; kind: "engine" | "network" }
@@ -621,6 +621,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
               <section className="card result" id="result">
                 <p className="msg err" role="alert"><span className="ic">!</span>Something went wrong working out this estimate. Your inputs are saved.</p>
                 <button type="button" className="linkbtn" onClick={() => { lastQuery.current = ""; setUi((c) => ({ ...c })) }}>Try again</button>
+                <PlainJobLinks />
               </section>
             ) : !result ? (
               <ResultSkeleton zip={/^\d{5}$/.test(ui.zip) ? ui.zip : undefined} />
@@ -649,6 +650,22 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                   quoteHref: "/quote-checker?type=" + catalog.job.legacyType,
                   copyLabel: /^\d{5}$/.test(ui.zip) && ui.locMode === "zip" ? "Copy link (includes ZIP)" : "Copy link",
                   onCopy,
+                  finance: (
+                    <details className="card" style={{ padding: 20 }} data-testid="financing-panel">
+                      <summary style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 44, cursor: "pointer", fontWeight: 700, fontSize: 18 }}>
+                        Paying over time?
+                        <span className="chev" aria-hidden="true">▾</span>
+                      </summary>
+                      <div style={{ marginTop: 12 }}>
+                        <FinancingCalculator
+                          key={result.low + "-" + result.high}
+                          mode="compact"
+                          materialsSubtotal={Math.round((result.low + result.high) / 2 / 10) * 10}
+                          costHint={"Starts at the middle of your installed estimate (" + moneyRange(result.low, result.high) + "). Change it if you want a different amount."}
+                        />
+                      </div>
+                    </details>
+                  ),
                 }}
               />
             )}
@@ -660,24 +677,6 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
         <div className="g12 content">
           <div className="s8" style={{ display: "grid", gap: 40, alignContent: "start" }}>
             {children}
-            <details className="card" style={{ padding: 20 }} data-testid="financing-panel">
-              <summary style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 44, cursor: "pointer", fontWeight: 700, fontSize: 18 }}>
-                Paying over time?
-                <span className="chev" aria-hidden="true">▾</span>
-              </summary>
-              <div style={{ marginTop: 12 }}>
-                {result && ready ? (
-                  <FinancingCalculator
-                    key={result.low + "-" + result.high}
-                    mode="compact"
-                    materialsSubtotal={Math.round((result.low + result.high) / 2 / 10) * 10}
-                    costHint={"Starts at the middle of your installed estimate (" + moneyRange(result.low, result.high) + "). Change it if you want a different amount."}
-                  />
-                ) : (
-                  <p className="hint">Get an estimate above and this starts from the middle of your installed range.</p>
-                )}
-              </div>
-            </details>
           </div>
           {aside ? <aside className="s4">{aside}</aside> : null}
         </div>

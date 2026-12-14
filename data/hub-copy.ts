@@ -103,13 +103,13 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   flooring: {
     heading: "Flooring materials, and where they land",
     paragraphs: [
-      "This page itemizes field material, underlayment, and baseboard. The published LVP, laminate, and hardwood ranges, including where two HomeGuide pages disagree, are on [[guide:lvp-vs-laminate-vs-hardwood]]. Those floors also show up in [[hub:kitchen-remodel-cost]], [[hub:bathroom-remodel-cost]], and [[hub:basement-finishing-cost]]. Tiling or re-flooring a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]]. Near the per-unit table, [[tool:quote-checker|check a quote for this job]].",
+      "This page itemizes field material, underlayment, and baseboard. The published LVP, laminate, and hardwood ranges, including where two HomeGuide pages disagree, are on [[guide:lvp-vs-laminate-vs-hardwood]]. Those floors also show up in [[hub:kitchen-remodel-cost]], [[hub:bathroom-remodel-cost]], and [[hub:basement-finishing-cost]]. Tiling or re-flooring a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]].",
     ],
   },
   painting: {
     heading: "Interior paint, and the walls under it",
     paragraphs: [
-      "This page is a materials list for interior paint. Coverage and room ranges are on [[guide:interior-paint-planning]]. If the walls are new or patched first, see [[guide:drywall-cost-and-quantities|drywall cost]] and [[hub:drywall-cost]]. Painting new drywall is the usual next step after that guide. Painting a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]]. Near the per-unit table, [[tool:quote-checker|check a quote for this job]].",
+      "This page is a materials list for interior paint. Coverage and room ranges are on [[guide:interior-paint-planning]]. If the walls are new or patched first, see [[guide:drywall-cost-and-quantities|drywall cost]] and [[hub:drywall-cost]]. Painting new drywall is the usual next step after that guide. Painting a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]].",
     ],
   },
   drywall: {
@@ -127,7 +127,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   roofing: {
     heading: "Roof replacement, and how to check a bid",
     paragraphs: [
-      "This page is the roof replacement cost estimator. Near the per-unit table, [[tool:quote-checker|check a quote for this job]]. Paying for the roof? See the [[tool:financing-calculator|home improvement loan calculator]]. Count squares in the [[tool:roofing-calculator|roofing calculator]].",
+      "This page is the roof replacement cost estimator. Count squares in the [[tool:roofing-calculator|roofing calculator]].",
     ],
   },
   addition: {

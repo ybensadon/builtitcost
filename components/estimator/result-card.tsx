@@ -24,6 +24,23 @@ import {
 } from "@/lib/estimator/ui"
 import { JOB_COPY } from "./copy"
 
+export const PLAIN_QUOTE_HREF = "/quote-checker"
+export const PLAIN_FINANCE_HREF = "/tools/financing-calculator"
+
+/** Quote and financing before a result: plain links, no visitor inputs. */
+export function PlainJobLinks() {
+  return (
+    <div className="job-links" data-testid="job-links">
+      <p className="hint">
+        <a href={PLAIN_FINANCE_HREF}>home improvement loan calculator</a>
+      </p>
+      <p className="hint">
+        <a href={PLAIN_QUOTE_HREF}>Check a contractor&apos;s quote</a>
+      </p>
+    </div>
+  )
+}
+
 export function EmptyResult({ state, catalog, message }: { state: UiState; catalog: JobCatalog; message?: string }) {
   const copy = JOB_COPY[state.job]
   const ref = referenceRange(catalog, state.option)
@@ -48,6 +65,7 @@ export function EmptyResult({ state, catalog, message }: { state: UiState; catal
           <b className="mono">{unitHint(ref.low, ref.high)}</b> per {ref.unitLabel} installed, national range ({ref.publisher}, read {readDate(ref.retrieved)}).
         </p>
       ) : null}
+      <PlainJobLinks />
     </section>
   )
 }
@@ -69,6 +87,7 @@ export function ResultSkeleton({ zip }: { zip?: string }) {
         <div className="sk" style={{ height: 68 }} />
       </div>
       <p className="basis">{zip ? "Loading local labor data for ZIP " + zip + ". Your inputs are kept." : "Working out your estimate. Your inputs are kept."}</p>
+      <PlainJobLinks />
     </section>
   )
 }
@@ -81,6 +100,8 @@ export interface ResultActions {
   onCopy?: () => void
   /** Visualizer entry (rendered only when the feature flag is on). */
   visualizer?: ReactNode
+  /** Financing block shown under Possible extras once a result exists. */
+  finance?: ReactNode
 }
 
 export function ResultCard({
@@ -230,6 +251,7 @@ export function ResultCard({
           </ul>
         </div>
       ) : null}
+      {actions.finance ? <div className="sect" data-testid="financing-slot">{actions.finance}</div> : null}
 
       {assumed.length > 0 ? (
         <div className="sect">
@@ -281,6 +303,9 @@ export function ResultCard({
           <li>{result.labels.priceDate}</li>
         </ul>
       </details>
+      <p className="hint" data-testid="quote-slot">
+        <a className="btn sec" href={actions.quoteHref}>Check a contractor&apos;s quote</a>
+      </p>
 
       <div className="acts">
         {actions.materialsHref ? (
@@ -288,7 +313,6 @@ export function ResultCard({
         ) : (
           actions.materialsFallback ?? null
         )}
-        <a className="btn sec" href={actions.quoteHref}>Check a contractor&apos;s quote</a>
         {actions.onCopy ? (
           <button type="button" className="btn sec" onClick={actions.onCopy} aria-live="polite">
             {copied ? "Link copied" : actions.copyLabel}
