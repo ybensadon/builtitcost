@@ -52,7 +52,7 @@ SECTIONS = [
         "alt_path": ROOT / "app/estimates/opengraph-image.alt.txt",
         "lines": ["A material list", "with the waste", "already counted"],
         "highlight": "already counted",
-        "body": "Pick a project, tell us the size and your city, and get a planning price.",
+        "body": "Pick a project, enter the size and your ZIP, and get a planning price with local labor.",
         "alt": "BuildItCost estimate library. A material list with the waste already counted.",
     },
     {
