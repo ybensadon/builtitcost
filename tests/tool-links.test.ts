@@ -172,8 +172,11 @@ describe("cross-links mapped from tools.ts", () => {
   it("renders PlanYourself on every cost page and estimate page", () => {
     expect(fs.readFileSync(path.join(ROOT, "components/guide-screen.tsx"), "utf8")).toContain("<PlanYourself projectType={type} />")
     expect(fs.readFileSync(path.join(ROOT, "app/estimates/[slug]/page.tsx"), "utf8")).toContain("<PlanYourself projectType={estimate.projectType} />")
+    // Roofing, interior painting and flooring cost pages render the phase 2 estimator page, which keeps PlanYourself.
+    expect(fs.readFileSync(path.join(ROOT, "components/estimator/estimator-page.tsx"), "utf8")).toContain("<PlanYourself projectType={type} />")
     for (const project of projectList) {
-      expect(fs.readFileSync(path.join(ROOT, "app", project.guideSlug, "page.tsx"), "utf8"), project.guideSlug).toContain("GuideScreen")
+      const source = fs.readFileSync(path.join(ROOT, "app", project.guideSlug, "page.tsx"), "utf8")
+      expect(source.includes("GuideScreen") || source.includes("EstimatorPage"), project.guideSlug).toBe(true)
     }
   })
 

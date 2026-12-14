@@ -1,7 +1,8 @@
-import { GuideScreen, guideMetadata } from "@/components/guide-screen"
+import { guideMetadata } from "@/components/guide-screen"
+import { EstimatorPage } from "@/components/estimator/estimator-page"
 
 export const metadata = guideMetadata("roofing")
 
 export default function Page() {
-  return <GuideScreen type="roofing" />
+  return <EstimatorPage job="roofing" />
 }
