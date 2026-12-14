@@ -7,19 +7,21 @@ import { Disclaimer } from "@/components/disclaimer"
 import { FaqSection } from "@/components/faq-section"
 import { QuoteChecker } from "@/components/quote-checker"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { PER_UNIT_RANGES } from "@/data/estimator/per-unit-ranges"
 import { QUOTE_CHECKLIST, QUOTE_RED_FLAGS } from "@/lib/quote-check"
+import { formatMoney } from "@/lib/format"
 import { quoteCheckerFaqs } from "@/lib/quote-faq"
 import { defaultShareImages } from "@/lib/share-image"
 
 const description =
-  "Compare a contractor's quote with a materials subtotal and a separate labor range from the dated price file. A planning check, not an appraisal. Nothing you type is stored."
+  "Compare a contractor's total with a materials subtotal and a separate labor range. Free, nothing saved. An AI-assisted planning check, not an appraisal."
 
 export const metadata: Metadata = {
-  title: "Quote checker",
+  title: "Contractor quote checker for remodel bids",
   description,
   alternates: { canonical: "/quote-checker" },
   robots: { index: true, follow: true },
-  openGraph: { title: "Quote checker", description, url: "/quote-checker", images: defaultShareImages },
+  openGraph: { title: "Contractor quote checker for remodel bids", description, url: "/quote-checker", images: defaultShareImages },
 }
 
 export default function QuoteCheckerPage(props: {
@@ -43,6 +45,19 @@ export default function QuoteCheckerPage(props: {
         <Suspense fallback={<p className="text-base text-muted-foreground">Opening the checker…</p>}>
           <CheckerForm searchParams={props.searchParams} />
         </Suspense>
+        <QuoteComparison />
+        <section className="max-w-3xl">
+          <h2 className="text-2xl">Can I get builders&apos; quotes here?</h2>
+          <p className="mt-3 text-base leading-7">
+            No. BuildItCost does not collect quote requests or send your project to contractors. The checker tests a quote you already have. For a list of what a quote should itemize, see{" "}
+            <Link href="/guides/how-to-read-a-quote" className="font-medium text-primary underline-offset-4 hover:underline">how to read a contractor quote</Link>
+            . Defined words are in the{" "}
+            <Link href="/guides/glossary" className="font-medium text-primary underline-offset-4 hover:underline">glossary</Link>
+            , and the{" "}
+            <Link href="/guides/checklists#quote-check" className="font-medium text-primary underline-offset-4 hover:underline">quote checklist</Link>
+            {" "}is the short version.
+          </p>
+        </section>
         <section className="grid min-w-0 gap-6 lg:grid-cols-2">
           <div>
             <h2 className="text-2xl">What a good quote should itemize</h2>
@@ -79,6 +94,87 @@ export default function QuoteCheckerPage(props: {
       </main>
       <SiteFooter />
     </>
+  )
+}
+
+function installed(job: string, key: string) {
+  const row = PER_UNIT_RANGES.find((item) => item.job === job && item.key === key)
+  if (!row?.installed) throw new Error(`Missing published range ${job}.${key}`)
+  return row.installed
+}
+
+function moneySpan(low: number, high: number): string {
+  return `${formatMoney(low)}–${formatMoney(high)}`
+}
+
+function QuoteComparison() {
+  const lvp = installed("flooring", "lvp")
+  const laminate = installed("flooring", "laminate")
+  const shingles = installed("roofing", "asphalt-architectural")
+  const walls = installed("painting", "12x12-walls")
+  const full = installed("painting", "12x12-full")
+  const floor = 400
+  const roof = 2000
+  return (
+    <section className="max-w-3xl">
+      <h2 className="text-2xl">How to compare a quote with a per-square-foot range</h2>
+      <p className="mt-3 text-base leading-7">
+        Most quotes are easier to check when you divide the total by the size of the job. Published installed ranges per unit give you something to divide against. These are published ranges, not BuildItCost quotes, and the checker above applies the same logic to your project.
+      </p>
+      <div className="mt-4 max-w-full overflow-x-auto rounded-xl border border-border">
+        <table className="w-full text-left text-sm">
+          <caption className="px-3 py-2 text-left text-muted-foreground">
+            Arithmetic on published ranges. HomeGuide flooring installation cost, roof replacement cost, and cost to paint a room, all read December 13, 2026. Figures are taken from the estimator range table so they cannot drift.
+          </caption>
+          <thead className="bg-muted/70">
+            <tr>
+              <th className="px-3 py-2 font-medium">Job</th>
+              <th className="px-3 py-2 font-medium">Published installed range</th>
+              <th className="px-3 py-2 font-medium">Worked size</th>
+              <th className="px-3 py-2 font-medium">Range for that size (arithmetic)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-t border-border">
+              <td className="px-3 py-3">Flooring, luxury vinyl plank</td>
+              <td className="px-3 py-3">{moneySpan(lvp.low, lvp.high)} per sq ft</td>
+              <td className="px-3 py-3">{floor} sq ft</td>
+              <td className="px-3 py-3">{moneySpan(lvp.low * floor, lvp.high * floor)}</td>
+            </tr>
+            <tr className="border-t border-border">
+              <td className="px-3 py-3">Flooring, laminate</td>
+              <td className="px-3 py-3">{moneySpan(laminate.low, laminate.high)} per sq ft</td>
+              <td className="px-3 py-3">{floor} sq ft</td>
+              <td className="px-3 py-3">{moneySpan(laminate.low * floor, laminate.high * floor)}</td>
+            </tr>
+            <tr className="border-t border-border">
+              <td className="px-3 py-3">Roofing, architectural shingles</td>
+              <td className="px-3 py-3">{moneySpan(shingles.low, shingles.high)} per sq ft of roof</td>
+              <td className="px-3 py-3">{roof.toLocaleString("en-US")} sq ft of roof</td>
+              <td className="px-3 py-3">{moneySpan(shingles.low * roof, shingles.high * roof)}</td>
+            </tr>
+            <tr className="border-t border-border">
+              <td className="px-3 py-3">Interior painting, 12×12 ft room</td>
+              <td className="px-3 py-3">{moneySpan(walls.low, walls.high)} walls only; {moneySpan(full.low, full.high)} walls, trim and ceiling</td>
+              <td className="px-3 py-3">one room</td>
+              <td className="px-3 py-3">as published</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-base leading-7">
+        A quote far above or below the range is not wrong by itself. It is a reason to ask what is in it: tear-off, underlayment, trim, permits, minimum charges. The same check, for a job you measure, is on{" "}
+        <Link href="/roofing-cost" className="font-medium text-primary underline-offset-4 hover:underline">roofing cost</Link>
+        {", "}
+        <Link href="/flooring-cost" className="font-medium text-primary underline-offset-4 hover:underline">flooring cost</Link>
+        {", and "}
+        <Link href="/interior-painting-cost" className="font-medium text-primary underline-offset-4 hover:underline">interior painting cost</Link>
+        . How the price file is built is on <Link href="/methodology" className="font-medium text-primary underline-offset-4 hover:underline">the methodology page</Link>.
+      </p>
+      <p className="mt-3 text-sm leading-6 text-muted-foreground">
+        Ranges marked “published” are copied from the named source on the date shown. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote.
+      </p>
+    </section>
   )
 }
 

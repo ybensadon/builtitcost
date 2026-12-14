@@ -11,7 +11,7 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
                 {item.label}
               </Link>
             ) : (
-              <span className="min-w-0 text-foreground" aria-current="page">
+              <span className="min-w-0 text-foreground" {...(index === items.length - 1 ? { "aria-current": "page" as const } : {})}>
                 {item.label}
               </span>
             )}

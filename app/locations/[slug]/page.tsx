@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { guidePath, projectMeta } from "@/data/projects"
 import { listEstimates, listLocations } from "@/lib/estimates-store"
 import { isIndexedLocation } from "@/lib/location-index"
 import { formatMoney } from "@/lib/format"
@@ -87,6 +88,8 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
         <div className="mt-6">
           <EstimateCards estimates={estimates} />
         </div>
+        <CityProjectLinks city={location.city} estimates={estimates} />
+        <NearbyCities city={location.city} state={location.state} slug={location.slug} locations={locations} />
         <RegionNotes
           city={location.city}
           regionLabel={region.label}
@@ -101,6 +104,65 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
       </main>
       <SiteFooter />
     </>
+  )
+}
+
+function CityProjectLinks({
+  city,
+  estimates,
+}: {
+  city: string
+  estimates: { projectType: string }[]
+}) {
+  const types = [...new Set(estimates.map((estimate) => estimate.projectType))]
+  if (types.length === 0) return null
+  return (
+    <section className="mt-10 max-w-3xl">
+      <h2 className="text-2xl">Cost pages for projects in {city}</h2>
+      <ul className="mt-3 grid gap-2">
+        {types.map((type) => {
+          const project = projectMeta(type as Parameters<typeof projectMeta>[0])
+          return (
+            <li key={type}>
+              <Link href={guidePath(project.type)} className="font-medium text-primary underline-offset-4 hover:underline">
+                {`${project.name} cost`}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+function NearbyCities({
+  city,
+  state,
+  slug,
+  locations,
+}: {
+  city: string
+  state: string
+  slug: string
+  locations: { slug: string; city: string; state: string; count: number }[]
+}) {
+  const nearby = locations.filter((item) => item.state === state && item.slug !== slug && isIndexedLocation(item))
+  if (nearby.length === 0) return null
+  return (
+    <section className="mt-10 max-w-3xl">
+      <h2 className="text-2xl">Nearby</h2>
+      <p className="mt-2 text-base leading-7">Other indexable cities in {state}.</p>
+      <ul className="mt-3 grid gap-2">
+        {nearby.map((item) => (
+          <li key={item.slug}>
+            <Link href={`/locations/${item.slug}`} className="font-medium text-primary underline-offset-4 hover:underline">
+              Remodel estimates in {item.city}, {item.state}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="sr-only">Shown from {city}.</p>
+    </section>
   )
 }
 

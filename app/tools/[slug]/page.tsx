@@ -94,7 +94,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
           <section key={section.heading} className="max-w-3xl">
             <h2 className="text-2xl">{section.heading}</h2>
             {section.paragraphs.map((text) => (
-              <p key={text} className="mt-2 text-base leading-7">{text}</p>
+              <p key={text} className="mt-2 text-base leading-7"><RichText text={text} /></p>
             ))}
           </section>
         ))}

@@ -208,7 +208,7 @@ describe("faqs", () => {
       const { estimate } = typicalGuideEstimate(project.type)
       const faqs = guideFaqs(project.type)
       expect(faqs.length).toBeGreaterThanOrEqual(4)
-      expect(faqs.length).toBeLessThanOrEqual(6)
+      expect(faqs.length).toBeLessThanOrEqual(8)
       const labor = faqs.find((item) => item.question === "Does this include labor?")
       expect(labor?.answer).toContain(formatMoney(estimate.materialTotal))
       expect(labor?.answer).toContain(formatMoney(estimate.laborLow))

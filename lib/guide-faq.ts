@@ -20,10 +20,16 @@ export function typicalGuideEstimate(type: ProjectType): { input: EstimateInput;
   return { input, estimate: computeEstimate(input) }
 }
 
-/** Four to six questions: optional hub FAQs first, then the shared estimate FAQ builder. */
+/** Hub FAQs first, then enough shared estimate questions to stay in the usual range. Pages with a full published FAQ keep two materials questions under it. */
 export function guideFaqs(type: ProjectType): FaqItem[] {
   const { input, estimate } = typicalGuideEstimate(type)
   const extra = hubCopy[type]?.faqs ?? []
+  const generated = buildFaq(input, estimate)
+  if (extra.length >= 6) {
+    const labor = generated.find((item) => item.question === "Does this include labor?")
+    const others = generated.filter((item) => item !== labor)
+    return [...extra, ...(labor ? [labor] : []), ...others.slice(0, 1)]
+  }
   const remaining = Math.max(0, 6 - extra.length)
-  return [...extra, ...buildFaq(input, estimate).slice(0, remaining)]
+  return [...extra, ...generated.slice(0, remaining)]
 }

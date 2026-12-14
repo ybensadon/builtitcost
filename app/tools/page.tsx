@@ -7,7 +7,7 @@ import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { toolsItemListLd } from "@/lib/jsonld"
 import { toolsShareImages } from "@/lib/share-image"
-import { TOOL_JOB_PAGE } from "@/lib/estimate-hub"
+import { TOOL_JOB_PAGE, TOOL_PARENT_EXEMPT } from "@/lib/estimate-hub"
 
 const title = "Concrete calculator and project tools"
 const description =
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 }
 
 function ToolCard({ tool }: { tool: ToolDef }) {
-  const job = TOOL_JOB_PAGE[tool.slug]
+  const job = TOOL_JOB_PAGE[tool.slug] ?? TOOL_PARENT_EXEMPT[tool.slug]
   return (
     <li className="flex h-full min-w-0 flex-col rounded-2xl border border-border bg-card p-4 hover:border-primary/40">
       <Link href={`/tools/${tool.slug}`} className="flex min-h-11 flex-1 flex-col">
@@ -50,7 +50,7 @@ export default function ToolsPage() {
           <h1 className="text-4xl">{title}</h1>
           <p className="mt-2 text-[13px] font-semibold tracking-[.08em] text-brick uppercase">Quantity calculators (materials only)</p>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            Start with the concrete calculator for a slab, a footing, piers, or fence post holes. For the yard, the gravel calculator, mulch calculator, and soil calculator turn a bed or a drive into cubic yards. For framing and exteriors, use the lumber calculator, roofing calculator, or stair calculator, and the paint calculator when the walls are ready. Volumes use the same yard conversion as the materials list, and bags, boxes, bundles, and sheets round up. A payment calculator and published resale figures sit with the quote checker.
+            Start with the concrete slab calculator, then the asphalt calculator, paint calculator, drywall calculator, roofing calculator, stair calculator, siding calculator, paver calculator, and fence calculator. A footing, piers, and fence post holes sit with the slab. For the yard, the gravel calculator, mulch calculator, and soil calculator turn a bed or a drive into cubic yards, and the lumber calculator covers board feet. Each card names the cost page it belongs to. Volumes use the same yard conversion as the materials list, and bags, boxes, bundles, and sheets round up. A payment calculator and published resale figures sit with the quote checker.
           </p>
         </header>
         <section aria-labelledby="concrete-tools" className="grid gap-4">

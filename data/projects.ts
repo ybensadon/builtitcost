@@ -20,6 +20,8 @@ export interface ProjectMeta {
   noun: string
   guideSlug: string
   guideTitle: string
+  /** Title tag when it should be longer than the H1 (`guideTitle`). */
+  seoTitle?: string
   guideDescription: string
   lede: string
   blurb: string

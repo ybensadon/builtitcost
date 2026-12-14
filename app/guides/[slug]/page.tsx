@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { costHubsForGuide, getGuide, guideList } from "@/data/resources"
+import { GUIDE_LINK_NOTES } from "@/data/resources/link-notes"
 import { sourceById } from "@/data/resources/sources"
 import { getTool } from "@/data/resources/tools"
 import { unsplashPhotos } from "@/data/photos"
@@ -9,13 +10,13 @@ import { UnsplashPhoto } from "@/components/unsplash-photo"
 import { Disclaimer } from "@/components/disclaimer"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { RelatedProjects } from "@/components/resources/related-projects"
+import { ContentBlocks } from "@/components/resources/blocks"
 import { RichText } from "@/components/resources/rich-text"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { toIsoDate } from "@/lib/dates"
 import { organizationNode, reportDatasetNode } from "@/lib/jsonld"
 import { siteUrl } from "@/lib/site"
 import { guidesShareImages } from "@/lib/share-image"
-import type { Block } from "@/data/resources/types"
 
 const REPORT_SLUG = "home-project-cost-report"
 
@@ -40,20 +41,21 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
   const { slug } = await props.params
   const guide = getGuide(slug)
   if (!guide) notFound()
+  const heading = guide.h1 ?? guide.title
   const tools = guide.toolSlugs.map((item) => getTool(item)).filter((tool) => tool != null)
   const related = guide.related.map((item) => getGuide(item)).filter((item) => item != null)
   const hubs = costHubsForGuide(guide)
   const crumbs = [
     { href: "/", label: "Home" },
     { href: "/guides", label: "Guides" },
-    { label: guide.title },
+    { label: heading },
   ]
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Article",
-        headline: guide.title,
+        headline: heading,
         description: guide.description,
         datePublished: toIsoDate(guide.updated),
         dateModified: toIsoDate(guide.updated),
@@ -96,8 +98,8 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <article className="max-w-3xl">
           <header>
-            {guide.slug === "plan-a-wood-fence" ? null : <h1 className="text-4xl">{guide.title}</h1>}
-            {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-3 text-lg leading-8 text-muted-foreground">{guide.dek}</p>}
+            {guide.slug === "plan-a-wood-fence" ? null : <h1 className="text-4xl">{heading}</h1>}
+            {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-3 text-lg leading-8 text-muted-foreground"><RichText text={guide.dek} /></p>}
             {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-2 text-base text-muted-foreground">Updated {guide.updated}</p>}
             {guide.slug === "how-to-read-a-quote" ? (
               <p className="mt-4 rounded-xl border border-border bg-card px-4 py-3 text-base leading-7">
@@ -110,9 +112,13 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             ) : null}
           </header>
           <div className="mt-6 grid gap-4">
-            {guide.blocks.map((block, index) => (
-              <BlockView key={index} block={block} />
-            ))}
+            <ContentBlocks
+              blocks={[
+                ...guide.blocks,
+                ...(GUIDE_LINK_NOTES[guide.slug] ?? []).map((text) => ({ type: "p" as const, text })),
+              ]}
+              linkGlossary
+            />
           </div>
         </article>
         <aside className="space-y-4 lg:sticky lg:top-24">
@@ -193,47 +199,3 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
   )
 }
 
-function BlockView({ block }: { block: Block }) {
-  switch (block.type) {
-    case "h2":
-      return <h2 className="text-2xl">{block.text}</h2>
-    case "h3":
-      return <h3 className="text-xl">{block.text}</h3>
-    case "p":
-      return <p className="text-base leading-7"><RichText text={block.text} /></p>
-    case "note":
-      return <p className="rounded-xl border border-border bg-card px-4 py-3 text-base leading-7"><RichText text={block.text} /></p>
-    case "ul":
-      return (
-        <ul className="grid list-disc gap-2 pl-5 text-base leading-7">
-          {block.items.map((item) => (
-            <li key={item}><RichText text={item} /></li>
-          ))}
-        </ul>
-      )
-    case "table":
-      return (
-        <div className="max-w-full min-w-0 overflow-x-auto rounded-xl border border-border">
-          <table className="w-full text-left text-base">
-            <caption className="px-3 py-2 text-left text-base text-muted-foreground">{block.caption}</caption>
-            <thead className="bg-muted/70">
-              <tr>
-                {block.headers.map((header) => (
-                  <th key={header} className="px-3 py-2 font-medium">{header}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row) => (
-                <tr key={row.join("|")} className="border-t border-border">
-                  {row.map((cell, index) => (
-                    <td key={`${cell}-${index}`} className="px-3 py-3 align-top"><RichText text={cell} /></td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )
-  }
-}

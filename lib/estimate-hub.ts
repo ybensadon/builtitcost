@@ -19,9 +19,25 @@ export function hubUnitLabel(project: Pick<ProjectMeta, "type" | "heightFromWidt
   }
 }
 
-/** Calculator slug -> the job cost page it feeds (CLEANUP item 9). Only pages that exist today. */
+/**
+ * Tools with no cost hub. They link the guide named here instead of a hub.
+ * Mulch and soil have no cost page of their own.
+ */
+export const TOOL_PARENT_EXEMPT: Record<string, { href: string; label: string }> = {
+  "mulch-calculator": { href: "/guides/mulch-and-topsoil-coverage", label: "Mulch and topsoil coverage" },
+  "soil-calculator": { href: "/guides/mulch-and-topsoil-coverage", label: "Mulch and topsoil coverage" },
+}
+
+/** Calculator slug -> the job cost page it feeds. Money tools are not job tools. */
 export const TOOL_JOB_PAGE: Record<string, { href: string; label: string }> = {
   "concrete-slab": { href: "/concrete-slab-cost", label: "Concrete slab cost" },
+  "concrete-footing": { href: "/concrete-slab-cost", label: "Concrete slab cost" },
+  "concrete-column": { href: "/deck-building-cost", label: "Deck building cost" },
+  "concrete-post-holes": { href: "/fence-cost", label: "Fence cost" },
+  "gravel-calculator": { href: "/driveway-cost", label: "Driveway cost" },
+  "cubic-yard-converter": { href: "/concrete-slab-cost", label: "Concrete slab cost" },
+  "lumber-calculator": { href: "/deck-building-cost", label: "Deck building cost" },
+  "stair-calculator": { href: "/deck-building-cost", label: "Deck building cost" },
   "paver-calculator": { href: "/paver-patio-cost", label: "Paver patio cost" },
   "fence-calculator": { href: "/fence-cost", label: "Fence cost" },
   "deck-board-calculator": { href: "/deck-board-cost", label: "Deck board cost" },

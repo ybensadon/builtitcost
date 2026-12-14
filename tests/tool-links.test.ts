@@ -24,7 +24,7 @@ import {
   TOOL_GROUPS,
 } from "@/data/resources/tool-nav"
 import { getTool, toolList, toolSlugsForProject } from "@/data/resources/tools"
-import { CALCULATOR_LINKS_UPDATED, LINKED_PROJECT_PAGES, PROJECT_PAGES_UPDATED, toIsoDate } from "@/lib/dates"
+import { CALCULATOR_LINKS_UPDATED, LINKED_PROJECT_PAGES, projectPageUpdated, toIsoDate } from "@/lib/dates"
 import { isKnownToolSlug } from "@/lib/known-pages"
 import { toolsItemListLd, webApplicationLd } from "@/lib/jsonld"
 import { PROJECT_TYPES } from "@/lib/types"
@@ -294,12 +294,10 @@ describe("sitemap dates for the linking pass", () => {
     for (const tool of toolList) expect(byPath.get(`/tools/${tool.slug}`), tool.slug).toBe(linked)
     for (const href of ["/", "/tools", "/tools/financing-calculator", "/tools/remodel-roi"]) expect(byPath.get(href), href).toBe(linked)
     for (const project of projectList) {
-      const expected = LINKED_PROJECT_PAGES.includes(project.type) ? linked : toIsoDate(PROJECT_PAGES_UPDATED)
-      expect(byPath.get(`/${project.guideSlug}`), project.type).toBe(expected)
+      expect(byPath.get(`/${project.guideSlug}`), project.type).toBe(toIsoDate(projectPageUpdated(project.type)))
     }
-    for (const slug of ["concrete-vs-pavers", "retaining-wall-cost-by-material"]) {
-      expect(byPath.get(`/guides/${slug}`), slug).toBe(linked)
-    }
+    expect(byPath.get("/guides/concrete-vs-pavers")).toBe(linked)
+    expect(byPath.get("/guides/retaining-wall-cost-by-material")).toBe("2026-12-14")
   })
 
   it("lists as linked every project whose calculator links changed", () => {

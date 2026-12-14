@@ -1103,11 +1103,11 @@ export const costGuides: GuideDef[] = [
   },
   {
     slug: "retaining-wall-cost-by-material",
-    title: "Retaining wall cost per sq ft, by material",
+    title: "Retaining wall cost by material, height and brand",
     description:
-      "Retaining wall cost per sq ft by material, from HomeGuide, Angi, and Fixr side by side, with 2, 3, and 4 ft walls worked out and where sources disagree.",
-    dek: "Three cost guides price a retaining wall three different ways. This page lines them up by material, height, and wall length, shows where they disagree, and lists what pushes a quote up, so you can check one.",
-    updated: CALCULATOR_LINKS_UPDATED,
+      "Block, Redi-Rock, poured concrete, stone, brick, timber and gabion priced per sq ft and per linear foot, with 2, 3 and 4 ft walls and permit lines.",
+    dek: "Three cost guides price a retaining wall three different ways. This page lines them up by material, height, and wall length. For the short version, see [[hub:retaining-wall-cost|retaining wall cost]].",
+    updated: "December 14, 2026",
     projectTypes: ["retaining", "concrete"],
     toolSlugs: ["concrete-footing", "gravel-calculator", "paver-calculator"],
     related: ["permit-basics", "how-to-read-a-quote", "concrete-cost-per-yard", "concrete-patio-cost"],

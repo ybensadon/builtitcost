@@ -189,6 +189,7 @@ export function EstimateDocument({
           })}
         </div>
         <p className="mt-4 text-right text-lg font-medium">Material subtotal {formatMoney(materialTotal)}</p>
+        <p className="mt-1 text-right text-sm text-muted-foreground">AI-assisted planning estimate, not a quote.</p>
         <p className="mt-1 text-right text-sm text-muted-foreground">
           Labor, not included: {formatMoney(laborLow)}–{formatMoney(laborHigh)}. It is not added to the subtotal.
         </p>

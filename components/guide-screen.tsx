@@ -10,7 +10,9 @@ import { Disclaimer } from "@/components/disclaimer"
 import { FaqSection } from "@/components/faq-section"
 import { FinancingCalculator } from "@/components/financing-calculator"
 import { PlanYourself } from "@/components/resources/plan-yourself"
+import { ContentBlocks } from "@/components/resources/blocks"
 import { RichText } from "@/components/resources/rich-text"
+import { CostsByCity } from "@/components/costs-by-city"
 import { RemodelRoiPanel } from "@/components/remodel-roi-panel"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
@@ -26,12 +28,13 @@ import { defaultShareImages } from "@/lib/share-image"
 
 export function guideMetadata(type: ProjectType): Metadata {
   const project = projectMeta(type)
+  const title = project.seoTitle ?? project.guideTitle
   return {
-    title: project.guideTitle,
+    title,
     description: project.guideDescription,
     alternates: { canonical: `/${project.guideSlug}` },
     openGraph: {
-      title: project.guideTitle,
+      title,
       description: project.guideDescription,
       url: `/${project.guideSlug}`,
       images: defaultShareImages,
@@ -122,10 +125,15 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           </header>
         )}
         <div className="grid min-w-0 content-start gap-8 lg:col-span-8 lg:col-start-1 [&>*]:min-w-0">
-          {copy ? (
+          {copy?.blocks?.length ? (
+            <div className="grid gap-4">
+              <ContentBlocks blocks={copy.blocks} />
+            </div>
+          ) : null}
+          {copy?.heading ? (
             <section>
               <h2 className="text-2xl">{copy.heading}</h2>
-              {copy.paragraphs.map((paragraph) => (
+              {copy.paragraphs?.map((paragraph) => (
                 <p key={paragraph} className="mt-3 text-base leading-7">
                   <RichText text={paragraph} />
                 </p>
@@ -133,7 +141,8 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             </section>
           ) : null}
           <section>
-            <h2 className="text-2xl">What the materials list includes</h2>
+            <h2 className="text-2xl">{copy?.materialsHeading ?? "What the materials list includes"}</h2>
+            {copy?.materialsIntro ? <p className="mt-3 text-base leading-7"><RichText text={copy.materialsIntro} /></p> : null}
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {project.includes.map((item) => (
                 <li key={item} className="rounded-lg border border-border bg-card px-3 py-2 text-sm">{item}</li>
@@ -220,6 +229,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
               />
             </div>
           </details>
+          <CostsByCity projectType={type} />
           <PlanYourself projectType={type} />
           <div>
             <Link href={`/workspace?type=${type}`} className="btn-primary">

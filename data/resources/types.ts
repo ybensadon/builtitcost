@@ -60,7 +60,7 @@ export interface ToolDef {
 
 export type Block =
   | { type: "p"; text: string }
-  | { type: "h2"; text: string }
+  | { type: "h2"; text: string; id?: string }
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "table"; caption: string; headers: string[]; rows: string[][] }
@@ -69,6 +69,8 @@ export type Block =
 export interface GuideDef {
   slug: string
   title: string
+  /** Visible H1 when it should differ from the title tag. */
+  h1?: string
   description: string
   dek: string
   updated: string

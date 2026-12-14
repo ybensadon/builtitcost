@@ -29,8 +29,12 @@ export const HOME_AND_TOOLS_INDEX_UPDATED = CALCULATOR_LINKS_UPDATED
  */
 export const LINKED_PROJECT_PAGES: readonly string[] = ["patio", "retaining", "kitchen", "counters", "cabinets"]
 
+/** Cost pages rewritten on December 14, 2026. */
+const DECEMBER_14_PAGES = ["laundry", "concrete", "retaining", "drywall"]
+
 /** Display date for a project cost page. */
 export function projectPageUpdated(type: string): string {
+  if (DECEMBER_14_PAGES.includes(type)) return "December 14, 2026"
   return LINKED_PROJECT_PAGES.includes(type) ? CALCULATOR_LINKS_UPDATED : PROJECT_PAGES_UPDATED
 }
 
