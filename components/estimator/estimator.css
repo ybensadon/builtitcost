@@ -24,6 +24,8 @@
 .est .s12,.est .s8,.est .s7,.est .s5{grid-column:1/-1}
 .est .s6,.est .s4{grid-column:span 4}
 .est .s3{grid-column:span 4}}
+/* Review follow-up: 20 px side padding up to 1024 px, matching the header. */
+@media (max-width:1023px){.est{--pad:20px}}
 @media (max-width:767px){.est{--gutter:16px;--pad:20px;--card-pad:20px}
 .est .g12{grid-template-columns:repeat(4,minmax(0,1fr))}
 .est .s6,.est .s4,.est .s3{grid-column:1/-1}}

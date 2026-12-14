@@ -58,7 +58,7 @@ export default async function EstimatePage(props: { params: Promise<{ slug: stri
     return (
       <>
         <SiteHeader />
-        <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library is unavailable. Run npm run db:setup.</p>
+        <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library isn&apos;t available right now. Please try again later.</p>
         <SiteFooter />
       </>
     )
@@ -77,7 +77,7 @@ export default async function EstimatePage(props: { params: Promise<{ slug: stri
     return (
       <>
         <SiteHeader />
-        <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library is unavailable. Run npm run db:setup.</p>
+        <p className="mx-auto max-w-3xl px-4 py-10 text-sm">The estimate library isn&apos;t available right now. Please try again later.</p>
         <SiteFooter />
       </>
     )

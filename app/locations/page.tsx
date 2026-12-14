@@ -24,7 +24,7 @@ export default async function LocationsPage() {
         <p className="mt-3 max-w-2xl text-muted-foreground">
           City and state are optional. When someone includes them, the estimate is listed here and linked from the project page.
         </p>
-        {error ? <p className="mt-6 text-sm">The library is unavailable. Run npm run db:setup.</p> : null}
+        {error ? <p className="mt-6 text-sm">The estimate library isn&apos;t available right now. Please try again later.</p> : null}
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {locations.map((location) => (
             <li key={location.slug}>

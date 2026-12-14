@@ -339,8 +339,7 @@ describe("review round 2 (#53)", () => {
     expect(page).not.toContain("FaqSection")
     expect(page).not.toContain("library is unavailable")
     expect(page).not.toContain("No estimates in the library yet")
-    expect(page).toContain('<Link href="/">Home</Link> / {catalog.job.label}')
-    expect(page).not.toContain("Cost estimates")
+    expect(page).toContain('<Link href="/">Home</Link> / <Link href="/estimate">Cost estimates</Link> / {catalog.job.label}')
   })
 
   it("location notes (unknown ZIP) sit under the basis line, not in Possible extras", () => {

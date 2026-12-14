@@ -45,7 +45,7 @@ async function Library({
   try {
     estimates = await listEstimates({ projectType, indexableOnly: true, caps: "hub", take: 200 })
   } catch {
-    return <p className="mt-6 text-sm">The library is unavailable. Run npm run db:setup and refresh.</p>
+    return <p className="mt-6 text-sm">The estimate library isn&apos;t available right now. Please try again later.</p>
   }
   return (
     <>

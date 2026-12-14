@@ -166,7 +166,7 @@ export default async function HomePage() {
                     <p className="mt-1 text-[14px] leading-snug text-ink-soft">{meta.lede}</p>
                     <div className="mt-4 border-t border-line pt-3">
                       <div className="text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">About</div>
-                      <div className="mono text-[18px] font-semibold">{formatMoney(estimate.materialTotal)} <span className="text-[12px] font-normal text-ink-mute">materials</span></div>
+                      <div className="mono text-[18px] font-semibold"><span className="whitespace-nowrap">{formatMoney(estimate.materialTotal)}</span> <span className="text-[12px] font-normal text-ink-mute">materials</span></div>
                       <div className="text-[12.5px] text-ink-mute">{row.label}</div>
                     </div>
                   </div>

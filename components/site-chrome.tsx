@@ -20,7 +20,7 @@ export function SiteHeader() {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-md">
       <div className="relative mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-4 px-5 lg:px-10">
-        <Link href="/" className="flex items-center gap-2.5 font-display text-[21px] font-bold tracking-tight text-ink">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 font-display text-[21px] font-bold tracking-tight text-ink">
           <LogoMark />
           {SITE_NAME}
         </Link>

@@ -38,7 +38,7 @@ export function SiteNav() {
 
   return (
     <div className="ml-auto flex items-center gap-2">
-      <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 text-[15px] font-medium md:flex">
+      <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 text-[15px] font-medium md:flex md:max-lg:static md:max-lg:ml-auto md:max-lg:translate-x-0 md:max-lg:gap-0 md:max-lg:text-[14px]">
         {NAV_LINKS.map((link) => {
           const active = link.match.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
           return (
@@ -46,7 +46,7 @@ export function SiteNav() {
               key={link.href}
               href={link.href}
               aria-current={active ? "page" : undefined}
-              className={`nav-item inline-flex min-h-11 items-center rounded-full px-3.5 py-2 transition ${
+              className={`nav-item inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 py-2 transition md:max-lg:px-2 ${
                 active ? "bg-ink text-white" : "text-ink-soft"
               }`}
             >
@@ -89,7 +89,7 @@ export function SiteNav() {
         </div>
       ) : null}
       {cta ? (
-        <Link href="/estimate" className="btn-primary header-cta hidden min-h-11 px-5 text-[15px] sm:inline-flex">
+        <Link href="/estimate" className="btn-primary header-cta hidden min-h-11 px-5 text-[15px] whitespace-nowrap sm:inline-flex md:max-lg:px-4">
           Estimate a project <span aria-hidden>→</span>
         </Link>
       ) : null}

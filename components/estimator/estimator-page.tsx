@@ -92,7 +92,7 @@ export async function EstimatorPage({
           <div className="wrap">
             <div className="g12">
               <nav className="crumbs s12" aria-label="Breadcrumb">
-                <Link href="/">Home</Link> / {catalog.job.label}
+                <Link href="/">Home</Link> / <Link href="/estimate">Cost estimates</Link> / {catalog.job.label}
               </nav>
               <div className="page-head s8">
                 <h1>{copy.h1}</h1>
