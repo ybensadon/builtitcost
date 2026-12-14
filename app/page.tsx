@@ -16,12 +16,12 @@ import { getEstimate } from "@/lib/estimates-store"
 import { planningPlaces, startInput, typicalSizeRow } from "@/lib/planning"
 import type { ProjectType } from "@/lib/types"
 
-const headline = "Concrete calculator and material lists"
+const headline = "Project cost calculator: materials and labor"
 const description =
-  "Concrete calculator, gravel calculator and paint calculator, plus material lists with waste counted and planning prices from cited public sources."
+  "Project cost calculator: materials plus labor adjusted by ZIP with BLS wages. AI-assisted estimates from cited sources. Concrete and paint calculators too."
 /** Visible hero copy under the H1. The metadata description above is the search snippet. */
 const lede =
-  "Pick a project, tell us the size and your city, and get a shopping list with the waste already counted, plus a planning price."
+  "Pick a project, then enter the size and your ZIP to see materials plus labor adjusted to your area, with a shopping list that already counts the waste."
 
 export const metadata: Metadata = {
   title: { absolute: `${headline} · BuildItCost` },
@@ -74,7 +74,7 @@ export default async function HomePage() {
                 No account · Prices dated {PRICE_AS_OF}
               </div>
               <h1 className="mt-5 font-display text-[44px] leading-[1.02] font-extrabold text-balance sm:text-[56px] lg:text-[68px]">
-                Count the materials before you <span className="tick-under">spend a dime.</span>
+                Count all costs before you <span className="tick-under">spend a dime.</span>
               </h1>
               <p className="mt-5 max-w-[540px] text-[18px] leading-relaxed text-ink-soft lg:text-[19px]">{lede}</p>
               <QuickStart />

@@ -294,14 +294,14 @@ describe("new tool pages, names, and the /tools index", () => {
     const toolsDescription =
       "Concrete calculator, gravel calculator, mulch calculator, paint calculator and more, with waste counted and sources cited. Planning numbers, not quotes."
     const homeDescription =
-      "Concrete calculator, gravel calculator and paint calculator, plus material lists with waste counted and planning prices from cited public sources."
+      "Project cost calculator: materials plus labor adjusted by ZIP with BLS wages. AI-assisted estimates from cited sources. Concrete and paint calculators too."
     expect(tools).toContain('const title = "Concrete calculator and project tools"')
     expect(tools).toContain(toolsDescription)
-    expect(home).toContain('const headline = "Concrete calculator and material lists"')
+    expect(home).toContain('const headline = "Project cost calculator: materials and labor"')
     expect(home).toContain(homeDescription)
     expect(toolsDescription.length).toBe(152)
-    expect(homeDescription.length).toBe(146)
-    expect("Concrete calculator and material lists · BuildItCost".length).toBeLessThanOrEqual(60)
+    expect(homeDescription.length).toBe(155)
+    expect("Project cost calculator: materials and labor · BuildItCost".length).toBeLessThanOrEqual(60)
     expect("Concrete calculator and project tools · BuildItCost".length).toBeLessThanOrEqual(60)
     expect(`${tools} ${home}`.toLowerCase()).not.toContain("free calculator")
     for (const phrase of ["concrete calculator", "gravel calculator", "mulch calculator", "soil calculator", "lumber calculator", "paint calculator", "roofing calculator", "stair calculator"]) {
