@@ -8,6 +8,8 @@ import { HomeCalculators } from "@/components/home-calculators"
 import { PhotoStartEntry } from "@/components/photo-start"
 import { QuickStart } from "@/components/quick-start"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { HomeSavedBar } from "@/components/visualizer/saved-bar"
+import { visualizerEnabled } from "@/lib/visualizer/config"
 import { PhotoCredit, UnsplashPhoto } from "@/components/unsplash-photo"
 import { computeEstimate, createInput } from "@/lib/estimate"
 import { homeFaqs } from "@/lib/home-faq"
@@ -65,6 +67,7 @@ export default async function HomePage() {
     <>
       <SiteHeader />
       <main>
+        {visualizerEnabled() ? <HomeSavedBar /> : null}
         <section className="relative overflow-hidden">
           <div className="blueprint absolute inset-0 opacity-60 [mask-image:linear-gradient(180deg,#000_30%,transparent)]" />
           <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pt-10 pb-16 lg:grid-cols-[1.2fr_.9fr] lg:gap-14 lg:px-10 lg:pt-16 lg:pb-24">
