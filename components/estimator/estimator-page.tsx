@@ -20,6 +20,9 @@ import { inputFromQuery } from "@/lib/estimator/query"
 import type { EstimateResult } from "@/lib/estimator/types"
 import { apiParams, canEstimate, initialState, monthYear, reconcileResult, unitHint, type JobId, type UiState } from "@/lib/estimator/ui"
 import { listEstimates } from "@/lib/estimates-store"
+import { JobSavedBar } from "@/components/visualizer/saved-bar"
+import { VIZ_PAGE_PATH, visualizerOnFor } from "@/lib/visualizer/config"
+import { VIZ_OPTIONS } from "@/lib/visualizer/options"
 import { siteUrl } from "@/lib/site"
 import type { ProjectType } from "@/lib/types"
 import { JOB_COPY } from "./copy"
@@ -55,6 +58,8 @@ export async function EstimatorPage({
   // (a shared link) are read by the estimator in the browser, so the page stays static under Cache Components.
   const initial = initialOverride ?? initialState(job, catalog)
   const initialResult = serverResult(initial, catalog)
+  // AI visualizer (flag read at render time). The session itself is read in the browser so the page stays static.
+  const vizPath = visualizerOnFor(job) ? VIZ_PAGE_PATH[job] + "/visualize" : null
   const priceMonth = monthYear(catalog.sources[0]?.retrieved ?? "")
   const hub = hubCopy[type]
   let estimates: Awaited<ReturnType<typeof listEstimates>> = []
@@ -89,7 +94,18 @@ export async function EstimatorPage({
           }}
         />
         <div className="est">
-          {banner ?? null}
+          {banner ??
+            (vizPath ? (
+              <JobSavedBar
+                job={job}
+                noun={VIZ_OPTIONS[job].noun}
+                href={vizPath}
+                unit={job === "painting" ? "rooms" : "sq ft"}
+                optionLabels={Object.fromEntries(
+                  job === "painting" ? (catalog.rooms ?? []).map((r) => [r.id, r.label.toLowerCase() + "s"]) : catalog.options.map((o) => [o.id, o.label.toLowerCase()]),
+                )}
+              />
+            ) : null)}
           <div className="wrap">
             <div className="g12">
               <nav className="crumbs s12" aria-label="Breadcrumb">
@@ -109,6 +125,7 @@ export async function EstimatorPage({
           initial={initial}
           initialResult={initialResult}
           priceMonth={priceMonth}
+          viz={vizPath ? { path: vizPath } : null}
           aside={
             <div className="card aside">
               <h3>Related</h3>

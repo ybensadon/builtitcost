@@ -36,6 +36,8 @@ export const LIMITS = {
     { windowMs: 10 * MIN, max: 8 },
     { windowMs: HOUR, max: 20 },
   ],
+  /** AI visualizer renders per address (DESIGN 11.7). Counters are pruned after 24 h like every other kind. */
+  vizRender: [{ windowMs: 24 * HOUR, max: 40 }],
 } satisfies Record<string, RateRule[]>
 
 export type RateKind = keyof typeof LIMITS
