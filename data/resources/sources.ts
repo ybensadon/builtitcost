@@ -886,6 +886,27 @@ export const sources: Source[] = [
     published: "Appendix D to 12 CFR Part 1026",
     accessed: "December 14, 2026",
   },
+  {
+    id: "angi-gravel-pad-shed",
+    name: "Angi, how much does a gravel pad for a shed cost",
+    url: "https://www.angi.com/articles/cost-of-gravel-pad-for-shed.htm",
+    published: "Updated October 7, 2026",
+    accessed: "December 17, 2026",
+  },
+  {
+    id: "angi-shed-foundation-types",
+    name: "Angi, 12 shed foundation options for your backyard build",
+    url: "https://www.angi.com/articles/shed-foundation-types.htm",
+    published: "Updated July 9, 2026",
+    accessed: "December 17, 2026",
+  },
+  {
+    id: "bls-oews-metro-cement-2025",
+    name: "BLS Public Data API, OEWS May 2025 metro hourly median wages, cement masons and concrete finishers (series OEUM{area}000000047205108)",
+    url: "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUM001698000000047205108",
+    published: "May 2025 estimates",
+    accessed: "December 17, 2026",
+  },
 ]
 
 const byId = new Map(sources.map((source) => [source.id, source]))

@@ -46,7 +46,8 @@ function allGuideTexts(): { from: string; text: string }[] {
 describe("guide refresh titles and answers", () => {
   it("keeps the concrete patio title and leads with both published ranges", () => {
     const guide = getGuide("concrete-patio-cost")!
-    expect(guide.title).toBe("Concrete patio cost")
+    expect(guide.title).toBe("Concrete patio cost per sq ft, line by line")
+    expect(guide.h1).toBe("Concrete patio cost")
     expect(guide.description.startsWith("Plain concrete patios cost $4–$12 or $5–$15")).toBe(true)
     expect(guide.blocks[0]).toMatchObject({ type: "p" })
     if (guide.blocks[0].type === "p") {

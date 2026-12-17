@@ -50,7 +50,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     blocks: slabBlocks,
     heading: "From a truck ticket to a patio or drive",
     paragraphs: [
-      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons are on [[guide:concrete-vs-asphalt-driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
+      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons are on [[guide:concrete-vs-asphalt-driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. A slab under a shed, compared with gravel and piers, is on [[guide:shed-foundation-cost|shed slab and gravel pad costs]].",
     ],
     faqs: slabFaqs,
     materialsIntro: "The list below prices the concrete, base, and forms only. For the installed price, use the ranges above.",
@@ -163,7 +163,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   shed: {
     heading: "A shed, and the slab under it",
     paragraphs: [
-      "This page is a materials list for a shed. Slab cost by size, including a shed foundation, is on [[hub:concrete-slab-cost|concrete slab cost]].",
+      "This page is a materials list for a shed. Slab cost by size, including a shed foundation, is on [[hub:concrete-slab-cost|concrete slab cost]]. Gravel pad, block, pier, and slab prices side by side, with the site prep, are on [[guide:shed-foundation-cost|what a shed foundation costs]].",
     ],
   },
 }
