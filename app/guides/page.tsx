@@ -50,8 +50,10 @@ export default function GuidesPage() {
               <Link href="/paver-patio-cost" className="font-medium text-primary underline-offset-4 hover:underline">Paver patio cost per square foot</Link>
               {", "}
               <Link href="/driveway-cost" className="font-medium text-primary underline-offset-4 hover:underline">Driveway material cost</Link>
-              {", and "}
+              {", "}
               <Link href="/concrete-slab-cost" className="font-medium text-primary underline-offset-4 hover:underline">Concrete slab cost</Link>
+              {", and "}
+              <Link href="/guides/shed-foundation-cost" className="font-medium text-primary underline-offset-4 hover:underline">Shed foundation cost</Link>
               .
             </p>
             <p>
