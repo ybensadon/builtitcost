@@ -101,7 +101,8 @@ describe("CLEANUP 10-11: trust strip, badge and footer copy", () => {
   it("drops 'Free' and uses the item 10 strip and item 11 footer wording", () => {
     const home = read("app/page.tsx")
     const footer = read("components/site-chrome.tsx")
-    expect(home).toContain("No account · Prices dated")
+    expect(home).not.toContain("No account · Prices dated")
+    expect(home).not.toContain("bg-tape-soft")
     for (const title of ["No account", "Dated prices, AI-assisted", "Labor adjusted by ZIP", "No contact info needed"]) expect(home).toContain(`"${title}"`)
     expect(footer).toContain("AI-assisted planning estimates from a dated price file and BLS wage data. Not quotes.")
     for (const source of [home, footer]) {

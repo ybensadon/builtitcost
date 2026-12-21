@@ -72,11 +72,7 @@ export default async function HomePage() {
           <div className="blueprint absolute inset-0 opacity-60 [mask-image:linear-gradient(180deg,#000_30%,transparent)]" />
           <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pt-10 pb-16 lg:grid-cols-[1.2fr_.9fr] lg:gap-14 lg:px-10 lg:pt-16 lg:pb-24">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-tape/50 bg-tape-soft px-3.5 py-1.5 text-[13px] font-medium text-tape-deep">
-                <span className="size-1.5 rounded-full bg-tape" />
-                No account · Prices dated {PRICE_AS_OF}
-              </div>
-              <h1 className="mt-5 font-display text-[44px] leading-[1.02] font-extrabold text-balance sm:text-[56px] lg:text-[68px]">
+              <h1 className="font-display text-[44px] leading-[1.02] font-extrabold text-balance sm:text-[56px] lg:text-[68px]">
                 Count all costs before you <span className="tick-under">spend a dime.</span>
               </h1>
               <p className="mt-5 max-w-[540px] text-[18px] leading-relaxed text-ink-soft lg:text-[19px]">{lede}</p>
