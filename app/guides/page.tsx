@@ -52,8 +52,10 @@ export default function GuidesPage() {
               <Link href="/driveway-cost" className="font-medium text-primary underline-offset-4 hover:underline">Driveway material cost</Link>
               {", "}
               <Link href="/concrete-slab-cost" className="font-medium text-primary underline-offset-4 hover:underline">Concrete slab cost</Link>
-              {", and "}
+              {", "}
               <Link href="/guides/shed-foundation-cost" className="font-medium text-primary underline-offset-4 hover:underline">Shed foundation cost</Link>
+              {", and "}
+              <Link href="/guides/roof-replacement-cost-2000-sq-ft" className="font-medium text-primary underline-offset-4 hover:underline">2,000 sq ft roof replacement cost</Link>
               .
             </p>
             <p>

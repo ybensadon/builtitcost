@@ -89,7 +89,7 @@ const projectGuides: Record<ProjectType, string[]> = {
   painting: ["interior-painting-cost-by-room", "interior-paint-planning", "drywall-cost-and-quantities"],
   drywall: ["drywall-cost-and-quantities", "interior-paint-planning"],
   deck: ["wood-vs-composite-deck", "deck-boards-joists-and-cost"],
-  roofing: ["how-to-read-a-quote", "permit-basics"],
+  roofing: ["roof-replacement-cost-2000-sq-ft", "how-to-read-a-quote", "permit-basics"],
   basement: ["drywall-cost-and-quantities", "permit-basics", "basement-egress-window-cost"],
   fence: ["wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"],
   concrete: ["concrete-slab-and-gazebo-pad", "concrete-cost-per-yard", "bags-vs-ready-mix", "concrete-patio-cost"],

@@ -907,6 +907,27 @@ export const sources: Source[] = [
     published: "May 2025 estimates",
     accessed: "December 17, 2026",
   },
+  {
+    id: "homeguide-roof-replacement",
+    name: "HomeGuide, roof replacement cost",
+    url: "https://homeguide.com/costs/roof-replacement-cost",
+    published: "November 7, 2025",
+    accessed: "December 22, 2026",
+  },
+  {
+    id: "homeguide-architectural-shingles",
+    name: "HomeGuide, architectural shingles cost",
+    url: "https://homeguide.com/costs/architectural-shingles-cost",
+    published: "November 7, 2025",
+    accessed: "December 22, 2026",
+  },
+  {
+    id: "bls-oews-roofers-2025",
+    name: "BLS Occupational Employment and Wage Statistics, May 2025, roofers (SOC 47-2181), hourly median wage, national, state, and metro",
+    url: "https://www.bls.gov/oes/special-requests/oesm25ma.zip",
+    published: "May 2025 estimates",
+    accessed: "December 13, 2026",
+  },
 ]
 
 const byId = new Map(sources.map((source) => [source.id, source]))
