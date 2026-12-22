@@ -10,9 +10,10 @@ export const GUIDE_LINK_NOTES: Record<string, string[]> = {
     "A water heater replacement, with its own published ranges, is on [[guide:water-heater-replacement-cost]].",
   ],
   "permit-basics": [
-    "A water heater replacement usually needs a permit. The cost guide is [[guide:water-heater-replacement-cost]]. A footing you have already sized can be counted in the [[tool:concrete-footing|concrete footing calculator]]. Fence post holes are the [[tool:concrete-post-holes|concrete post hole calculator]]. Roof area is the [[tool:roofing-calculator|roofing calculator]], and siding squares are the [[tool:siding-calculator|siding calculator]]. Retaining-wall height rules are on [[guide:retaining-wall-cost-by-material]]. The short lists are on [[guide:checklists|planning checklists]].",
+    "A water heater replacement usually needs a permit. The cost guide is [[guide:water-heater-replacement-cost]]. A footing you have already sized can be counted in the [[tool:concrete-footing|concrete footing calculator]]. Fence post holes are the [[tool:concrete-post-holes|concrete post hole calculator]]. Roof area is the [[tool:roofing-calculator|roofing calculator]], and siding squares are the [[tool:siding-calculator|siding calculator]]. A roof replacement permit runs $100–$500 on HomeGuide, and it is one of the lines to check on [[guide:roof-replacement-cost-2000-sq-ft|a sample 2,000 sq ft reroof]]. Retaining-wall height rules are on [[guide:retaining-wall-cost-by-material]]. The short lists are on [[guide:checklists|planning checklists]].",
   ],
   "how-to-read-a-quote": [
+    "For a roof, the same check on one real-size job, with tear-off, decking, and permit lines side by side, is [[guide:roof-replacement-cost-2000-sq-ft|the 2,000 sq ft roof replacement breakdown]].",
     "Words used on these pages are defined in the [[guide:glossary|glossary]]. The short version of this page is the [[guide:checklists|quote checklist]].",
   ],
   "concrete-cost-per-yard": [

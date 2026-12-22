@@ -997,7 +997,7 @@ export const toolList: ToolDef[] = [
       {
         heading: "Shingle calculator: from squares to bundles",
         paragraphs: [
-          "Roof area divided by 100 is the number of squares. Add waste, multiply by the bundles per square on the wrapper (3 for most 3-tab and architectural shingles, per GAF), and round up. Starter and ridge cap are separate bundles with their own coverage, so they get their own lines.",
+          "Roof area divided by 100 is the number of squares. Add waste, multiply by the bundles per square on the wrapper (3 for most 3-tab and architectural shingles, per GAF), and round up. Starter and ridge cap are separate bundles with their own coverage, so they get their own lines. A 2,000 sq ft roof worked out line by line, with the price of each line, is on [[guide:roof-replacement-cost-2000-sq-ft|the 2,000 sq ft roof sample job]].",
         ],
       },
     ],
@@ -1024,7 +1024,7 @@ export const toolList: ToolDef[] = [
       },
     ],
     projectTypes: ["roofing"],
-    guideSlugs: ["how-to-read-a-quote", "permit-basics"],
+    guideSlugs: ["roof-replacement-cost-2000-sq-ft", "how-to-read-a-quote", "permit-basics"],
     links: [
       { href: "/roofing-cost", label: "Roof replacement cost estimate" },
       { href: "/estimates?type=roofing", label: "Published roof replacement estimates" },

@@ -127,7 +127,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   roofing: {
     heading: "Roof replacement, and how to check a bid",
     paragraphs: [
-      "This page is the roof replacement cost estimator. Count squares in the [[tool:roofing-calculator|roofing calculator]].",
+      "This page is the roof replacement cost estimator. Count squares in the [[tool:roofing-calculator|roofing calculator]]. For one roof priced line by line, see the [[guide:roof-replacement-cost-2000-sq-ft|2,000 sq ft roof replacement sample job]].",
     ],
   },
   addition: {

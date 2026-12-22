@@ -2946,5 +2946,333 @@ export const costGuides: GuideDef[] = [
       ] },
     ],
   },
+  {
+    slug: "roof-replacement-cost-2000-sq-ft",
+    title: "2,000 sq ft roof replacement cost",
+    description: "Sample job: a 2,000 sq ft architectural shingle roof replacement, line by line, with materials, labor split, tear-off, decking, and extras quotes omit.",
+    dek: "One realistic roof, priced line by line: 2,000 sq ft of roof surface, a simple gable at 6/12, architectural shingles, and one old layer torn off. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+    updated: "December 22, 2026",
+    projectTypes: [
+      "roofing"
+    ],
+    toolSlugs: [
+      "roofing-calculator"
+    ],
+    related: [
+      "how-to-read-a-quote",
+      "permit-basics",
+      "home-project-cost-report"
+    ],
+    sources: [
+      "homeguide-roof-replacement",
+      "homeguide-architectural-shingles",
+      "gaf-bundles",
+      "bls-oews-roofers-2025"
+    ],
+    faq: [
+      {
+        question: "How much does it cost to replace a 2,000 sq ft roof with architectural shingles?",
+        answer: "BuildItCost's roofing estimator prices 2,000 sq ft of architectural shingles with one layer torn off at $10,000–$18,000 nationally, or $5–$9 per sq ft. HomeGuide's architectural shingles table lists a 2,000 sq ft roof at $8,000–$12,000 installed, which matches the estimator's figure with no tear-off ($8,000–$12,000). Both are AI-assisted planning estimates or published ranges, not quotes. [[homeguide-architectural-shingles]]"
+      },
+      {
+        question: "Does \"2,000 sq ft\" mean the house or the roof?",
+        answer: "It depends on the page. HomeGuide's roof-size table pairs a 2,000 sq ft single-story house at a 6/12 pitch with 2,235 sq ft of roof, and a 1,800 sq ft house with 2,010 sq ft of roof. This sample job uses 2,000 sq ft of roof surface, which is 20 roofing squares. At 2,235 sq ft the estimator gives $11,180–$20,120 with one layer torn off. [[homeguide-roof-replacement]]"
+      },
+      {
+        question: "How much of a roof replacement is labor?",
+        answer: "On the estimator's national split for this job, materials are $5,000–$6,000 and labor, including the tear-off, is $5,000–$12,000. That puts labor at 50% of the low end and 67% of the high end. HomeGuide's architectural shingles page says labor is about 60%–70% of the installed cost. [[homeguide-architectural-shingles]]"
+      },
+      {
+        question: "How many bundles of shingles does a 2,000 sq ft roof need?",
+        answer: "At 6/12, BuildItCost's roofing recipe adds 14% waste, so 2,000 sq ft becomes 2,280 sq ft ordered. At 3 bundles per square (100 sq ft), that rounds up to 69 bundles. GAF says most 3-tab and architectural shingles come 3 bundles to a square, some lines come 4, and heavy specialty shingles can come 5, so check the wrapper. Starter and ridge cap are separate bundles. [[gaf-bundles]]"
+      },
+      {
+        question: "Does a roof replacement need a permit?",
+        answer: "Often, and it depends on your city. HomeGuide puts roof replacement permits at $100–$500 depending on location, and its list of questions for roofers includes \"Will you obtain the necessary permits?\" Ask the building department, and see [[guide:permit-basics]]. [[homeguide-roof-replacement]]"
+      }
+    ],
+    blocks: [
+      {
+        type: "p",
+        text: "HomeGuide puts a typical roof replacement at $5,700–$16,000, and architectural shingles at $4–$6 per sq ft installed. Its architectural shingles page lists a 2,000 sq ft roof at $8,000–$12,000 installed. This page takes that size as one sample job and breaks it into materials, labor, tear-off, and the extras around them. [[homeguide-roof-replacement]] [[homeguide-architectural-shingles]]"
+      },
+      {
+        type: "h2",
+        text: "The sample job"
+      },
+      {
+        type: "ul",
+        items: [
+          "2,000 sq ft of roof surface, which is 20 roofing squares. At a 6/12 pitch that is a footprint of about 1,789 sq ft (2,000 ÷ 1.118), drawn here as a simple gable 50 ft along the ridge and about 35.8 ft across.",
+          "Architectural (dimensional) asphalt shingles, 30-year grade in the mid-range materials list.",
+          "One existing layer of shingles torn off. The decking stays.",
+          "Two pipe boots, which is what BuildItCost's roofing recipe assumes for a typical house.",
+          "National prices. Pitch above 6/12, extra stories, hips, valleys, and dormers are not priced, because the source publishes no per-sq-ft figure for them."
+        ]
+      },
+      {
+        type: "h2",
+        text: "Installed price and the labor-versus-materials split"
+      },
+      {
+        type: "table",
+        caption: "2,000 sq ft architectural shingle roof, one layer torn off, decking kept. BuildItCost roofing estimator, national, HomeGuide per-unit ranges read December 13, 2026. AI-assisted planning estimate, not a quote.",
+        headers: [
+          "Line",
+          "Published rate",
+          "Low",
+          "High"
+        ],
+        rows: [
+          [
+            "Architectural shingle materials",
+            "$2.50–$3.00 per sq ft",
+            "$5,000",
+            "$6,000"
+          ],
+          [
+            "Installation labor",
+            "$1.50–$3.00 per sq ft",
+            "$3,000",
+            "$6,000"
+          ],
+          [
+            "Tear off one layer (shingles)",
+            "$1–$3 per sq ft",
+            "$2,000",
+            "$6,000"
+          ],
+          [
+            "Total installed",
+            "$5–$9 per sq ft",
+            "$10,000",
+            "$18,000"
+          ],
+          [
+            "Materials share of the total",
+            "",
+            "50% at the low end",
+            "33% at the high end"
+          ],
+          [
+            "Labor share, installation plus tear-off",
+            "",
+            "50% at the low end",
+            "67% at the high end"
+          ]
+        ]
+      },
+      {
+        type: "p",
+        text: "The materials rate is the estimator's split of HomeGuide's installed $4–$6 per sq ft: $1.50–$3.00 of that is installation labor, so $2.50–$3.00 is left for materials. HomeGuide's own architectural shingles page says labor is about 60%–70% of the installed cost, and gives architectural shingle materials as $100–$250 per square, or $2,000–$5,000 for 20 squares. [[homeguide-roof-replacement]] [[homeguide-architectural-shingles]]"
+      },
+      {
+        type: "p",
+        text: "Load this sample job into the estimator with 2,000 sq ft, architectural shingles, and one layer torn off already filled in, then enter your ZIP to adjust the labor for your area, on [[hub:roofing-cost|the roof replacement cost estimator]]."
+      },
+      {
+        type: "h2",
+        text: "Materials list, line by line"
+      },
+      {
+        type: "p",
+        text: "This is BuildItCost's roofing materials recipe for the same 2,000 sq ft simple gable at 6/12, priced from the site's price file dated November 2026, national, before sales tax and delivery. Waste is included and every line is rounded up to full bundles, rolls, sticks, or boxes. Bundles are counted at 3 per square. [[gaf-bundles]]"
+      },
+      {
+        type: "table",
+        caption: "Materials for a 2,000 sq ft simple gable roof at 6/12. BuildItCost price file, November 2026, national.",
+        headers: [
+          "Line",
+          "Quantity bought",
+          "Budget",
+          "Mid-range",
+          "Premium"
+        ],
+        rows: [
+          [
+            "Field shingles (price file: 3-tab or basic architectural / architectural 30-year / designer or impact-rated)",
+            "69 bundles (2,300 sq ft)",
+            "$2,645",
+            "$4,025",
+            "$6,670"
+          ],
+          [
+            "Underlayment (15 lb felt / synthetic / premium synthetic)",
+            "3 rolls (3,000 sq ft)",
+            "$360",
+            "$660",
+            "$1,020"
+          ],
+          [
+            "Ice-and-water shield, 3 ft up both eaves",
+            "2 rolls (400 sq ft)",
+            "$280",
+            "$340",
+            "$460"
+          ],
+          [
+            "Drip edge, eaves plus rakes (180 lin ft)",
+            "20 sticks (200 lin ft)",
+            "$170",
+            "$210",
+            "$320"
+          ],
+          [
+            "Ridge cap shingles, 50 lin ft ridge",
+            "2 bundles",
+            "$110",
+            "$170",
+            "$275"
+          ],
+          [
+            "Starter strip, 100 lin ft of eaves",
+            "1 bundle",
+            "$110",
+            "$140",
+            "$190"
+          ],
+          [
+            "Coil roofing nails",
+            "2 boxes",
+            "$84",
+            "$96",
+            "$110"
+          ],
+          [
+            "Pipe boots",
+            "2",
+            "$24",
+            "$36",
+            "$84"
+          ],
+          [
+            "Ridge vent, 50 lin ft",
+            "14 pieces (56 lin ft)",
+            "$196",
+            "$280",
+            "$448"
+          ],
+          [
+            "Materials total",
+            "",
+            "$3,979",
+            "$5,957",
+            "$9,577"
+          ]
+        ]
+      },
+      {
+        type: "p",
+        text: "The mid-range materials total, $5,957, sits inside the estimator's $5,000–$6,000 materials range. The premium list uses designer or impact-rated shingles, which the estimator prices as luxury asphalt at $12,000–$20,000 installed with the tear-off. Count squares and bundles for your own roof with the [[tool:roofing-calculator|roofing squares and shingle calculator]]."
+      },
+      {
+        type: "h2",
+        text: "Top price drivers"
+      },
+      {
+        type: "ul",
+        items: [
+          "Tear-off. Without removing the old roof, the estimator prices this job at $8,000–$12,000. With one layer torn off it is $10,000–$18,000, so removal adds $2,000–$6,000. HomeGuide says a roof-over saves the removal cost but shortens the roof's life, and most cities allow no more than two layers. [[homeguide-roof-replacement]]",
+          "Decking. If all the sheathing has to be replaced, the estimator adds $2–$5 per sq ft, or $4,000–$10,000, for a total of $14,000–$28,000. HomeGuide says decking replacement is needed when the existing decking is weak or damaged. [[homeguide-architectural-shingles]]",
+          "Local labor. A ZIP changes only the labor part, using the local BLS median wage for roofers against the national median of $26.65 an hour (May 2025). For this job the estimator gives $9,240–$16,180 for ZIP 75214 (Dallas-Fort Worth-Arlington, roofers $22.59), $9,480–$16,740 for ZIP 49503 (Grand Rapids-Wyoming-Kentwood, $23.86), and $12,410–$23,770 for ZIP 60614 (Chicago-Naperville-Elgin, $39.47). [[bls-oews-roofers-2025]]"
+        ]
+      },
+      {
+        type: "p",
+        text: "HomeGuide also lists roof size and shape, steep pitches over 6/12, and the shingle grade as cost factors. It says 50-year shingles cost 10%–20% more than 30-year architectural shingles. [[homeguide-roof-replacement]] [[homeguide-architectural-shingles]]"
+      },
+      {
+        type: "h2",
+        text: "Common extras contractors leave off quotes"
+      },
+      {
+        type: "table",
+        caption: "Published prices for lines that may or may not be in a roofing quote, as printed by HomeGuide",
+        headers: [
+          "Line",
+          "Published cost",
+          "What HomeGuide says about quotes"
+        ],
+        rows: [
+          [
+            "Tear-off of the old shingles",
+            "$1–$3 per sq ft",
+            "HomeGuide's list of questions for roofers includes \"Does the estimate include tearing off the old roof?\""
+          ],
+          [
+            "Roof decking replacement",
+            "$2–$5 per sq ft installed",
+            "Needed if the existing decking is weak or damaged"
+          ],
+          [
+            "Permit",
+            "$100–$500",
+            "Ask who obtains it"
+          ],
+          [
+            "Drip edge",
+            "$1.50–$3.00 per lin ft",
+            "Not stated"
+          ],
+          [
+            "Roof vent",
+            "$200–$700",
+            "Not stated"
+          ],
+          [
+            "Flashing, full replacement",
+            "$400–$1,000",
+            "Most installers include new flashing"
+          ],
+          [
+            "Fascia replacement",
+            "$5–$12 per lin ft",
+            "Not stated"
+          ],
+          [
+            "Soffit replacement",
+            "$4–$22 per lin ft",
+            "Not stated"
+          ],
+          [
+            "Underlayment",
+            "$0.10–$0.80 per sq ft, materials",
+            "Roof replacement estimates typically include new underlayment"
+          ]
+        ]
+      },
+      {
+        type: "p",
+        text: "For this roof, drip edge at $1.50–$3.00 per lin ft over 180 lin ft of eaves and rakes would be $270–$540 if it were billed on its own (arithmetic on HomeGuide's rate). Ask each bidder to say in writing whether tear-off, decking repairs, the permit, drip edge, vents, and flashing are included. Then compare the total with this list on the [[tool:quote-checker|check the bid with the quote checker]]. How to compare scope line by line is on [[guide:how-to-read-a-quote]]. [[homeguide-roof-replacement]] [[homeguide-architectural-shingles]]"
+      },
+      {
+        type: "h2",
+        text: "If \"2,000 sq ft\" is the house"
+      },
+      {
+        type: "p",
+        text: "HomeGuide's size table lists a 2,000 sq ft single-story house at a 6/12 pitch as 2,235 sq ft of roof, with an average reroof cost of $6,700–$13,400 across roof types. For 2,235 sq ft of architectural shingles with one layer torn off, the estimator gives $11,180–$20,120. A two-story house with the same floor area usually has a smaller roof, because the footprint is smaller. [[homeguide-roof-replacement]]"
+      },
+      {
+        type: "h2",
+        text: "Put these in writing"
+      },
+      {
+        type: "ul",
+        items: [
+          "The roof area in squares, and whether it is measured on the roof or taken from the house size.",
+          "The shingle line and grade, and the bundles per square on the wrapper. [[gaf-bundles]]",
+          "Whether the old roof is torn off, and how many layers are there now. [[homeguide-roof-replacement]]",
+          "How damaged decking is priced: per sheet, per sq ft, or as an allowance. [[homeguide-architectural-shingles]]",
+          "Who pulls the permit, and whether the permit fee is in the price. [[homeguide-roof-replacement]]",
+          "The price for your own roof size and ZIP is on [[hub:roofing-cost|the roof replacement cost estimator]]."
+        ]
+      },
+      {
+        type: "note",
+        text: "Ranges marked as published are copied from the named source; both HomeGuide pages were read on December 22, 2026. Any figure BuildItCost calculates, including the estimator totals and splits, the materials list, the labor shares, and the ZIP examples, is an AI-assisted planning estimate, not a quote."
+      }
+    ]
+  },
   homeProjectCostReport,
 ]

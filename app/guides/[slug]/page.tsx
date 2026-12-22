@@ -102,6 +102,13 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             {guide.slug === "plan-a-wood-fence" ? null : <h1 className="text-4xl">{heading}</h1>}
             {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-3 text-lg leading-8 text-muted-foreground"><RichText text={guide.dek} /></p>}
             {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-2 text-base text-muted-foreground">Updated {guide.updated}</p>}
+            {guide.slug === "roof-replacement-cost-2000-sq-ft" ? (
+              <p className="mt-5">
+                <Link href="/roofing-cost?size=2000" className="btn-primary">
+                  Load into estimator &amp; adjust for my ZIP
+                </Link>
+              </p>
+            ) : null}
             {guide.slug === "how-to-read-a-quote" ? (
               <p className="mt-4 rounded-xl border border-border bg-card px-4 py-3 text-base leading-7">
                 Compare a number you already have with a materials list on the{" "}
