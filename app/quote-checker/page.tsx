@@ -85,6 +85,14 @@ export default function QuoteCheckerPage(props: {
               <Link href="/guides/how-to-read-a-quote" className="font-medium text-primary underline-offset-4 hover:underline">
                 How to read a contractor quote
               </Link>
+              . By trade, see{" "}
+              <Link href="/guides/what-to-look-for-in-an-hvac-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+                what to look for in an HVAC quote
+              </Link>
+              {" and "}
+              <Link href="/guides/what-to-look-for-in-a-bathroom-remodel-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+                what to look for in a bathroom remodel quote
+              </Link>
               .
             </p>
           </div>
