@@ -3,7 +3,7 @@ import { projectList, projectMeta } from "@/data/projects"
 import { slugify } from "@/lib/content"
 import { createInput } from "@/lib/estimate"
 import { regionById, regions } from "@/lib/regions"
-import type { EstimateInput, ProjectType, Tier } from "@/lib/types"
+import type { EstimateInput, FloorMaterial, ProjectType, Tier } from "@/lib/types"
 
 export type SizeUnit = "sq ft" | "lin ft" | "count"
 
@@ -28,6 +28,9 @@ const MAX_HEIGHT_FT = 30
 
 const TIERS: Tier[] = ["budget", "midrange", "premium"]
 
+/** Workspace `floor` query values. These are the existing FloorMaterial option ids. */
+const FLOOR_MATERIALS: FloorMaterial[] = ["lvp", "laminate", "engineered", "tile", "carpet"]
+
 /** Middle typical size row from the project guide. Same row the homepage cards use. */
 export function typicalSizeRow(type: ProjectType) {
   const typical = projectMeta(type).typical
@@ -48,6 +51,10 @@ export function isProjectType(value: string): value is ProjectType {
 
 export function isTier(value: string): value is Tier {
   return TIERS.includes(value as Tier)
+}
+
+export function isFloorMaterial(value: string): value is FloorMaterial {
+  return FLOOR_MATERIALS.includes(value as FloorMaterial)
 }
 
 /** The size field's unit and the guide's typical middle size. */
@@ -462,7 +469,35 @@ export function inputFromSearchParams(
     state: param(params.state).slice(0, 30),
     zip: param(params.zip).replace(/[^\d-]/g, "").slice(0, 10),
     variant,
+    floorMaterial: basementFloorFromParams(type, params),
   })
+}
+
+/** Valid basement `floor` query value, or undefined so createInput keeps the current default. */
+function basementFloorFromParams(
+  type: ProjectType,
+  params: Record<string, string | string[] | undefined>,
+): FloorMaterial | undefined {
+  if (type !== "basement") return undefined
+  const value = param(params.floor)
+  return isFloorMaterial(value) ? value : undefined
+}
+
+/**
+ * Workspace start input from the URL. Size prefill wins. A basement link with a
+ * valid `floor` and no size still opens that floor; otherwise the loader keeps
+ * today's type-only default, including engineered wood for mid-range basements.
+ */
+export function workspacePrefillFromSearchParams(
+  params: Record<string, string | string[] | undefined>,
+): EstimateInput | null {
+  const sized = inputFromSearchParams(params)
+  if (sized) return sized
+  const type = param(params.type)
+  if (type !== "basement") return null
+  const floorMaterial = basementFloorFromParams(type, params)
+  if (!floorMaterial) return null
+  return createInput("basement", { floorMaterial })
 }
 
 export function placeMultiplier(placeId: string): number {
