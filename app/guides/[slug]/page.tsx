@@ -21,6 +21,18 @@ import { guidesShareImages } from "@/lib/share-image"
 
 const REPORT_SLUG = "home-project-cost-report"
 
+/** Sample-job guides: one-click link that opens the matching estimator prefilled for the sample size. */
+const SAMPLE_JOB_ESTIMATOR: Record<string, string> = {
+  "roof-replacement-cost-2000-sq-ft": "/roofing-cost?size=2000",
+  "10x10-kitchen-remodel-cost": "/workspace?type=kitchen&length=10&width=10",
+  "1000-sq-ft-basement-finishing-cost": "/workspace?type=basement&length=40&width=25",
+  "1000-sq-ft-lvp-flooring-cost": "/flooring-cost?size=1000&mat=lvp&removal=carpet",
+  "1500-sq-ft-interior-painting-cost":
+    "/interior-painting-cost?rooms=living-room@20x20,living-room@20x20,living-room@20x20,dining-hallway@20x15",
+  "20x20-concrete-slab-cost": "/workspace?type=concrete&length=20&width=20&variant=slab-4",
+  "10-window-replacement-cost": "/workspace?type=windows&length=40&width=8&variant=dh",
+}
+
 export function generateStaticParams() {
   return guideList.map((guide) => ({ slug: guide.slug }))
 }
@@ -102,9 +114,9 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             {guide.slug === "plan-a-wood-fence" ? null : <h1 className="text-4xl">{heading}</h1>}
             {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-3 text-lg leading-8 text-muted-foreground"><RichText text={guide.dek} /></p>}
             {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-2 text-base text-muted-foreground">Updated {guide.updated}</p>}
-            {guide.slug === "roof-replacement-cost-2000-sq-ft" ? (
+            {SAMPLE_JOB_ESTIMATOR[guide.slug] ? (
               <p className="mt-5">
-                <Link href="/roofing-cost?size=2000" className="btn-primary">
+                <Link href={SAMPLE_JOB_ESTIMATOR[guide.slug]} className="btn-primary">
                   Load into estimator &amp; adjust for my ZIP
                 </Link>
               </p>

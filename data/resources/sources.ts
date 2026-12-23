@@ -928,6 +928,34 @@ export const sources: Source[] = [
     published: "May 2025 estimates",
     accessed: "December 13, 2026",
   },
+  {
+    id: "homeguide-basement-remodel",
+    name: "HomeGuide, basement remodel cost",
+    url: "https://homeguide.com/costs/basement-remodel-cost",
+    published: "February 6, 2026",
+    accessed: "December 23, 2026",
+  },
+  {
+    id: "homeguide-siding",
+    name: "HomeGuide, siding cost",
+    url: "https://homeguide.com/costs/siding-cost",
+    published: "October 29, 2025",
+    accessed: "December 23, 2026",
+  },
+  {
+    id: "homeguide-vinyl-siding",
+    name: "HomeGuide, vinyl siding cost",
+    url: "https://homeguide.com/costs/vinyl-siding-cost",
+    published: "January 28, 2025",
+    accessed: "December 23, 2026",
+  },
+  {
+    id: "homeguide-fiber-cement-siding",
+    name: "HomeGuide, fiber cement siding cost",
+    url: "https://homeguide.com/costs/fiber-cement-siding-cost",
+    published: "June 23, 2025",
+    accessed: "December 23, 2026",
+  },
 ]
 
 const byId = new Map(sources.map((source) => [source.id, source]))

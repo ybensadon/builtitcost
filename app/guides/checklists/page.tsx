@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { checklists } from "@/data/resources"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
+import Link from "next/link"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { guidesShareImages } from "@/lib/share-image"
 
@@ -40,6 +41,13 @@ export default function ChecklistsPage() {
             </ol>
           </section>
         ))}
+        <p className="text-base leading-7">
+          Related guides:{" "}
+          <Link href="/guides/what-to-look-for-in-an-hvac-quote" className="font-medium text-primary underline-offset-4 hover:underline">what to look for in an HVAC quote</Link>
+          {" and the "}
+          <Link href="/guides/basement-finishing-permit-and-code-guide" className="font-medium text-primary underline-offset-4 hover:underline">basement finishing permit and code guide</Link>
+          .
+        </p>
       </main>
       <SiteFooter />
     </>

@@ -89,6 +89,15 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
           <EstimateCards estimates={estimates} />
         </div>
         <CityProjectLinks city={location.city} estimates={estimates} />
+        {location.slug === "grand-rapids-mi" ? (
+          <p className="mt-6 max-w-3xl text-base leading-7">
+            Planning a basement finish? See{" "}
+            <Link href="/guides/1000-sq-ft-basement-finishing-cost" className="font-medium text-primary underline-offset-4 hover:underline">
+              the 1,000 sq ft basement finishing sample job
+            </Link>
+            .
+          </p>
+        ) : null}
         <NearbyCities city={location.city} state={location.state} slug={location.slug} locations={locations} />
         <RegionNotes
           city={location.city}

@@ -56,6 +56,8 @@ export default function GuidesPage() {
               <Link href="/guides/shed-foundation-cost" className="font-medium text-primary underline-offset-4 hover:underline">Shed foundation cost</Link>
               {", and "}
               <Link href="/guides/roof-replacement-cost-2000-sq-ft" className="font-medium text-primary underline-offset-4 hover:underline">2,000 sq ft roof replacement cost</Link>
+              {", "}
+              <Link href="/guides/vinyl-vs-fiber-cement-siding-cost" className="font-medium text-primary underline-offset-4 hover:underline">Vinyl vs fiber cement siding cost</Link>
               .
             </p>
             <p>
@@ -84,6 +86,10 @@ export default function GuidesPage() {
               <Link href="/guides/drywall-cost-and-quantities" className="font-medium text-primary underline-offset-4 hover:underline">Drywall cost</Link>
               {", and "}
               <Link href="/guides/basement-egress-window-cost" className="font-medium text-primary underline-offset-4 hover:underline">Basement egress windows</Link>
+              {", "}
+              <Link href="/guides/1000-sq-ft-lvp-flooring-cost" className="font-medium text-primary underline-offset-4 hover:underline">1,000 sq ft LVP flooring cost</Link>
+              {", and "}
+              <Link href="/guides/10-window-replacement-cost" className="font-medium text-primary underline-offset-4 hover:underline">10 window replacement cost</Link>
               .
             </p>
           </nav>
