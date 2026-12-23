@@ -25,7 +25,7 @@ const REPORT_SLUG = "home-project-cost-report"
 const SAMPLE_JOB_ESTIMATOR: Record<string, string> = {
   "roof-replacement-cost-2000-sq-ft": "/roofing-cost?size=2000",
   "10x10-kitchen-remodel-cost": "/workspace?type=kitchen&length=10&width=10",
-  "1000-sq-ft-basement-finishing-cost": "/workspace?type=basement&length=40&width=25",
+  "1000-sq-ft-basement-finishing-cost": "/workspace?type=basement&length=40&width=25&floor=lvp",
   "1000-sq-ft-lvp-flooring-cost": "/flooring-cost?size=1000&mat=lvp&removal=carpet",
   "1500-sq-ft-interior-painting-cost":
     "/interior-painting-cost?rooms=living-room@20x20,living-room@20x20,living-room@20x20,dining-hallway@20x15",

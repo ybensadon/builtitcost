@@ -1,6 +1,6 @@
 import { getEstimate } from "@/lib/estimates-store"
 import { Workspace } from "@/components/workspace/workspace"
-import { inputFromSearchParams, isProjectType } from "@/lib/planning"
+import { isProjectType, workspacePrefillFromSearchParams } from "@/lib/planning"
 
 export async function WorkspaceLoader({
   searchParams,
@@ -12,7 +12,7 @@ export async function WorkspaceLoader({
   const typeParam = typeof params.type === "string" ? params.type : ""
   const tabParam = typeof params.tab === "string" ? params.tab : ""
   const defaultType = isProjectType(typeParam) ? typeParam : undefined
-  const prefill = inputFromSearchParams(params)
+  const prefill = workspacePrefillFromSearchParams(params)
 
   let copied: Awaited<ReturnType<typeof getEstimate>> = null
   let failed = false
