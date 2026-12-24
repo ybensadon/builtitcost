@@ -1070,15 +1070,17 @@ export const costGuides: GuideDef[] = [
     slug: "basement-egress-window-cost",
     title: "Basement egress window cost, line by line",
     description:
-      "HomeGuide puts a basement egress window at $6,000–$8,000 installed. The well, ladder, grate, permit, and the 5.7 sq ft code math, priced line by line.",
-    dek: "The egress line in a basement estimate is the window. The job is a hole in the foundation, a well outside it, a ladder if it is deep, and a permit. This page prices the parts that have a public price and says which ones do not.",
-    updated: "December 5, 2026",
+      "Egress window installation cost: HomeGuide $6,000–$8,000 installed, Angi $2,726–$5,881. The well, ladder, drainage, permit, and code size, line by line.",
+    dek: "Egress window installation cost depends on what the price includes. HomeGuide's average range is $6,000–$8,000 installed, with the window, well, digging, and foundation work, while Angi's 2026 range is $2,726–$5,881 per window. This page prices the well, ladder, cover, drainage, permit, and finish lines so a bid can be checked part by part.",
+    updated: "December 24, 2026",
     projectTypes: ["basement", "windows"],
     toolSlugs: ["drywall-calculator", "paint-calculator"],
-    related: ["permit-basics", "how-to-read-a-quote", "drywall-cost-and-quantities"],
+    related: ["permit-basics", "how-to-read-a-quote", "drywall-cost-and-quantities", "basement-finishing-permit-and-code-guide"],
     sources: [
       "homeguide-egress",
       "homeguide-window",
+      "angi-egress-window",
+      "angi-window-well-replacement",
       "boulder-egress",
       "shape-egress-well",
       "aag-ladder",
@@ -1094,53 +1096,145 @@ export const costGuides: GuideDef[] = [
     ],
     faq: [
       {
+        question: "How much does egress window installation cost?",
+        answer:
+          "HomeGuide's October 22, 2025 guide puts a basement egress window at $6,000–$8,000 installed, with a $7,000 national average. Angi's August 31, 2026 guide says most homeowners spend $2,726–$5,881 per window, with a national average of $4,233 based on 760 projects by Angi Pros. The two sources do not agree, so compare a bid with the line items on this page rather than with one average. [[homeguide-egress]] [[angi-egress-window]]",
+      },
+      {
+        question: "How much does an egress window well cost?",
+        answer:
+          "Angi's egress window guide prices a metal well at $200–$600, a plastic well at $250–$800, and a concrete well at $750–$2,500. Its window well replacement guide, which includes removal and installation, lists plastic at $700–$1,000, steel at $800–$1,800, fiberglass at $1,000–$2,200, and concrete at $1,500–$2,800. [[angi-egress-window]] [[angi-window-well-replacement]]",
+      },
+      {
         question: "Does a basement egress window need a ladder?",
-        answer: "Only if the well is deep. Under 2021 IRC R310.4.2, as Boulder County publishes it, a well more than 44 inches deep needs a permanently attached ladder or steps. Ladder rungs need a 12 inch inside width, must stand at least 3 inches off the wall, and can be no more than 18 inches apart. Adjust-A-Grate lists its aluminum ladder for 4 to 5 foot metal wells at $64.98.",
+        answer:
+          "Only if the well is deep. Under 2021 IRC R310.4.2, as Boulder County publishes it, a well more than 44 inches deep needs a permanently attached ladder or steps. Ladder rungs need a 12 inch inside width, must stand at least 3 inches off the wall, and can be no more than 18 inches apart. Adjust-A-Grate lists its aluminum ladder for 4 to 5 foot metal wells at $64.98. [[boulder-egress]] [[aag-ladder]]",
       },
       {
         question: "What does an egress window permit cost?",
-        answer: "It depends on the city. Four 2026 schedules list a flat fee: $145 in Maplewood, Minnesota, $100 in the Village of Harrison, Wisconsin, and $65 in both Salina, Kansas and Crete, Nebraska (per window). HomeGuide says $200 to $500 or more. Maplewood's schedule warns that a typical permit adds other fees, such as plan review and a state surcharge.",
+        answer:
+          "It depends on the city. Four 2026 schedules list a flat fee: $145 in Maplewood, Minnesota, $100 in the Village of Harrison, Wisconsin, and $65 in both Salina, Kansas and Crete, Nebraska (per window). HomeGuide says $200 to $500 or more, and Angi says $100 to $500. Maplewood's schedule warns that a typical permit adds other fees, such as plan review and a state surcharge. [[maplewood-fees-2026]] [[harrison-fees-2026]] [[salina-fees-2026]] [[crete-permit]] [[homeguide-egress]] [[angi-egress-window]]",
       },
       {
         question: "How long does the install take?",
-        answer: "HomeGuide says 2 to 3 days on average: digging, cutting the foundation wall, framing the opening, and setting the window and well. It can take longer if wiring or plumbing has to be moved.",
+        answer:
+          "HomeGuide says 2 to 3 days on average: digging, cutting the foundation wall, framing the opening, and setting the window and well. It can take longer if wiring or plumbing has to be moved. Angi says a standard installation may take 16 to 24 hours, and complex projects 40 hours or more. [[homeguide-egress]] [[angi-egress-window]]",
       },
       {
         question: "Is the egress line in a BuildItCost basement estimate the whole job?",
-        answer: "No. That line is the window unit only. The estimate says so on the line: the well, the header, and the permit are not in the material list. Use this page for those parts.",
+        answer:
+          "No. That line is the window unit only. The estimate says so on the line: the well, the header, and the permit are not in the material list. Use this page for those parts.",
       },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s egress window guide, written October 22, 2025, puts a basement egress window at $6,000–$8,000 installed, with a $7,000 national average, a $4,000 low, and a $12,000 high. That price includes the window, the well, digging, the foundation work, and labor. Complex jobs can go over $10,000. A basement finish materials list is on [[hub:basement-finishing-cost]]. [[homeguide-egress]]" },
+      {
+        type: "p",
+        text: "HomeGuide's egress window guide, written October 22, 2025, puts a basement egress window at $6,000–$8,000 installed, with a $7,000 national average, a $4,000 low, and a $12,000 high. That price includes the window, the well, digging, the foundation work, and labor. Complex jobs can go over $10,000. Angi's guide, updated August 31, 2026, says most homeowners spend $2,726–$5,881 per window, with a national average of $4,233. A basement finish materials list is on [[hub:basement-finishing-cost]]. [[homeguide-egress]] [[angi-egress-window]]",
+      },
+      { type: "h2", text: "Egress window installation cost by window size" },
+      {
+        type: "table",
+        caption: "Egress window installation cost by window size, Angi, updated August 31, 2026",
+        headers: ["Window size (inches)", "Description", "Average cost in 2026"],
+        rows: [
+          ["24 x 36", "Meets minimum code", "$2,500–$4,000"],
+          ["30 x 48", "Larger opening, better light", "$3,500–$6,000"],
+          ["36 x 60", "Oversized, maximizes daylight", "$5,000–$8,500"],
+          ["Custom", "Unusual shape or sizing", "$6,000+"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Angi's size rows are averages for the whole installation. A 36 x 60 window at $5,000–$8,500 reaches HomeGuide's $6,000–$8,000 average range, so part of the gap between the two sources is the size of the window being priced. Ask each bidder for the net clear opening of the unit, not only the frame size. [[angi-egress-window]] [[homeguide-egress]]",
+      },
       { type: "h2", text: "The opening has to pass three numbers at once" },
-      { type: "p", text: "Boulder County’s handout quotes 2021 IRC section R310. The opening needs at least 5.7 square feet of net clear area (5 square feet at grade floor level), at least 24 inches of clear height, at least 20 inches of clear width, and a sill no more than 44 inches above the floor. “Net clear” means the opening you get by working the window normally. It is not the size of the frame or the rough opening. [[boulder-egress]]" },
-      { type: "p", text: "The minimums do not add up to each other. A 20 inch by 24 inch opening is 480 square inches, which is only 3.3 square feet. At the 24 inch minimum height, the opening has to be 34.2 inches wide to reach 5.7 square feet (820.8 square inches). At the 20 inch minimum width, it has to be 41 inches tall. Ask the window supplier for the net clear width and height of the exact unit, then multiply them yourself." },
+      {
+        type: "p",
+        text: "Boulder County's handout quotes 2021 IRC section R310. The opening needs at least 5.7 square feet of net clear area (5 square feet at grade floor level), at least 24 inches of clear height, at least 20 inches of clear width, and a sill no more than 44 inches above the floor. “Net clear” means the opening you get by working the window normally. It is not the size of the frame or the rough opening. [[boulder-egress]]",
+      },
+      {
+        type: "p",
+        text: "The minimums do not add up to each other. A 20 inch by 24 inch opening is 480 square inches, which is only 3.3 square feet. At the 24 inch minimum height, the opening has to be 34.2 inches wide to reach 5.7 square feet (820.8 square inches). At the 20 inch minimum width, it has to be 41 inches tall. Ask the window supplier for the net clear width and height of the exact unit, then multiply them yourself.",
+      },
       { type: "h2", text: "The well has its own minimums" },
-      { type: "ul", items: [
-        "Area: at least 9 square feet, and at least 36 inches wide and 36 inches out from the wall. The window must still open all the way (R310.4.1).",
-        "Ladder or steps if the well is more than 44 inches deep. A required ladder may stick out up to 6 inches into those dimensions (R310.4.1, R310.4.2).",
-        "Drainage: connect the well to the foundation drain, unless the house sits on well-drained Group I soils (R310.4.3).",
-        "Covers and grates must leave the full opening clear and must come off from inside without a key, a tool, or extra force (R310.4.4).",
-      ] },
-      { type: "p", text: "These are the 2021 IRC rules as Boulder County prints them. Your city may use a different edition or local changes. Boulder County also requires that a foundation wall cut for an egress window be designed or inspected by a licensed design professional, with a signed and sealed document. That is a cost line some quotes will carry and others will not. [[boulder-egress]]" },
-      { type: "p", text: "One stock well, for scale: Shape Products’ SPE4236-48MILL is 42 inches wide, 36 inches deep, and 48 inches tall, made of 18 gauge galvanized steel, weighs 80 pounds, and has a 3 year warranty. At its listed 42 by 36 inches that is 10.5 square feet, above the 9 square foot minimum. Check the well shape and the window swing with your inspector before you buy. [[shape-egress-well]]" },
+      {
+        type: "ul",
+        items: [
+          "Area: at least 9 square feet, and at least 36 inches wide and 36 inches out from the wall. The window must still open all the way (R310.4.1).",
+          "Ladder or steps if the well is more than 44 inches deep. A required ladder may stick out up to 6 inches into those dimensions (R310.4.1, R310.4.2).",
+          "Drainage: connect the well to the foundation drain, unless the house sits on well-drained Group I soils (R310.4.3).",
+          "Covers and grates must leave the full opening clear and must come off from inside without a key, a tool, or extra force (R310.4.4).",
+        ],
+      },
+      {
+        type: "p",
+        text: "These are the 2021 IRC rules as Boulder County prints them. Your city may use a different edition or local changes. Boulder County also requires that a foundation wall cut for an egress window be designed or inspected by a licensed design professional, with a signed and sealed document. That is a cost line some quotes will carry and others will not. [[boulder-egress]]",
+      },
+      {
+        type: "p",
+        text: "One stock well, for scale: Shape Products' SPE4236-48MILL is 42 inches wide, 36 inches deep, and 48 inches tall, made of 18 gauge galvanized steel, weighs 80 pounds, and has a 3 year warranty. At its listed 42 by 36 inches that is 10.5 square feet, above the 9 square foot minimum. Check the well shape and the window swing with your inspector before you buy. [[shape-egress-well]]",
+      },
+      { type: "h2", text: "Egress window well cost" },
+      {
+        type: "table",
+        caption: "Window well prices by material, as printed by Angi",
+        headers: ["Well material", "Angi egress window guide, Aug 31, 2026", "Angi window well replacement guide, Sep 18, 2026"],
+        rows: [
+          ["Metal / steel", "Metal $200–$600", "Steel $800–$1,800"],
+          ["Plastic", "$250–$800", "$700–$1,000"],
+          ["Fiberglass", "Not listed", "$1,000–$2,200"],
+          ["Concrete", "$750–$2,500", "$1,500–$2,800"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The replacement rows are higher because that job removes an old well and installs the new one: Angi puts replacement labor at around 50% of the total, averaging $900–$1,500. For a new egress window, the first column is the closer match. Angi also prices a well cover at $50–$500. [[angi-window-well-replacement]] [[angi-egress-window]]",
+      },
       { type: "h2", text: "Line items with a public price" },
       {
         type: "table",
-        caption: "Egress window parts with published prices, checked December 3, 2026",
+        caption: "Egress window parts with published prices",
         headers: ["Line item", "Price", "Where the number comes from"],
         rows: [
           ["Egress window unit", "$1,000–$3,500 unit only; $3,000–$7,000 installed", "HomeGuide window replacement guide, February 5, 2026"],
+          ["Window well", "Metal $200–$600; plastic $250–$800; concrete $750–$2,500", "Angi egress window guide, August 31, 2026"],
           ["Aluminum well ladder, for 4–5 ft metal wells", "$64.98, plus $26.98 for each 1 ft extension", "Adjust-A-Grate list price"],
-          ["Well grate or cover", "$144.98–$313.98 across the models on the first shop page", "Adjust-A-Grate list prices; fit depends on well size"],
+          ["Well grate or cover", "$144.98–$313.98 across the models on the first shop page; Angi $50–$500 for a cover", "Adjust-A-Grate list prices; Angi egress window guide"],
           ["Weather-stripping", "$10–$50", "HomeGuide egress guide"],
-          ["Permit", "$65–$145 flat in four 2026 schedules; $200–$500+ on HomeGuide", "City fee schedules below; HomeGuide egress guide"],
-          ["Drainage system, if needed", "$1,000–$4,000", "HomeGuide egress guide"],
+          ["Permit", "$65–$145 flat in four 2026 schedules; $200–$500+ on HomeGuide; $100–$500 on Angi", "City fee schedules below; HomeGuide and Angi egress guides"],
+          ["Drainage", "$1,000–$4,000 (HomeGuide); a drain $500–$2,000 (Angi)", "HomeGuide and Angi egress guides"],
+          ["Site preparation", "$500–$2,000 for excavation, debris removal, and delivery", "Angi egress window guide"],
+          ["Interior and exterior finishing", "$300–$1,200 for trim, drywall, and paint", "Angi egress window guide"],
+          ["Cleanup and disposal", "$100–$500", "Angi egress window guide"],
+          ["Design or engineering fees", "$200–$1,500 for custom installations", "Angi egress window guide"],
         ],
       },
-      { type: "p", text: "The window unit, a ladder, and one grate add up to $1,209.96–$3,878.96 before the permit and the well. This page does not publish a well price. A current retail figure for the Shape Products SPE4236-48MILL could not be confirmed from a public product page, so add the well from a supplier quote. Compare those priced parts with HomeGuide’s $6,000–$8,000 average. The rest pays for the well, the digging, the foundation cut, framing the opening, disposal, and the finish work inside and out. HomeGuide does not split those costs out, so this page does not guess at a split. [[homeguide-window]] [[aag-ladder]] [[aag-shop]] [[homeguide-egress]]" },
+      {
+        type: "p",
+        text: "Adding the published parts gives a rough floor, not a price. A HomeGuide window unit at $1,000–$3,500, an Angi metal well at $200–$600, a ladder at $64.98, and one grate at $144.98–$313.98 add up to $1,409.96–$4,478.96 before the permit, digging, the foundation cut, and labor (arithmetic on the published figures). HomeGuide's $6,000–$8,000 average sits above that sum, and the difference pays for those missing lines. Neither source splits them out, so this page does not guess at a split. [[homeguide-window]] [[angi-egress-window]] [[aag-ladder]] [[aag-shop]] [[homeguide-egress]]",
+      },
+      { type: "h2", text: "What an egress window quote should show" },
+      {
+        type: "ul",
+        items: [
+          "The window size and the net clear opening, and whether the opening is new or an existing window enlarged. [[boulder-egress]]",
+          "The well material and size, and whether a ladder is included if the well is more than 44 inches deep. [[angi-egress-window]] [[boulder-egress]]",
+          "Drainage at the well, and who connects it to the foundation drain. [[boulder-egress]]",
+          "The permit, who pulls it, and any inspection fees. Angi says some cities add inspection fees of $50–$300. [[angi-egress-window]]",
+          "Engineering or design review if your building department requires it, as Boulder County does for a foundation wall cut. [[boulder-egress]]",
+          "Interior trim, drywall patching, paint, and landscape repair outside. HomeGuide lists landscape restoration and interior finishing as additional expenses. [[homeguide-egress]]",
+          "Cleanup and haul-away. HomeGuide's questions for egress installers include “Does the estimate include cleanup after the project?” [[homeguide-egress]]",
+        ],
+      },
+      {
+        type: "p",
+        text: "To see the egress line beside the rest of a basement finish, use [[hub:basement-finishing-cost|Load into estimator & adjust for my ZIP]]. If you already have a bid, enter its total on the [[tool:quote-checker|quote checker]].",
+      },
       { type: "h2", text: "Who does the work, and what those trades are paid" },
-      { type: "p", text: "HomeGuide says the job needs several trades: digging, cutting the concrete, framing the opening, and setting the window and well. The Bureau of Labor Statistics publishes national wages for the matching occupations. These are what workers earn per hour. They are not a contractor’s hourly billing rate. [[homeguide-egress]]" },
+      {
+        type: "p",
+        text: "HomeGuide says the job needs several trades: digging, cutting the concrete, framing the opening, and setting the window and well. Angi says labor is typically the largest portion of the budget, with hourly rates for pros of $50–$120. The Bureau of Labor Statistics publishes national wages for the matching occupations. These are what workers earn per hour. They are not a contractor's hourly billing rate. [[homeguide-egress]] [[angi-egress-window]]",
+      },
       {
         type: "table",
         caption: "BLS OEWS national hourly wages, May 2025",
@@ -1152,18 +1246,31 @@ export const costGuides: GuideDef[] = [
           ["Operating engineers and other construction equipment operators (47-2073)", "$20.28", "$28.78", "$48.60"],
         ],
       },
-      { type: "p", text: "Use the table to check a labor line, not to build one. A quote that bills a crew far below these medians may be leaving out a trade. BLS also publishes state and metro wages, which are a better check than the national figure. [[bls-oews-laborers]] [[bls-oews-cement]] [[bls-oews-carpenters]] [[bls-oews-operators]]" },
+      {
+        type: "p",
+        text: "Use the table to check a labor line, not to build one. A quote that bills a crew far below these medians may be leaving out a trade. BLS also publishes state and metro wages, which are a better check than the national figure. [[bls-oews-laborers]] [[bls-oews-cement]] [[bls-oews-carpenters]] [[bls-oews-operators]]",
+      },
       { type: "h2", text: "Permit fees from four 2026 schedules" },
-      { type: "ul", items: [
-        "Maplewood, Minnesota: $145 flat for a residential egress window. The schedule says a typical permit also carries plan review and a state surcharge.",
-        "Village of Harrison, Wisconsin: $100.",
-        "Salina, Kansas: $65, effective January 1, 2026.",
-        "Crete, Nebraska: $65 per window. The form says plan review is included in that fee.",
-      ] },
-      { type: "p", text: "These four are all lower than HomeGuide’s $200 to $500 or more. The difference shows that permit fees are set city by city, so call your own building department. HomeGuide says most cities require a permit because the job changes the foundation. [[maplewood-fees-2026]] [[harrison-fees-2026]] [[salina-fees-2026]] [[crete-permit]] [[homeguide-egress]]" },
-      { type: "note", text: "The optional egress line in a BuildItCost basement estimate is the window unit only. The price file uses HomeGuide’s unit-only range of $1,000–$3,500: $1,000 budget, $2,250 mid-range (the midpoint of that range), and $3,500 premium. Treat those as planning figures until a supplier quotes the actual unit, and add the well, ladder, permit, and labor from this page." },
+      {
+        type: "ul",
+        items: [
+          "Maplewood, Minnesota: $145 flat for a residential egress window. The schedule says a typical permit also carries plan review and a state surcharge.",
+          "Village of Harrison, Wisconsin: $100.",
+          "Salina, Kansas: $65, effective January 1, 2026.",
+          "Crete, Nebraska: $65 per window. The form says plan review is included in that fee.",
+        ],
+      },
+      {
+        type: "p",
+        text: "These four are all lower than HomeGuide's $200 to $500 or more. The difference shows that permit fees are set city by city, so call your own building department. HomeGuide says most cities require a permit because the job changes the foundation. Whether a basement finish needs a permit, and the code points that change its cost, are on [[guide:basement-finishing-permit-and-code-guide|the basement finishing permit and code guide]]. [[maplewood-fees-2026]] [[harrison-fees-2026]] [[salina-fees-2026]] [[crete-permit]] [[homeguide-egress]]",
+      },
+      {
+        type: "note",
+        text: "The optional egress line in a BuildItCost basement estimate is the window unit only. The price file uses HomeGuide's unit-only range of $1,000–$3,500: $1,000 budget, $2,250 mid-range (the midpoint of that range), and $3,500 premium. Treat those as planning figures until a supplier quotes the actual unit, and add the well, ladder, permit, and labor from this page. Ranges marked as published are copied from the named source; the Angi pages were read on December 24, 2026. Any figure this page calculates, including the sum of the priced parts, is an AI-assisted planning estimate, not a quote.",
+      },
     ],
   },
+
   {
     slug: "retaining-wall-cost-by-material",
     title: "Retaining wall cost by material, height and brand",
