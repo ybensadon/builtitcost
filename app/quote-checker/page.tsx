@@ -89,9 +89,13 @@ export default function QuoteCheckerPage(props: {
               <Link href="/guides/what-to-look-for-in-an-hvac-quote" className="font-medium text-primary underline-offset-4 hover:underline">
                 what to look for in an HVAC quote
               </Link>
-              {" and "}
+              {", "}
               <Link href="/guides/what-to-look-for-in-a-bathroom-remodel-quote" className="font-medium text-primary underline-offset-4 hover:underline">
                 what to look for in a bathroom remodel quote
+              </Link>
+              {", and "}
+              <Link href="/guides/what-to-look-for-in-a-concrete-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+                what to look for in a concrete quote
               </Link>
               .
             </p>

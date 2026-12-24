@@ -956,6 +956,20 @@ export const sources: Source[] = [
     published: "June 23, 2025",
     accessed: "December 23, 2026",
   },
+  {
+    id: "angi-egress-window",
+    name: "Angi, how much does egress window installation cost",
+    url: "https://www.angi.com/articles/how-much-does-egress-window-cost.htm",
+    published: "Updated August 31, 2026",
+    accessed: "December 24, 2026",
+  },
+  {
+    id: "angi-window-well-replacement",
+    name: "Angi, how much does a window well replacement cost",
+    url: "https://www.angi.com/articles/window-well-replacement-cost.htm",
+    published: "Updated September 18, 2026",
+    accessed: "December 24, 2026",
+  },
 ]
 
 const byId = new Map(sources.map((source) => [source.id, source]))

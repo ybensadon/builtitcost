@@ -43,14 +43,14 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     heading: "Asphalt vs. concrete, and the gravel split",
     paragraphs: [
       "HomeGuide’s asphalt guide prices a standard driveway at $5–$12+ per square foot installed and a concrete driveway at $6–$15. The side-by-side, including why gravel appears as both $1–$3 and $4–$10, is on [[guide:concrete-vs-asphalt-driveway|asphalt vs concrete driveway]]. Ready-mix yards stay on [[guide:concrete-cost-per-yard]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall beside the drive? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
-      "This page is a materials list for a concrete or asphalt rectangle plus the gravel under it. For a patio rather than a drive, see [[guide:concrete-patio-cost]] and the [[hub:paver-patio-cost]] materials list.",
+      "This page is a materials list for a concrete or asphalt rectangle plus the gravel under it. For a patio rather than a drive, see [[guide:concrete-patio-cost]] and the [[hub:paver-patio-cost]] materials list. For a concrete drive, [[guide:what-to-look-for-in-a-concrete-quote|the lines a concrete bid should show]] include removal, grading, and thickness.",
     ],
   },
   concrete: {
     blocks: slabBlocks,
     heading: "From a truck ticket to a patio or drive",
     paragraphs: [
-      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons are on [[guide:concrete-vs-asphalt-driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. A slab under a shed, compared with gravel and piers, is on [[guide:shed-foundation-cost|shed slab and gravel pad costs]].",
+      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons are on [[guide:concrete-vs-asphalt-driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. A slab under a shed, compared with gravel and piers, is on [[guide:shed-foundation-cost|shed slab and gravel pad costs]]. Holding a contractor's bid for a slab, patio, or drive? See [[guide:what-to-look-for-in-a-concrete-quote|what to look for in a concrete quote]].",
     ],
     faqs: slabFaqs,
     materialsIntro: "The list below prices the concrete, base, and forms only. For the installed price, use the ranges above.",
