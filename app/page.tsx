@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { PRICE_AS_OF } from "@/data/prices"
 import { unsplashPhotos } from "@/data/photos"
 import { projectList, projectMeta } from "@/data/projects"
 import { FaqSection } from "@/components/faq-section"
@@ -122,22 +121,6 @@ export default async function HomePage() {
                 <div className="text-[12px] text-ink-soft">two people stand the walls</div>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="border-y border-line bg-white/60">
-          <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-8 gap-y-4 px-5 py-5 text-[14px] lg:grid-cols-4 lg:px-10">
-            {[
-              ["No account", "A draft stays in your browser"],
-              ["Dated prices, AI-assisted", `${PRICE_AS_OF} price file`],
-              ["Labor adjusted by ZIP", "BLS wage data for your area"],
-              ["No contact info needed", "No name or email for an estimate"],
-            ].map(([title, copy]) => (
-              <div key={title} className="flex items-center gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sage-soft text-sage">✓</span>
-                <span><b className="font-semibold">{title}</b><br /><span className="text-ink-soft">{copy}</span></span>
-              </div>
-            ))}
           </div>
         </section>
 

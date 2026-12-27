@@ -59,7 +59,7 @@ export function PlanningFields({
             value={sizeText}
             onChange={(event) => onSize(event.target.value)}
           />
-          <span className="text-xs leading-5 text-muted-foreground">Typical: {profile.hint}</span>
+          <span className="text-xs leading-5 text-muted-foreground">{/^typical\b/i.test(profile.hint) ? profile.hint : `Typical: ${profile.hint}`}</span>
         </label>
         <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="font-medium">Finish tier</span>

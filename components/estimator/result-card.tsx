@@ -86,8 +86,65 @@ export function ResultSkeleton({ zip }: { zip?: string }) {
         <div className="sk" style={{ height: 68 }} />
         <div className="sk" style={{ height: 68 }} />
       </div>
+      <div className="badges">
+        <div className="sk" style={{ height: 32, width: 128, borderRadius: 999 }} />
+        <div className="sk" style={{ height: 32, width: 156, borderRadius: 999 }} />
+      </div>
       <p className="basis">{zip ? "Loading local labor data for ZIP " + zip + ". Your inputs are kept." : "Working out your estimate. Your inputs are kept."}</p>
-      <PlainJobLinks />
+
+      <div className="split">
+        <h3 className="eyebrow">What makes up the range</h3>
+        <div className="sk" style={{ height: 10, marginTop: 10, borderRadius: 999 }} />
+        <div className="legend">
+          <div>
+            <div className="sk" style={{ height: 14, width: "46%" }} />
+            <div className="sk" style={{ height: 16, marginTop: 6, width: "72%" }} />
+          </div>
+          <div>
+            <div className="sk" style={{ height: 14, width: "58%" }} />
+            <div className="sk" style={{ height: 16, marginTop: 6, width: "72%" }} />
+          </div>
+        </div>
+      </div>
+
+      <div className="sect cols2">
+        <div>
+          <h3>Included</h3>
+          <div className="sk" style={{ height: 14, marginTop: 12, width: "92%" }} />
+          <div className="sk" style={{ height: 14, marginTop: 8, width: "80%" }} />
+          <div className="sk" style={{ height: 14, marginTop: 8, width: "86%" }} />
+          <div className="sk" style={{ height: 14, marginTop: 8, width: "70%" }} />
+        </div>
+        <div>
+          <h3>Not included</h3>
+          <div className="sk" style={{ height: 14, marginTop: 12, width: "88%" }} />
+          <div className="sk" style={{ height: 14, marginTop: 8, width: "76%" }} />
+          <div className="sk" style={{ height: 14, marginTop: 8, width: "84%" }} />
+          <div className="sk" style={{ height: 14, marginTop: 8, width: "64%" }} />
+        </div>
+      </div>
+
+      <div className="sect">
+        <h3>We assumed</h3>
+        <div className="sk" style={{ height: 20, marginTop: 16, width: "100%" }} />
+        <div className="sk" style={{ height: 20, marginTop: 16, width: "100%" }} />
+        <div className="sk" style={{ height: 20, marginTop: 16, width: "88%" }} />
+      </div>
+
+      <div className="how sect">
+        <div className="sk" style={{ height: 20, width: "42%" }} />
+      </div>
+
+      <p className="hint">
+        <span className="sk" style={{ display: "inline-block", height: 52, width: 240, maxWidth: "100%", borderRadius: 12 }} />
+      </p>
+
+      <div className="acts">
+        <div className="sk" style={{ height: 52, width: 208, maxWidth: "100%", borderRadius: 12 }} />
+        <div className="sk" style={{ height: 52, width: 120, maxWidth: "100%", borderRadius: 12 }} />
+      </div>
+      <div className="sk" style={{ height: 14, marginTop: 16, width: "96%" }} />
+      <div className="sk" style={{ height: 14, marginTop: 8, width: "72%" }} />
     </section>
   )
 }
