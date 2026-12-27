@@ -98,17 +98,39 @@ describe("CLEANUP 9: calculators point to job estimates", () => {
 })
 
 describe("CLEANUP 10-11: trust strip, badge and footer copy", () => {
-  it("drops 'Free' and uses the item 10 strip and item 11 footer wording", () => {
+  it("drops 'Free', the homepage trust strip, and keeps the footer wording", () => {
     const home = read("app/page.tsx")
     const footer = read("components/site-chrome.tsx")
     expect(home).not.toContain("No account · Prices dated")
     expect(home).not.toContain("bg-tape-soft")
-    for (const title of ["No account", "Dated prices, AI-assisted", "Labor adjusted by ZIP", "No contact info needed"]) expect(home).toContain(`"${title}"`)
+    for (const title of ["No account", "Dated prices, AI-assisted", "Labor adjusted by ZIP", "No contact info needed"]) expect(home).not.toContain(`"${title}"`)
     expect(footer).toContain("AI-assisted planning estimates from a dated price file and BLS wage data. Not quotes.")
+    expect(footer).toContain("Price file dated November 2026")
     for (const source of [home, footer]) {
       expect(source).not.toMatch(/Free, and no account|Free · No account|Free, no account/)
       expect(source.toLowerCase()).not.toContain("free calculators")
     }
+  })
+})
+
+describe("UI cleanup pass: library skeleton, quote checker, and card city line", () => {
+  it("uses a filter-and-card skeleton on /estimates", () => {
+    const src = read("app/estimates/page.tsx")
+    expect(src).toContain("<LibrarySkeleton />")
+    expect(src).not.toContain('fallback={<p className="mt-6 text-sm">Loading the library…</p>}')
+    expect(src).toContain("projectList.map")
+    expect(src).toContain("aspect-[4/3]")
+  })
+  it("drops the quote-checker storage line and the doubled Typical prefix", () => {
+    expect(read("components/quote-checker.tsx")).not.toContain("Nothing on this page is stored or sent.")
+    const fields = read("components/planning-fields.tsx")
+    expect(fields).not.toContain("Typical: {profile.hint}")
+    expect(fields).toContain("/^typical\\b/i.test(profile.hint)")
+  })
+  it("hides the estimate card city line when the title already contains the city", () => {
+    const src = read("components/estimate-cards.tsx")
+    expect(src).toContain("titleHasCity")
+    expect(src).toContain("estimate.title.toLowerCase().includes(estimate.city.toLowerCase())")
   })
 })
 

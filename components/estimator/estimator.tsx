@@ -314,7 +314,6 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
           <div className="s5">
             <form className="card form-card" noValidate aria-labelledby="ftitle" action={catalog.job.pagePath} method="get" onSubmit={onShowEstimate}>
               <h2 id="ftitle">{copy.formTitle}</h2>
-              <p className="sub">Three things and you&apos;ll see a price. Everything else is optional.</p>
 
               {/* 1. Size */}
               {job === "painting" ? (
@@ -366,7 +365,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                     <span className="sfx">rooms</span>
                   </div>
                   {sizeMsg ? <p className="msg err" role="alert" id="size-err"><span className="ic">!</span>{sizeMsg}</p> : null}
-                  <p className="hint" id="size-hint">{copy.sizeHint} 1 to {catalog.size.max} rooms.</p>
+                  <p className="hint" id="size-hint">{copy.sizeHint}</p>
                   {ui.rooms ? (
                     <span className="chip">
                       Using your room list ({ui.rooms.length} {ui.rooms.length === 1 ? "room" : "rooms"})
@@ -515,7 +514,6 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                 zipSt={zipSt}
                 result={resultIsCurrent ? result : null}
                 lookupFailed={lookupFailed}
-                trade={copy.trade}
                 onZip={(zip) => update({ zip, ...(zip.length === 5 ? {} : {}) })}
                 onZipBlur={() => setZipBlurred(true)}
                 onMode={(locMode) => update({ locMode, ...(locMode === "zip" ? { city: "" } : { zip: "" }) })}
@@ -764,7 +762,6 @@ function LocationField({
   zipSt,
   result,
   lookupFailed,
-  trade,
   onZip,
   onZipBlur,
   onMode,
@@ -779,7 +776,6 @@ function LocationField({
   zipSt: ReturnType<typeof zipState>
   result: EstimateResult | null
   lookupFailed: boolean
-  trade: string
   onZip: (zip: string) => void
   onZipBlur: () => void
   onMode: (mode: "zip" | "city") => void
@@ -828,7 +824,6 @@ function LocationField({
               placeholder="e.g. 30307"
               value={ui.zip}
               aria-invalid={zipSt === "invalid" || undefined}
-              aria-describedby="zip-hint"
               onChange={(e) => onZip(normalizeZip(e.target.value))}
               onBlur={onZipBlur}
             />
@@ -841,7 +836,6 @@ function LocationField({
             </p>
           ) : null}
           {notFound || ui.state ? <StateSelect states={states} value={ui.state} onChange={onState} id="state-zip" /> : null}
-          <p className="hint" id="zip-hint">Used only to pick local labor rates for {trade}. Skip it to see the national average.</p>
           <button type="button" className="linkbtn sm" onClick={() => onMode("city")}>No ZIP? Use a city or state</button>
         </>
       ) : (

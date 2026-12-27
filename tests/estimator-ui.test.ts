@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { EmptyResult, ResultCard, splitParts } from "@/components/estimator/result-card"
+import { EmptyResult, ResultCard, ResultSkeleton, splitParts } from "@/components/estimator/result-card"
 import { JOB_COPY } from "@/components/estimator/copy"
 import { cleanParams } from "@/lib/estimator/analytics"
 import { estimate } from "@/lib/estimator/engine"
@@ -266,6 +266,29 @@ describe("helpers and parameters", () => {
     expect(JOB_COPY.roofing.h1).toContain("Roof replacement cost")
     expect(JOB_COPY.painting.h1).toContain("Interior painting cost")
     expect(JOB_COPY.flooring.h1).toMatch(/Flooring (installation )?cost/)
+  })
+
+  it("size hints are only the allowed range", () => {
+    expect(JOB_COPY.roofing.sizeHint).toBe("100 to 10,000 sq ft.")
+    expect(JOB_COPY.painting.sizeHint).toBe("1 to 40 rooms.")
+    expect(JOB_COPY.flooring.sizeHint).toBe("20 to 10,000 sq ft.")
+    const estimator = readFileSync("components/estimator/estimator.tsx", "utf8")
+    expect(estimator).not.toContain("Three things and you'll see a price")
+    expect(estimator).not.toContain("Used only to pick local labor rates")
+    expect(estimator).not.toContain("zip-hint")
+  })
+})
+
+describe("result skeleton", () => {
+  it("mirrors the loaded result card sections", () => {
+    const html = renderToStaticMarkup(createElement(ResultSkeleton, { zip: "30307" }))
+    expect(html).toContain("Estimated installed cost")
+    expect(html).toContain("What makes up the range")
+    expect(html).toContain("Included")
+    expect(html).toContain("Not included")
+    expect(html).toContain("We assumed")
+    expect(html).toContain('class="acts"')
+    expect(html).toContain("Loading local labor data for ZIP 30307")
   })
 })
 

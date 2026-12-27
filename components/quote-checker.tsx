@@ -76,7 +76,6 @@ export function QuoteChecker({ initialType = "kitchen" }: { initialType?: string
             <option value="labor">Labor only</option>
           </select>
         </label>
-        <p className="text-xs leading-5 text-muted-foreground">Nothing on this page is stored or sent.</p>
       </form>
 
       <div id="quote-result" className="min-w-0 rounded-2xl border border-border bg-card p-4" aria-live="polite">

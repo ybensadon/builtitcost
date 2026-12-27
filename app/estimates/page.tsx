@@ -28,7 +28,7 @@ export default function EstimatesPage(props: {
           </Link>
           .
         </p>
-        <Suspense fallback={<p className="mt-6 text-sm">Loading the library…</p>}>
+        <Suspense fallback={<LibrarySkeleton />}>
           <Library searchParams={props.searchParams} />
         </Suspense>
       </main>
@@ -94,5 +94,35 @@ function Filter({ href, active, children }: { href: string; active: boolean; chi
     >
       {children}
     </Link>
+  )
+}
+
+function LibrarySkeleton() {
+  return (
+    <div aria-busy="true" aria-live="polite">
+      <p className="sr-only">Loading the library…</p>
+      <div className="mt-6 flex flex-wrap gap-2 text-sm">
+        <span className="rounded-full border border-primary bg-accent px-3 py-1 text-foreground">All</span>
+        {projectList.map((project) => (
+          <span key={project.type} className="rounded-full border border-border px-3 py-1 text-muted-foreground">
+            {project.name}
+          </span>
+        ))}
+      </div>
+      <div className="mt-6 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, index) => (
+          <div key={index} className="overflow-hidden rounded-xl border border-border bg-card">
+            <div className="aspect-[4/3] w-full animate-pulse bg-muted" />
+            <div className="flex flex-col p-4">
+              <div className="h-3 w-28 animate-pulse rounded bg-muted" />
+              <div className="mt-2 h-6 w-5/6 animate-pulse rounded bg-muted" />
+              <div className="mt-2 h-4 w-1/2 animate-pulse rounded bg-muted" />
+              <div className="mt-2 h-4 w-2/5 animate-pulse rounded bg-muted" />
+              <div className="mt-1 h-3 w-1/3 animate-pulse rounded bg-muted" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }

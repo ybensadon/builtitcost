@@ -18,6 +18,7 @@ export function EstimateCards({ estimates, featured = false }: { estimates: Esti
         const high = estimate.materialTotal + estimate.laborHigh
         const size = projectSizeLabel(estimate, estimate.floorArea)
         const place = estimate.city && estimate.state ? `${estimate.city}, ${estimate.state}` : "Location not set"
+        const titleHasCity = Boolean(estimate.city && estimate.title.toLowerCase().includes(estimate.city.toLowerCase()))
         const photo = photos[index]
         const subject = subjectFrom(estimate)
         return (
@@ -30,7 +31,7 @@ export function EstimateCards({ estimates, featured = false }: { estimates: Esti
                 </p>
                 <p className="mt-1 font-display text-lg leading-snug">{estimate.title}</p>
                 <p className="mt-2 text-sm">{size}</p>
-                <p className="text-sm text-muted-foreground">{place}</p>
+                {titleHasCity ? null : <p className="text-sm text-muted-foreground">{place}</p>}
                 <p className="mt-2 text-sm font-medium">{formatMoney(low)}–{formatMoney(high)}</p>
                 <p className="text-xs text-muted-foreground">Materials {formatMoney(estimate.materialTotal)} plus labor</p>
               </div>
