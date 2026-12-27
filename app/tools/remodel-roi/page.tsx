@@ -46,7 +46,11 @@ export default function RemodelRoiPage() {
         <section className="max-w-3xl text-base leading-7">
           <h2 className="text-2xl">2025 Cost vs. Value</h2>
           <p className="mt-2">
-            {CVV_SOURCE.name} compares a defined job cost with the value real estate professionals estimated that job would keep at resale. The edition is {CVV_SOURCE.publicationYear}, posted {CVV_SOURCE.published}. A 2026 edition was not on the public pages when these figures were retrieved on {CVV_SOURCE.retrieved}. City-level rows for 119 markets were not copied.{" "}
+            {CVV_SOURCE.name} compares a defined job cost with the value real estate professionals estimated that job would keep at resale. The edition is {CVV_SOURCE.publicationYear}, posted {CVV_SOURCE.published}. A 2026 edition was not on the public pages when these figures were retrieved on {CVV_SOURCE.retrieved}. City-level rows for 119 markets were not copied. For BuildItCost&apos;s own city pages, see{" "}
+            <Link href="/locations" className="font-medium text-primary underline-offset-4 hover:underline">
+              remodel estimates by location
+            </Link>
+            .{" "}
             <a className="underline underline-offset-4" href={CVV_SOURCE.url} rel="noopener noreferrer">
               National table
             </a>

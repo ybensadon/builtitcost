@@ -1388,4 +1388,144 @@ const basementPermit: GuideDef = {
   ],
 }
 
-export const batch1223Guides: GuideDef[] = [kitchen, basement, lvp, painting, slab, windows, roofingQuote, hvacQuote, bathroomQuote, kitchenQuote, siding, basementPermit]
+const whatToLookForInAConcreteQuote: GuideDef = {
+  slug: "what-to-look-for-in-a-concrete-quote",
+  title: "What to look for in a concrete quote",
+  description:
+    "A concrete quote checklist for patios, driveways, and slabs: thickness, base, reinforcement, removal, grading, short-load fees, and permits, with prices.",
+  dek: "Two concrete quotes can cover the same patio or driveway and still describe different slabs. This checklist lists the lines a concrete bid should show, the published price for each, the extras contractors often leave off, and how to check a live bid.",
+  updated: "December 24, 2026",
+  projectTypes: ["concrete", "driveway", "patio"],
+  toolSlugs: ["concrete-slab", "gravel-calculator"],
+  related: ["20x20-concrete-slab-cost", "concrete-patio-cost", "concrete-vs-asphalt-driveway", "plan-a-concrete-slab", "how-to-read-a-quote"],
+  sources: [
+    "homeguide-concrete-driveway",
+    "homeguide-concrete-patio",
+    "homeguide-patio",
+    "homeguide-concrete-slab",
+    "homeguide-concrete",
+    "bls-oews-cement",
+    "bls-oews-metro-cement-2025",
+  ],
+  faq: [
+    {
+      question: "What should a concrete quote include?",
+      answer:
+        "The size and square footage, the slab thickness, the concrete strength, the base depth, the reinforcement, the finish, and separate lines for removal of the old surface, grading, sealing, and the permit. HomeGuide's concrete slab guide tells homeowners to ask for a line-item quote, and its driveway guide asks whether fiber mesh or rebar will be used and how cracking will be controlled. [[homeguide-concrete-slab]] [[homeguide-concrete-driveway]]",
+    },
+    {
+      question: "How much does a concrete driveway or patio cost?",
+      answer:
+        "HomeGuide's June 3, 2025 concrete driveway guide prices a concrete driveway at $6–$15 per sq ft, or $2,400–$6,000 for a 20×20. Its July 10, 2025 concrete patio guide prices plain concrete at $4–$12 per sq ft, and its December 23, 2025 patio guide prices poured concrete at $5–$15. Patio ranges by finish are on [[guide:concrete-patio-cost]]. [[homeguide-concrete-driveway]] [[homeguide-concrete-patio]] [[homeguide-patio]]",
+    },
+    {
+      question: "Why is one concrete bid much lower than the others?",
+      answer:
+        "Often because the scope is thinner. HomeGuide says the lowest bid isn't always the best choice, because contractors offering significantly lower prices might use inferior materials, improper techniques, or have hidden charges that appear later. Check the thickness, the base, the reinforcement, and whether removal and grading are included before comparing totals. [[homeguide-concrete-driveway]]",
+    },
+    {
+      question: "How do I compare two concrete quotes?",
+      answer:
+        "Put the lines side by side and check that both count the same square footage, thickness, base, and reinforcement. Then enter each total on the [[tool:quote-checker|quote checker]] to compare it with a materials subtotal and a separate labor range. The general method is on [[guide:how-to-read-a-quote]].",
+    },
+  ],
+  blocks: [
+    {
+      type: "p",
+      text: "HomeGuide's June 3, 2025 concrete driveway guide prices a concrete driveway at $6–$15 per sq ft installed, and its concrete patio guides price plain or poured concrete at $4–$12 and $5–$15 per sq ft. Those prices assume a standard slab. Removal, grading, reinforcement, and the permit can sit outside them, so a lump-sum quote hides which of those lines are included. [[homeguide-concrete-driveway]] [[homeguide-concrete-patio]] [[homeguide-patio]]",
+    },
+    { type: "h2", text: "Lines a concrete quote should show" },
+    {
+      type: "table",
+      caption: "Concrete quote lines and published prices, as printed by HomeGuide",
+      headers: ["Line", "What the quote should say", "Published cost"],
+      rows: [
+        ["Size", "Length, width, and square footage", "Driveway: 20×20 (400 sq ft) $2,400–$6,000"],
+        ["Thickness", "4 in or 6 in, and whether edges are thicker", "Driveway: 4 in $6–$15 per sq ft; 6 in $8–$20 per sq ft"],
+        ["Concrete and delivery", "Cubic yards ordered, strength (psi), and short-load fees", "Short-load adder, under 10 cu yd: $53 per cu yd"],
+        ["Base", "Gravel base depth, compacted or not", "Gravel and sand subbase $10–$20 per cu yd; gravel base $1–$3 per sq ft"],
+        ["Reinforcement", "Wire mesh, fiber mesh, or rebar", "Rebar or wire mesh $1–$3 per sq ft"],
+        ["Finish", "Broom, exposed aggregate, stained, or stamped", "Patio: broom $6–$13, stamped $9–$30 per sq ft"],
+        ["Forms", "Included, or its own line", "Edge forms $2–$3 per lin ft installed"],
+        ["Removal of the old surface", "Whether tear-out and haul-away are included", "Old driveway $2–$6 per sq ft; old slab, with disposal, $3–$8 per sq ft"],
+        ["Grading", "Included, or its own line", "Driveway grading $3–$8 per sq ft, or $700–$2,500; slab leveling $0.40–$2.00 per sq ft"],
+        ["Sealing", "Included, or left to the owner", "$1–$3 per sq ft"],
+        ["Permit", "Who pulls it, and whether the fee is included", "Driveway $50–$200; patio $50–$400"],
+      ],
+    },
+    {
+      type: "p",
+      text: "Thickness is the line most worth checking on a driveway. HomeGuide says a residential concrete driveway should be at least 4 inches thick for standard vehicles, recommends 5 to 6 inches for heavier vehicles like RVs, and says the edges should be 6 to 8 inches. Count the cubic yards behind the thickness in the [[tool:concrete-slab|concrete slab calculator]]. [[homeguide-concrete-driveway]]",
+    },
+    { type: "h2", text: "Removal, grading, and delivery fees" },
+    {
+      type: "ul",
+      items: [
+        "Removal. On a 20×20 driveway, HomeGuide's $2–$6 per sq ft for removing an old driveway is $800–$2,400 (arithmetic on the published rate). Ask whether haul-away is in that line. [[homeguide-concrete-driveway]]",
+        "Grading. HomeGuide's driveway guide prices grading at $3–$8 per sq ft or $700–$2,500 on average, and says many driveway contractors include grading in their prices. If one bid includes it and another does not, the totals are not comparable. [[homeguide-concrete-driveway]]",
+        "Short loads. HomeGuide adds $53 per cubic yard to a delivery under 10 cubic yards. A 20×20 slab at 4 inches is a 5.5 cubic yard order in BuildItCost's recipe, so the adder is $291.50. [[homeguide-concrete]] [[guide:20x20-concrete-slab-cost]]",
+        "Access and scheduling. HomeGuide's concrete price page lists Saturday delivery at $8 per cu yd, delivery past 20 miles from the plant at $9.50 per mile, and pumping with a trailer pump at $15 per cu yd with a $125 minimum. [[homeguide-concrete]] [[guide:concrete-patio-cost]]",
+      ],
+    },
+    { type: "h2", text: "A 20×20 concrete driveway as a benchmark" },
+    {
+      type: "table",
+      caption: "BuildItCost driveway estimate, 20×20 ft (400 sq ft), concrete, 4 in, national price file. Materials, then the site's labor planning range. AI-assisted planning estimates, not quotes",
+      headers: ["Tier", "Materials", "Labor range", "Materials plus labor"],
+      rows: [
+        ["Budget", "$1,782.08", "$1,200–$2,400", "$2,982.08–$4,182.08"],
+        ["Mid-range", "$2,049.21", "$2,000–$3,600", "$4,049.21–$5,649.21"],
+        ["Premium", "$2,425.59", "$3,200–$5,600", "$5,625.59–$8,025.59"],
+      ],
+    },
+    {
+      type: "p",
+      text: "The mid-range materials list is $979 of 3,500 psi ready-mix (5.5 cu yd), $291.50 short-load adder, $70 on-site mixing fee, $374.81 of gravel base at about 6 inches, $189 of wire mesh, $121.80 of form boards, and $23.10 of expansion joint. HomeGuide's $2,400–$6,000 for a 20×20 driveway overlaps the budget and mid-range totals. The list does not include removal, grading beyond the base, sealing, or a permit, so add those from the table above if the quote leaves them out. A 20×20 slab priced the same way is on [[guide:20x20-concrete-slab-cost|the 20x20 concrete slab sample job]]. [[homeguide-concrete-driveway]]",
+    },
+    {
+      type: "p",
+      text: "To price your own slab and adjust it for your ZIP code, use [[hub:concrete-slab-cost|Load into estimator & adjust for my ZIP]]. The estimator opens with a ZIP field, and a concrete driveway materials list is on [[hub:driveway-cost|the driveway cost page]].",
+    },
+    { type: "h2", text: "Labor" },
+    {
+      type: "p",
+      text: "HomeGuide prices concrete driveway labor at $3–$7 per sq ft, poured patio labor at $3–$9 per sq ft, and slab labor at $3–$5 per sq ft, including the forms. On the mid-range 20×20 driveway estimate above, labor is 49%–64% of the combined total. Local labor follows wages: the Bureau of Labor Statistics' national median wage for cement masons and concrete finishers is $27.41 an hour (May 2025), and the metro median is $23.45 in Dallas-Fort Worth-Arlington and $38.95 in Chicago-Naperville-Elgin. Those are wages, not contractor billing rates. [[homeguide-concrete-driveway]] [[homeguide-patio]] [[homeguide-concrete-slab]] [[bls-oews-cement]] [[bls-oews-metro-cement-2025]]",
+    },
+    { type: "h2", text: "Red flags and common omissions" },
+    {
+      type: "ul",
+      items: [
+        "One lump sum with no square footage, thickness, or reinforcement named. HomeGuide's slab guide suggests asking for a line-item quote. [[homeguide-concrete-slab]]",
+        "No thickness stated, or a driveway thinner than 4 inches. [[homeguide-concrete-driveway]]",
+        "Removal of the old driveway or patio not mentioned, when one is there. [[homeguide-concrete-driveway]] [[homeguide-concrete-slab]]",
+        "Grading or the gravel base not mentioned. HomeGuide's patio guide prices installation on ground that is already compacted, level, and draining. [[homeguide-patio]]",
+        "No answer on crack control. HomeGuide's driveway questions include “Will you use fiber mesh or rebar reinforcement?” and “How will you control cracking?” [[homeguide-concrete-driveway]]",
+        "No permit line. HomeGuide says most residential driveway installations require permits costing $50–$200. [[homeguide-concrete-driveway]]",
+        "A large payment asked for up front. HomeGuide says to avoid making large payments up front and not to make the final payment until the job is complete. [[homeguide-concrete-driveway]]",
+      ],
+    },
+    { type: "h2", text: "Put these in writing" },
+    {
+      type: "ul",
+      items: [
+        "The size, thickness, and concrete strength or mix design. [[homeguide-concrete-driveway]]",
+        "The base depth, the reinforcement, and how joints will be cut. [[homeguide-concrete-driveway]]",
+        "Whether removal, haul-away, grading, sealing, and the permit are included. [[homeguide-concrete-slab]]",
+        "The warranty on materials and on workmanship, separately. [[homeguide-concrete-driveway]]",
+        "The payment schedule. [[homeguide-concrete-driveway]]",
+        "Timing: HomeGuide says spring and fall typically offer the best balance of optimal weather conditions and competitive pricing from contractors. [[homeguide-concrete-driveway]]",
+      ],
+    },
+    { type: "h2", text: "Check a live bid" },
+    {
+      type: "p",
+      text: "Enter the total on the concrete bid on the [[tool:quote-checker|quote checker]]: it compares the bid with a materials subtotal and a separate labor range. Pick Concrete for a slab or patio, or Driveway with the concrete option for a drive. Then compare the lines with [[guide:20x20-concrete-slab-cost|the 20x20 concrete slab sample job]] and the patio lines on [[guide:concrete-patio-cost]], check the yards on [[guide:concrete-cost-per-yard]], and review the prep steps on [[guide:plan-a-concrete-slab]]. For a drive, the surface comparison is on [[guide:concrete-vs-asphalt-driveway]].",
+    },
+    {
+      type: "note",
+      text: "Ranges marked as published are copied from the named source. HomeGuide pages were read on December 24, 2026 or as dated in the repo source list. Any figure BuildItCost calculates, including the 20×20 driveway estimate and the arithmetic on published rates, is an AI-assisted planning estimate, not a quote.",
+    },
+  ],
+}
+
+export const batch1223Guides: GuideDef[] = [kitchen, basement, lvp, painting, slab, windows, roofingQuote, hvacQuote, bathroomQuote, kitchenQuote, whatToLookForInAConcreteQuote, siding, basementPermit]

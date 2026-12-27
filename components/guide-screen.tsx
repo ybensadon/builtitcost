@@ -138,6 +138,15 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
                   <RichText text={paragraph} />
                 </p>
               ))}
+              {type === "basement" ? (
+                <p className="mt-3 text-base leading-7">
+                  For one Midwest city, see{" "}
+                  <Link href="/locations/grand-rapids-mi" className="font-medium text-primary underline-offset-4 hover:underline">
+                    Grand Rapids remodel estimates
+                  </Link>
+                  .
+                </p>
+              ) : null}
             </section>
           ) : null}
           <section>

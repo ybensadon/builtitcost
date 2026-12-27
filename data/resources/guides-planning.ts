@@ -550,7 +550,7 @@ export const planningGuides: GuideDef[] = [
         "Old driveway removal: $2–$6 per sq ft (concrete driveway page). Grading: $3–$8 per sq ft. Permit: $50–$200.",
         "Some asphalt contractors have a minimum around $2,000, already stated on the asphalt page.",
       ] },
-      { type: "p", text: "Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. A driveway materials list is on [[hub:driveway-cost]]. [[homeguide-asphalt]] [[homeguide-concrete-driveway]] [[homeguide-concrete-slab]]" },
+      { type: "p", text: "Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. A driveway materials list is on [[hub:driveway-cost]]. If the drive is concrete, [[guide:what-to-look-for-in-a-concrete-quote|compare concrete driveway quotes line by line]] before you sign. [[homeguide-asphalt]] [[homeguide-concrete-driveway]] [[homeguide-concrete-slab]]" },
       { type: "note", text: "Ranges marked “published” are copied from the named source on the date shown. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote." },
       { type: "h2", text: "When concrete still wins" },
       { type: "p", text: "The same comparison table gives concrete a 30–40 year life against 15–30 for asphalt. Sealing an asphalt drive is $1–$2 per square foot every few years on that guide, and resurfacing is $3–$7. Those maintenance rows are part of why a higher first cost can still be the cheaper surface over the life on the table. Concrete also matches a house with a concrete patio or walk; patio ranges are on [[guide:concrete-patio-cost]]. [[homeguide-asphalt]]" },

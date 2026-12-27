@@ -21,6 +21,35 @@ import { guidesShareImages } from "@/lib/share-image"
 
 const REPORT_SLUG = "home-project-cost-report"
 
+/** City-page links. Rich-text tokens cannot emit /locations hrefs, so these stay JSX. */
+const GUIDE_LOCATION_LINKS: Record<string, { before: string; href: string; label: string }> = {
+  "1000-sq-ft-basement-finishing-cost": {
+    before: "Grand Rapids searches for basement remodel cost land on ",
+    href: "/locations/grand-rapids-mi",
+    label: "basement finishing estimates in Grand Rapids",
+  },
+  "drywall-cost-and-quantities": {
+    before: "A Midwest example priced with the regional factor is ",
+    href: "/locations/st-louis-mo",
+    label: "the St. Louis drywall estimate page",
+  },
+  "lvp-vs-laminate-vs-hardwood": {
+    before: "A laundry room refresh priced for Green Bay is on ",
+    href: "/locations/green-bay-wi",
+    label: "Green Bay remodel estimates",
+  },
+  "countertop-cost-by-material": {
+    before: "A butcher-block countertop priced with the Northeast factor is on ",
+    href: "/locations/providence-ri",
+    label: "countertop estimates in Providence",
+  },
+  "wood-vs-composite-deck": {
+    before: "Composite deck board replacement priced for Virginia Beach is on ",
+    href: "/locations/virginia-beach-va",
+    label: "deck board estimates for Virginia Beach",
+  },
+}
+
 /** Sample-job guides: one-click link that opens the matching estimator prefilled for the sample size. */
 const SAMPLE_JOB_ESTIMATOR: Record<string, string> = {
   "roof-replacement-cost-2000-sq-ft": "/roofing-cost?size=2000",
@@ -31,6 +60,7 @@ const SAMPLE_JOB_ESTIMATOR: Record<string, string> = {
     "/interior-painting-cost?rooms=living-room@20x20,living-room@20x20,living-room@20x20,dining-hallway@20x15",
   "20x20-concrete-slab-cost": "/workspace?type=concrete&length=20&width=20&variant=slab-4",
   "10-window-replacement-cost": "/workspace?type=windows&length=40&width=8&variant=dh",
+  "what-to-look-for-in-a-concrete-quote": "/workspace?type=concrete&length=20&width=20&variant=slab-4",
 }
 
 export function generateStaticParams() {
@@ -140,6 +170,15 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
               linkGlossary
             />
           </div>
+          {GUIDE_LOCATION_LINKS[guide.slug] ? (
+            <p className="mt-4 text-base leading-7">
+              {GUIDE_LOCATION_LINKS[guide.slug].before}
+              <Link href={GUIDE_LOCATION_LINKS[guide.slug].href} className="font-medium text-primary underline-offset-4 hover:underline">
+                {GUIDE_LOCATION_LINKS[guide.slug].label}
+              </Link>
+              .
+            </p>
+          ) : null}
         </article>
         <aside className="space-y-4 lg:sticky lg:top-24">
           {tools[0] ? (

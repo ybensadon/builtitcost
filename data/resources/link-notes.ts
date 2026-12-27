@@ -36,12 +36,12 @@ export const GUIDE_LINK_NOTES: Record<string, string[]> = {
     "A water heater replacement usually needs a permit. The cost guide is [[guide:water-heater-replacement-cost]]. A footing you have already sized can be counted in the [[tool:concrete-footing|concrete footing calculator]]. Fence post holes are the [[tool:concrete-post-holes|concrete post hole calculator]]. Roof area is the [[tool:roofing-calculator|roofing calculator]], and siding squares are the [[tool:siding-calculator|siding calculator]]. A roof replacement permit runs $100–$500 on HomeGuide, and it is one of the lines to check on [[guide:roof-replacement-cost-2000-sq-ft|a sample 2,000 sq ft reroof]]. Retaining-wall height rules are on [[guide:retaining-wall-cost-by-material]]. The short lists are on [[guide:checklists|planning checklists]].",
   ],
   "how-to-read-a-quote": [
-    "By trade: [[guide:what-to-look-for-in-a-roofing-quote|what to look for in a roofing quote]], [[guide:what-to-look-for-in-an-hvac-quote|an HVAC quote]], [[guide:what-to-look-for-in-a-bathroom-remodel-quote|a bathroom remodel quote]], and [[guide:what-to-look-for-in-a-kitchen-remodel-quote|a kitchen remodel quote]].",
+    "By trade: [[guide:what-to-look-for-in-a-roofing-quote|what to look for in a roofing quote]], [[guide:what-to-look-for-in-an-hvac-quote|an HVAC quote]], [[guide:what-to-look-for-in-a-bathroom-remodel-quote|a bathroom remodel quote]], [[guide:what-to-look-for-in-a-kitchen-remodel-quote|a kitchen remodel quote]], and [[guide:what-to-look-for-in-a-concrete-quote|a concrete quote]].",
     "For a roof, the same check on one real-size job, with tear-off, decking, and permit lines side by side, is [[guide:roof-replacement-cost-2000-sq-ft|the 2,000 sq ft roof replacement breakdown]].",
     "Words used on these pages are defined in the [[guide:glossary|glossary]]. The short version of this page is the [[guide:checklists|quote checklist]].",
   ],
   "concrete-cost-per-yard": [
-    "A 20x20 slab priced line by line, with ready-mix, base, forms, and labor, is [[guide:20x20-concrete-slab-cost|the 20x20 concrete slab sample job]].",
+    "A 20x20 slab priced line by line, with ready-mix, base, forms, and labor, is [[guide:20x20-concrete-slab-cost|the 20x20 concrete slab sample job]]. Once a contractor prices those yards, [[guide:what-to-look-for-in-a-concrete-quote|the concrete quote checklist]] lists the thickness, base, and fee lines to compare.",
     "A trench you have already sized is the [[tool:concrete-footing|concrete footing calculator]]. Mixed units are the [[tool:cubic-yard-converter|cubic yard calculator]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]].",
   ],
   "bags-vs-ready-mix": [
@@ -64,7 +64,7 @@ export const GUIDE_LINK_NOTES: Record<string, string[]> = {
     "Bed coverage that is not a driveway is the [[tool:mulch-calculator|mulch calculator]]. A wall at the edge of the drive is [[guide:retaining-wall-cost-by-material]].",
   ],
   "concrete-patio-cost": [
-    "Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. A wall at the patio edge is [[guide:retaining-wall-cost-by-material]].",
+    "Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. A wall at the patio edge is [[guide:retaining-wall-cost-by-material]]. Before you accept a patio bid, check it against [[guide:what-to-look-for-in-a-concrete-quote|what a concrete quote should itemize]].",
   ],
   "concrete-vs-pavers": [
     "A retaining wall next to the patio is [[guide:retaining-wall-cost-by-material|retaining wall cost by material]].",

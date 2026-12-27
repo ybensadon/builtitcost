@@ -58,6 +58,8 @@ export default function GuidesPage() {
               <Link href="/guides/roof-replacement-cost-2000-sq-ft" className="font-medium text-primary underline-offset-4 hover:underline">2,000 sq ft roof replacement cost</Link>
               {", "}
               <Link href="/guides/vinyl-vs-fiber-cement-siding-cost" className="font-medium text-primary underline-offset-4 hover:underline">Vinyl vs fiber cement siding cost</Link>
+              {", and "}
+              <Link href="/guides/what-to-look-for-in-a-concrete-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a concrete quote</Link>
               .
             </p>
             <p>

@@ -47,7 +47,7 @@ export default function MethodologyPage() {
           <h2 className="text-2xl">Quartz countertops</h2>
           <p>Two price lines cover quartz. Kitchen remodels use a countertop allowance of $78 per square foot at mid-range. The countertop-replacement project uses shop-fabricated quartz at $92, and its line includes standard fabrication and a sink cutout, with installation labor kept separate. Premium quartz is capped at $125 per square foot on both lines, so that even with the highest regional factor (1.34×) the unit price stays under $170, the top of HomeGuide&apos;s materials range for quartz (read December 1, 2026).</p>
           <h2 className="text-2xl">Regional factors</h2>
-          <p>Regional factors scale the whole material file for one of nine broad regions, from 0.90× to 1.34× the national price. These factors are AI-assisted planning figures, not a published cost index and not a local price. A city page is a regional planning figure, not a quote for that city.</p>
+          <p>Regional factors scale the whole material file for one of nine broad regions, from 0.90× to 1.34× the national price. These factors are AI-assisted planning figures, not a published cost index and not a local price. A city page is a regional planning figure, not a quote for that city. The city pages that are published are listed under <Link href="/locations" className="font-medium text-primary underline-offset-4 hover:underline">estimates by city</Link>.</p>
           <ul className="grid gap-1 pl-5">
             {regions.map((region) => (
               <li key={region.id} className="list-disc">{region.label}: {region.multiplier.toFixed(2)}×</li>
