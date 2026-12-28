@@ -279,7 +279,7 @@ export const retainingBlocks: Block[] = [
   { type: "h2", text: "Permits and engineers" },
   {
     type: "p",
-    text: "The 2021 IRC R105.2 exempts retaining walls not over 4 feet, measured from the bottom of the footing to the top of the wall, unless they support a surcharge. Many cities use a different line. Call the building department before you dig. The longer version is on [[guide:permit-basics]] and on [[guide:retaining-wall-cost-by-material]].",
+    text: "The 2021 IRC R105.2 exempts retaining walls not over 4 feet, measured from the bottom of the footing to the top of the wall, unless they support a surcharge. Many cities use a different line. Call the building department before you dig. The longer version is on [[guide:permit-basics]], on [[guide:retaining-wall-cost-by-material]], and on [[guide:retaining-wall-permit-guide|the retaining wall permit guide]].",
   },
   { type: "note", text: PUBLISHED_NOTE },
 ]

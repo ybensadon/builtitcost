@@ -943,6 +943,27 @@ export const sources: Source[] = [
     accessed: "December 23, 2026",
   },
   {
+    id: "homeguide-tub-shower",
+    name: "HomeGuide, tub to shower conversion cost",
+    url: "https://homeguide.com/costs/tub-to-shower-conversion-cost",
+    published: "July 30, 2025",
+    accessed: "December 28, 2026",
+  },
+  {
+    id: "homeguide-metal-roof",
+    name: "HomeGuide, metal roof cost",
+    url: "https://homeguide.com/costs/metal-roof-cost",
+    published: "November 21, 2025",
+    accessed: "December 28, 2026",
+  },
+  {
+    id: "irc-r404-4",
+    name: "2021 International Residential Code, section R404.4, retaining walls",
+    url: "https://codes.iccsafe.org/content/IRC2021P3/chapter-4-foundations",
+    published: "2021 IRC",
+    accessed: "December 28, 2026",
+  },
+  {
     id: "homeguide-vinyl-siding",
     name: "HomeGuide, vinyl siding cost",
     url: "https://homeguide.com/costs/vinyl-siding-cost",

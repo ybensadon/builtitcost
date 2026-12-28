@@ -39,7 +39,10 @@ export default function RemodelRoiPage() {
             Every dollar and percent below is copied from a named report. Projects this site cannot match to a category are left off the estimate pages rather than given a made-up rate. Cost recouped is not the same as what financing costs. See the{" "}
             <Link href="/tools/financing-calculator" className="font-medium text-primary underline-offset-4 hover:underline">home improvement loan calculator</Link>
             {" "}and the{" "}
-            <Link href="/quote-checker" className="font-medium text-primary underline-offset-4 hover:underline">quote checker</Link>.
+            <Link href="/quote-checker" className="font-medium text-primary underline-offset-4 hover:underline">quote checker</Link>
+            . A heat pump replacement is a different job from the HVAC conversion in the resale report; the published ranges are on{" "}
+            <Link href="/guides/3-ton-heat-pump-replacement-cost" className="font-medium text-primary underline-offset-4 hover:underline">3 ton heat pump replacement cost</Link>
+            .
           </p>
           <p className="mt-2 text-base text-muted-foreground">Updated {CALCULATOR_LINKS_UPDATED}</p>
         </header>

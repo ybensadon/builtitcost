@@ -48,6 +48,46 @@ const GUIDE_LOCATION_LINKS: Record<string, { before: string; href: string; label
     href: "/locations/virginia-beach-va",
     label: "deck board estimates for Virginia Beach",
   },
+  "40x60-concrete-slab-cost": {
+    before: "City pages that apply a regional factor to a published estimate are listed on ",
+    href: "/locations",
+    label: "remodel estimates by location",
+  },
+  "12x12-paver-patio-cost": {
+    before: "A West Coast example priced with the regional factor is ",
+    href: "/locations/los-angeles-ca",
+    label: "Los Angeles remodel estimates",
+  },
+  "cost-to-drywall-a-12x12-room": {
+    before: "A Midwest example priced with the regional factor is ",
+    href: "/locations/st-louis-mo",
+    label: "the St. Louis drywall estimate page",
+  },
+  "3-ton-heat-pump-replacement-cost": {
+    before: "A Central Valley example priced with the regional factor is ",
+    href: "/locations/fresno-ca",
+    label: "Fresno remodel estimates",
+  },
+  "tub-to-shower-conversion-cost": {
+    before: "A Northeast example priced with the regional factor is ",
+    href: "/locations/providence-ri",
+    label: "Providence remodel estimates",
+  },
+  "cost-to-add-a-bathroom-in-basement": {
+    before: "Grand Rapids searches for basement remodel cost land on ",
+    href: "/locations/grand-rapids-mi",
+    label: "basement finishing estimates in Grand Rapids",
+  },
+  "what-to-look-for-in-a-deck-quote": {
+    before: "Deck estimates priced for Virginia Beach are on ",
+    href: "/locations/virginia-beach-va",
+    label: "deck board estimates for Virginia Beach",
+  },
+  "retaining-wall-permit-guide": {
+    before: "City pages that apply a regional factor to a published estimate are listed on ",
+    href: "/locations",
+    label: "remodel estimates by location",
+  },
 }
 
 /** Sample-job guides: one-click link that opens the matching estimator prefilled for the sample size. */
@@ -61,6 +101,13 @@ const SAMPLE_JOB_ESTIMATOR: Record<string, string> = {
   "20x20-concrete-slab-cost": "/workspace?type=concrete&length=20&width=20&variant=slab-4",
   "10-window-replacement-cost": "/workspace?type=windows&length=40&width=8&variant=dh",
   "what-to-look-for-in-a-concrete-quote": "/workspace?type=concrete&length=20&width=20&variant=slab-4",
+  "40x60-concrete-slab-cost": "/workspace?type=concrete&length=40&width=60&variant=slab-6",
+  "12x12-paver-patio-cost": "/workspace?type=patio&length=12&width=12",
+  "cost-to-drywall-a-12x12-room": "/workspace?type=drywall&length=12&width=12&height=8",
+  "3-ton-heat-pump-replacement-cost": "/guides/hvac-replacement-cost-by-system",
+  "tub-to-shower-conversion-cost": "/workspace?type=bathroom&length=5&width=8&fixture=walk-in-shower",
+  "12x16-shed-cost": "/workspace?type=shed&length=12&width=16",
+  "cost-to-add-a-bathroom-in-basement": "/workspace?type=basement&length=8&width=8",
 }
 
 export function generateStaticParams() {

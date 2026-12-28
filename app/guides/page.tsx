@@ -60,6 +60,16 @@ export default function GuidesPage() {
               <Link href="/guides/vinyl-vs-fiber-cement-siding-cost" className="font-medium text-primary underline-offset-4 hover:underline">Vinyl vs fiber cement siding cost</Link>
               {", and "}
               <Link href="/guides/what-to-look-for-in-a-concrete-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a concrete quote</Link>
+              {", "}
+              <Link href="/guides/40x60-concrete-slab-cost" className="font-medium text-primary underline-offset-4 hover:underline">40x60 concrete slab cost</Link>
+              {", "}
+              <Link href="/guides/12x12-paver-patio-cost" className="font-medium text-primary underline-offset-4 hover:underline">12x12 paver patio cost</Link>
+              {", "}
+              <Link href="/guides/12x16-shed-cost" className="font-medium text-primary underline-offset-4 hover:underline">12x16 shed cost</Link>
+              {", "}
+              <Link href="/guides/metal-roof-vs-shingles-cost" className="font-medium text-primary underline-offset-4 hover:underline">Metal roof vs shingles cost</Link>
+              {", and "}
+              <Link href="/guides/retaining-wall-permit-guide" className="font-medium text-primary underline-offset-4 hover:underline">Retaining wall permit guide</Link>
               .
             </p>
             <p>
@@ -71,6 +81,10 @@ export default function GuidesPage() {
               <Link href="/guides/wood-vs-composite-deck" className="font-medium text-primary underline-offset-4 hover:underline">Wood versus composite</Link>
               {", and "}
               <Link href="/guides/deck-boards-joists-and-cost" className="font-medium text-primary underline-offset-4 hover:underline">Boards, joists, and cost</Link>
+              {", "}
+              <Link href="/guides/what-to-look-for-in-a-deck-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a deck quote</Link>
+              {", and "}
+              <Link href="/guides/what-to-look-for-in-a-fence-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a fence quote</Link>
               .
             </p>
             <p>
@@ -92,6 +106,18 @@ export default function GuidesPage() {
               <Link href="/guides/1000-sq-ft-lvp-flooring-cost" className="font-medium text-primary underline-offset-4 hover:underline">1,000 sq ft LVP flooring cost</Link>
               {", and "}
               <Link href="/guides/10-window-replacement-cost" className="font-medium text-primary underline-offset-4 hover:underline">10 window replacement cost</Link>
+              {", "}
+              <Link href="/guides/cost-to-drywall-a-12x12-room" className="font-medium text-primary underline-offset-4 hover:underline">Cost to drywall a 12x12 room</Link>
+              {", "}
+              <Link href="/guides/tub-to-shower-conversion-cost" className="font-medium text-primary underline-offset-4 hover:underline">Tub to shower conversion cost</Link>
+              {", "}
+              <Link href="/guides/cost-to-add-a-bathroom-in-basement" className="font-medium text-primary underline-offset-4 hover:underline">Cost to add a bathroom in a basement</Link>
+              {", "}
+              <Link href="/guides/3-ton-heat-pump-replacement-cost" className="font-medium text-primary underline-offset-4 hover:underline">3 ton heat pump replacement cost</Link>
+              {", "}
+              <Link href="/guides/what-to-look-for-in-a-siding-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a siding quote</Link>
+              {", and "}
+              <Link href="/guides/what-to-look-for-in-a-painting-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a painting quote</Link>
               .
             </p>
           </nav>

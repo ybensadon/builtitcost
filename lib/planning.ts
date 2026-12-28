@@ -3,7 +3,7 @@ import { projectList, projectMeta } from "@/data/projects"
 import { slugify } from "@/lib/content"
 import { createInput } from "@/lib/estimate"
 import { regionById, regions } from "@/lib/regions"
-import type { EstimateInput, FloorMaterial, ProjectType, Tier } from "@/lib/types"
+import type { EstimateInput, FixtureSet, FloorMaterial, ProjectType, Tier } from "@/lib/types"
 
 export type SizeUnit = "sq ft" | "lin ft" | "count"
 
@@ -30,6 +30,7 @@ const TIERS: Tier[] = ["budget", "midrange", "premium"]
 
 /** Workspace `floor` query values. These are the existing FloorMaterial option ids. */
 const FLOOR_MATERIALS: FloorMaterial[] = ["lvp", "laminate", "engineered", "tile", "carpet"]
+const FIXTURE_SETS: FixtureSet[] = ["alcove-tub", "tub-shower", "walk-in-shower"]
 
 /** Middle typical size row from the project guide. Same row the homepage cards use. */
 export function typicalSizeRow(type: ProjectType) {
@@ -55,6 +56,10 @@ export function isTier(value: string): value is Tier {
 
 export function isFloorMaterial(value: string): value is FloorMaterial {
   return FLOOR_MATERIALS.includes(value as FloorMaterial)
+}
+
+export function isFixtureSet(value: string): value is FixtureSet {
+  return FIXTURE_SETS.includes(value as FixtureSet)
 }
 
 /** The size field's unit and the guide's typical middle size. */
@@ -470,6 +475,7 @@ export function inputFromSearchParams(
     zip: param(params.zip).replace(/[^\d-]/g, "").slice(0, 10),
     variant,
     floorMaterial: basementFloorFromParams(type, params),
+    fixtureSet: bathroomFixtureFromParams(type, params),
   })
 }
 
@@ -481,6 +487,16 @@ function basementFloorFromParams(
   if (type !== "basement") return undefined
   const value = param(params.floor)
   return isFloorMaterial(value) ? value : undefined
+}
+
+/** Valid bathroom `fixture` query value, or undefined so createInput keeps the current default. */
+function bathroomFixtureFromParams(
+  type: ProjectType,
+  params: Record<string, string | string[] | undefined>,
+): FixtureSet | undefined {
+  if (type !== "bathroom") return undefined
+  const value = param(params.fixture)
+  return isFixtureSet(value) ? value : undefined
 }
 
 /**
