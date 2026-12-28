@@ -991,6 +991,20 @@ export const sources: Source[] = [
     published: "Updated September 18, 2026",
     accessed: "December 24, 2026",
   },
+  {
+    id: "metal-america-shed-foundation",
+    name: "Metal America Concrete, shed foundation types and how to install",
+    url: "https://metalamericaconcrete.com/blog/shed-foundation-types-and-how-to-install/",
+    published: "March 10, 2026",
+    accessed: "December 28, 2026",
+  },
+  {
+    id: "american-rock-gravel-shed",
+    name: "American Rock Supply, gravel shed foundation pad spec",
+    url: "https://americanrocksupply.com/blog/how-to-build-a-gravel-shed-foundation",
+    published: "Updated October 21, 2026",
+    accessed: "December 28, 2026",
+  },
 ]
 
 const byId = new Map(sources.map((source) => [source.id, source]))

@@ -4,6 +4,7 @@ import { unsplashPhotos } from "@/data/photos"
 import { projectList, projectMeta } from "@/data/projects"
 import { FaqSection } from "@/components/faq-section"
 import { HomeCalculators } from "@/components/home-calculators"
+import { HomeGuides } from "@/components/home-guides"
 import { PhotoStartEntry } from "@/components/photo-start"
 import { QuickStart } from "@/components/quick-start"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
@@ -167,6 +168,8 @@ export default async function HomePage() {
         </section>
 
         <HomeCalculators />
+
+        <HomeGuides />
 
         <section className="mx-auto max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-24">
           <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-sand px-6 py-12 lg:px-14 lg:py-16">
