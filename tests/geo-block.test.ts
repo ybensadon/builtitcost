@@ -146,12 +146,51 @@ describe("health and disable switch", () => {
   })
 })
 
+describe("geo-blocking and the Render hostname redirect", () => {
+  it("returns 403 for a blocked country on builditcost.onrender.com before any redirect", async () => {
+    const response = await runProxy("https://builditcost.onrender.com/guides?ref=nav", {
+      host: "builditcost.onrender.com",
+      "cf-connecting-ip": "223.5.5.5",
+    })
+    expect(response.status).toBe(403)
+    expect(response.headers.get("location")).toBeNull()
+    expect(response.headers.get("cache-control")).toBe("no-store")
+    expect(response.headers.get("x-robots-tag")).toBe("noindex")
+    expect(await response.text()).toBe("Access restricted in your region.")
+  })
+
+  it("301-redirects allowed traffic on builditcost.onrender.com to the canonical host", async () => {
+    const response = await runProxy("https://builditcost.onrender.com/guides?ref=nav", {
+      host: "builditcost.onrender.com",
+      "cf-connecting-ip": "8.8.8.8",
+    })
+    expect(response.status).toBe(301)
+    expect(response.headers.get("location")).toBe("https://builditcost.com/guides?ref=nav")
+  })
+
+  it("lets /api/health through on the Render host even with a CN address", async () => {
+    const proxied = await runProxy("https://builditcost.onrender.com/api/health", {
+      host: "builditcost.onrender.com",
+      "cf-connecting-ip": "223.5.5.5",
+    })
+    expect(proxied.status).not.toBe(403)
+    expect(proxied.status).not.toBe(301)
+    expect(proxied.headers.get("location")).toBeNull()
+    expect(proxied.headers.get("x-middleware-next")).toBe("1")
+
+    const health = await healthGET()
+    expect(health.status).toBe(200)
+    await expect(health.json()).resolves.toEqual({ ok: true })
+  })
+})
+
 function headers(values: Record<string, string>): Headers {
   return new Headers(values)
 }
 
 function runProxy(pathname: string, headerValues: Record<string, string> = {}) {
-  const request = new NextRequest(new URL(pathname, "https://builditcost.com"), { headers: headerValues })
+  const url = pathname.startsWith("http") ? pathname : new URL(pathname, "https://builditcost.com")
+  const request = new NextRequest(url, { headers: headerValues })
   return proxy(request, { waitUntil() {} } as never)
 }
 
