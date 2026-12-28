@@ -1,0 +1,9 @@
+IP Geolocation by DB-IP (https://db-ip.com)
+
+This directory holds the DB-IP Country Lite database, used only to decide
+whether a request comes from a blocked country. The data is licensed under
+Creative Commons Attribution 4.0 International.
+
+The committed file is dbip-country-lite.mmdb.gz. `npm run geoip:prepare`
+unpacks it to dbip-country-lite.mmdb for the Node.js proxy. If the unpacked
+file is missing at runtime, the proxy can also read the gzip directly.

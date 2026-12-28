@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   // websocket and the page stays as static HTML: tabs and other controls
   // never receive clicks.
   allowedDevOrigins: ["127.0.0.1"],
+  // Keep the MMDB reader on the Node filesystem instead of bundling it into proxy.
+  serverExternalPackages: ["maxmind", "mmdb-lib"],
   async redirects() {
     return [
       {

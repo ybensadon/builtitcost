@@ -1,5 +1,6 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
 import { renderHostRedirectUrl } from "@/lib/canonical-host"
+import { blockedRegionResponse, shouldBlockRequest } from "@/lib/geo-block"
 import { isGone } from "@/lib/gone"
 import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } from "@/lib/known-pages"
 
@@ -11,6 +12,10 @@ import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } fro
  * (not a 200 PPR shell) and is never cached as a year-long s-maxage 200.
  * Guide and tool slugs come from the in-repo catalogs. Estimate and location slugs come from a
  * short-lived in-process snapshot read from the database, so a valid page does not call this server.
+ *
+ * Country blocking runs first for public pages and APIs. /api/health stays reachable so Render
+ * health checks keep working. Loopback and private addresses are allowed through.
+ * Allowed traffic on builditcost.onrender.com then 301s to https://builditcost.com.
  */
 /** Next metadata image routes that share the :slug matcher. */
 const METADATA_IMAGE =
@@ -29,9 +34,13 @@ export function shouldBypassSlugCheck(pathname: string): boolean {
 }
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
+  // Blocked countries never receive the Render-host redirect.
+  if (await shouldBlockRequest(request)) return blockedRegionResponse()
+
   const { pathname } = request.nextUrl
   // Host canonicalization runs before slug checks so every public URL on the
   // Render hostname, including .txt files, lands on https://builditcost.com.
+  // /api/health is skipped so deploy probes still get HTTP 200.
   const canonical = renderHostRedirectUrl(request)
   if (canonical) return NextResponse.redirect(canonical, 301)
   if (shouldBypassSlugCheck(pathname)) return NextResponse.next()
@@ -65,13 +74,8 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 
 export const config = {
   matcher: [
-    "/estimates/:slug",
-    "/guides/:slug",
-    "/tools/:slug",
-    "/locations/:slug",
-    // Every path except the Render health check, so onrender.com page hits 301
-    // and /api/health still answers 200 for deploy probes.
-    "/((?!api/health/?$).*)",
+    // Site pages and APIs, minus Next internals, the favicon, and the Render health check.
+    "/((?!_next/static|_next/image|favicon.ico|api/health/?$).*)",
   ],
 }
 

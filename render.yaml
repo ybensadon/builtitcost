@@ -27,7 +27,7 @@ services:
     # list, not the whole sitemap. The public key is public/<key>.txt.
     # Set INDEXNOW_DISABLE=1 to turn this off. Render has no post-deploy hook,
     # so this is used instead of a GitHub Action.
-    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy && npx tsx prisma/seed.ts && npm run build
+    buildCommand: npm ci && npm run geoip:prepare && npx prisma generate && npx prisma migrate deploy && npx tsx prisma/seed.ts && npm run build
     startCommand: npx prisma migrate deploy && npm run start
     envVars:
       - key: NODE_VERSION
@@ -40,6 +40,10 @@ services:
         value: https://builditcost.com
       - key: GA_MEASUREMENT_ID
         value: G-8PXNMHVNCM
+      - key: GEO_BLOCK_ENABLED
+        value: "1"
+      - key: BLOCKED_COUNTRIES
+        value: CN,IN
       - key: AI_VISION_PROVIDER
         sync: false
       - key: OPENAI_API_KEY

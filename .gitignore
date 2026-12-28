@@ -38,6 +38,9 @@ yarn-error.log*
 *.db
 *.db-journal
 
+# unpacked GeoIP MMDB (the gzip archive is committed)
+/data/geoip/*.mmdb
+
 # uploaded project photos
 /uploads
 
