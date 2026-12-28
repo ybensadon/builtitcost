@@ -493,7 +493,7 @@ export const planningGuides: GuideDef[] = [
     ],
     blocks: [
       { type: "h2", text: "Which is cheaper?" },
-      { type: "p", text: "Asphalt is cheaper on HomeGuide’s May 28, 2025 driveway comparison: $5–$12+ per square foot installed, against $6–$15 for concrete. A 20×20 asphalt drive on that page is $2,000–$4,800. Labor is $3–$6+ and materials are $2–$6+. Recycled asphalt is $4–$9. Porous asphalt is $7–$15, which overlaps the concrete band. Calculate asphalt tons in the [[tool:asphalt-calculator|asphalt calculator]]. Slab yards are in the [[tool:concrete-slab|concrete slab calculator]]. [[homeguide-asphalt]]" },
+      { type: "p", text: "Asphalt is cheaper on HomeGuide’s May 28, 2025 driveway comparison: $5–$12+ per square foot installed, against $6–$15 for concrete. A 20×20 asphalt drive on that page is $2,000–$4,800. Labor is $3–$6+ and materials are $2–$6+. Recycled asphalt is $4–$9. Porous asphalt is $7–$15, which overlaps the concrete band. If the drive will be concrete, slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Calculate asphalt tons in the [[tool:asphalt-calculator|asphalt calculator]]. Slab yards are in the [[tool:concrete-slab|concrete slab calculator]]. [[homeguide-asphalt]]" },
       {
         type: "table",
         caption: "Driveway surfaces, HomeGuide asphalt guide, May 28, 2025",

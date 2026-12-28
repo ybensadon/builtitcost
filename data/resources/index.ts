@@ -92,7 +92,7 @@ const projectGuides: Record<ProjectType, string[]> = {
   roofing: ["metal-roof-vs-shingles-cost", "roof-replacement-cost-2000-sq-ft", "what-to-look-for-in-a-roofing-quote", "how-to-read-a-quote", "permit-basics"],
   basement: ["cost-to-add-a-bathroom-in-basement", "1000-sq-ft-basement-finishing-cost", "basement-finishing-permit-and-code-guide", "drywall-cost-and-quantities", "permit-basics", "basement-egress-window-cost"],
   fence: ["what-to-look-for-in-a-fence-quote", "wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"],
-  concrete: ["40x60-concrete-slab-cost", "what-to-look-for-in-a-concrete-quote", "20x20-concrete-slab-cost", "concrete-slab-and-gazebo-pad", "concrete-cost-per-yard", "bags-vs-ready-mix", "concrete-patio-cost"],
+  concrete: ["40x60-concrete-slab-cost", "what-to-look-for-in-a-concrete-quote", "20x20-concrete-slab-cost", "concrete-slab-and-gazebo-pad", "shed-foundation-cost", "concrete-cost-per-yard", "bags-vs-ready-mix", "concrete-patio-cost"],
   patio: ["12x12-paver-patio-cost", "concrete-vs-pavers", "concrete-patio-cost", "paver-base-sand-and-cost"],
   counters: ["countertop-cost-by-material", "plan-a-countertop-swap"],
   cabinets: ["cabinet-refacing-vs-new-doors", "plan-a-countertop-swap"],

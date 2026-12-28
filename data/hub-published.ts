@@ -160,7 +160,7 @@ export const slabBlocks: Block[] = [
     caption: "HomeGuide, concrete slab cost, February 3, 2026, read December 14, 2026. Published installed totals.",
     headers: ["Use", "Size HomeGuide uses", "Published installed"],
     rows: [
-      ["Shed foundation", "100–400 sq ft", "$600–$4,800"],
+      ["Shed foundation", "100–400 sq ft", "$600–$4,800. Gravel, blocks, and piers are on [[guide:shed-foundation-cost|shed foundation cost]]"],
       ["Patio", "200–400 sq ft", "$1,000–$6,000"],
       ["Garage floor (2-car)", "400–576 sq ft", "$2,400–$6,900"],
       ["Concrete driveway", "400–800 sq ft", "$2,400–$13,000"],
@@ -170,7 +170,7 @@ export const slabBlocks: Block[] = [
   },
   {
     type: "p",
-    text: "Finishes cost extra. HomeGuide lists stamped concrete at $8–$19 per sq ft installed, sealing at $1–$3, and a gravel base at $1–$3 per sq ft. Patio finishes are on [[guide:concrete-patio-cost]]. Drives are on [[guide:concrete-vs-asphalt-driveway]] and [[hub:driveway-cost]]. Footings are a different count: the [[tool:concrete-footing|concrete footing calculator]].",
+    text: "Finishes cost extra. HomeGuide lists stamped concrete at $8–$19 per sq ft installed, sealing at $1–$3, and a gravel base at $1–$3 per sq ft. Patio finishes are on [[guide:concrete-patio-cost]]. A shed on this slab, or on gravel, blocks, or pavers instead, is on [[guide:shed-foundation-cost|shed foundation cost]]. Drives are on [[guide:concrete-vs-asphalt-driveway|asphalt vs concrete driveway]] and [[hub:driveway-cost]]. Footings are a different count: the [[tool:concrete-footing|concrete footing calculator]].",
   },
   { type: "note", text: PUBLISHED_NOTE },
 ]
