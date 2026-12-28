@@ -61,7 +61,9 @@ export default function FinancingCalculatorPage() {
             <Link href="/kitchen-remodel-cost" className="font-medium text-primary underline-offset-4 hover:underline">kitchen remodel cost</Link>
             . Resale figures, separate from the payment, are on the{" "}
             <Link href="/tools/remodel-roi" className="font-medium text-primary underline-offset-4 hover:underline">remodel ROI</Link>
-            {" "}page.
+            {" "}page. A 3-ton heat pump replacement, with published ranges, is on{" "}
+            <Link href="/guides/3-ton-heat-pump-replacement-cost" className="font-medium text-primary underline-offset-4 hover:underline">3 ton heat pump replacement cost</Link>
+            .
           </p>
         </section>
         <section id="construction-loan" className="max-w-3xl">

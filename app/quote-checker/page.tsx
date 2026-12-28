@@ -97,6 +97,22 @@ export default function QuoteCheckerPage(props: {
               <Link href="/guides/what-to-look-for-in-a-concrete-quote" className="font-medium text-primary underline-offset-4 hover:underline">
                 what to look for in a concrete quote
               </Link>
+              {", "}
+              <Link href="/guides/what-to-look-for-in-a-fence-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+                a fence quote
+              </Link>
+              {", "}
+              <Link href="/guides/what-to-look-for-in-a-deck-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+                a deck quote
+              </Link>
+              {", "}
+              <Link href="/guides/what-to-look-for-in-a-siding-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+                a siding quote
+              </Link>
+              {", and "}
+              <Link href="/guides/what-to-look-for-in-a-painting-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+                a painting quote
+              </Link>
               .
             </p>
           </div>

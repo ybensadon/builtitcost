@@ -24,7 +24,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     heading: "Paver patio cost per square foot",
     paragraphs: [
       "Published installed ranges for a paver patio are $10–$17 per square foot on HomeGuide’s December 23, 2025 patio guide, or $10–$30 on its July 10, 2025 concrete patio guide. The $10 floor is shared. The ceiling is not. Those figures are on [[guide:concrete-vs-pavers]], which also lists paver materials at $4–$7 per square foot and labor at $6–$10 on the December page.",
-      "This page is a materials list, not an installed bid. It itemizes pavers, a gravel base, bedding sand, and joint sand for a rectangle, at this site’s file prices. That materials-only subtotal is not the same number as the installed $10–$17 or $10–$30 ranges. For poured concrete instead, see [[guide:concrete-patio-cost]]. How the base is built is on [[guide:paver-base-sand-and-cost]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
+      "This page is a materials list, not an installed bid. It itemizes pavers, a gravel base, bedding sand, and joint sand for a rectangle, at this site’s file prices. That materials-only subtotal is not the same number as the installed $10–$17 or $10–$30 ranges. For poured concrete instead, see [[guide:concrete-patio-cost]]. How the base is built is on [[guide:paver-base-sand-and-cost]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. One 12x12 patio priced line by line is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]].",
     ],
     faqs: [
       {
@@ -50,7 +50,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     blocks: slabBlocks,
     heading: "From a truck ticket to a patio or drive",
     paragraphs: [
-      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons are on [[guide:concrete-vs-asphalt-driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. A slab under a shed, compared with gravel and piers, is on [[guide:shed-foundation-cost|shed slab and gravel pad costs]]. Holding a contractor's bid for a slab, patio, or drive? See [[guide:what-to-look-for-in-a-concrete-quote|what to look for in a concrete quote]].",
+      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons are on [[guide:concrete-vs-asphalt-driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. A slab under a shed, compared with gravel and piers, is on [[guide:shed-foundation-cost|shed slab and gravel pad costs]]. Holding a contractor's bid for a slab, patio, or drive? See [[guide:what-to-look-for-in-a-concrete-quote|what to look for in a concrete quote]]. One 40x60 shop slab at 6 inches is [[guide:40x60-concrete-slab-cost|the 40x60 concrete slab sample job]].",
     ],
     faqs: slabFaqs,
     materialsIntro: "The list below prices the concrete, base, and forms only. For the installed price, use the ranges above.",
@@ -72,7 +72,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   deck: {
     heading: "A new deck, or new boards on the old frame",
     paragraphs: [
-      "This page is a materials list for a new deck — boards, joists, and hardware. It prices a new deck, not replacement boards on a frame you already have. If you are replacing boards on an existing frame, use [[hub:deck-board-cost]]. Published installed ranges for pine, cedar, and composite are on [[guide:wood-vs-composite-deck]] and [[guide:deck-boards-joists-and-cost]]. Footings under the posts are on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall at the grade change? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
+      "This page is a materials list for a new deck — boards, joists, and hardware. It prices a new deck, not replacement boards on a frame you already have. If you are replacing boards on an existing frame, use [[hub:deck-board-cost]]. Published installed ranges for pine, cedar, and composite are on [[guide:wood-vs-composite-deck]] and [[guide:deck-boards-joists-and-cost]]. Footings under the posts are on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall at the grade change? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]].",
     ],
   },
   decking: {
@@ -97,7 +97,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   bathroom: {
     heading: "Bathroom remodel, and the rooms next to it",
     paragraphs: [
-      "This page itemizes a bathroom remodel. Flooring comparisons are on [[guide:lvp-vs-laminate-vs-hardwood]]. Paint planning is on [[guide:interior-paint-planning]]. A vanity materials list is on [[hub:vanity-replacement-cost]]. Related: [[hub:laundry-room-cost|laundry room renovation cost]]. Paying for the remodel? See the [[tool:financing-calculator|home improvement loan calculator]].",
+      "This page itemizes a bathroom remodel. Flooring comparisons are on [[guide:lvp-vs-laminate-vs-hardwood]]. Paint planning is on [[guide:interior-paint-planning]]. A vanity materials list is on [[hub:vanity-replacement-cost]]. Related: [[hub:laundry-room-cost|laundry room renovation cost]]. Paying for the remodel? See the [[tool:financing-calculator|home improvement loan calculator]]. A tub replaced with a walk-in shower is [[guide:tub-to-shower-conversion-cost|the tub to shower conversion sample job]]. Adding a bathroom in a basement is [[guide:cost-to-add-a-bathroom-in-basement]].",
     ],
   },
   flooring: {
@@ -109,25 +109,25 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   painting: {
     heading: "Interior paint, and the walls under it",
     paragraphs: [
-      "This page is a materials list for interior paint. Coverage and room ranges are on [[guide:interior-paint-planning]]. If the walls are new or patched first, see [[guide:drywall-cost-and-quantities|drywall cost]] and [[hub:drywall-cost]]. Painting new drywall is the usual next step after that guide. Painting a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]].",
+      "This page is a materials list for interior paint. Coverage and room ranges are on [[guide:interior-paint-planning]]. If the walls are new or patched first, see [[guide:drywall-cost-and-quantities|drywall cost]] and [[hub:drywall-cost]]. Painting new drywall is the usual next step after that guide. Painting a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]]. What a painting bid should itemize is on [[guide:what-to-look-for-in-a-painting-quote]].",
     ],
   },
   drywall: {
     heading: "Drywall quantities, then paint",
     paragraphs: [
-      "This page is a materials list. For what drywall costs installed, per sheet and per room, see [[guide:drywall-cost-and-quantities]]. Paint follows on [[hub:interior-painting-cost]] and [[guide:interior-paint-planning]]. In a basement, see also [[hub:basement-finishing-cost]] and [[guide:basement-egress-window-cost]].",
+      "This page is a materials list. For what drywall costs installed, per sheet and per room, see [[guide:drywall-cost-and-quantities]]. Paint follows on [[hub:interior-painting-cost]] and [[guide:interior-paint-planning]]. In a basement, see also [[hub:basement-finishing-cost]] and [[guide:basement-egress-window-cost]]. One 12x12 room priced line by line is [[guide:cost-to-drywall-a-12x12-room|the 12x12 drywall sample job]].",
     ],
   },
   basement: {
     heading: "Finishing a basement, including the egress line",
     paragraphs: [
-      "This page itemizes a basement finish. The egress window, well, and permit line is a separate job, priced on [[guide:basement-egress-window-cost]]. Drywall and paint lists are on [[hub:drywall-cost]] and [[hub:interior-painting-cost]]. A laundry in the basement is on [[hub:laundry-room-cost|laundry room renovation cost]]. Paying for the finish? See the [[tool:financing-calculator|home improvement loan calculator]].",
+      "This page itemizes a basement finish. The egress window, well, and permit line is a separate job, priced on [[guide:basement-egress-window-cost]]. Drywall and paint lists are on [[hub:drywall-cost]] and [[hub:interior-painting-cost]]. A laundry in the basement is on [[hub:laundry-room-cost|laundry room renovation cost]]. Paying for the finish? See the [[tool:financing-calculator|home improvement loan calculator]]. Adding a bathroom is [[guide:cost-to-add-a-bathroom-in-basement|the basement bathroom sample job]].",
     ],
   },
   roofing: {
     heading: "Roof replacement, and how to check a bid",
     paragraphs: [
-      "This page is the roof replacement cost estimator. Count squares in the [[tool:roofing-calculator|roofing calculator]]. For one roof priced line by line, see the [[guide:roof-replacement-cost-2000-sq-ft|2,000 sq ft roof replacement sample job]]. What the contractor's bid should itemize is on [[guide:what-to-look-for-in-a-roofing-quote]].",
+      "This page is the roof replacement cost estimator. Count squares in the [[tool:roofing-calculator|roofing calculator]]. For one roof priced line by line, see the [[guide:roof-replacement-cost-2000-sq-ft|2,000 sq ft roof replacement sample job]]. What the contractor's bid should itemize is on [[guide:what-to-look-for-in-a-roofing-quote]]. Metal versus shingles on the same 2,000 sq ft roof is on [[guide:metal-roof-vs-shingles-cost]].",
     ],
   },
   addition: {
@@ -139,13 +139,13 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   fence: {
     heading: "A fence, and the wall beside it",
     paragraphs: [
-      "This page is a materials list for a wood fence. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
+      "This page is a materials list for a wood fence. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a fence bid should itemize is on [[guide:what-to-look-for-in-a-fence-quote]].",
     ],
   },
   vanity: {
     heading: "A vanity, and the laundry next door",
     paragraphs: [
-      "This page is a materials list for a vanity replacement. Related: [[hub:laundry-room-cost|laundry room renovation cost]].",
+      "This page is a materials list for a vanity replacement. Related: [[hub:laundry-room-cost|laundry room renovation cost]]. A tub replaced with a walk-in shower is [[guide:tub-to-shower-conversion-cost|the tub to shower conversion sample job]].",
     ],
   },
   closet: {
@@ -157,13 +157,13 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   siding: {
     heading: "Siding materials",
     paragraphs: [
-      "This page is a materials list for siding. Count the squares in the [[tool:siding-calculator|siding calculator]].",
+      "This page is a materials list for siding. Count the squares in the [[tool:siding-calculator|siding calculator]]. What a siding bid should itemize is on [[guide:what-to-look-for-in-a-siding-quote]].",
     ],
   },
   shed: {
     heading: "A shed, and the slab under it",
     paragraphs: [
-      "This page is a materials list for a shed. Slab cost by size, including a shed foundation, is on [[hub:concrete-slab-cost|concrete slab cost]]. Gravel pad, block, pier, and slab prices side by side, with the site prep, are on [[guide:shed-foundation-cost|what a shed foundation costs]].",
+      "This page is a materials list for a shed. Slab cost by size, including a shed foundation, is on [[hub:concrete-slab-cost|concrete slab cost]]. Gravel pad, block, pier, and slab prices side by side, with the site prep, are on [[guide:shed-foundation-cost|what a shed foundation costs]]. One 12x16 shed priced line by line is [[guide:12x16-shed-cost|the 12x16 shed sample job]].",
     ],
   },
 }

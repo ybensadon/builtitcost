@@ -95,6 +95,55 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             <Link href="/guides/1000-sq-ft-basement-finishing-cost" className="font-medium text-primary underline-offset-4 hover:underline">
               the 1,000 sq ft basement finishing sample job
             </Link>
+            {" "}and{" "}
+            <Link href="/guides/cost-to-add-a-bathroom-in-basement" className="font-medium text-primary underline-offset-4 hover:underline">
+              the cost to add a bathroom in a basement
+            </Link>
+            .
+          </p>
+        ) : null}
+        {location.slug === "los-angeles-ca" ? (
+          <p className="mt-6 max-w-3xl text-base leading-7">
+            Planning a small patio? See{" "}
+            <Link href="/guides/12x12-paver-patio-cost" className="font-medium text-primary underline-offset-4 hover:underline">
+              the 12x12 paver patio sample job
+            </Link>
+            .
+          </p>
+        ) : null}
+        {location.slug === "st-louis-mo" ? (
+          <p className="mt-6 max-w-3xl text-base leading-7">
+            Pricing drywall for one room? See{" "}
+            <Link href="/guides/cost-to-drywall-a-12x12-room" className="font-medium text-primary underline-offset-4 hover:underline">
+              the cost to drywall a 12x12 room
+            </Link>
+            .
+          </p>
+        ) : null}
+        {location.slug === "fresno-ca" ? (
+          <p className="mt-6 max-w-3xl text-base leading-7">
+            Replacing a heat pump? See{" "}
+            <Link href="/guides/3-ton-heat-pump-replacement-cost" className="font-medium text-primary underline-offset-4 hover:underline">
+              the 3 ton heat pump replacement sample job
+            </Link>
+            .
+          </p>
+        ) : null}
+        {location.slug === "providence-ri" ? (
+          <p className="mt-6 max-w-3xl text-base leading-7">
+            Replacing a tub with a shower? See{" "}
+            <Link href="/guides/tub-to-shower-conversion-cost" className="font-medium text-primary underline-offset-4 hover:underline">
+              the tub to shower conversion sample job
+            </Link>
+            .
+          </p>
+        ) : null}
+        {location.slug === "virginia-beach-va" ? (
+          <p className="mt-6 max-w-3xl text-base leading-7">
+            Comparing deck bids? See{" "}
+            <Link href="/guides/what-to-look-for-in-a-deck-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+              what to look for in a deck quote
+            </Link>
             .
           </p>
         ) : null}

@@ -25,6 +25,17 @@ export default async function LocationsPage() {
         <p className="mt-3 max-w-2xl text-muted-foreground">
           City and state are optional. When someone includes them, the estimate is listed here and linked from the project page.
         </p>
+        <p className="mt-3 max-w-2xl text-base leading-7">
+          Planning a shop slab? See{" "}
+          <Link href="/guides/40x60-concrete-slab-cost" className="font-medium text-primary underline-offset-4 hover:underline">
+            40x60 concrete slab cost
+          </Link>
+          . Checking whether a retaining wall needs a permit? See the{" "}
+          <Link href="/guides/retaining-wall-permit-guide" className="font-medium text-primary underline-offset-4 hover:underline">
+            retaining wall permit guide
+          </Link>
+          .
+        </p>
         {error ? <p className="mt-6 text-sm">The estimate library isn&apos;t available right now. Please try again later.</p> : null}
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {locations.map((location) => {
