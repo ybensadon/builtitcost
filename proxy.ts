@@ -1,4 +1,5 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
+import { renderHostRedirectUrl } from "@/lib/canonical-host"
 import { isGone } from "@/lib/gone"
 import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } from "@/lib/known-pages"
 
@@ -29,6 +30,10 @@ export function shouldBypassSlugCheck(pathname: string): boolean {
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl
+  // Host canonicalization runs before slug checks so every public URL on the
+  // Render hostname, including .txt files, lands on https://builditcost.com.
+  const canonical = renderHostRedirectUrl(request)
+  if (canonical) return NextResponse.redirect(canonical, 301)
   if (shouldBypassSlugCheck(pathname)) return NextResponse.next()
   const origin = request.nextUrl.origin
   const keepAlive = (promise: Promise<unknown>) => event.waitUntil(promise)
@@ -59,7 +64,15 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 }
 
 export const config = {
-  matcher: ["/estimates/:slug", "/guides/:slug", "/tools/:slug", "/locations/:slug"],
+  matcher: [
+    "/estimates/:slug",
+    "/guides/:slug",
+    "/tools/:slug",
+    "/locations/:slug",
+    // Every path except the Render health check, so onrender.com page hits 301
+    // and /api/health still answers 200 for deploy probes.
+    "/((?!api/health/?$).*)",
+  ],
 }
 
 function matchSlug(pathname: string, prefix: string): string | null {

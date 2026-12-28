@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
         destination: "https://builditcost.com/:path*",
         permanent: true,
       },
+      // builditcost.onrender.com is redirected in proxy.ts so the check can
+      // read x-forwarded-host / host, skip /api/health, and emit HTTP 301.
       { source: "/resources", destination: "/guides", statusCode: 301 },
       { source: "/resources/glossary", destination: "/guides/glossary", statusCode: 301 },
       { source: "/resources/checklists", destination: "/guides/checklists", statusCode: 301 },
