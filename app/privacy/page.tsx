@@ -65,6 +65,13 @@ export default function PrivacyPage() {
         </>
       ) : null}
 
+      <h2>Region access</h2>
+      <p>
+        The live site looks up the country of a visitor&apos;s connection address and may refuse requests from some regions. That lookup uses the DB-IP Country Lite database.{" "}
+        <a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a>.
+        The raw address is not stored for this check.
+      </p>
+
       <h2>Quote requests</h2>
       <p>
         If you use the request form on an estimate, the name, email, phone, and message you type are saved with that estimate in the site&apos;s database. They are not published on the page, and the site does not email them to anyone.

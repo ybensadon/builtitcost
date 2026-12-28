@@ -1,4 +1,5 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
+import { blockedRegionResponse, shouldBlockRequest } from "@/lib/geo-block"
 import { isGone } from "@/lib/gone"
 import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } from "@/lib/known-pages"
 
@@ -10,6 +11,9 @@ import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } fro
  * (not a 200 PPR shell) and is never cached as a year-long s-maxage 200.
  * Guide and tool slugs come from the in-repo catalogs. Estimate and location slugs come from a
  * short-lived in-process snapshot read from the database, so a valid page does not call this server.
+ *
+ * Country blocking runs first for public pages and APIs. /api/health stays reachable so Render
+ * health checks keep working. Loopback and private addresses are allowed through.
  */
 /** Next metadata image routes that share the :slug matcher. */
 const METADATA_IMAGE =
@@ -28,6 +32,8 @@ export function shouldBypassSlugCheck(pathname: string): boolean {
 }
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
+  if (await shouldBlockRequest(request)) return blockedRegionResponse()
+
   const { pathname } = request.nextUrl
   if (shouldBypassSlugCheck(pathname)) return NextResponse.next()
   const origin = request.nextUrl.origin
@@ -59,7 +65,10 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 }
 
 export const config = {
-  matcher: ["/estimates/:slug", "/guides/:slug", "/tools/:slug", "/locations/:slug"],
+  matcher: [
+    // Site pages and APIs, minus Next internals, the favicon, and the Render health check.
+    "/((?!_next/static|_next/image|favicon.ico|api/health$).*)",
+  ],
 }
 
 function matchSlug(pathname: string, prefix: string): string | null {
