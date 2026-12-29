@@ -1,0 +1,10 @@
+Official Googlebot and Bingbot IP ranges used to exempt verified search
+crawlers from the CN/IN country block.
+
+Sources, snapshotted by scripts/refresh-crawler-ips.mjs:
+
+- https://developers.google.com/static/search/apis/ipranges/googlebot.json
+- https://www.bing.com/toolbox/bingbot.json
+
+The committed JSON files are what the app reads. Build and runtime do not
+fetch these URLs. Re-run the refresh script to update the snapshots.

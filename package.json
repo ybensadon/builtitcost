@@ -8,6 +8,7 @@
     "start": "next start -H 0.0.0.0 -p ${PORT:-4317}",
     "lint": "eslint",
     "geoip:prepare": "node scripts/prepare-geoip.mjs",
+    "crawlers:refresh": "node scripts/refresh-crawler-ips.mjs",
     "pretest": "node scripts/prepare-geoip.mjs",
     "prebuild": "node scripts/prepare-geoip.mjs",
     "test": "vitest run",

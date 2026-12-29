@@ -6,6 +6,7 @@ import {
   resetGeoBlockCache,
   shouldBlockRequest,
 } from "@/lib/geo-block"
+import { setSearchCrawlerDnsForTests } from "@/lib/search-crawler"
 import { proxy } from "@/proxy"
 
 vi.mock("next/server", async (importOriginal) => {
@@ -30,12 +31,20 @@ beforeEach(() => {
   process.env.BLOCKED_COUNTRIES = "CN,IN"
   delete process.env.GEOIP_DB_PATH
   resetGeoBlockCache()
+  setSearchCrawlerDnsForTests({
+    reverse: async () => {
+      throw new Error("NXDOMAIN")
+    },
+    resolve4: async () => [],
+    resolve6: async () => [],
+  })
 })
 
 afterEach(() => {
   restoreEnv("GEO_BLOCK_ENABLED", ORIGINAL_ENV.GEO_BLOCK_ENABLED)
   restoreEnv("BLOCKED_COUNTRIES", ORIGINAL_ENV.BLOCKED_COUNTRIES)
   restoreEnv("GEOIP_DB_PATH", ORIGINAL_ENV.GEOIP_DB_PATH)
+  setSearchCrawlerDnsForTests(null)
   resetGeoBlockCache()
 })
 
@@ -101,6 +110,59 @@ describe("country blocking", () => {
     expect(response.status).toBe(403)
   })
 
+  it("lets listed Google and Bing IPs in IN/CN through the country block", async () => {
+    const crawlers = [
+      ["34.100.182.97", "Google IN"],
+      ["139.217.52.1", "Bing CN"],
+      ["52.130.224.113", "Bing CN"],
+      ["20.43.120.17", "Bing IN"],
+    ] as const
+    for (const [ip, label] of crawlers) {
+      const response = await runProxy("/", { "cf-connecting-ip": ip })
+      expect(response.status, label).not.toBe(403)
+      expect(response.headers.get("x-middleware-next"), label).toBe("1")
+    }
+  })
+
+  it("lets a listed Google IPv6 crawler through when the country is blocked", async () => {
+    const response = await runProxy("/", {
+      "cf-connecting-ip": "2001:4860:4801:10::1",
+      "cf-ipcountry": "IN",
+    })
+    expect(response.status).not.toBe(403)
+    expect(response.headers.get("x-middleware-next")).toBe("1")
+  })
+
+  it("still blocks ordinary CN and IN IPv6 visitors", async () => {
+    for (const ip of ["2400:3200::1", "2409:4040::1"]) {
+      const response = await runProxy("/", { "cf-connecting-ip": ip })
+      expect(response.status, ip).toBe(403)
+    }
+  })
+
+  it("still blocks a spoofed Bingbot User-Agent from an ordinary CN IP", async () => {
+    const response = await runProxy("/", {
+      "cf-connecting-ip": "223.5.5.5",
+      "user-agent": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    })
+    expect(response.status).toBe(403)
+  })
+
+  it("does not run crawler DNS checks for visitors outside blocked countries", async () => {
+    let reverseCalls = 0
+    setSearchCrawlerDnsForTests({
+      reverse: async () => {
+        reverseCalls += 1
+        throw new Error("US visitors must not trigger crawler DNS")
+      },
+      resolve4: async () => [],
+      resolve6: async () => [],
+    })
+    const response = await runProxy("/", { "cf-connecting-ip": "8.8.8.8" })
+    expect(response.headers.get("x-middleware-next")).toBe("1")
+    expect(reverseCalls).toBe(0)
+  })
+
   it("still 404s an unknown guide slug for an allowed US visitor", async () => {
     const response = await runProxy("/guides/not-a-real-guide-slug", { "cf-connecting-ip": "8.8.8.8" })
     expect(response.status).toBe(404)
@@ -157,6 +219,15 @@ describe("geo-blocking and the Render hostname redirect", () => {
     expect(response.headers.get("cache-control")).toBe("no-store")
     expect(response.headers.get("x-robots-tag")).toBe("noindex")
     expect(await response.text()).toBe("Access restricted in your region.")
+  })
+
+  it("lets a listed crawler on builditcost.onrender.com follow the canonical 301", async () => {
+    const response = await runProxy("https://builditcost.onrender.com/guides?ref=nav", {
+      host: "builditcost.onrender.com",
+      "cf-connecting-ip": "34.100.182.97",
+    })
+    expect(response.status).toBe(301)
+    expect(response.headers.get("location")).toBe("https://builditcost.com/guides?ref=nav")
   })
 
   it("301-redirects allowed traffic on builditcost.onrender.com to the canonical host", async () => {
