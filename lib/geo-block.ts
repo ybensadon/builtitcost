@@ -3,6 +3,7 @@ import path from "node:path"
 import { gunzipSync } from "node:zlib"
 import maxmind, { Reader, type CountryResponse } from "maxmind"
 import { NextResponse } from "next/server"
+import { isVerifiedSearchCrawler, resetSearchCrawlerCache } from "@/lib/search-crawler"
 
 /**
  * App-level country blocking for public pages and APIs.
@@ -12,7 +13,10 @@ import { NextResponse } from "next/server"
  * local DB-IP Country Lite MMDB. Lookups fail open when the address cannot
  * be parsed or the database file is missing.
  *
- * Search crawlers are not exempted by User-Agent: that header is spoofable.
+ * Genuine Googlebot and Bingbot are allowed through after IP verification
+ * against the bundled official ranges, with forward-confirmed reverse DNS as
+ * a fallback. User-Agent alone never exempts a request: that header is spoofable.
+ * The crawler check runs only when the country would otherwise be blocked.
  */
 
 const DEFAULT_MMDB = path.join(/* turbopackIgnore: true */ process.cwd(), "data", "geoip", "dbip-country-lite.mmdb")
@@ -93,12 +97,16 @@ export async function shouldBlockRequest(request: {
   if (ip && isPrivateOrReservedIp(ip)) return false
 
   const headerCountry = countryFromCfHeader(request.headers)
-  if (headerCountry) return blockedCountrySet().has(headerCountry)
+  if (headerCountry) {
+    if (!blockedCountrySet().has(headerCountry)) return false
+    return !(ip && (await isVerifiedSearchCrawler(ip)))
+  }
 
   if (!ip) return false
   const country = await lookupCountry(ip)
   if (!country) return false
-  return blockedCountrySet().has(country)
+  if (!blockedCountrySet().has(country)) return false
+  return !(await isVerifiedSearchCrawler(ip))
 }
 
 export function blockedRegionResponse(): NextResponse {
@@ -115,6 +123,7 @@ export function blockedRegionResponse(): NextResponse {
 /** Test helper: drop the cached MMDB reader after env or file changes. */
 export function resetGeoBlockCache(): void {
   readerPromise = null
+  resetSearchCrawlerCache()
 }
 
 async function getReader(): Promise<Reader<CountryResponse> | null> {

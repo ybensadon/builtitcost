@@ -15,6 +15,7 @@ import { estimateExists, isKnownGuideSlug, isKnownToolSlug, locationExists } fro
  *
  * Country blocking runs first for public pages and APIs. /api/health stays reachable so Render
  * health checks keep working. Loopback and private addresses are allowed through.
+ * Verified Googlebot and Bingbot IPs are allowed through the country block.
  * Allowed traffic on builditcost.onrender.com then 301s to https://builditcost.com.
  */
 /** Next metadata image routes that share the :slug matcher. */
