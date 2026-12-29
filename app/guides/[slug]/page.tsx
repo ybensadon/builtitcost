@@ -92,6 +92,7 @@ const GUIDE_LOCATION_LINKS: Record<string, { before: string; href: string; label
 
 /** Sample-job guides: one-click link that opens the matching estimator prefilled for the sample size. */
 const SAMPLE_JOB_ESTIMATOR: Record<string, string> = {
+  "12x16-deck-cost": "/workspace?type=deck&length=16&width=12&height=3&tier=midrange",
   "roof-replacement-cost-2000-sq-ft": "/roofing-cost?size=2000",
   "10x10-kitchen-remodel-cost": "/workspace?type=kitchen&length=10&width=10",
   "1000-sq-ft-basement-finishing-cost": "/workspace?type=basement&length=40&width=25&floor=lvp",

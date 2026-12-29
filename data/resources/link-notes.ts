@@ -45,10 +45,10 @@ export const GUIDE_LINK_NOTES: Record<string, string[]> = {
     "Footing volume, once you know the section, is the [[tool:concrete-footing|concrete footing calculator]]. Piers are the [[tool:concrete-column|concrete column calculator]].",
   ],
   "deck-boards-joists-and-cost": [
-    "Stair layout is the [[tool:stair-calculator|stair calculator]]. Piers under a deck are the [[tool:concrete-column|concrete column calculator]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]].",
+    "Stair layout is the [[tool:stair-calculator|stair calculator]]. Piers under a deck are the [[tool:concrete-column|concrete column calculator]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]]. The same 192 sq ft deck, with a price on every line and a separate labor range, is [[guide:12x16-deck-cost|a 192 sq ft deck priced line by line]].",
   ],
   "wood-vs-composite-deck": [
-    "If the deck needs a stair, lay it out in the [[tool:stair-calculator|stair calculator]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]].",
+    "If the deck needs a stair, lay it out in the [[tool:stair-calculator|stair calculator]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]]. To see what the material choice does to a whole budget, including railing and labor, open [[guide:12x16-deck-cost|the wood and composite budget for a 12x16 deck]].",
   ],
   "lvp-vs-laminate-vs-hardwood": [
     "One LVP floor priced line by line, with underlayment, transitions, and carpet tear-out, is [[guide:1000-sq-ft-lvp-flooring-cost|the 1,000 sq ft LVP flooring sample job]].",
@@ -61,7 +61,7 @@ export const GUIDE_LINK_NOTES: Record<string, string[]> = {
     "Bed coverage that is not a driveway is the [[tool:mulch-calculator|mulch calculator]]. A wall at the edge of the drive is [[guide:retaining-wall-cost-by-material]].",
   ],
   "concrete-patio-cost": [
-    "Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. A wall at the patio edge is [[guide:retaining-wall-cost-by-material]]. Before you accept a patio bid, check it against [[guide:what-to-look-for-in-a-concrete-quote|what a concrete quote should itemize]]. One 12x12 paver patio is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]].",
+    "Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. A wall at the patio edge is [[guide:retaining-wall-cost-by-material]]. Before you accept a patio bid, check it against [[guide:what-to-look-for-in-a-concrete-quote|what a concrete quote should itemize]]. One 12x12 paver patio is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]]. If the backyard is on a slope or the back door is above grade, compare the slab with [[guide:12x16-deck-cost|what it costs to build a 12x16 deck 3 feet up]].",
   ],
   "concrete-vs-pavers": [
     "A retaining wall next to the patio is [[guide:retaining-wall-cost-by-material|retaining wall cost by material]]. One 12x12 paver patio priced line by line is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]].",
@@ -104,6 +104,9 @@ export const GUIDE_LINK_NOTES: Record<string, string[]> = {
   ],
   "roof-replacement-cost-2000-sq-ft": [
     "What the contractor's bid for this roof should itemize is on [[guide:what-to-look-for-in-a-roofing-quote]]. Metal versus shingles on the same 2,000 sq ft roof is on [[guide:metal-roof-vs-shingles-cost]].",
+  ],
+  "what-to-look-for-in-a-deck-quote": [
+    "For a reference bid made of separate lines, see [[guide:12x16-deck-cost|the itemized 16 by 12 deck estimate]].",
   ],
   "mulch-and-topsoil-coverage": [
     "The same coverage, as a count, is the [[tool:mulch-calculator|mulch calculator]] and the [[tool:soil-calculator|soil calculator]].",

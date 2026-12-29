@@ -83,8 +83,10 @@ export default function GuidesPage() {
               <Link href="/guides/deck-boards-joists-and-cost" className="font-medium text-primary underline-offset-4 hover:underline">Boards, joists, and cost</Link>
               {", "}
               <Link href="/guides/what-to-look-for-in-a-deck-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a deck quote</Link>
-              {", and "}
+              {", "}
               <Link href="/guides/what-to-look-for-in-a-fence-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a fence quote</Link>
+              {", and "}
+              <Link href="/guides/12x16-deck-cost" className="font-medium text-primary underline-offset-4 hover:underline">12x16 deck cost</Link>
               .
             </p>
             <p>

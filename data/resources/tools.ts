@@ -481,7 +481,7 @@ export const toolList: ToolDef[] = [
       },
     ],
     projectTypes: ["deck", "decking"],
-    guideSlugs: ["what-to-look-for-in-a-deck-quote", "deck-boards-joists-and-cost", "wood-vs-composite-deck"],
+    guideSlugs: ["12x16-deck-cost", "what-to-look-for-in-a-deck-quote", "deck-boards-joists-and-cost", "wood-vs-composite-deck"],
     workspaceType: "deck",
     group: "framing",
     costPages: ["deck", "decking"],
