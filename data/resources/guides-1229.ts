@@ -158,7 +158,7 @@ export const deckCost12x16: GuideDef = {
     },
     {
       "type": "p",
-      "text": "BuildItCost's composite totals sit inside HomeGuide's composite range, near its upper half. Part of the reason is scope: the BuildItCost list prices railing and balusters on all 40 ft of open edge. With the railing turned off, mid-range materials fall from $6,228.85 to $3,556.35. [[homeguide-deck]]"
+      "text": "BuildItCost's mid-range composite total sits inside HomeGuide's composite range, and the premium tier is above it. Part of the reason is scope: the BuildItCost list prices railing and balusters on all 40 ft of open edge. With the railing turned off, mid-range materials fall from $6,228.85 to $3,556.35. [[homeguide-deck]]"
     },
     {
       "type": "p",
@@ -264,7 +264,7 @@ export const deckCost12x16: GuideDef = {
     },
     {
       "type": "p",
-      "text": "The joists run the 12 ft width, 13 of them at 16 inches on center along the 16 ft length. Two rows of doubled 2×10 beams carry them on 8 posts. The 39 bags of concrete are for 12 inch footings; QUIKRETE's data sheet gives an 80 lb bag a yield of about 0.60 cubic feet. Deeper footings in a cold climate take more concrete. [[quikrete-1101]] [[homeguide-deck]]"
+      "text": "The joists run the 12 ft width, 13 of them at 16 inches on center along the 16 ft length. Two rows of doubled 2×10 beams carry them on 8 posts. The 39 bags of concrete are for 12 inch footings; QUIKRETE's data sheet gives an 80 lb bag a yield of about 0.60 cubic feet. Deeper footings in a cold climate take more concrete. The list prices two beam rows and does not include a ledger board or its fasteners, so ask how the bid attaches the deck to the house (the deck runs 16 ft along the house). Because the joists run the 12 ft way, the boards run the 16 ft way, and the 12 ft boards need end joints. [[quikrete-1101]] [[homeguide-deck]]"
     },
     {
       "type": "h2",
