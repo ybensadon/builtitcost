@@ -162,7 +162,7 @@ export const deckCost12x16: GuideDef = {
     },
     {
       "type": "p",
-      "text": "To change the size or tier, use the Load into estimator & adjust for my ZIP button at the top of this page. Enter your ZIP there to apply a regional factor."
+      "text": "To change the size or tier, use the \"Price mine\" button at the top of this page. Enter your ZIP there to apply a regional factor."
     },
     {
       "type": "h2",

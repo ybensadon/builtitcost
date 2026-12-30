@@ -50,6 +50,8 @@ export default function ChecklistsPage() {
           <Link href="/guides/what-to-look-for-in-a-fence-quote" className="font-medium text-primary underline-offset-4 hover:underline">what to look for in a fence quote</Link>
           {", and the "}
           <Link href="/guides/retaining-wall-permit-guide" className="font-medium text-primary underline-offset-4 hover:underline">retaining wall permit guide</Link>
+          {", and the "}
+          <Link href="/guides/deck-permit-guide" className="font-medium text-primary underline-offset-4 hover:underline">deck permit guide</Link>
           .
         </p>
       </main>

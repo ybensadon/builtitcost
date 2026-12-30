@@ -19,7 +19,7 @@ describe("basement sample-job floor param", () => {
   it("points the basement guide button at a 40x25 workspace URL with LVP", () => {
     expect(BASEMENT_BUTTON).toBe("/workspace?type=basement&length=40&width=25&floor=lvp")
     expect(GUIDE_PAGE).toContain('href={SAMPLE_JOB_ESTIMATOR[guide.slug]}')
-    expect(GUIDE_PAGE).toContain("Load into estimator &amp; adjust for my ZIP")
+    expect(GUIDE_PAGE).toContain("Price mine")
   })
 
   it("opens the workspace with LVP when the floor param is present", () => {

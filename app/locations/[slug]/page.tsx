@@ -99,6 +99,10 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             <Link href="/guides/cost-to-add-a-bathroom-in-basement" className="font-medium text-primary underline-offset-4 hover:underline">
               the cost to add a bathroom in a basement
             </Link>
+            . Planning a room addition? See{" "}
+            <Link href="/guides/12x12-room-addition-cost" className="font-medium text-primary underline-offset-4 hover:underline">
+              the 12x12 room addition sample job
+            </Link>
             .
           </p>
         ) : null}
@@ -117,6 +121,10 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             <Link href="/guides/cost-to-drywall-a-12x12-room" className="font-medium text-primary underline-offset-4 hover:underline">
               the cost to drywall a 12x12 room
             </Link>
+            . Comparing drywall bids? See{" "}
+            <Link href="/guides/what-to-look-for-in-a-drywall-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+              what to look for in a drywall quote
+            </Link>
             .
           </p>
         ) : null}
@@ -125,6 +133,10 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             Replacing a heat pump? See{" "}
             <Link href="/guides/3-ton-heat-pump-replacement-cost" className="font-medium text-primary underline-offset-4 hover:underline">
               the 3 ton heat pump replacement sample job
+            </Link>
+            . Pricing gutters? See{" "}
+            <Link href="/guides/gutter-cost-2000-sq-ft-house" className="font-medium text-primary underline-offset-4 hover:underline">
+              gutter cost for a 2000 sq ft house
             </Link>
             .
           </p>
@@ -135,6 +147,10 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             <Link href="/guides/tub-to-shower-conversion-cost" className="font-medium text-primary underline-offset-4 hover:underline">
               the tub to shower conversion sample job
             </Link>
+            . Comparing countertops? See{" "}
+            <Link href="/guides/quartz-vs-granite-cost" className="font-medium text-primary underline-offset-4 hover:underline">
+              quartz vs granite cost
+            </Link>
             .
           </p>
         ) : null}
@@ -143,6 +159,32 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             Comparing deck bids? See{" "}
             <Link href="/guides/what-to-look-for-in-a-deck-quote" className="font-medium text-primary underline-offset-4 hover:underline">
               what to look for in a deck quote
+            </Link>
+            {" "}and{" "}
+            <Link href="/guides/deck-permit-guide" className="font-medium text-primary underline-offset-4 hover:underline">
+              the deck permit guide
+            </Link>
+            .
+          </p>
+        ) : null}
+        {location.slug === "green-bay-wi" ? (
+          <p className="mt-6 max-w-3xl text-base leading-7">
+            Pricing carpet for one room? See{" "}
+            <Link href="/guides/cost-to-carpet-a-12x12-room" className="font-medium text-primary underline-offset-4 hover:underline">
+              the cost to carpet a 12x12 room
+            </Link>
+            .
+          </p>
+        ) : null}
+        {location.slug === "dallas-tx" ? (
+          <p className="mt-6 max-w-3xl text-base leading-7">
+            Pricing a tile floor? See{" "}
+            <Link href="/guides/500-sq-ft-tile-floor-cost" className="font-medium text-primary underline-offset-4 hover:underline">
+              the 500 sq ft tile floor sample job
+            </Link>
+            {" "}and{" "}
+            <Link href="/guides/what-to-look-for-in-a-flooring-quote" className="font-medium text-primary underline-offset-4 hover:underline">
+              what to look for in a flooring quote
             </Link>
             .
           </p>

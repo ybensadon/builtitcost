@@ -63,6 +63,8 @@ export default function FinancingCalculatorPage() {
             <Link href="/tools/remodel-roi" className="font-medium text-primary underline-offset-4 hover:underline">remodel ROI</Link>
             {" "}page. A 3-ton heat pump replacement, with published ranges, is on{" "}
             <Link href="/guides/3-ton-heat-pump-replacement-cost" className="font-medium text-primary underline-offset-4 hover:underline">3 ton heat pump replacement cost</Link>
+            . One 12x12 room addition is on{" "}
+            <Link href="/guides/12x12-room-addition-cost" className="font-medium text-primary underline-offset-4 hover:underline">12x12 room addition cost</Link>
             .
           </p>
         </section>

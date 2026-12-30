@@ -88,6 +88,46 @@ const GUIDE_LOCATION_LINKS: Record<string, { before: string; href: string; label
     href: "/locations",
     label: "remodel estimates by location",
   },
+  "cost-to-carpet-a-12x12-room": {
+    before: "A Midwest example priced with the regional factor is ",
+    href: "/locations/green-bay-wi",
+    label: "Green Bay remodel estimates",
+  },
+  "gutter-cost-2000-sq-ft-house": {
+    before: "A Central Valley example priced with the regional factor is ",
+    href: "/locations/fresno-ca",
+    label: "Fresno remodel estimates",
+  },
+  "12x12-room-addition-cost": {
+    before: "For local prices, see ",
+    href: "/locations/grand-rapids-mi",
+    label: "Grand Rapids remodel estimates",
+  },
+  "500-sq-ft-tile-floor-cost": {
+    before: "A Texas example priced with the regional factor is ",
+    href: "/locations/dallas-tx",
+    label: "Dallas remodel estimates",
+  },
+  "what-to-look-for-in-a-drywall-quote": {
+    before: "A Midwest example priced with the regional factor is ",
+    href: "/locations/st-louis-mo",
+    label: "the St. Louis drywall estimate page",
+  },
+  "what-to-look-for-in-a-flooring-quote": {
+    before: "A Texas example priced with the regional factor is ",
+    href: "/locations/dallas-tx",
+    label: "Dallas remodel estimates",
+  },
+  "quartz-vs-granite-cost": {
+    before: "A Northeast example priced with the regional factor is ",
+    href: "/locations/providence-ri",
+    label: "Providence remodel estimates",
+  },
+  "deck-permit-guide": {
+    before: "Deck estimates priced for Virginia Beach are on ",
+    href: "/locations/virginia-beach-va",
+    label: "deck board estimates for Virginia Beach",
+  },
 }
 
 /** Sample-job guides: one-click link that opens the matching estimator prefilled for the sample size. */
@@ -109,7 +149,18 @@ const SAMPLE_JOB_ESTIMATOR: Record<string, string> = {
   "tub-to-shower-conversion-cost": "/workspace?type=bathroom&length=5&width=8&fixture=walk-in-shower",
   "12x16-shed-cost": "/workspace?type=shed&length=12&width=16",
   "cost-to-add-a-bathroom-in-basement": "/workspace?type=basement&length=8&width=8",
+  "cost-to-carpet-a-12x12-room": "/flooring-cost?size=144&mat=carpet",
+  "gutter-cost-2000-sq-ft-house": "/workspace?type=gutters&length=90&width=28&height=10&variant=aluminum",
+  "2000-sq-ft-exterior-painting-cost": "/tools/paint-calculator",
+  "24x24-garage-cost": "/workspace?type=concrete&length=24&width=24&variant=slab-4",
+  "200-ft-chain-link-fence-cost": "/workspace?type=fence&length=200&width=4&height=4&variant=pt-picket",
+  "12x12-room-addition-cost": "/workspace?type=addition&length=12&width=12&height=8",
+  "500-sq-ft-tile-floor-cost": "/flooring-cost?size=500&mat=tile",
+  "quartz-vs-granite-cost": "/workspace?type=counters&length=12&width=14&variant=quartz",
+  "deck-permit-guide": "/workspace?type=deck&length=16&width=12&height=3&tier=midrange",
 }
+
+const QUOTE_CHECK_GUIDES = new Set(["200-amp-panel-upgrade-cost", "1000-sq-ft-attic-insulation-cost"])
 
 export function generateStaticParams() {
   return guideList.map((guide) => ({ slug: guide.slug }))
@@ -195,7 +246,14 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             {SAMPLE_JOB_ESTIMATOR[guide.slug] ? (
               <p className="mt-5">
                 <Link href={SAMPLE_JOB_ESTIMATOR[guide.slug]} className="btn-primary">
-                  Load into estimator &amp; adjust for my ZIP
+                  Price mine
+                </Link>
+              </p>
+            ) : null}
+            {QUOTE_CHECK_GUIDES.has(guide.slug) ? (
+              <p className="mt-5">
+                <Link href="/quote-checker" className="btn-primary" aria-label="Check a contractor quote">
+                  Check quote
                 </Link>
               </p>
             ) : null}

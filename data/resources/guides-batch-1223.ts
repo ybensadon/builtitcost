@@ -144,7 +144,7 @@ const kitchen = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 10×10 ft kitchen already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:kitchen-remodel-cost|the kitchen remodel cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 10×10 ft kitchen already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:kitchen-remodel-cost|the kitchen remodel cost estimator]].",
     },
   ],
   splitIntro:
@@ -270,7 +270,7 @@ const basement = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 40×25 ft basement, 1,000 sq ft, already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:basement-finishing-cost|the basement finishing cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 40×25 ft basement, 1,000 sq ft, already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:basement-finishing-cost|the basement finishing cost estimator]].",
     },
   ],
   splitIntro:
@@ -638,7 +638,7 @@ const slab = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 20×20 ft slab and the 4 inch slab option already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:concrete-slab-cost|the concrete slab cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 20×20 ft slab and the 4 inch slab option already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:concrete-slab-cost|the concrete slab cost estimator]].",
     },
   ],
   splitIntro:
@@ -757,7 +757,7 @@ const windows = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with 10 double-hung windows already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:window-replacement-cost|the window replacement cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with 10 double-hung windows already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:window-replacement-cost|the window replacement cost estimator]].",
     },
   ],
   splitIntro:
@@ -1484,7 +1484,7 @@ const whatToLookForInAConcreteQuote: GuideDef = {
     },
     {
       type: "p",
-      text: "To price your own slab and adjust it for your ZIP code, use [[hub:concrete-slab-cost|Load into estimator & adjust for my ZIP]]. The estimator opens with a ZIP field, and a concrete driveway materials list is on [[hub:driveway-cost|the driveway cost page]].",
+      text: "To price your own slab and adjust it for your ZIP code, use [[hub:concrete-slab-cost|price yours in the estimator]]. The estimator opens with a ZIP field, and a concrete driveway materials list is on [[hub:driveway-cost|the driveway cost page]].",
     },
     { type: "h2", text: "Labor" },
     {

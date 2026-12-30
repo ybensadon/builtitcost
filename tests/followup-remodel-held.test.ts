@@ -20,7 +20,7 @@ import { isIndexedLocation } from "@/lib/location-index"
 import { sampleInput } from "@/lib/library-spec"
 
 const TITLE_SUFFIX = " · BuildItCost"
-const PRIOR_SITEMAP_URLS = 238
+const PRIOR_SITEMAP_URLS = 253
 
 const read = (path: string) => readFileSync(path, "utf8")
 
@@ -80,7 +80,7 @@ describe("noindex estimate slugs", () => {
     expect(before).toBe(PRIOR_SITEMAP_URLS)
     expect(indexable.length - afterEstimates.length).toBe(NOINDEX_ESTIMATE_SLUGS.length)
     expect(after).toBe(PRIOR_SITEMAP_URLS - NOINDEX_ESTIMATE_SLUGS.length)
-    expect(after).toBe(200)
+    expect(after).toBe(215)
     expect(read("lib/estimates-store.ts")).toContain("sitemapEstimateSlugs")
     expect(read("app/estimates/[slug]/page.tsx")).toContain("estimateIsSearchIndexed")
     expect(read("app/estimates/[slug]/page.tsx")).toContain("listPublishedEstimates")
