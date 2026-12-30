@@ -545,7 +545,7 @@ const REASON_LABELS: Record<QualityReason, string> = {
   placeholder_location: "Placeholder city/state",
   invalid_size: "Impossible size",
   totals_mismatch: "Totals mismatch",
-  junk_custom_prices: "Custom prices",
+  junk_custom_prices: "Junk prices",
   duplicate: "Duplicate estimate",
   duplicate_repeat: "Repeat submission",
   example_defaults: "Default example",
