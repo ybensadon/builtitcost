@@ -99,7 +99,7 @@ const GUIDE_LOCATION_LINKS: Record<string, { before: string; href: string; label
     label: "Fresno remodel estimates",
   },
   "12x12-room-addition-cost": {
-    before: "Grand Rapids searches for home addition cost land on ",
+    before: "For local prices, see ",
     href: "/locations/grand-rapids-mi",
     label: "Grand Rapids remodel estimates",
   },
