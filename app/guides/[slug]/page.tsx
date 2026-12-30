@@ -252,8 +252,8 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             ) : null}
             {QUOTE_CHECK_GUIDES.has(guide.slug) ? (
               <p className="mt-5">
-                <Link href="/quote-checker" className="btn-primary">
-                  Check a bid on the quote checker
+                <Link href="/quote-checker" className="btn-primary" aria-label="Check a contractor quote">
+                  Check quote
                 </Link>
               </p>
             ) : null}
