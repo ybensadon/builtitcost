@@ -145,7 +145,7 @@ const carpet = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the flooring installation estimator with 144 sq ft and carpet already filled in. The national AI-assisted planning estimate shown for that load, with no removal, is $280–$1,150. The estimator has a ZIP field to adjust labor for your area. [[hub:flooring-cost|The flooring cost estimator]] is the same page.",
+      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 144 sq ft and carpet already filled in. The national AI-assisted planning estimate shown for that load, with no removal, is $280–$1,150. The estimator has a ZIP field to adjust labor for your area. [[hub:flooring-cost|The flooring cost estimator]] is the same page.",
     },
   ],
   splitIntro:
@@ -283,7 +283,7 @@ const panel: GuideDef = {
     },
     {
       type: "p",
-      text: "This page has no \"Load into estimator\" button. BuildItCost's workspace has no electrical type, and the flooring, painting, and roofing estimators do not price a panel. Compare a bid on the [[tool:quote-checker|quote checker]].",
+      text: "There's no estimator for this job yet, so check a bid with the quote checker instead. BuildItCost's workspace has no electrical type, and the flooring, painting, and roofing estimators do not price a panel.",
     },
     { type: "h2", text: "Labor versus materials" },
     {
@@ -400,7 +400,7 @@ const gutters = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with 90 ft of eave, 28 ft of house depth, a 10 ft eave height, and aluminum already filled in. The mid-range AI-assisted planning estimate is $3,157.84–$3,877.84. The estimator has a ZIP field to adjust it for your area. The materials list for your own house is on [[hub:gutter-cost|the gutter cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with 90 ft of eave, 28 ft of house depth, a 10 ft eave height, and aluminum already filled in. The mid-range AI-assisted planning estimate is $3,157.84–$3,877.84. The estimator has a ZIP field to adjust it for your area. The materials list for your own house is on [[hub:gutter-cost|the gutter cost estimator]].",
     },
   ],
   splitIntro:
@@ -513,7 +513,7 @@ const exteriorPaint = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the paint calculator. BuildItCost's painting estimator and the painting workspace price interior rooms, not a house exterior, so this button does not open an installed exterior total. Count gallons for a measured wall in the [[tool:paint-calculator|paint calculator]], and siding squares in the [[tool:siding-calculator|siding calculator]]. The installed price to compare with a quote is HomeGuide's published range.",
+      text: "The \"Price mine\" button at the top of this page opens the paint calculator. BuildItCost's painting estimator and the painting workspace price interior rooms, not a house exterior, so this button does not open an installed exterior total. Count gallons for a measured wall in the [[tool:paint-calculator|paint calculator]], and siding squares in the [[tool:siding-calculator|siding calculator]]. The installed price to compare with a quote is HomeGuide's published range.",
     },
   ],
   splitIntro:
@@ -632,7 +632,7 @@ const garage = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 24×24 ft slab and the 4 inch slab option already filled in. The mid-range AI-assisted planning estimate for that slab is $6,314.50–$9,194.50. That total is the slab, not the finished garage. Count yards with the [[tool:concrete-slab|concrete slab calculator]] and framing lumber with the [[tool:lumber-calculator|lumber calculator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 24×24 ft slab and the 4 inch slab option already filled in. The mid-range AI-assisted planning estimate for that slab is $6,314.50–$9,194.50. That total is the slab, not the finished garage. Count yards with the [[tool:concrete-slab|concrete slab calculator]] and framing lumber with the [[tool:lumber-calculator|lumber calculator]].",
     },
   ],
   splitIntro:
@@ -765,7 +765,7 @@ const chainLink = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 200 ft run, a 4 ft height, and the pressure-treated picket option already filled in. The mid-range AI-assisted planning estimate for that wood load is $5,546.90–$6,946.90. That total is a wood picket fence, not chain link. The fence estimator has no chain-link variant. Chain-link prices on this page come from HomeGuide. Count wood posts in the [[tool:fence-calculator|fence calculator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 200 ft run, a 4 ft height, and the pressure-treated picket option already filled in. The mid-range AI-assisted planning estimate for that wood load is $5,546.90–$6,946.90. That total is a wood picket fence, not chain link. The fence estimator has no chain-link variant. Chain-link prices on this page come from HomeGuide. Count wood posts in the [[tool:fence-calculator|fence calculator]].",
     },
   ],
   splitIntro:
@@ -900,7 +900,7 @@ const attic: GuideDef = {
     },
     {
       type: "p",
-      text: "This page has no \"Load into estimator\" button. BuildItCost's workspace has no insulation type. Compare a bid on the [[tool:quote-checker|quote checker]].",
+      text: "There's no estimator for this job yet, so check a bid with the quote checker instead. BuildItCost's workspace has no insulation type.",
     },
     { type: "h2", text: "Labor versus materials" },
     {
@@ -1015,7 +1015,7 @@ const addition = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 12×12 ft addition and an 8 ft wall already filled in. The mid-range AI-assisted planning estimate is $22,793.41–$32,873.41. The estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:room-addition-cost|the room addition cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 12×12 ft addition and an 8 ft wall already filled in. The mid-range AI-assisted planning estimate is $22,793.41–$32,873.41. The estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:room-addition-cost|the room addition cost estimator]].",
     },
   ],
   splitIntro:
@@ -1133,7 +1133,7 @@ const tile = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the flooring installation estimator with 500 sq ft and tile already filled in. The national AI-assisted planning estimate for that load, with no removal, is $5,000–$25,000. The estimator has a ZIP field to adjust labor for your area.",
+      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 500 sq ft and tile already filled in. The national AI-assisted planning estimate for that load, with no removal, is $5,000–$25,000. The estimator has a ZIP field to adjust labor for your area.",
     },
   ],
   splitIntro:
@@ -1645,7 +1645,7 @@ const quartzGranite: GuideDef = {
     { type: "h2", text: "Load the estimator" },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 12×14 ft kitchen and the quartz option already filled in. That kitchen prices 46.2 sq ft of top. The mid-range AI-assisted planning estimate is $5,503.03–$6,149.83. The countertop estimator has quartz, laminate, and butcher block; it has no granite variant. Granite prices on this page come from HomeGuide. The estimator has a ZIP field to adjust it for your area.",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 12×14 ft kitchen and the quartz option already filled in. That kitchen prices 46.2 sq ft of top. The mid-range AI-assisted planning estimate is $5,503.03–$6,149.83. The countertop estimator has quartz, laminate, and butcher block; it has no granite variant. Granite prices on this page come from HomeGuide. The estimator has a ZIP field to adjust it for your area.",
     },
     {
       type: "note",
@@ -1727,7 +1727,7 @@ const deckPermit: GuideDef = {
     { type: "h2", text: "Load the deck estimator" },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 16×12 ft deck, 3 ft above grade, and the mid-range tier already filled in. The mid-range AI-assisted planning estimate is $11,220.85–$14,292.85. That list does not include a permit line. A 3 ft deck is 36 inches, above the 30 inch line in R105.2, and the sample is treated as a permitted deck. One priced deck is on [[guide:12x16-deck-cost]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 16×12 ft deck, 3 ft above grade, and the mid-range tier already filled in. The mid-range AI-assisted planning estimate is $11,220.85–$14,292.85. That list does not include a permit line. A 3 ft deck is 36 inches, above the 30 inch line in R105.2, and the sample is treated as a permitted deck. One priced deck is on [[guide:12x16-deck-cost]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]].",
     },
     { type: "h2", text: "Check your city" },
     {

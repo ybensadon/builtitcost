@@ -1231,7 +1231,7 @@ export const costGuides: GuideDef[] = [
       },
       {
         type: "p",
-        text: "To see the egress line beside the rest of a basement finish, use [[hub:basement-finishing-cost|Load into estimator & adjust for my ZIP]]. If you already have a bid, enter its total on the [[tool:quote-checker|quote checker]].",
+        text: "To see the egress line beside the rest of a basement finish, use [[hub:basement-finishing-cost|price yours in the estimator]]. If you already have a bid, enter its total on the [[tool:quote-checker|quote checker]].",
       },
       { type: "h2", text: "Who does the work, and what those trades are paid" },
       {

@@ -246,7 +246,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             {SAMPLE_JOB_ESTIMATOR[guide.slug] ? (
               <p className="mt-5">
                 <Link href={SAMPLE_JOB_ESTIMATOR[guide.slug]} className="btn-primary">
-                  Load into estimator &amp; adjust for my ZIP
+                  Price mine
                 </Link>
               </p>
             ) : null}

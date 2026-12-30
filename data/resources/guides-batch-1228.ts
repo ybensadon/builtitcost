@@ -143,7 +143,7 @@ const slab = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 40×60 ft slab and the 6 inch slab option already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:concrete-slab-cost|the concrete slab cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 40×60 ft slab and the 6 inch slab option already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:concrete-slab-cost|the concrete slab cost estimator]].",
     },
   ],
   splitIntro:
@@ -264,7 +264,7 @@ const patio = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 12×12 ft patio already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:paver-patio-cost|the paver patio cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 12×12 ft patio already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:paver-patio-cost|the paver patio cost estimator]].",
     },
   ],
   splitIntro:
@@ -379,7 +379,7 @@ const drywall = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 12×12 ft room and an 8 ft ceiling already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:drywall-cost|the drywall cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 12×12 ft room and an 8 ft ceiling already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:drywall-cost|the drywall cost estimator]].",
     },
   ],
   splitIntro:
@@ -517,7 +517,7 @@ const heatPump: GuideDef = {
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the HVAC replacement cost guide, which is the planning page for this job. BuildItCost's workspace estimator does not price HVAC equipment. City pages with published estimates are listed from [[guide:hvac-replacement-cost-by-system]]. What a bid should itemize is on [[guide:what-to-look-for-in-an-hvac-quote]].",
+      text: "The \"Price mine\" button at the top of this page opens the HVAC replacement cost guide, which is the planning page for this job. BuildItCost's workspace estimator does not price HVAC equipment. City pages with published estimates are listed from [[guide:hvac-replacement-cost-by-system]]. What a bid should itemize is on [[guide:what-to-look-for-in-an-hvac-quote]].",
     },
     { type: "h2", text: "Published ranges for this size" },
     {
@@ -625,7 +625,7 @@ const tub = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 5×8 ft bathroom and the walk-in shower fixture set already filled in, and the estimator has a ZIP field to adjust it for your area. That list is a full hall-bath materials list, not only the conversion. The materials list for your own size is on [[hub:bathroom-remodel-cost|the bathroom remodel cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 5×8 ft bathroom and the walk-in shower fixture set already filled in, and the estimator has a ZIP field to adjust it for your area. That list is a full hall-bath materials list, not only the conversion. The materials list for your own size is on [[hub:bathroom-remodel-cost|the bathroom remodel cost estimator]].",
     },
   ],
   splitIntro:
@@ -743,7 +743,7 @@ const shed = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with a 12×16 ft shed already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:shed-cost|the shed cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 12×16 ft shed already filled in, and the estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:shed-cost|the shed cost estimator]].",
     },
   ],
   splitIntro:
@@ -867,7 +867,7 @@ const basementBath = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Load into estimator & adjust for my ZIP\" button at the top of this page opens the project estimator with an 8×8 ft basement already filled in, the smallest basement the estimator allows, and the estimator has a ZIP field to adjust it for your area. That list is a basement finish, not the toilet, vanity, and shower. Fixture materials for a hall bath are on [[hub:bathroom-remodel-cost|the bathroom remodel cost estimator]]. Permit and code points are on [[guide:basement-finishing-permit-and-code-guide]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with an 8×8 ft basement already filled in, the smallest basement the estimator allows, and the estimator has a ZIP field to adjust it for your area. That list is a basement finish, not the toilet, vanity, and shower. Fixture materials for a hall bath are on [[hub:bathroom-remodel-cost|the bathroom remodel cost estimator]]. Permit and code points are on [[guide:basement-finishing-permit-and-code-guide]].",
     },
   ],
   splitIntro:
