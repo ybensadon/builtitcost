@@ -70,6 +70,10 @@ export default function GuidesPage() {
               <Link href="/guides/metal-roof-vs-shingles-cost" className="font-medium text-primary underline-offset-4 hover:underline">Metal roof vs shingles cost</Link>
               {", and "}
               <Link href="/guides/retaining-wall-permit-guide" className="font-medium text-primary underline-offset-4 hover:underline">Retaining wall permit guide</Link>
+              {", "}
+              <Link href="/guides/24x24-garage-cost" className="font-medium text-primary underline-offset-4 hover:underline">24x24 garage cost</Link>
+              {", and "}
+              <Link href="/guides/gutter-cost-2000-sq-ft-house" className="font-medium text-primary underline-offset-4 hover:underline">Gutter cost for a 2000 sq ft house</Link>
               .
             </p>
             <p>
@@ -87,6 +91,10 @@ export default function GuidesPage() {
               <Link href="/guides/what-to-look-for-in-a-fence-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a fence quote</Link>
               {", and "}
               <Link href="/guides/12x16-deck-cost" className="font-medium text-primary underline-offset-4 hover:underline">12x16 deck cost</Link>
+              {", "}
+              <Link href="/guides/deck-permit-guide" className="font-medium text-primary underline-offset-4 hover:underline">Deck permit guide</Link>
+              {", and "}
+              <Link href="/guides/200-ft-chain-link-fence-cost" className="font-medium text-primary underline-offset-4 hover:underline">200 ft chain link fence cost</Link>
               .
             </p>
             <p>
@@ -120,6 +128,28 @@ export default function GuidesPage() {
               <Link href="/guides/what-to-look-for-in-a-siding-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a siding quote</Link>
               {", and "}
               <Link href="/guides/what-to-look-for-in-a-painting-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a painting quote</Link>
+              {", "}
+              <Link href="/guides/cost-to-carpet-a-12x12-room" className="font-medium text-primary underline-offset-4 hover:underline">Cost to carpet a 12x12 room</Link>
+              {", "}
+              <Link href="/guides/500-sq-ft-tile-floor-cost" className="font-medium text-primary underline-offset-4 hover:underline">500 sq ft tile floor cost</Link>
+              {", "}
+              <Link href="/guides/2000-sq-ft-exterior-painting-cost" className="font-medium text-primary underline-offset-4 hover:underline">2000 sq ft exterior painting cost</Link>
+              {", "}
+              <Link href="/guides/12x12-room-addition-cost" className="font-medium text-primary underline-offset-4 hover:underline">12x12 room addition cost</Link>
+              {", "}
+              <Link href="/guides/200-amp-panel-upgrade-cost" className="font-medium text-primary underline-offset-4 hover:underline">200 amp panel upgrade cost</Link>
+              {", "}
+              <Link href="/guides/1000-sq-ft-attic-insulation-cost" className="font-medium text-primary underline-offset-4 hover:underline">1000 sq ft attic insulation cost</Link>
+              {", "}
+              <Link href="/guides/quartz-vs-granite-cost" className="font-medium text-primary underline-offset-4 hover:underline">Quartz vs granite cost</Link>
+              {", "}
+              <Link href="/guides/what-to-look-for-in-an-electrical-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in an electrical quote</Link>
+              {", "}
+              <Link href="/guides/what-to-look-for-in-a-plumbing-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a plumbing quote</Link>
+              {", "}
+              <Link href="/guides/what-to-look-for-in-a-drywall-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a drywall quote</Link>
+              {", and "}
+              <Link href="/guides/what-to-look-for-in-a-flooring-quote" className="font-medium text-primary underline-offset-4 hover:underline">What to look for in a flooring quote</Link>
               .
             </p>
           </nav>

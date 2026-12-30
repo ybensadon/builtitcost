@@ -3,6 +3,7 @@ import { CALCULATOR_LINKS_UPDATED } from "@/lib/dates"
 import { batch1223Guides } from "@/data/resources/guides-batch-1223"
 import { batch1228Guides } from "@/data/resources/guides-batch-1228"
 import { deckCost12x16 } from "@/data/resources/guides-1229"
+import { batch1230Guides } from "@/data/resources/guides-batch-1230"
 
 const updated = "November 30, 2026"
 
@@ -3430,5 +3431,6 @@ export const costGuides: GuideDef[] = [
   ...batch1223Guides,
   ...batch1228Guides,
   deckCost12x16,
+  ...batch1230Guides,
   homeProjectCostReport,
 ]

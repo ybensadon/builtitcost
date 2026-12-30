@@ -182,7 +182,7 @@ describe("cross-links mapped from tools.ts", () => {
 
   it("links a calculator from every guide except the HVAC and water heater guides, and every guide link resolves", () => {
     const bare = guideList.filter((guide) => guide.toolSlugs.length === 0).map((guide) => guide.slug)
-    expect(bare).toEqual(["hvac-replacement-cost-by-system", "water-heater-replacement-cost", "10-window-replacement-cost", "what-to-look-for-in-an-hvac-quote", "3-ton-heat-pump-replacement-cost"])
+    expect(bare).toEqual(["hvac-replacement-cost-by-system", "water-heater-replacement-cost", "10-window-replacement-cost", "what-to-look-for-in-an-hvac-quote", "3-ton-heat-pump-replacement-cost", "200-amp-panel-upgrade-cost", "1000-sq-ft-attic-insulation-cost", "what-to-look-for-in-an-electrical-quote", "what-to-look-for-in-a-plumbing-quote"])
     for (const guide of guideList) {
       expect(new Set(guide.toolSlugs).size, guide.slug).toBe(guide.toolSlugs.length)
       for (const slug of guide.toolSlugs) expect(getTool(slug), `${guide.slug} -> ${slug}`).toBeTruthy()
