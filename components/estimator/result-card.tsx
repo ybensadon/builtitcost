@@ -361,12 +361,12 @@ export function ResultCard({
         </ul>
       </details>
       <p className="hint" data-testid="quote-slot">
-        <a className="btn sec" href={actions.quoteHref}>Check a contractor&apos;s quote</a>
+        <a className="btn sec" href={actions.quoteHref} aria-label="Check a contractor's quote">Check quote</a>
       </p>
 
       <div className="acts">
         {actions.materialsHref ? (
-          <a className="btn pri" href={actions.materialsHref}>See the materials list</a>
+          <a className="btn pri" href={actions.materialsHref}>Materials list</a>
         ) : (
           actions.materialsFallback ?? null
         )}

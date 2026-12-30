@@ -292,7 +292,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
               <div className="text-[11.5px] font-semibold tracking-[.09em] text-brick uppercase">Calculate it</div>
               <h2 className="mt-1 font-display text-[22px] font-bold">{tools[0].name}</h2>
               <p className="mt-1 text-[14px] text-ink-soft">{tools[0].summary}</p>
-              <Link href={`/tools/${tools[0].slug}`} className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brick font-semibold text-white">Open the calculator →</Link>
+              <Link href={`/tools/${tools[0].slug}`} className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brick px-4 py-2 text-[18px] font-semibold text-white">Open calculator →</Link>
               {tools.slice(1).map((tool) => (
                 <Link key={tool.slug} href={`/tools/${tool.slug}`} className="mt-2 block text-center text-[14px] font-semibold text-brick">{tool.name}</Link>
               ))}
@@ -339,8 +339,8 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
           <p className="mt-2 max-w-2xl text-base leading-7 text-primary-foreground/80">
             Sketch the work, keep the waste on each line, and publish a page. Labor stays beside the material total.
           </p>
-          <Link href={`/workspace?type=${guide.projectTypes[0]}`} className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-white px-4 text-base font-medium text-primary">
-            Start a full estimate
+          <Link href={`/workspace?type=${guide.projectTypes[0]}`} className="mt-4 inline-flex min-h-12 items-center rounded-lg bg-white px-4 py-2 text-[18px] font-medium text-primary">
+            Start estimate
           </Link>
         </section>
         <section className="max-w-3xl">

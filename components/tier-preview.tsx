@@ -29,7 +29,7 @@ export function TierPreview({ input }: { input: EstimateInput }) {
     <section className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm lg:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-[26px] font-bold">Upgrade preview</h2>
-        <button type="button" onClick={() => setOpen((value) => !value)} className="min-h-11 rounded-full border border-line px-4 font-semibold">
+        <button type="button" onClick={() => setOpen((value) => !value)} className="min-h-12 rounded-full border border-line px-4 py-2 text-[18px] font-semibold">
           {open ? "Hide" : "Compare tiers"}
         </button>
       </div>

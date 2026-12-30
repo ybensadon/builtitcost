@@ -144,8 +144,8 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
           <p className="mt-2 max-w-2xl text-base leading-7 text-primary-foreground/80">
             The calculator is the quantity. A published estimate adds the material prices, the waste already in each line, and a labor range that stays separate.
           </p>
-          <Link href={`/workspace?type=${tool.workspaceType}`} className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-white px-4 text-base font-medium text-primary">
-            Open the workspace
+          <Link href={`/workspace?type=${tool.workspaceType}`} className="mt-4 inline-flex min-h-12 items-center rounded-lg bg-white px-4 py-2 text-[18px] font-medium text-primary">
+            Open workspace
           </Link>
         </section>
         <section className="max-w-3xl">

@@ -83,7 +83,7 @@ export function QuoteForm({
       </div>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       <Button type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Saving request…" : "Get quotes from local pros"}
+        {status === "sending" ? "Saving request…" : "Request quotes"}
       </Button>
     </form>
   )

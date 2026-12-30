@@ -18,7 +18,7 @@ describe("CLEANUP 2: header nav", () => {
     expect(showHeaderCta("/guides")).toBe(true)
     for (const path of ESTIMATOR_PAGE_PATHS) expect(showHeaderCta(path)).toBe(false)
     const nav = read("components/site-nav.tsx")
-    expect(nav).toContain("Estimate a project")
+    expect(nav).toContain("Start estimate")
     expect(nav).not.toContain("Start a project")
     expect(nav).not.toContain('href="/start"')
   })

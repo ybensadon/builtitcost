@@ -29,8 +29,8 @@ function ToolCard({ tool }: { tool: ToolDef }) {
         <p className="mt-2 text-base leading-7 text-muted-foreground">{tool.summary}</p>
       </Link>
       {job ? (
-        <Link href={job.href} className="btn-tertiary mt-2 self-start text-[14px]">
-          {job.label} estimate →
+        <Link href={job.href} className="btn-tertiary mt-2 self-start text-[16px]" aria-label={`${job.label} estimate`}>
+          View costs →
         </Link>
       ) : null}
     </li>

@@ -241,8 +241,8 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           <CostsByCity projectType={type} />
           <PlanYourself projectType={type} />
           <div>
-            <Link href={`/workspace?type=${type}`} className="btn-primary">
-              Start your own {project.name.toLowerCase()} estimate
+            <Link href={`/workspace?type=${type}`} className="btn-primary" aria-label={`Start your own ${project.name.toLowerCase()} estimate`}>
+              Start estimate
             </Link>
           </div>
           <Disclaimer />
@@ -261,8 +261,8 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
                 ))}
               </ul>
             </section>
-            <Link href={`/quote-checker?type=${type}`} className="btn-tertiary">
-              Check a contractor quote for this project
+            <Link href={`/quote-checker?type=${type}`} className="btn-tertiary" aria-label="Check a contractor quote for this project">
+              Check quote
             </Link>
           </div>
         </aside>

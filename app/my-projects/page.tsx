@@ -29,10 +29,10 @@ export default function MyProjectsPage() {
                 <p className="mono mt-1 text-lg">{formatMoney(project.materialTotal)} materials</p>
                 <p className="mt-1 text-sm text-ink-mute">{new Date(project.savedAt).toLocaleString()}</p>
                 <div className="mt-4 flex gap-3">
-                  <Link href={listHref(project.input)} className="inline-flex min-h-11 items-center font-semibold text-brick">Open</Link>
+                  <Link href={listHref(project.input)} className="inline-flex min-h-11 items-center text-[16px] font-semibold text-brick">Open</Link>
                   <button
                     type="button"
-                    className="inline-flex min-h-11 items-center text-sm"
+                    className="inline-flex min-h-11 items-center text-[16px]"
                     onClick={() => {
                       removeSavedProject(project.id)
                       setProjects(readSavedProjects())

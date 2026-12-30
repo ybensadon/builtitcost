@@ -26,7 +26,7 @@ export function DiyPanel({ type }: { type: ProjectType }) {
                     key={label}
                     type="button"
                     onClick={() => setAnswers((current) => ({ ...current, [question.id]: value }))}
-                    className={`min-h-11 rounded-full px-5 font-semibold ${selected ? "bg-ink text-white" : "border border-line bg-white"}`}
+                    className={`min-h-12 rounded-full px-5 py-2 text-[18px] font-semibold ${selected ? "bg-ink text-white" : "border border-line bg-white"}`}
                   >
                     {label}
                   </button>

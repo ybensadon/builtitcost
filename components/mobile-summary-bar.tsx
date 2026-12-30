@@ -27,7 +27,7 @@ export function MobileSummaryBar({
         <div className="text-[11px] tracking-wider text-white/60 uppercase">{label}</div>
         <div className="mono font-display text-[22px] leading-none font-extrabold whitespace-nowrap max-[360px]:text-[16px] sm:text-[26px]">{value}</div>
       </div>
-      <a href={href} className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-tape px-5 py-3 text-[15px] font-semibold text-ink max-[360px]:px-3">{action}</a>
+      <a href={href} className="inline-flex min-h-[50px] shrink-0 items-center rounded-xl bg-tape px-5 py-3 text-[17px] font-semibold text-ink max-[360px]:px-3">{action}</a>
     </div>
   )
 }
