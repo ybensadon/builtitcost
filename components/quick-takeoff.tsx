@@ -86,9 +86,9 @@ export function QuickTakeoff() {
       </p>
       <Link
         href={workspaceHref(input)}
-        className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 text-base font-medium text-primary-foreground sm:w-auto"
+        className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-4 py-2 text-[18px] font-medium text-primary-foreground sm:w-auto"
       >
-        See the full materials list →
+        Materials list →
       </Link>
     </div>
   )

@@ -155,8 +155,8 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
           example={estimates[0] ? { title: estimates[0].title, total: estimates[0].materialTotal } : null}
         />
         <p className="mt-8">
-          <Link href="/workspace" className="inline-flex h-11 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">
-            Start your own estimate
+          <Link href="/workspace" className="inline-flex min-h-12 items-center rounded-lg bg-primary px-4 py-2 text-base font-medium text-primary-foreground" aria-label="Start your own estimate">
+            Start estimate
           </Link>
         </p>
       </main>

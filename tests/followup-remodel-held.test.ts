@@ -101,7 +101,7 @@ describe("header, CTA, and estimator breadcrumb", () => {
     const crumb = read("components/estimator/estimator-page.tsx")
     expect(nav).not.toMatch(/href=["']\/estimate["']/)
     expect(crumb).not.toMatch(/href=["']\/estimate["']/)
-    expect(nav).toContain("Estimate a project")
+    expect(nav).toContain("Start estimate")
     expect((nav.match(/href="\/estimates"/g) ?? []).length).toBeGreaterThanOrEqual(2)
   })
 })

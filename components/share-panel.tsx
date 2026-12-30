@@ -55,7 +55,7 @@ export function SharePanel({
         <div className="mt-4 grid gap-2">
           <button
             type="button"
-            className="min-h-11 rounded-full bg-brick font-semibold text-white"
+            className="min-h-12 rounded-full bg-brick px-4 py-2 text-[18px] font-semibold text-white"
             onClick={async () => {
               await navigator.clipboard.writeText(url)
               setCopied(true)
@@ -65,7 +65,7 @@ export function SharePanel({
           </button>
           <button
             type="button"
-            className="min-h-11 rounded-full border border-line font-semibold"
+            className="min-h-12 rounded-full border border-line px-4 py-2 text-[18px] font-semibold"
             onClick={() => {
               saveProject({ name, materialTotal, input })
               setSaved(true)

@@ -275,7 +275,7 @@ export function FloorPlan({
             </label>
           </div>
           <Button type="button" variant="secondary" onClick={addBySize}>
-            Add room from dimensions
+            Add room
           </Button>
           {selectedRoom ? (
             <div className="grid gap-2 rounded-lg border border-border bg-card p-3">

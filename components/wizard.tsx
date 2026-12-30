@@ -136,7 +136,7 @@ export function Wizard() {
     if (input) router.push(listHref(input))
   }
 
-  const actionClass = "hidden min-h-11 items-center rounded-full bg-brick px-9 py-4 text-[17px] font-semibold text-white lg:inline-flex"
+  const actionClass = "hidden min-h-16 items-center rounded-full bg-brick px-9 py-4 text-[19px] font-semibold text-white lg:inline-flex"
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -151,12 +151,12 @@ export function Wizard() {
               </div>
             ))}
           </div>
-          <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-semibold text-ink-soft">Exit <span className="grid size-8 place-items-center rounded-full border border-line bg-white">✕</span></Link>
+          <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 text-[16px] font-semibold text-ink-soft">Exit <span className="grid size-8 place-items-center rounded-full border border-line bg-white">✕</span></Link>
         </div>
       </div>
       <main className="mx-auto grid w-full max-w-[1280px] flex-1 items-start gap-10 px-5 pt-8 pb-36 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-10 lg:pt-12 lg:pb-32">
         <section>
-          {step > 1 ? <button type="button" onClick={() => go(step - 1)} className="inline-flex min-h-11 items-center text-[15px] font-semibold text-ink-soft">← Back</button> : null}
+          {step > 1 ? <button type="button" onClick={() => go(step - 1)} className="inline-flex min-h-11 items-center text-[17px] font-semibold text-ink-soft">← Back</button> : null}
           <div className="mt-2 text-[13px] font-semibold tracking-[.1em] text-brick uppercase">Question {step} of 4</div>
           {step === 1 ? (
             <>
@@ -194,7 +194,7 @@ export function Wizard() {
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 <span className="mr-1 text-[14px] text-ink-mute">Or something else:</span>
                 {projectList.filter((item) => !photoByType[item.type]).map((item) => (
-                  <button key={item.type} type="button" onClick={() => choose(item.type)} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3.5 text-[14.5px] font-medium">
+                  <button key={item.type} type="button" onClick={() => choose(item.type)} className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-3.5 py-2 text-[16px] font-medium">
                     {item.name}
                   </button>
                 ))}
@@ -284,7 +284,7 @@ export function Wizard() {
                 Want every field? <Link href="/workspace" className="font-semibold text-brick">Open the advanced form</Link>.
               </p>
               <div className="mt-8 flex justify-end">
-                <button type="button" onClick={seeList} className={actionClass}>See my shopping list →</button>
+                <button type="button" onClick={seeList} className={actionClass}>View list →</button>
               </div>
             </>
           ) : null}
@@ -316,11 +316,11 @@ export function Wizard() {
           <div className="text-[14px] text-ink-soft">Pick a project to see a total.</div>
         )}
         {step === 1 || !estimate ? null : step === 3 ? (
-          <button type="button" onClick={continueFromPlace} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-brick px-7 py-3.5 font-semibold text-white">Continue →</button>
+          <button type="button" onClick={continueFromPlace} className="inline-flex min-h-14 shrink-0 items-center rounded-full bg-brick px-7 py-3.5 text-[18px] font-semibold text-white">Continue →</button>
         ) : step < 4 ? (
-          <button type="button" onClick={() => go(step + 1)} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-brick px-7 py-3.5 font-semibold text-white">Continue →</button>
+          <button type="button" onClick={() => go(step + 1)} className="inline-flex min-h-14 shrink-0 items-center rounded-full bg-brick px-7 py-3.5 text-[18px] font-semibold text-white">Continue →</button>
         ) : (
-          <button type="button" onClick={seeList} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-brick px-6 py-3.5 font-semibold text-white">See my list</button>
+          <button type="button" onClick={seeList} className="inline-flex min-h-14 shrink-0 items-center rounded-full bg-brick px-6 py-3.5 text-[18px] font-semibold text-white">View list</button>
         )}
       </div>
     </div>

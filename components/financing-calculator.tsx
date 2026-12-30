@@ -128,7 +128,7 @@ export function FinancingCalculator({
               type="button"
               role="radio"
               aria-checked={calcMode === id}
-              className={`min-h-11 rounded-lg border px-3 text-base ${calcMode === id ? "border-primary bg-primary/10 font-medium" : "border-border"}`}
+              className={`min-h-12 rounded-lg border px-3 py-2 text-[18px] ${calcMode === id ? "border-primary bg-primary/10 font-medium" : "border-border"}`}
               onClick={() => setCalcMode(id)}
             >
               {label}
@@ -200,7 +200,7 @@ export function FinancingCalculator({
               <button
                 type="button"
                 aria-pressed={!downIsPercent}
-                className={`min-h-11 rounded-lg border px-3 text-base ${downIsPercent ? "border-border" : "border-primary bg-primary/10 font-medium"}`}
+                className={`min-h-12 rounded-lg border px-3 py-2 text-[18px] ${downIsPercent ? "border-border" : "border-primary bg-primary/10 font-medium"}`}
                 onClick={() => setDownIsPercent(false)}
               >
                 Dollars
@@ -208,7 +208,7 @@ export function FinancingCalculator({
               <button
                 type="button"
                 aria-pressed={downIsPercent}
-                className={`min-h-11 rounded-lg border px-3 text-base ${downIsPercent ? "border-primary bg-primary/10 font-medium" : "border-border"}`}
+                className={`min-h-12 rounded-lg border px-3 py-2 text-[18px] ${downIsPercent ? "border-primary bg-primary/10 font-medium" : "border-border"}`}
                 onClick={() => setDownIsPercent(true)}
               >
                 Percent
@@ -268,8 +268,8 @@ export function FinancingCalculator({
               <fieldset className="grid min-w-0 gap-2">
                 <legend className="text-base font-medium">Draw schedule</legend>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" aria-pressed={drawMode === "even"} className={`min-h-11 rounded-lg border px-3 text-base ${drawMode === "even" ? "border-primary bg-primary/10 font-medium" : "border-border"}`} onClick={() => setDrawMode("even")}>Even draws</button>
-                  <button type="button" aria-pressed={drawMode === "custom"} className={`min-h-11 rounded-lg border px-3 text-base ${drawMode === "custom" ? "border-primary bg-primary/10 font-medium" : "border-border"}`} onClick={() => setDrawMode("custom")}>I’ll enter the % drawn each month</button>
+                  <button type="button" aria-pressed={drawMode === "even"} className={`min-h-12 rounded-lg border px-3 py-2 text-[18px] ${drawMode === "even" ? "border-primary bg-primary/10 font-medium" : "border-border"}`} onClick={() => setDrawMode("even")}>Even draws</button>
+                  <button type="button" aria-pressed={drawMode === "custom"} aria-label="I’ll enter the % drawn each month" className={`min-h-12 rounded-lg border px-3 py-2 text-[18px] ${drawMode === "custom" ? "border-primary bg-primary/10 font-medium" : "border-border"}`} onClick={() => setDrawMode("custom")}>Enter draws</button>
                 </div>
                 {drawMode === "custom" ? (
                   <div className="grid gap-2 sm:grid-cols-2">
@@ -326,7 +326,7 @@ export function FinancingCalculator({
                 <button
                   key={example.id}
                   type="button"
-                  className="min-h-11 rounded-lg border border-border px-3 text-base"
+                  className="min-h-12 rounded-lg border border-border px-3 py-2 text-[18px]"
                   onClick={() => setAprText(String(example.rate))}
                 >
                   {example.label}

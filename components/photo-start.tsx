@@ -86,10 +86,10 @@ export function PhotoStart({
       <h2 className="font-display text-[22px] font-bold">Start from a photo</h2>
       <p className="mt-1 text-[14.5px] leading-6 text-ink-soft">The photo stays private. It is not published, and it is not put on the share link. You confirm the suggestion before the list is built.</p>
       <label className="btn-secondary mt-4 cursor-pointer">
-        {busy ? "Reading…" : "Choose a photo"}
+        {busy ? "Reading…" : "Choose photo"}
         <input type="file" accept="image/*" className="sr-only" disabled={busy} onChange={(event) => void upload(event.target.files?.[0] ?? null)} />
       </label>
-      <button type="button" onClick={showSample} className="mt-3 block text-[14px] font-semibold text-brick">See the sample kitchen reading</button>
+      <button type="button" onClick={showSample} className="mt-3 block min-h-11 text-[16px] font-semibold text-brick">View sample</button>
       {error ? <p className="mt-3 text-[14px] text-ink-soft">{error}</p> : null}
       {photoId && !sample && !(analysis && type) ? (
         <div className="mt-3">
@@ -114,9 +114,9 @@ export function PhotoStart({
               if (!type || !dims?.lengthFt || !dims.widthFt) return
               onUse({ type, lengthFt: dims.lengthFt, widthFt: dims.widthFt, note: dims.note })
             }}
-            className="mt-3 inline-flex min-h-11 items-center rounded-full bg-brick px-5 font-semibold text-white disabled:opacity-40"
+            className="mt-3 inline-flex min-h-12 items-center rounded-full bg-brick px-5 py-2 text-[18px] font-semibold text-white disabled:opacity-40"
           >
-            Use this and continue
+            Use photo
           </button>
         </div>
       ) : null}

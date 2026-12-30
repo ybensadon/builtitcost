@@ -426,12 +426,12 @@ export function Visualizer({
                 return <>Picked {m!.noun}? <Link href={priceHrefBase + "?" + u.searchParams.toString()}>Price {target.label.toLowerCase()} →</Link></>
               })()}
             </p>
-            <p style={{ marginTop: 10 }}><Link className="linkbtn" href={estimateHref}>Back to the estimate</Link></p>
+            <p style={{ marginTop: 10 }}><Link className="linkbtn" href={estimateHref}>View estimate</Link></p>
           </>
         ) : (
           <>
             <p className="sub">Previews don&apos;t change prices. Get an installed-cost range for your {noun} on the estimator.</p>
-            <Link className="btn sec block" style={{ marginTop: 16 }} href={estimateHref}>Open the estimator →</Link>
+            <Link className="btn sec block" style={{ marginTop: 16 }} href={estimateHref}>Open estimator →</Link>
           </>
         )}
         {view && view.photos.length > 1 && stage !== "pick" ? (
@@ -507,7 +507,7 @@ export function Visualizer({
               ) : null}
               <div className="acts">
                 <button type="button" className="btn pri" onClick={() => { setStatus("ok"); setStage("pick"); setView(null) }}>Start again</button>
-                <Link className="btn sec" href={estimateHref}>Back to the {job === "painting" ? "painting" : job} estimate</Link>
+                <Link className="btn sec" href={estimateHref} aria-label={`Back to the ${job === "painting" ? "painting" : job} estimate`}>View estimate</Link>
               </div>
             </section>
           </div>
@@ -540,11 +540,11 @@ export function Visualizer({
                   <div className="acts">
                     <label className="btn pri">
                       <input type="file" className="sr-only" accept="image/*" capture="environment" onChange={(e) => { void addFiles(e.target.files); e.target.value = "" }} disabled={busyUpload} />
-                      Take a photo
+                      Take photo
                     </label>
                     <label className="btn sec">
                       <input type="file" className="sr-only" accept="image/jpeg,image/png,image/heic,image/webp" multiple onChange={(e) => { void addFiles(e.target.files); e.target.value = "" }} disabled={busyUpload} />
-                      Choose from library
+                      Choose files
                     </label>
                   </div>
                   {busyUpload ? <p className="hint" role="status">Uploading…</p> : null}
@@ -626,11 +626,11 @@ export function Visualizer({
                   {options.colorNote ? <p className="src-note">{options.colorNote}</p> : null}
                 </fieldset>
                 <button type="button" className="btn pri block" style={{ marginTop: 24 }} disabled={!photo || previewsLeft === 0} aria-describedby={!photo ? "viz-need-photo" : undefined} onClick={create}>
-                  Create {variants.length} {variants.length === 1 ? "preview" : "previews"}
+                  Create previews
                 </button>
                 {!photo ? <p className="hint" id="viz-need-photo">Add a photo first.</p> : null}
                 <p className="quota">You can create 12 previews in this session. {previewsLeft} left.</p>
-                {hasRenders(view) ? <p><button type="button" className="linkbtn" onClick={() => setStage("gallery")}>Back to your previews</button></p> : null}
+                {hasRenders(view) ? <p><button type="button" className="linkbtn" onClick={() => setStage("gallery")}>View previews</button></p> : null}
                 <p className="fine">AI previews show roughly how it could look. They are not an exact result or a product match, and they don&apos;t change your price estimate.</p>
               </section>
             </div>
@@ -735,7 +735,7 @@ export function Visualizer({
                 {msg ? <p className={"msg " + msg.kind} role="alert"><span className="ic">!</span>{msg.text}</p> : null}
                 <div className="acts">
                   <button type="button" className="btn pri" disabled={allRenders.length === 0} onClick={() => void openSharePanel("gallery")}>Share previews</button>
-                  {render ? <a className="btn sec" href={imgSrc(render.id, true)} download>Download this preview</a> : null}
+                  {render ? <a className="btn sec" href={imgSrc(render.id, true)} download>Download preview</a> : null}
                   {render ? (
                     <button type="button" className="btn sec" disabled={previewsLeft === 0} onClick={() => void runRenders([{ photoId: render.photoId, materialId: render.materialId, colorId: render.colorId }])}>Try again</button>
                   ) : null}
@@ -783,7 +783,7 @@ export function Visualizer({
                 </fieldset>
                 {nativeOk ? (
                   <div className="acts">
-                    <button type="button" className="btn pri" disabled={!files} onClick={() => void nativeShare()}>Share {picks.length} {picks.length === 1 ? "preview" : "previews"}</button>
+                    <button type="button" className="btn pri" disabled={!files} onClick={() => void nativeShare()}>Share previews</button>
                   </div>
                 ) : (
                   <ol className="steps2">
@@ -795,7 +795,7 @@ export function Visualizer({
                         ) : (
                           <>
                             <button type="button" className="btn pri" disabled={!files || picks.length === 0} onClick={() => void downloadZip()}>
-                              Download {picks.length} images (.zip)
+                              Download ZIP
                             </button>
                             <button type="button" className="btn sec" disabled={!files || picks.length === 0} onClick={downloadEach}>Download separately</button>
                           </>
@@ -805,7 +805,7 @@ export function Visualizer({
                     <li>
                       <b>2. Copy estimate summary</b>
                       <div className="acts">
-                        <button type="button" className="btn sec" disabled={!estimate} onClick={() => void copySummary()}>Copy estimate summary</button>
+                        <button type="button" className="btn sec" disabled={!estimate} onClick={() => void copySummary()}>Copy summary</button>
                       </div>
                       {copyBox ? (
                         <div>

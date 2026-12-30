@@ -81,16 +81,16 @@ export function SiteNav() {
               </Link>
             ))}
             {cta ? (
-              <Link href="/estimates" className="btn-primary mt-2 min-h-11" onClick={() => setOpen(false)}>
-                Estimate a project <span aria-hidden>→</span>
+              <Link href="/estimates" className="btn-primary mt-2" onClick={() => setOpen(false)}>
+                Start estimate <span aria-hidden>→</span>
               </Link>
             ) : null}
           </nav>
         </div>
       ) : null}
       {cta ? (
-        <Link href="/estimates" className="btn-primary header-cta hidden min-h-11 px-5 text-[15px] whitespace-nowrap sm:inline-flex md:max-lg:px-4">
-          Estimate a project <span aria-hidden>→</span>
+        <Link href="/estimates" className="btn-primary header-cta hidden whitespace-nowrap sm:inline-flex">
+          Start estimate <span aria-hidden>→</span>
         </Link>
       ) : null}
     </div>

@@ -130,7 +130,7 @@ export const NOTED_FIELDS: Record<JobId, NotedField[]> = {
       choices: [
         { id: "good", label: "Good" },
         { id: "patches", label: "Small patches" },
-        { id: "repair", label: "Lots of repair" },
+        { id: "repair", label: "Major repairs" },
       ],
       extra: (v) => (v === "good" ? null : v === "patches" ? "Patching small holes and cracks: priced by your painter" : "Large drywall repairs: priced by your painter"),
       assumed: "Walls in good condition",

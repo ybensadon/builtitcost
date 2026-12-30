@@ -27,7 +27,7 @@ describe("round 3 polish", () => {
     expect(nav).toContain("whitespace-nowrap rounded-full")
     // Between 768 and 1023 px the nav sits in the flow beside the CTA instead of centered over the logo.
     expect(nav).toContain("md:max-lg:static")
-    expect(nav).toContain("header-cta hidden min-h-11 px-5 text-[15px] whitespace-nowrap")
+    expect(nav).toContain("header-cta hidden whitespace-nowrap sm:inline-flex")
   })
   it("7: the unknown-ZIP note uses plain copy with the actual ZIP", () => {
     const national = estimate(inputFromQuery(new URLSearchParams("job=roofing&size=2020&zip=00000")))

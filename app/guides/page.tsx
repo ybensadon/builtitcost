@@ -143,7 +143,7 @@ export default function GuidesPage() {
           <ul className="mt-4 flex flex-wrap gap-2">
             {glossary.map((entry) => (
               <li key={entry.term}>
-                <Link href="/guides/glossary" className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-3 text-base">
+                <Link href="/guides/glossary" className="inline-flex min-h-12 items-center rounded-full border border-border bg-card px-3 py-2 text-[18px]">
                   {entry.term}
                 </Link>
               </li>

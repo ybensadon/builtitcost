@@ -51,8 +51,8 @@ export function QuickStart({ id = "hero-job" }: { id?: string }) {
             ))}
           </select>
         </label>
-        <button type="submit" className="btn-primary whitespace-nowrap px-7">
-          See the cost <span aria-hidden>→</span>
+        <button type="submit" className="btn-primary whitespace-nowrap px-7" aria-label="See the cost">
+          Show cost <span aria-hidden>→</span>
         </button>
       </div>
       {error ? (

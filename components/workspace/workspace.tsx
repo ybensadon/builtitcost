@@ -297,7 +297,7 @@ export function Workspace({
             >
               <TabsList className="h-auto w-full flex-wrap justify-start">
                 <TabsTrigger value="sketch">Sketch</TabsTrigger>
-                <TabsTrigger value="takeoff">Materials & cost</TabsTrigger>
+                <TabsTrigger value="takeoff" aria-label="Materials and cost">Materials</TabsTrigger>
                 <TabsTrigger value="preview">Preview</TabsTrigger>
                 <TabsTrigger value="plan">Plan</TabsTrigger>
               </TabsList>
@@ -561,7 +561,7 @@ function Takeoff({
           </p>
         </div>
         <Button type="button" variant="outline" onClick={() => dispatch({ type: "resetEdits" })}>
-          Reset line edits
+          Reset edits
         </Button>
       </div>
       {[...groups.entries()].map(([category, lines]) => (
@@ -628,8 +628,8 @@ function Takeoff({
                     Remove line
                   </Button>
                 ) : (
-                  <Button type="button" variant="ghost" className="mt-2" onClick={() => dispatch({ type: "removeCustom", id: line.id })}>
-                    Remove custom line
+                  <Button type="button" variant="ghost" className="mt-2" aria-label="Remove custom line" onClick={() => dispatch({ type: "removeCustom", id: line.id })}>
+                    Remove line
                   </Button>
                 )}
               </div>
@@ -655,7 +655,7 @@ function CustomEditor({
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg">Custom lines</h3>
         <Button type="button" variant="secondary" onClick={() => dispatch({ type: "addCustom" })}>
-          Add a line
+          Add line
         </Button>
       </div>
       <div className="mt-3 grid gap-3">
@@ -701,7 +701,7 @@ function Preview({
           variant="secondary"
           onClick={() => dispatch({ type: "patch", patch: { floorMaterial: floorFromFinish[input.finishes.floor]! } })}
         >
-          Use this floor finish in the materials list
+          Use flooring
         </Button>
       ) : null}
     </div>
@@ -729,7 +729,7 @@ function Swatches<T extends string>({
             type="button"
             aria-pressed={value === option.id}
             onClick={() => onChange(option.id)}
-            className={`flex items-center gap-2 rounded-full border px-2 py-1 text-xs ${value === option.id ? "border-primary bg-accent" : "border-border"}`}
+            className={`flex min-h-10 items-center gap-2 rounded-full border px-2 py-1 text-base ${value === option.id ? "border-primary bg-accent" : "border-border"}`}
           >
             <span className="size-4 rounded-full border border-border" style={{ background: option.color }} />
             {option.label}

@@ -211,6 +211,6 @@ describe("wizard source", () => {
   it("shows the city and 'materials only' on the mobile bar, and hides the duplicate in-page buttons below lg", () => {
     expect(wizard).toContain("So far · materials only")
     expect(wizard).toContain('data-testid="bar-place"')
-    expect(wizard).toContain('"hidden min-h-11 items-center rounded-full bg-brick px-9 py-4 text-[17px] font-semibold text-white lg:inline-flex"')
+    expect(wizard).toContain('"hidden min-h-16 items-center rounded-full bg-brick px-9 py-4 text-[19px] font-semibold text-white lg:inline-flex"')
   })
 })

@@ -90,7 +90,7 @@ function Filter({ href, active, children }: { href: string; active: boolean; chi
   return (
     <Link
       href={href}
-      className={`rounded-full border px-3 py-1 ${active ? "border-primary bg-accent text-foreground" : "border-border text-muted-foreground"}`}
+      className={`inline-flex min-h-10 items-center rounded-full border px-3 py-1.5 text-base ${active ? "border-primary bg-accent text-foreground" : "border-border text-muted-foreground"}`}
     >
       {children}
     </Link>

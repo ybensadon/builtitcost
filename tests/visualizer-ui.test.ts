@@ -33,7 +33,8 @@ describe("visualizer review fixes (#54)", () => {
     expect(out).toContain("These previews were deleted after 24 hours.")
     expect(out).toContain("Opened this on another browser or device? Previews are only available on the browser that made them.")
     expect(out).not.toContain("Open the estimator")
-    expect(out).toContain("Back to the roofing estimate")
+    expect(out).toContain("View estimate")
+    expect(out).toContain('aria-label="Back to the roofing estimate"')
   })
   it("13: other-browser card keeps its own copy; a deleted-now variant exists", () => {
     expect(html({ initialStatus: "other-browser" })).toContain("These previews are only available on the browser that made them.")
@@ -43,7 +44,7 @@ describe("visualizer review fixes (#54)", () => {
   })
   it("12: Create previews is disabled (with a disabled style) until there is a photo", () => {
     const out = html({})
-    expect(out).toMatch(/<button type="button" class="btn pri block"[^>]*disabled=""[^>]*>Create \d previews?<\/button>/)
+    expect(out).toMatch(/<button type="button" class="btn pri block"[^>]*disabled=""[^>]*>Create previews<\/button>/)
     expect(readFileSync("components/estimator/estimator.css", "utf8")).toContain(".est .btn:disabled{opacity:.45")
     expect(out).toContain('data-testid="viz-tips"')
   })

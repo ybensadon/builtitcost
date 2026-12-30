@@ -373,7 +373,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                       <button type="button" className="linkbtn" onClick={() => update({ rooms: null })}>Clear</button>
                     </span>
                   ) : null}
-                  <button type="button" className="linkbtn" aria-expanded={helperOpen} aria-controls="size-helper" onClick={() => { setHelperOpen((v) => !v); track(helperOpen ? "size_helper_cancel" : "size_helper_open", { job, mode: "rooms" }) }}>
+                  <button type="button" className="linkbtn" aria-expanded={helperOpen} aria-controls="size-helper" aria-label="Different rooms or sizes? List your rooms" onClick={() => { setHelperOpen((v) => !v); track(helperOpen ? "size_helper_cancel" : "size_helper_open", { job, mode: "rooms" }) }}>
                     {copy.helperLink} {helperOpen ? "▴" : "▾"}
                   </button>
                   {helperOpen ? (
@@ -430,7 +430,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                       <button type="button" className="linkbtn" onClick={() => setHelperOpen(true)}>Edit</button>
                     </span>
                   ) : null}
-                  <button type="button" className="linkbtn" aria-expanded={helperOpen} aria-controls="size-helper" onClick={() => { setHelperOpen((v) => !v); track(helperOpen ? "size_helper_cancel" : "size_helper_open", { job, mode: job === "roofing" ? "floor_area" : "rooms" }) }}>
+                  <button type="button" className="linkbtn" aria-expanded={helperOpen} aria-controls="size-helper" aria-label={job === "roofing" ? "Not sure of my size?" : "Not sure? Add room sizes"} onClick={() => { setHelperOpen((v) => !v); track(helperOpen ? "size_helper_cancel" : "size_helper_open", { job, mode: job === "roofing" ? "floor_area" : "rooms" }) }}>
                     {copy.helperLink} {helperOpen ? "▴" : "▾"}
                   </button>
                   {helperOpen && job === "roofing" ? (
@@ -497,8 +497,8 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                       ))}
                     </div>
                     {hiddenCount > 0 || showAllOptions ? (
-                      <button type="button" className="linkbtn sm" aria-expanded={showAllOptions} onClick={() => setShowAllOptions((v) => !v)}>
-                        {showAllOptions ? "Show fewer" : "Show " + hiddenCount + " more " + (job === "painting" ? "room types" : "materials")} {showAllOptions ? "▴" : "▾"}
+                      <button type="button" className="linkbtn sm" aria-expanded={showAllOptions} aria-label={showAllOptions ? "Show fewer" : "Show " + hiddenCount + " more " + (job === "painting" ? "room types" : "materials")} onClick={() => setShowAllOptions((v) => !v)}>
+                        {showAllOptions ? "Show fewer" : "Show more"} {showAllOptions ? "▴" : "▾"}
                       </button>
                     ) : null}
                   </>
@@ -556,8 +556,8 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                     }
                     const choices =
                       job === "roofing" && detail.id === "tearOff"
-                        ? ROOF_TEAR_OFF_UI.map((c) => ({ id: c.id as string, label: c.label as string, small: "small" in c ? (c.small as string) : undefined, hint: "" }))
-                        : detail.choices.map((c) => ({ id: c.id, label: c.label, small: undefined as string | undefined, hint: c.hint }))
+                        ? ROOF_TEAR_OFF_UI.map((c) => ({ id: c.id as string, label: c.label as string, small: "small" in c ? (c.small as string) : undefined, hint: "", ariaLabel: undefined as string | undefined }))
+                        : detail.choices.map((c) => ({ id: c.id, label: c.label, small: undefined as string | undefined, hint: c.hint, ariaLabel: c.ariaLabel }))
                     const label = detail.id === "scope" ? "What to paint" : detail.label
                     const value = ui.details[detail.id] ?? detail.default
                     const hint = detail.choices.find((c) => c.id === (detail.id === "tearOff" && value === "two-layers" ? "one-layer" : value))?.hint
@@ -570,7 +570,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                         <div className={"seg" + (choices.length > 2 ? " stack" : "")}>
                           {choices.map((choice) => (
                             <label key={choice.id} className={value === choice.id ? "on" : ""}>
-                              <input type="radio" name={detail.id} value={choice.id} checked={value === choice.id} onChange={() => setDetail(detail.id, choice.id)} />
+                              <input type="radio" name={detail.id} value={choice.id} checked={value === choice.id} onChange={() => setDetail(detail.id, choice.id)} aria-label={choice.ariaLabel} />
                               {choice.label}
                               {choice.small ? <small>{choice.small}</small> : null}
                             </label>
@@ -635,12 +635,12 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                     </div>
                   ) : null}
                   <p className="hint field">
-                    <a className="linkbtn sm" href={"/workspace?type=" + catalog.job.legacyType}>Advanced: sketch your layout</a>
+                    <a className="linkbtn sm" href={"/workspace?type=" + catalog.job.legacyType}>Sketch layout</a>
                   </p>
                 </div>
               </details>
               <button type="submit" className="btn pri block mobile-only" style={{ marginTop: 24 }}>
-                Show my estimate ↓
+                Show estimate ↓
               </button>
             </form>
           </div>
@@ -677,12 +677,12 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                   materialsHref,
                   materialsFallback:
                     job === "painting" ? (
-                      <button type="button" className="btn pri" onClick={() => { setHelperOpen(true); document.getElementById("f-size")?.scrollIntoView({ block: "center" }) }}>
-                        List room sizes for a materials list
+                      <button type="button" className="btn pri" aria-label="List room sizes for a materials list" onClick={() => { setHelperOpen(true); document.getElementById("f-size")?.scrollIntoView({ block: "center" }) }}>
+                        List rooms
                       </button>
                     ) : null,
                   quoteHref: "/quote-checker?type=" + catalog.job.legacyType,
-                  copyLabel: /^\d{5}$/.test(ui.zip) && ui.locMode === "zip" ? "Copy link (includes ZIP)" : "Copy link",
+                  copyLabel: "Copy link",
                   onCopy,
                   finance: (
                     <details className="card" style={{ padding: 20 }} data-testid="financing-panel">
@@ -702,8 +702,8 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                   ),
                   visualizer: vizPath ? (
                     <div className="vgen" data-testid="viz-entry">
-                      <a className="btn sec block" rel="nofollow" href={vizHref(vizPath, ui, catalog)}>
-                        {vizSession.hasPreviews ? "See your saved previews" : "See it on your home (AI preview) →"}
+                      <a className="btn sec block" rel="nofollow" href={vizHref(vizPath, ui, catalog)} aria-label={vizSession.hasPreviews ? "See your saved previews" : "See it on your home (AI preview)"}>
+                        {vizSession.hasPreviews ? "View previews" : "Preview photos →"}
                       </a>
                       {vizSession.hasPreviews ? (
                         <a className="btn sec" rel="nofollow" href={vizHref(vizPath, ui, catalog, "share=1")}>Share previews</a>
@@ -738,7 +738,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
             document.getElementById("result")?.scrollIntoView({ block: "start" })
           }}
         >
-          Back to my estimate ↓
+          View estimate ↓
         </button>
       ) : null}
       <noscript>
@@ -836,13 +836,13 @@ function LocationField({
             </p>
           ) : null}
           {notFound || ui.state ? <StateSelect states={states} value={ui.state} onChange={onState} id="state-zip" /> : null}
-          <button type="button" className="linkbtn sm" onClick={() => onMode("city")}>No ZIP? Use a city or state</button>
+          <button type="button" className="linkbtn sm" onClick={() => onMode("city")}>Choose location</button>
         </>
       ) : (
         <>
           <CityCombobox value={ui.city} onChange={onCity} onNotFound={() => track("location_error", { job, kind: "city_not_found" })} />
           <StateSelect states={states} value={ui.state} onChange={onState} id="state-city" />
-          <button type="button" className="linkbtn sm" onClick={() => onMode("zip")}>Use a ZIP code instead</button>
+          <button type="button" className="linkbtn sm" onClick={() => onMode("zip")}>Use ZIP</button>
         </>
       )}
     </div>
@@ -996,9 +996,9 @@ function RoofSizeHelper({ steep, onUse, onCancel }: { steep: string; onUse: (are
         ? roofAreaFromRects(rects.map((r) => ({ length: parseSize(r.l) as number, width: parseSize(r.w) as number })), Number(overhang), rise)
         : null
   return (
-    <HelperShell title="Work out your roof size" useLabel={calc?.valid ? "Use " + formatThousands(calc.area) + " sq ft" : "Use this size"} disabled={!calc?.valid} onUse={() => calc && onUse(calc.area, band)} onCancel={onCancel}>
+    <HelperShell title="Work out your roof size" useLabel="Use size" disabled={!calc?.valid} onUse={() => calc && onUse(calc.area, band)} onCancel={onCancel}>
       <div className="seg" style={{ marginTop: 14 }} role="radiogroup" aria-label="How to measure">
-        <label className={mode === "house" ? "on" : ""}><input type="radio" name="rmode" checked={mode === "house"} onChange={() => setMode("house")} />Home&apos;s floor area</label>
+        <label className={mode === "house" ? "on" : ""}><input type="radio" name="rmode" checked={mode === "house"} onChange={() => setMode("house")} aria-label="Home's floor area" />Floor area</label>
         <label className={mode === "measure" ? "on" : ""}><input type="radio" name="rmode" checked={mode === "measure"} onChange={() => setMode("measure")} />Measurements</label>
       </div>
       {mode === "house" ? (
@@ -1026,7 +1026,7 @@ function RoofSizeHelper({ steep, onUse, onCancel }: { steep: string; onUse: (are
               </div>
             </div>
           ))}
-          <button type="button" className="linkbtn sm" onClick={() => setRects([...rects, { l: "", w: "" }])}>Add another section</button>
+          <button type="button" className="linkbtn sm" onClick={() => setRects([...rects, { l: "", w: "" }])}>Add section</button>
         </>
       )}
       {steep !== "flat" ? (
@@ -1072,7 +1072,7 @@ function FloorAreaHelper({ onUse, onCancel }: { onUse: (area: number, rooms: num
   const area = ok ? floorAreaFromRooms(rows.map((r) => ({ length: parseSize(r.l) as number, width: parseSize(r.w) as number }))) : 0
   const valid = ok && area >= 20 && area <= 10000
   return (
-    <HelperShell title="Add up your rooms" useLabel={valid ? "Use " + formatThousands(area) + " sq ft" : "Use this size"} disabled={!valid} onUse={() => onUse(area, rows.length)} onCancel={onCancel}>
+    <HelperShell title="Add up your rooms" useLabel="Use size" disabled={!valid} onUse={() => onUse(area, rows.length)} onCancel={onCancel}>
       {rows.map((r, i) => (
         <div className="room-row" key={i}>
           <div>
@@ -1091,8 +1091,8 @@ function FloorAreaHelper({ onUse, onCancel }: { onUse: (area: number, rooms: num
         </div>
       ))}
       <div className="acts" style={{ marginTop: 8 }}>
-        <button type="button" className="linkbtn sm" onClick={() => setRows([...rows, { name: "", l: "", w: "" }])}>Add a room</button>
-        <button type="button" className="linkbtn sm" onClick={() => setRows([...rows, { name: "Closet", l: "2", w: "5" }])}>Add a closet</button>
+        <button type="button" className="linkbtn sm" onClick={() => setRows([...rows, { name: "", l: "", w: "" }])}>Add room</button>
+        <button type="button" className="linkbtn sm" onClick={() => setRows([...rows, { name: "Closet", l: "2", w: "5" }])}>Add closet</button>
       </div>
       <div className="calc" aria-live="polite">
         {ok ? <div className="big">{formatThousands(area)} sq ft</div> : <div className="f">{errors.find(Boolean)}</div>}
@@ -1107,7 +1107,7 @@ function PaintRoomsHelper({ rooms, roomTypes, onUse, onCancel }: { rooms: RoomRo
   const err = roomListError(rows)
   const mode = paintingMode(rows)
   return (
-    <HelperShell title="List your rooms" useLabel={err ? "Use these rooms" : "Use " + rows.length + (rows.length === 1 ? " room" : " rooms")} disabled={Boolean(err)} onUse={() => onUse(rows)} onCancel={onCancel}>
+    <HelperShell title="List your rooms" useLabel="Use rooms" disabled={Boolean(err)} onUse={() => onUse(rows)} onCancel={onCancel}>
       <p className="hint">Room size is optional. Rooms with a size (100 to 400 sq ft of floor) let you choose walls only or walls, ceilings and trim under More details; rooms without one are priced by type.</p>
       {rows.map((r, i) => (
         <div className="room-row" key={i}>
@@ -1131,7 +1131,7 @@ function PaintRoomsHelper({ rooms, roomTypes, onUse, onCancel }: { rooms: RoomRo
         </div>
       ))}
       {rows.length < 30 ? (
-        <button type="button" className="linkbtn sm" onClick={() => setRows([...rows, { type: rows[rows.length - 1]?.type ?? "bedroom", length: "", width: "" }])}>Add a room</button>
+        <button type="button" className="linkbtn sm" onClick={() => setRows([...rows, { type: rows[rows.length - 1]?.type ?? "bedroom", length: "", width: "" }])}>Add room</button>
       ) : null}
       <div className="calc" aria-live="polite">
         {err ? <div className="f">{err}</div> : <div className="big">{rows.length} {rows.length === 1 ? "room" : "rooms"}</div>}

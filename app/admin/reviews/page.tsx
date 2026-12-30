@@ -37,7 +37,7 @@ async function Queue({ searchParams }: { searchParams: Params }) {
       <form action={adminLogin} className="mt-6 flex max-w-sm flex-col gap-3">
         <label className="text-sm font-medium" htmlFor="secret">Admin secret</label>
         <input id="secret" name="secret" type="password" autoComplete="off" required className="h-11 rounded-lg border border-border px-3" />
-        <button type="submit" className="h-11 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">Sign in</button>
+        <button type="submit" className="min-h-12 rounded-lg bg-primary px-4 py-2 text-base font-medium text-primary-foreground">Sign in</button>
         {params.error ? <p className="text-sm text-destructive">{params.error}</p> : null}
       </form>
     )
@@ -97,7 +97,7 @@ function statusOf(row: ReviewRow): string {
 
 function ReviewItem({ row, back }: { row: ReviewRow; back: string }) {
   const buttons: [string, string][] = [
-    ["keep-private", row.unpublishedAt ? "Restore as private" : "Keep private"],
+    ["keep-private", row.unpublishedAt ? "Restore private" : "Keep private"],
     ["make-public", "Make public"],
     ["unpublish", "Unpublish (410)"],
     ["delete", "Delete (410)"],
@@ -116,7 +116,7 @@ function ReviewItem({ row, back }: { row: ReviewRow; back: string }) {
       </p>
       <p className="mt-1 text-sm">
         {row.reasons.length === 0 ? "No flags." : row.reasons.map((reason) => (
-          <Link key={reason} href={`/admin/reviews?reason=${reason}`} className="mr-2 rounded-full border border-border px-2 py-0.5 text-xs">{reasonLabel(reason)}</Link>
+          <Link key={reason} href={`/admin/reviews?reason=${reason}`} className="mr-2 inline-flex min-h-8 items-center rounded-full border border-border px-2 py-1 text-sm">{reasonLabel(reason)}</Link>
         ))}
       </p>
       {row.photos.length > 0 ? (
@@ -135,14 +135,14 @@ function ReviewItem({ row, back }: { row: ReviewRow; back: string }) {
                     <input type="hidden" name="id" value={photo.id} />
                     <input type="hidden" name="action" value="approve" />
                     <input type="hidden" name="back" value={back} />
-                    <button type="submit" className="h-8 rounded-lg border border-border px-2 hover:border-primary/50">Approve photo</button>
+                    <button type="submit" className="min-h-11 rounded-lg border border-border px-2 py-1.5 text-[18px] hover:border-primary/50">Approve photo</button>
                   </form>
                 ) : null}
                 <form action={photoReviewAction}>
                   <input type="hidden" name="id" value={photo.id} />
                   <input type="hidden" name="action" value="delete" />
                   <input type="hidden" name="back" value={back} />
-                  <button type="submit" className="h-8 rounded-lg border border-border px-2 hover:border-primary/50">Delete photo</button>
+                  <button type="submit" className="min-h-11 rounded-lg border border-border px-2 py-1.5 text-[18px] hover:border-primary/50">Delete photo</button>
                 </form>
               </div>
             </li>
@@ -155,7 +155,7 @@ function ReviewItem({ row, back }: { row: ReviewRow; back: string }) {
             <input type="hidden" name="slug" value={row.slug} />
             <input type="hidden" name="action" value={action} />
             <input type="hidden" name="back" value={back} />
-            <button type="submit" className="h-9 rounded-lg border border-border px-3 text-sm hover:border-primary/50">{label}</button>
+            <button type="submit" className="min-h-11 rounded-lg border border-border px-3 py-1.5 text-base hover:border-primary/50">{label}</button>
           </form>
         ))}
       </div>

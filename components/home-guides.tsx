@@ -2,23 +2,23 @@ import Link from "next/link"
 
 const tools: { href: string; label: string }[] = [
   { href: "/quote-checker", label: "Quote checker" },
-  { href: "/concrete-slab-cost", label: "Concrete slab cost" },
-  { href: "/tools/concrete-slab", label: "Concrete slab calculator" },
+  { href: "/concrete-slab-cost", label: "Concrete costs" },
+  { href: "/tools/concrete-slab", label: "Concrete calculator" },
   { href: "/tools/gravel-calculator", label: "Gravel calculator" },
-  { href: "/tools/kitchen-remodel-cost-calculator", label: "Kitchen remodel cost calculator" },
-  { href: "/deck-building-cost", label: "Deck material cost" },
-  { href: "/kitchen-remodel-cost", label: "Kitchen remodel cost" },
-  { href: "/bathroom-remodel-cost", label: "Bathroom remodel cost" },
-  { href: "/roofing-cost", label: "Roofing material cost" },
+  { href: "/tools/kitchen-remodel-cost-calculator", label: "Kitchen calculator" },
+  { href: "/deck-building-cost", label: "Deck costs" },
+  { href: "/kitchen-remodel-cost", label: "Kitchen costs" },
+  { href: "/bathroom-remodel-cost", label: "Bathroom costs" },
+  { href: "/roofing-cost", label: "Roofing costs" },
 ]
 
 const guides: { href: string; label: string }[] = [
-  { href: "/guides/shed-foundation-cost", label: "Shed foundation cost" },
-  { href: "/guides/concrete-vs-asphalt-driveway", label: "Asphalt vs. concrete driveway" },
-  { href: "/guides/roof-replacement-cost-2000-sq-ft", label: "2,000 sq ft roof replacement" },
-  { href: "/guides/kitchen-remodel-cost-breakdown", label: "Kitchen remodel cost breakdown" },
-  { href: "/guides/bathroom-remodel-cost-breakdown", label: "Bathroom remodel cost breakdown" },
-  { href: "/guides/deck-boards-joists-and-cost", label: "Deck boards, joists, and cost" },
+  { href: "/guides/shed-foundation-cost", label: "Shed foundations" },
+  { href: "/guides/concrete-vs-asphalt-driveway", label: "Compare driveways" },
+  { href: "/guides/roof-replacement-cost-2000-sq-ft", label: "Roof replacement" },
+  { href: "/guides/kitchen-remodel-cost-breakdown", label: "Kitchen breakdown" },
+  { href: "/guides/bathroom-remodel-cost-breakdown", label: "Bathroom breakdown" },
+  { href: "/guides/deck-boards-joists-and-cost", label: "Deck materials" },
 ]
 
 /**
@@ -42,10 +42,10 @@ export function HomeGuides() {
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
         <div>
           <h3 className="font-display text-[22px] font-bold">Tools and cost pages</h3>
-          <ul className="mt-4 flex flex-wrap gap-2 text-[14.5px]">
+          <ul className="mt-4 flex flex-wrap gap-2 text-[16px]">
             {tools.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-medium">
+                <Link href={item.href} className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-4 py-2 font-medium">
                   {item.label}
                 </Link>
               </li>
@@ -54,10 +54,10 @@ export function HomeGuides() {
         </div>
         <div>
           <h3 className="font-display text-[22px] font-bold">Guides</h3>
-          <ul className="mt-4 flex flex-wrap gap-2 text-[14.5px]">
+          <ul className="mt-4 flex flex-wrap gap-2 text-[16px]">
             {guides.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-medium">
+                <Link href={item.href} className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-4 py-2 font-medium">
                   {item.label}
                 </Link>
               </li>

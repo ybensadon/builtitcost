@@ -101,10 +101,10 @@ export function ResultView({
             <p className="mt-1.5 text-[16px] text-ink-soft">Materials list, with the waste already counted. Prices from the {PRICE_AS_OF} price file.</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-[14.5px] font-semibold">
-          <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-white">Print list</button>
-          <button type="button" onClick={() => setShareOpen(true)} className="min-h-11 rounded-full border border-line bg-white px-5 py-2.5">Share link</button>
-          <Link href={`/${project.guideSlug}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 py-2.5">Back to the cost page</Link>
+        <div className="flex flex-wrap items-center gap-2 text-[16px] font-semibold">
+          <button type="button" onClick={() => window.print()} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-white">Print list</button>
+          <button type="button" onClick={() => setShareOpen(true)} className="min-h-12 rounded-full border border-line bg-white px-5 py-2.5">Share link</button>
+          <Link href={`/${project.guideSlug}`} className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-5 py-2.5" aria-label="Back to the cost page">View costs</Link>
         </div>
       </div>
 
@@ -162,7 +162,7 @@ export function ResultView({
                   <span className="mono text-[12px] text-ink-mute">{estimate.regionLabel} · {estimate.multiplier}×</span>
                 </p>
               </div>
-              <Link href={workspaceHref(input)} className="btn-tertiary text-[14px]">Advanced: sketch your layout</Link>
+              <Link href={workspaceHref(input)} className="btn-tertiary text-[16px]">Sketch layout</Link>
             </div>
           </section>
         </aside>
@@ -221,10 +221,10 @@ export function ResultView({
             </p>
           </Collapsed>
           <Collapsed title="Sketch and 3D preview">
-            <div className="inline-flex rounded-full bg-sand p-1 text-[14px] font-semibold">
+            <div className="inline-flex rounded-full bg-sand p-1 text-[16px] font-semibold">
               {(["sketch", "preview", "photos"] as const).map((item) => (
-                <button key={item} type="button" onClick={() => setTab(item)} className={`min-h-11 rounded-full px-4 py-1.5 ${tab === item ? "bg-white shadow-sm" : "text-ink-soft"}`}>
-                  {item === "sketch" ? "Sketch" : item === "preview" ? "3D preview" : "Photos"}
+                <button key={item} type="button" onClick={() => setTab(item)} className={`min-h-12 rounded-full px-4 py-2 ${tab === item ? "bg-white shadow-sm" : "text-ink-soft"}`} aria-label={item === "preview" ? "3D preview" : undefined}>
+                  {item === "sketch" ? "Sketch" : item === "preview" ? "3D" : "Photos"}
                 </button>
               ))}
             </div>
@@ -239,9 +239,9 @@ export function ResultView({
           </Collapsed>
           <Collapsed title="Compare quality levels">
             <div className="text-[14px] font-semibold">Finish level</div>
-            <div className="mt-2.5 grid max-w-md grid-cols-3 rounded-full bg-sand p-1 text-[14px] font-semibold">
+            <div className="mt-2.5 grid max-w-md grid-cols-3 rounded-full bg-sand p-1 text-[16px] font-semibold">
               {(["budget", "midrange", "premium"] as const).map((tier) => (
-                <button key={tier} type="button" onClick={() => setInput({ ...input, tier })} className={`min-h-11 rounded-full py-2 ${input.tier === tier ? "bg-white shadow-sm" : "text-ink-soft"}`}>
+                <button key={tier} type="button" onClick={() => setInput({ ...input, tier })} className={`min-h-12 rounded-full py-2 ${input.tier === tier ? "bg-white shadow-sm" : "text-ink-soft"}`}>
                   {tierLabel[tier]}
                 </button>
               ))}
@@ -339,7 +339,7 @@ function Cue({
           {detail}{" "}
           {href && !clamp ? <a href={href} className="font-medium text-brick underline underline-offset-2">See list</a> : null}
         </p>
-        {clamp && onMore ? <button type="button" onClick={onMore} className="mt-1 text-[13px] font-semibold text-brick">More</button> : null}
+        {clamp && onMore ? <button type="button" onClick={onMore} className="mt-1 min-h-11 text-[16px] font-semibold text-brick">More</button> : null}
       </div>
     </div>
   )

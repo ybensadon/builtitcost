@@ -22,7 +22,7 @@ export function DeletePhotoButton({ id, onDeleted }: { id: string; onDeleted: ()
 
   if (!confirming) {
     return (
-      <button type="button" onClick={() => setConfirming(true)} className="inline-flex min-h-11 items-center text-[14px] font-semibold text-brick">
+      <button type="button" onClick={() => setConfirming(true)} className="inline-flex min-h-11 items-center text-[16px] font-semibold text-brick">
         Delete photo
       </button>
     )
@@ -32,10 +32,10 @@ export function DeletePhotoButton({ id, onDeleted }: { id: string; onDeleted: ()
     <div className="grid gap-2">
       <p className="text-[14px] text-ink-soft">Delete this photo? It is removed from storage and cannot be restored.</p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={busy} onClick={() => void remove()} className="inline-flex min-h-11 items-center rounded-full bg-ink px-4 font-semibold text-white disabled:opacity-50">
+        <button type="button" disabled={busy} onClick={() => void remove()} className="inline-flex min-h-12 items-center rounded-full bg-ink px-4 py-2 text-[18px] font-semibold text-white disabled:opacity-50">
           {busy ? "Deleting…" : "Delete photo"}
         </button>
-        <button type="button" disabled={busy} onClick={() => setConfirming(false)} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-semibold">
+        <button type="button" disabled={busy} onClick={() => setConfirming(false)} className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-4 py-2 text-[18px] font-semibold">
           Keep it
         </button>
       </div>

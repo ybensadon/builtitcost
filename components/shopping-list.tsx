@@ -61,12 +61,12 @@ export function ShoppingList({
           <h2 className="font-display text-[26px] leading-none font-extrabold">Shopping list</h2>
           <span className="mono text-[12px] text-ink-mute">{lines.length} items</span>
         </div>
-        <div className="mt-4 inline-flex rounded-full bg-sand p-1 text-[13px] font-semibold">
-          <button type="button" onClick={() => onGroupBy("category")} className={`min-h-11 rounded-full px-3.5 ${groupBy === "category" ? "bg-white shadow-sm" : "text-ink-soft"}`}>By build step</button>
-          <button type="button" onClick={() => onGroupBy("aisle")} className={`min-h-11 rounded-full px-3.5 ${groupBy === "aisle" ? "bg-white shadow-sm" : "text-ink-soft"}`}>By store aisle</button>
+        <div className="mt-4 inline-flex rounded-full bg-sand p-1 text-[16px] font-semibold">
+          <button type="button" onClick={() => onGroupBy("category")} className={`min-h-12 rounded-full px-3.5 py-2 ${groupBy === "category" ? "bg-white shadow-sm" : "text-ink-soft"}`}>Build steps</button>
+          <button type="button" onClick={() => onGroupBy("aisle")} className={`min-h-12 rounded-full px-3.5 py-2 ${groupBy === "aisle" ? "bg-white shadow-sm" : "text-ink-soft"}`}>Store aisles</button>
         </div>
-        <Toggle on={showWaste} onClick={() => setShowWaste((value) => !value)}>Show the waste math on each line</Toggle>
-        <Toggle on={showOwned} onClick={onToggleOwned}>What I already own</Toggle>
+        <Toggle on={showWaste} onClick={() => setShowWaste((value) => !value)} ariaLabel="Show the waste math on each line">Show waste</Toggle>
+        <Toggle on={showOwned} onClick={onToggleOwned} ariaLabel="What I already own">Owned items</Toggle>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-6 py-2">
         {[...groups.entries()].map(([name, group]) => {
@@ -133,20 +133,20 @@ export function ShoppingList({
           <span className="text-ink-soft">If you hire out the labor <span className="block text-[12px] text-ink-mute">Not included in the total</span></span>
           <span className="mono text-right text-[14px] font-semibold">{formatMoney(laborLow)}–{formatMoney(laborHigh)}</span>
         </div>
-        <div className="mt-4 grid grid-cols-[1fr_auto_auto] gap-2 text-[14px] font-semibold">
-          <button type="button" onClick={onPrint} className="min-h-11 rounded-full bg-brick py-3 text-white shadow-[inset_0_-3px_0_rgba(0,0,0,.2)]">Print shopping list</button>
-          <button type="button" onClick={onCsv} className="min-h-11 rounded-full border border-line px-4 py-3">CSV</button>
-          <button type="button" onClick={onShare} className="min-h-11 rounded-full border border-line px-4 py-3">Link</button>
+        <div className="mt-4 grid grid-cols-[1fr_auto_auto] gap-2 text-[16px] font-semibold">
+          <button type="button" onClick={onPrint} className="min-h-[52px] rounded-full bg-brick py-3.5 text-white shadow-[inset_0_-3px_0_rgba(0,0,0,.2)]">Print list</button>
+          <button type="button" onClick={onCsv} className="min-h-[52px] rounded-full border border-line px-4 py-3.5">CSV</button>
+          <button type="button" onClick={onShare} className="min-h-[52px] rounded-full border border-line px-4 py-3.5">Link</button>
         </div>
       </div>
     </div>
   )
 }
 
-function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; storageNote?: string; children: string }) {
+function Toggle({ on, onClick, children, ariaLabel }: { on: boolean; onClick: () => void; storageNote?: string; children: string; ariaLabel?: string }) {
   return (
-    <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-2.5 text-[13.5px] text-ink-soft">
-      <button type="button" role="switch" aria-checked={on} onClick={onClick} className={`relative h-5 w-9 shrink-0 rounded-full ${on ? "bg-sage" : "bg-line"}`}>
+    <label className="mt-3 flex min-h-12 cursor-pointer items-center gap-2.5 text-[16px] text-ink-soft">
+      <button type="button" role="switch" aria-checked={on} aria-label={ariaLabel} onClick={onClick} className={`relative h-5 w-9 shrink-0 rounded-full ${on ? "bg-sage" : "bg-line"}`}>
         <span className={`absolute top-0.5 size-4 rounded-full bg-white ${on ? "right-0.5" : "left-0.5"}`} />
       </button>
       {children}

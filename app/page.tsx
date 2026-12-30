@@ -80,9 +80,9 @@ export default async function HomePage() {
               <div className="mt-4 flex flex-wrap items-center gap-2 text-[14px]">
                 <span className="mr-1 text-ink-mute">Try:</span>
                 {(["deck", "fence", "shed", "kitchen", "bathroom"] as ProjectType[]).map((type) => (
-                  <Link key={type} href={`/${projectMeta(type).guideSlug}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3.5 font-medium">{projectMeta(type).name}</Link>
+                  <Link key={type} href={`/${projectMeta(type).guideSlug}`} className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-3.5 py-2 text-[16px] font-medium">{projectMeta(type).name}</Link>
                 ))}
-                <Link href="#projects" className="inline-flex min-h-11 items-center px-3.5 font-semibold text-brick">All projects →</Link>
+                <Link href="#projects" className="inline-flex min-h-12 items-center px-3.5 font-semibold text-brick">All projects →</Link>
               </div>
               <div className="mt-6 max-w-[680px]">
                 <PhotoStartEntry />
@@ -159,10 +159,10 @@ export default async function HomePage() {
               )
             })}
           </div>
-          <div className="mt-8 flex flex-wrap gap-2 text-[14.5px]">
+          <div className="mt-8 flex flex-wrap gap-2 text-[16px]">
             <span className="mr-1 py-2 text-ink-mute">Also:</span>
             {projectList.filter((project) => !tiles.some((tile) => tile.type === project.type)).map((project) => (
-              <Link key={project.type} href={`/${project.guideSlug}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 font-medium">{project.name}</Link>
+              <Link key={project.type} href={`/${project.guideSlug}`} className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-4 py-2 font-medium">{project.name}</Link>
             ))}
           </div>
         </section>
@@ -201,7 +201,7 @@ export default async function HomePage() {
                 <div className="text-[13px] font-semibold tracking-[.1em] text-brick uppercase">From the library</div>
                 <h2 className="mt-1.5 font-display text-[38px] leading-[1.05] font-extrabold lg:text-[46px]">Start from a list that is already built</h2>
               </div>
-              <Link href="/estimates" className="btn-tertiary">All sample estimates →</Link>
+              <Link href="/estimates" className="btn-tertiary">All estimates →</Link>
             </div>
             <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
               {published.map((item) => (

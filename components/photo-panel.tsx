@@ -150,7 +150,7 @@ export function PhotoPanel({
             ))}
           </select>
         </label>
-        <label className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-border px-3 text-sm">
+        <label className="inline-flex min-h-10 cursor-pointer items-center rounded-lg border border-border px-3 py-2 text-base">
           Choose files
           <input
             className="sr-only"
@@ -190,7 +190,7 @@ export function PhotoPanel({
             The photos are saved. Add OPENAI_API_KEY or ANTHROPIC_API_KEY to read them. You can still type the room size, or look at a sample review that is not based on your photos.
           </p>
           <Button type="button" className="mt-2" variant="outline" onClick={() => openAnalysis(sampleKitchenAnalysis(), true)}>
-            Review a sample analysis
+            View sample
           </Button>
         </div>
       ) : null}
@@ -349,7 +349,7 @@ function AnalysisReview(props: {
           </ul>
         </fieldset>
       ) : null}
-      <Button type="button" onClick={props.onApply}>Apply selected values</Button>
+      <Button type="button" onClick={props.onApply}>Apply values</Button>
     </div>
   )
 }

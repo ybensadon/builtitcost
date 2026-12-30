@@ -37,8 +37,8 @@ npm run db:seed
 ## Workspace
 
 - **Sketch.** Draw rooms on a one-foot grid or type length and width. Mark doors and windows. Export a PNG. “Use the sketch for areas and wall lengths” feeds the materials list.
-- **Materials & cost.** Net quantity, waste, quantity with waste, unit, unit price, and line total. Edit quantities, swap a material or tier, remove a line, or add one. Export CSV.
-- **Preview.** Drag to orbit a simple 3D room. Finish colors are visual. “Use this floor finish in the materials list” updates the flooring line.
+- **Materials.** Net quantity, waste, quantity with waste, unit, unit price, and line total. Edit quantities, swap a material or tier, remove a line, or add one. Export CSV.
+- **Preview.** Drag to orbit a simple 3D room. Finish colors are visual. “Use flooring” updates the flooring line.
 - **Plan.** Permits to check, tools, step order, and a timeline.
 
 **Publish page** saves the estimate and opens a URL such as `/estimates/kitchen-remodel-168-sq-ft-mid-range-austin-tx-b3n8q`. The page is server-rendered with its own title, description, canonical URL, JSON-LD, and an Open Graph image that includes the material total and a dimensioned sketch. Thin estimates stay reachable but are marked `noindex`.
@@ -47,7 +47,7 @@ The public page draws the floor plan and isometric preview from the saved dimens
 
 There is no account on the estimate itself. Do not put your name, email, or phone number in room names or custom lines. A draft of an unpublished project stays in this browser’s `localStorage`.
 
-**Customize this estimate** copies a public page into the workspace. Publishing again creates a new page.
+**Price mine** copies a public page into the workspace. Publishing again creates a new page.
 
 Hubs: `/estimates`, a guide for each project type (full remodels and everyday jobs such as fences, slabs, and countertops), `/locations`, `/sitemap.xml`, and `/robots.txt` (`/workspace` is disallowed).
 
@@ -68,7 +68,7 @@ Authorization: Bearer {CONTRACTOR_DIRECTORY_API_KEY}
 { "contractors": [{ "id": "abc", "name": "Registered business name", "trade": "Kitchen remodeling", "areaLabel": "Austin, TX", "rating": 4.6, "reviewCount": 80, "phone": "", "website": "" }] }
 ```
 
-**Get quotes from local pros** stores a name, email, optional phone, and note on the `QuoteRequest` table, tied to the estimate slug. The row is not rendered on the public page and is not emailed. BuildItCost does not send the lead to a contractor by itself.
+**Request quotes** stores a name, email, optional phone, and note on the `QuoteRequest` table, tied to the estimate slug. The row is not rendered on the public page and is not emailed. BuildItCost does not send the lead to a contractor by itself.
 
 ## Photo analysis
 

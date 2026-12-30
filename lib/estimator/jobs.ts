@@ -108,6 +108,8 @@ export interface CatalogOption {
 export interface CatalogChoice {
   id: string
   label: string
+  /** Accessible name when the visible label is shortened. */
+  ariaLabel?: string
   /** One-line published price hint, or empty. */
   hint: string
 }
@@ -167,8 +169,8 @@ export function getJobCatalog(job: EstimatorJobId): JobCatalog {
           label: "Roof decking",
           default: "none",
           choices: [
-            { id: "none", label: "Keep the decking", hint: "" },
-            { id: "replace", label: "Replace all decking", hint: "$2 to $5 per sq ft installed" },
+            { id: "none", label: "Keep", ariaLabel: "Keep the decking", hint: "" },
+            { id: "replace", label: "Replace", ariaLabel: "Replace all decking", hint: "$2 to $5 per sq ft installed" },
           ],
         },
       ],
@@ -204,8 +206,8 @@ export function getJobCatalog(job: EstimatorJobId): JobCatalog {
           label: "Subfloor",
           default: "none",
           choices: [
-            { id: "none", label: "Keep the subfloor", hint: "" },
-            { id: "replace", label: "Replace the subfloor", hint: "$2.20 to $4.75 per sq ft" },
+            { id: "none", label: "Keep", ariaLabel: "Keep the subfloor", hint: "" },
+            { id: "replace", label: "Replace", ariaLabel: "Replace the subfloor", hint: "$2.20 to $4.75 per sq ft" },
           ],
         },
       ],
@@ -232,7 +234,7 @@ export function getJobCatalog(job: EstimatorJobId): JobCatalog {
         default: "walls-trim-ceiling",
         choices: [
           { id: "walls", label: "Walls only", hint: "" },
-          { id: "walls-trim-ceiling", label: "Walls, trim and ceiling", hint: "" },
+          { id: "walls-trim-ceiling", label: "All surfaces", ariaLabel: "Walls, trim and ceiling", hint: "" },
         ],
       },
       {
