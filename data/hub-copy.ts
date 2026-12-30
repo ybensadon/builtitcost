@@ -72,13 +72,13 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   deck: {
     heading: "A new deck, or new boards on the old frame",
     paragraphs: [
-      "This page is a materials list for a new deck — boards, joists, and hardware. It prices a new deck, not replacement boards on a frame you already have. If you are replacing boards on an existing frame, use [[hub:deck-board-cost]]. Published installed ranges for pine, cedar, and composite are on [[guide:wood-vs-composite-deck]] and [[guide:deck-boards-joists-and-cost]]. Footings under the posts are on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall at the grade change? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]].",
+      "This page is a materials list for a new deck — boards, joists, and hardware. It prices a new deck, not replacement boards on a frame you already have. If you are replacing boards on an existing frame, use [[hub:deck-board-cost]]. Published installed ranges for pine, cedar, and composite are on [[guide:wood-vs-composite-deck]] and [[guide:deck-boards-joists-and-cost]]. Footings under the posts are on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall at the grade change? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]]. For one complete build, see the [[guide:12x16-deck-cost|12x16 deck sample job]].",
     ],
   },
   decking: {
     heading: "Replacing deck boards on an existing frame",
     paragraphs: [
-      "This page prices new boards on a frame you already have. It does not price a new deck. For a new deck, including joists and posts, use [[hub:deck-building-cost]]. Published installed ranges, and a 16×12 board count, are on [[guide:deck-boards-joists-and-cost]].",
+      "This page prices new boards on a frame you already have. It does not price a new deck. For a new deck, including joists and posts, use [[hub:deck-building-cost]]. Published installed ranges, and a 16×12 board count, are on [[guide:deck-boards-joists-and-cost]]. If the frame also needs replacing, compare that repair with [[guide:12x16-deck-cost|the cost of building a new 12x16 deck]].",
     ],
   },
   kitchen: {

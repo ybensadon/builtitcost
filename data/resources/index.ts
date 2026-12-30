@@ -88,7 +88,7 @@ const projectGuides: Record<ProjectType, string[]> = {
   flooring: ["1000-sq-ft-lvp-flooring-cost", "lvp-vs-laminate-vs-hardwood", "how-to-read-a-quote"],
   painting: ["what-to-look-for-in-a-painting-quote", "1500-sq-ft-interior-painting-cost", "interior-painting-cost-by-room", "interior-paint-planning", "drywall-cost-and-quantities"],
   drywall: ["cost-to-drywall-a-12x12-room", "drywall-cost-and-quantities", "interior-paint-planning"],
-  deck: ["what-to-look-for-in-a-deck-quote", "wood-vs-composite-deck", "deck-boards-joists-and-cost"],
+  deck: ["12x16-deck-cost", "what-to-look-for-in-a-deck-quote", "wood-vs-composite-deck", "deck-boards-joists-and-cost"],
   roofing: ["metal-roof-vs-shingles-cost", "roof-replacement-cost-2000-sq-ft", "what-to-look-for-in-a-roofing-quote", "how-to-read-a-quote", "permit-basics"],
   basement: ["cost-to-add-a-bathroom-in-basement", "1000-sq-ft-basement-finishing-cost", "basement-finishing-permit-and-code-guide", "drywall-cost-and-quantities", "permit-basics", "basement-egress-window-cost"],
   fence: ["what-to-look-for-in-a-fence-quote", "wood-fence-cost-per-foot", "plan-a-wood-fence", "permit-basics"],

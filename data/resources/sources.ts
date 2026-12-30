@@ -1005,6 +1005,7 @@ export const sources: Source[] = [
     published: "Updated October 21, 2026",
     accessed: "December 28, 2026",
   },
+  { id: "bls-oews-carpenters-metro-2025", name: "BLS Occupational Employment and Wage Statistics, May 2025, carpenters (SOC 47-2031), hourly median wage by metro area", url: "https://www.bls.gov/oes/special-requests/oesm25ma.zip", published: "May 2025 estimates", accessed: "December 13, 2026" },
 ]
 
 const byId = new Map(sources.map((source) => [source.id, source]))
