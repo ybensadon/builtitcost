@@ -9,13 +9,13 @@ const tools: { href: string; label: string; name: string }[] = [
   { href: "/deck-building-cost", label: "Deck materials", name: "Deck material cost" },
   { href: "/kitchen-remodel-cost", label: "Kitchen remodel", name: "Kitchen remodel cost" },
   { href: "/bathroom-remodel-cost", label: "Bathroom remodel", name: "Bathroom remodel cost" },
-  { href: "/roofing-cost", label: "Roofing materials", name: "Roofing material cost" },
+  { href: "/roofing-cost", label: "Roof cost", name: "Roofing material cost" },
 ]
 
 const guides: { href: string; label: string; name: string }[] = [
-  { href: "/guides/shed-foundation-cost", label: "Foundation cost", name: "Shed foundation cost" },
-  { href: "/guides/concrete-vs-asphalt-driveway", label: "Driveway cost", name: "Asphalt vs. concrete driveway cost" },
-  { href: "/guides/roof-replacement-cost-2000-sq-ft", label: "Replacement cost", name: "2,000 sq ft roof replacement cost" },
+  { href: "/guides/shed-foundation-cost", label: "Shed foundation", name: "Shed foundation cost" },
+  { href: "/guides/concrete-vs-asphalt-driveway", label: "Compare driveways", name: "Asphalt vs. concrete driveway cost" },
+  { href: "/guides/roof-replacement-cost-2000-sq-ft", label: "Roof replacement", name: "2,000 sq ft roof replacement cost" },
   { href: "/guides/kitchen-remodel-cost-breakdown", label: "Kitchen breakdown", name: "Kitchen remodel cost breakdown" },
   { href: "/guides/bathroom-remodel-cost-breakdown", label: "Bathroom breakdown", name: "Bathroom remodel cost breakdown" },
   { href: "/guides/deck-boards-joists-and-cost", label: "Deck boards", name: "Deck boards, joists, and cost" },
