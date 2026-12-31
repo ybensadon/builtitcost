@@ -4,7 +4,7 @@ export const whatToLookForInARetainingWallQuote: GuideDef = {
   "slug": "what-to-look-for-in-a-retaining-wall-quote",
   "title": "What to look for in a retaining wall quote",
   "description": "A retaining wall quote checklist: wall height, footing, drainage, excavation, removal, delivery, engineering, and permits, with AI-assisted cost estimates.",
-  "dek": "Two retaining wall bids can name the same length and material and still leave out different work. Use this checklist to compare the wall itself, the work behind and below it, and the permit and delivery lines. Prices are AI-assisted planning estimates drawn from the cited sources, not quotes.",
+  "dek": "Two retaining wall bids can name the same length and material and still leave out different work. Use this checklist to compare the wall itself, the work behind and below it, and the permit and delivery lines. Published ranges are the cited sources' figures. BuildItCost's own estimates on this page are AI-assisted planning estimates, not quotes.",
   "updated": "December 31, 2026",
   "projectTypes": [
     "retaining",
@@ -40,7 +40,7 @@ export const whatToLookForInARetainingWallQuote: GuideDef = {
     },
     {
       "question": "How much does retaining wall drainage cost?",
-      "answer": "HomeGuide's general retaining wall guide prices a French drain at $10–$85+ per linear foot, and its concrete retaining wall guide at $10–$30. Its timber guide puts a full drainage system at $200–$1,500. These are AI-assisted planning estimates from published ranges. Ask whether the drain is already inside the wall's per-foot price. [[homeguide-retaining]] [[homeguide-retaining-concrete]] [[homeguide-retaining-timber]]"
+      "answer": "HomeGuide's general retaining wall guide prices a French drain at $10–$85+ per linear foot, and its concrete retaining wall guide at $10–$30. Its timber guide puts a full drainage system at $200–$1,500. These are HomeGuide's published ranges. Ask whether the drain is already inside the wall's per-foot price. [[homeguide-retaining]] [[homeguide-retaining-concrete]] [[homeguide-retaining-timber]]"
     },
     {
       "question": "Does a retaining wall contractor include the permit?",
@@ -58,7 +58,7 @@ export const whatToLookForInARetainingWallQuote: GuideDef = {
   "blocks": [
     {
       "type": "p",
-      "text": "HomeGuide's January 16, 2026 retaining wall guide prices a wall at $35–$65 per square foot of wall face, materials and labor included. That is an AI-assisted planning estimate as used here: a reference for comparing bids, not a price for your yard. Drainage, footings, permits, and engineering may or may not be inside a per-foot price, so ask each contractor to itemize them. [[homeguide-retaining]]"
+      "text": "HomeGuide's January 16, 2026 retaining wall guide prices a wall at $35–$65 per square foot of wall face, materials and labor included. That is HomeGuide's published range, a reference for comparing bids, not a price for your yard. Drainage, footings, permits, and engineering may or may not be inside a per-foot price, so ask each contractor to itemize them. [[homeguide-retaining]]"
     },
     {
       "type": "h2",
@@ -66,7 +66,7 @@ export const whatToLookForInARetainingWallQuote: GuideDef = {
     },
     {
       "type": "table",
-      "caption": "Retaining wall quote lines and published prices. AI-assisted planning estimates, not quotes",
+      "caption": "Retaining wall quote lines and published prices from HomeGuide and Angi",
       "headers": [
         "Line",
         "What the quote should say",

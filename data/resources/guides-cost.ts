@@ -543,14 +543,14 @@ export const costGuides: GuideDef[] = [
     title: "Concrete cost per cubic yard",
     description:
       "Concrete cost per cubic yard: $119–$147 delivered per HomeGuide, plus short-load fees, with worked costs for 4 and 6 inch slabs and bagged concrete.",
-    dek: "HomeGuide puts delivered concrete at $119–$147 per cubic yard. For an order under 10 cubic yards, it adds a short-load charge of $53 per yard. The tables below turn those rates into costs for common slab sizes. All dollar figures are AI-assisted planning estimates, not quotes.",
+    dek: "HomeGuide puts delivered concrete at $119–$147 per cubic yard. For an order under 10 cubic yards, it adds a short-load charge of $53 per yard. The tables below turn those rates into costs for common slab sizes. HomeGuide's ranges are HomeGuide's published figures. The slab-size costs calculated from those rates are AI-assisted planning estimates, not quotes.",
     updated: "December 31, 2026",
     projectTypes: ["concrete", "driveway", "patio"],
     toolSlugs: ["concrete-slab", "cubic-yard-converter"],
     related: ["bags-vs-ready-mix", "concrete-slab-and-gazebo-pad", "20x20-concrete-slab-cost", "concrete-patio-cost", "what-to-look-for-in-a-concrete-quote"],
     sources: ["homeguide-concrete", "homeguide-concrete-slab", "quikrete-1101", "bls-oews-cement"],
     faq: [
-      { question: "How much is a yard of concrete?", answer: "HomeGuide's January 6, 2026 price page says most homeowners pay $119–$147 per cubic yard, including delivery up to 20 miles. With the $53 per yard short-load charge, that becomes $172–$200 per yard. These are AI-assisted planning estimates. [[homeguide-concrete]]" },
+      { question: "How much is a yard of concrete?", answer: "HomeGuide's January 6, 2026 price page says most homeowners pay $119–$147 per cubic yard, including delivery up to 20 miles. With the $53 per yard short-load charge, that becomes $172–$200 per yard. Those are HomeGuide's published figures. [[homeguide-concrete]]" },
       { question: "Why does the headline say $172 when the table says $147?", answer: "HomeGuide lists a base of $119–$147 per yard and says a short load adds $53 per yard, “or about $172 per yard.” $119 + $53 = $172. Adding $53 to the top of the base gives $200. [[homeguide-concrete]]" },
       { question: "How much does a cubic yard of concrete cover?", answer: "A cubic yard is 27 cubic feet. At 4 inches thick, one yard covers 81 square feet; at 6 inches, it covers 54 square feet. Those figures are before waste." },
       { question: "How many bags replace a yard?", answer: "QUIKRETE No. 1101 yields about 0.60 cubic feet from an 80 lb bag, so 45 bags make a cubic yard before waste. At BuildItCost's November 2026 mid-range price of $6.75 per 80 lb bag, 45 bags cost $303.75, an AI-assisted planning estimate. [[quikrete-1101]]" },
@@ -558,7 +558,7 @@ export const costGuides: GuideDef[] = [
       { question: "Does the price per yard include pouring the concrete?", answer: "HomeGuide's $119–$147 per cubic yard includes delivery up to 20 miles. It lists pouring plain concrete separately at $5–$10 per square foot. Ask the supplier or contractor to list delivery, pouring, and finishing as separate lines. [[homeguide-concrete]]" },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide's concrete price page, written January 6, 2026 and still showing the same figures when checked on December 31, 2026, says most homeowners pay $119–$147 per cubic yard with delivery up to 20 miles. The same page cites the NRMCA at $108 per yard on average. A full 10 yard truck, with delivery, is $1,169–$1,444. Every dollar amount on this page is an AI-assisted planning estimate, not a quote. [[homeguide-concrete]]" },
+      { type: "p", text: "HomeGuide's concrete price page, written January 6, 2026, says most homeowners pay $119–$147 per cubic yard with delivery up to 20 miles. The same page cites the NRMCA at $108 per yard on average. A full 10 yard truck, with delivery, is $1,169–$1,444. HomeGuide's ranges on this page are HomeGuide's published figures. BuildItCost's own calculated figures, including the slab-size cost table and the price-file amounts, are AI-assisted planning estimates, not quotes. [[homeguide-concrete]]" },
       { type: "h2", text: "Concrete cost by slab size" },
       {
         type: "table",
