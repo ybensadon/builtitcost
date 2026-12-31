@@ -3,6 +3,8 @@ import { glossary } from "@/data/resources"
 import { glossaryAnchor } from "@/components/resources/blocks"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { TOOLS_UPDATED } from "@/lib/dates"
+import { webPageLd } from "@/lib/jsonld"
 import { guidesShareImages } from "@/lib/share-image"
 
 const description =
@@ -20,6 +22,7 @@ export default function GlossaryPage() {
     <>
       <SiteHeader />
       <main className="mx-auto grid max-w-3xl gap-8 px-4 py-10">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: "Glossary", path: "/guides/glossary", modified: TOOLS_UPDATED })) }} />
         <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/guides", label: "Guides" }, { label: "Glossary" }]} />
         <header>
           <h1 className="text-4xl">Glossary</h1>

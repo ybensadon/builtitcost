@@ -17,6 +17,8 @@ import { formatMoney, formatQty } from "@/lib/format"
 import { getEstimate } from "@/lib/estimates-store"
 import { planningPlaces, startInput, typicalSizeRow } from "@/lib/planning"
 import type { ProjectType } from "@/lib/types"
+import { HOME_AND_TOOLS_INDEX_UPDATED } from "@/lib/dates"
+import { webPageLd } from "@/lib/jsonld"
 
 const headline = "Project cost calculator: materials and labor"
 const description =
@@ -67,6 +69,7 @@ export default async function HomePage() {
     <>
       <SiteHeader />
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: headline, path: "/", modified: HOME_AND_TOOLS_INDEX_UPDATED })) }} />
         {visualizerEnabled() ? <HomeSavedBar /> : null}
         <section className="relative overflow-hidden">
           <div className="blueprint absolute inset-0 opacity-60 [mask-image:linear-gradient(180deg,#000_30%,transparent)]" />

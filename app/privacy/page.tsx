@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <InfoPage title="Privacy" crumb="Privacy" lede={`What ${SITE_NAME} keeps, where it goes, and how to ask for something to be removed.`} showDisclaimer={false}>
+    <InfoPage title="Privacy" crumb="Privacy" path="/privacy" lede={`What ${SITE_NAME} keeps, where it goes, and how to ask for something to be removed.`} showDisclaimer={false}>
       <h2>No account, no sign-up</h2>
       <p>
         You do not need an account. The site does not ask for your name or email to build an estimate, and it does not send what you type to a contractor marketplace.

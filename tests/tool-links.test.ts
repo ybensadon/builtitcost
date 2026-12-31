@@ -249,6 +249,7 @@ describe("tool pages", () => {
       expect(ld.url, tool.slug).toMatch(new RegExp(`${tool.href}$`))
       expect(ld.applicationCategory).toBe("UtilitiesApplication")
       expect(ld.offers).toEqual({ "@type": "Offer", price: "0", priceCurrency: "USD" })
+      expect(ld.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(ld.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     }
     for (const tool of toolList) expect(navToolBySlug(tool.slug)?.title).toBe(tool.title)

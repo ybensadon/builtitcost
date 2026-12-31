@@ -12,7 +12,6 @@ import { getEstimate, listLocations, listRelated } from "@/lib/estimates-store"
 import { isIndexedLocation } from "@/lib/location-index"
 import { estimatesShareImages } from "@/lib/share-image"
 import { shortCrumb } from "@/lib/size-label"
-import { formatDisplayDate } from "@/lib/dates"
 import { organizationNode } from "@/lib/jsonld"
 import { OWNER_NAME, siteUrl } from "@/lib/site"
 
@@ -153,7 +152,6 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
           This estimate is private: anyone with the link can open it, but it is not listed on the site or in search results.
         </p>
       ) : null}
-      <p className="no-print -mt-4 text-sm text-muted-foreground">Updated {formatDisplayDate(estimate.updatedAt)}</p>
       <ResultView
         initialInput={estimate.input}
         narrative={estimate.narrative}

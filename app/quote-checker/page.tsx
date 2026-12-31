@@ -11,6 +11,8 @@ import { PER_UNIT_RANGES } from "@/data/estimator/per-unit-ranges"
 import { QUOTE_CHECKLIST, QUOTE_RED_FLAGS } from "@/lib/quote-check"
 import { formatMoney } from "@/lib/format"
 import { quoteCheckerFaqs } from "@/lib/quote-faq"
+import { TOOLS_UPDATED } from "@/lib/dates"
+import { webPageLd } from "@/lib/jsonld"
 import { defaultShareImages } from "@/lib/share-image"
 
 const description =
@@ -33,6 +35,7 @@ export default function QuoteCheckerPage(props: {
     <>
       <SiteHeader />
       <main className="mx-auto grid min-w-0 max-w-[1280px] gap-8 px-5 lg:px-10 py-10 [&>*]:min-w-0">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: "Check a contractor quote", path: "/quote-checker", modified: TOOLS_UPDATED })) }} />
         <div className="no-print">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Quote checker" }]} />
         </div>
