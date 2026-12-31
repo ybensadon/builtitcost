@@ -4,11 +4,11 @@
  *
  * Rules kept here (each has a test in tests/estimator-ui.test.ts):
  * - No default size is ever shown as if the visitor entered it (section 15.3 conflict 1). The size box starts
- *   empty, and canEstimate() is false until the visitor types a size, uses a helper, follows a link with a size,
- *   or comes back to inputs they saved themselves. Until then the result slot shows the catalog's sourced
- *   national per-unit range (referenceRange()).
+ *  empty, and canEstimate() is false until the visitor types a size, uses a helper, follows a link with a size,
+ *  or comes back to inputs they saved themselves. Until then the result slot shows the catalog's sourced
+ *  national per-unit range (referenceRange()).
  * - Unsourced details never reach the engine and never move the number. They show only as display-only
- *   "Possible extras (not in the range)" lines with no dollar figure (possibleExtras()).
+ *  "Possible extras (not in the range)" lines with no dollar figure (possibleExtras()).
  */
 import type { CatalogOption, JobCatalog } from "./jobs"
 import type { EstimateResult, RoomTypeKey } from "./types"
@@ -740,7 +740,7 @@ export function shareSummary(result: Pick<EstimateResult, "low" | "high" | "size
   const what = result.option ? ", " + result.option.label.toLowerCase() : ""
   return (
     phrase.charAt(0).toUpperCase() + phrase.slice(1) + " estimate: " + money(result.low) + "–" + money(result.high) +
-    " installed, about " + result.size.display + what + ". AI-assisted estimate, not a quote.\n" + url
+    " installed, about " + result.size.display + what + ". Planning estimate, not a quote.\n" + url
   )
 }
 

@@ -10,7 +10,7 @@ export function DiyPanel({ type }: { type: ProjectType }) {
   const verdict = diyVerdict(questions, answers)
   return (
     <section id="diy" className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm lg:p-7">
-      <h2 className="font-display text-[26px] font-bold">Can I DIY this?</h2>
+      <h2 className="font-display text-[26px] font-bold">Could you do it yourself?</h2>
       <p className="mt-1 text-[14.5px] text-ink-soft">Yes or no, from this project’s plan, permit note, and watch-outs. Nothing you answer is stored or sent.</p>
       <ol className="mt-5 space-y-4">
         {questions.map((question, index) => (

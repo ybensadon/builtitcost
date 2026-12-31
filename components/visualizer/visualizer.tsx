@@ -413,7 +413,7 @@ export function Visualizer({
             <p className="range-sub">{estimate.sub}</p>
             <div className="badges">
               <span className={"badge " + estimate.badgeLevel}><span className="bd" />{estimate.badgeText}</span>
-              <span className="badge ai">AI-assisted estimate</span>
+              <span className="badge ai">planning estimate</span>
             </div>
             <p className="fine">
               Previews don&apos;t change the estimate.{" "}

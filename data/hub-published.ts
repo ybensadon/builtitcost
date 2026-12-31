@@ -6,7 +6,7 @@ interface HubFaq {
 }
 
 export const PUBLISHED_NOTE =
-  "Ranges marked “published” are copied from the named source on the date shown. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote."
+  "Ranges marked “published” are copied from the named source on the date shown. Any figure BuildItCost calculates is a planning estimate, not a quote."
 
 export const laundryBlocks: Block[] = [
   {

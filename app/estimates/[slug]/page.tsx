@@ -14,6 +14,9 @@ import { estimatesShareImages } from "@/lib/share-image"
 import { shortCrumb } from "@/lib/size-label"
 import { organizationNode } from "@/lib/jsonld"
 import { OWNER_NAME, siteUrl } from "@/lib/site"
+import { optionsHrefFor } from "@/lib/options"
+import { buildMetaDescription } from "@/lib/content"
+import { computeEstimate } from "@/lib/estimate"
 
 export async function generateStaticParams() {
   try {
@@ -31,15 +34,16 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     const estimate = await getEstimate(slug)
     if (!estimate || estimate.unpublishedAt) notFound()
     const listed = estimateIsSearchIndexed(estimate)
+    const computed = computeEstimate(estimate.input)
     return {
       // Titles are 60 characters or fewer already, so the " · BuildItCost" suffix is skipped.
       title: { absolute: estimate.title },
-      description: estimate.metaDescription,
+      description: buildMetaDescription(estimate.input, computed),
       alternates: { canonical: `/estimates/${estimate.slug}` },
       robots: listed ? { index: true, follow: true } : { index: false, follow: true },
       openGraph: {
         title: estimate.title,
-        description: estimate.metaDescription,
+        description: buildMetaDescription(estimate.input, computeEstimate(estimate.input)),
         url: `/estimates/${estimate.slug}`,
         type: "article",
         images: estimatesShareImages,
@@ -119,7 +123,7 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
       {
         "@type": "Article",
         headline: estimate.title,
-        description: estimate.metaDescription,
+        description: buildMetaDescription(estimate.input, computeEstimate(estimate.input)),
         datePublished: estimate.createdAt,
         dateModified: estimate.updatedAt,
         author: { "@type": "Person", name: OWNER_NAME, url: `${siteUrl()}/about` },
@@ -161,14 +165,14 @@ async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getE
       <section className="no-print rounded-2xl bg-primary px-5 py-5 text-primary-foreground">
         <h2 className="text-2xl text-primary-foreground">Use this as a starting point</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-primary-foreground/80">
-          Price mine copies the quantities into the workspace. Start estimate if this size or city is not yours. Either way, a new publish gets a new page.
+          Price mine copies the quantities into the workspace. See options opens the comparison for this project. Either way, a new publish gets a new page.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href={`/workspace?from=${estimate.slug}`} className="inline-flex min-h-12 items-center rounded-lg bg-white px-4 py-2 text-base font-medium text-primary" aria-label="Customize this estimate">
             Price mine
           </Link>
-          <Link href={`/workspace?type=${estimate.projectType}`} className="inline-flex min-h-12 items-center rounded-lg border border-white/40 px-4 py-2 text-base font-medium" aria-label="Start your own estimate">
-            Start estimate
+          <Link href={optionsHrefFor(estimate.projectType)} className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg border border-white/40 px-4 py-2 text-base font-medium" aria-label="See options for this project">
+            See options
           </Link>
         </div>
       </section>

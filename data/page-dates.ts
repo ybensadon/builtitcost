@@ -17,6 +17,7 @@ export const PAGE_CREATED: Readonly<Record<string, string>> = {
   "/deck-building-cost": "2026-11-22",
   "/driveway-cost": "2026-11-22",
   "/drywall-cost": "2026-11-22",
+  "/estimate": "2026-12-14",
   "/estimates": "2026-11-22",
   "/fence-cost": "2026-11-22",
   "/flooring-cost": "2026-11-22",

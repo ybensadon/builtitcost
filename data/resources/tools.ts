@@ -722,7 +722,7 @@ export const toolList: ToolDef[] = [
     name: "Kitchen remodel cost calculator",
     title: "Kitchen remodel cost calculator",
     description:
-      "Kitchen remodel cost calculator: 2026 estimate by size, tier, and state, with materials, labor, permits, and contingency. AI-assisted, not a quote.",
+      "Kitchen remodel cost calculator: 2026 estimate by size, tier, and state, with materials, labor, permits, and contingency. Planning estimate, not a quote.",
     summary: "Materials, labor, permits, and a contingency for a kitchen remodel, adjusted by state.",
     updated: CALCULATOR_LINKS_UPDATED,
     diagram: "none",
@@ -826,7 +826,7 @@ export const toolList: ToolDef[] = [
       plumbingRelocation: "no",
     },
     tips: [
-      "AI-assisted planning estimate from cited public sources, not a quote. Get written bids before you sign.",
+      "Planning estimate from cited public sources, not a quote. Get written bids before you sign.",
       "The form opens on the same kitchen as the mid-range typical row on the kitchen remodel cost page: 168 sq ft, island, new cabinets, national prices. Materials ($20,678.21) and labor ($21,000–$31,080) match that page; permits and a 5% contingency are added on top.",
       "Materials use the November 2026 national price file at one unit price per tier, so low, likely, and high are the same. Only labor moves with the state.",
       "Layout only changes the island here. The cabinet run comes from 42% of the room perimeter unless you type your own run, which is the better choice for a galley, L-shape, or U-shape you have measured.",
@@ -843,7 +843,7 @@ export const toolList: ToolDef[] = [
       },
       {
         question: "Is this a quote?",
-        answer: "No. It is an AI-assisted planning estimate from cited public sources, not a quote. A contractor prices your actual room, the condition behind the walls, and local rules.",
+        answer: "No. It is a planning estimate from cited public sources, not a quote. A contractor prices your actual room, the condition behind the walls, and local rules.",
       },
       {
         question: "Why is labor $21,000–$31,080 here and not HomeGuide’s $2,300–$7,500 or Angi’s 25 percent?",

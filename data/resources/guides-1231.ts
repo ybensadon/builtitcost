@@ -3,8 +3,8 @@ import type { GuideDef } from "@/data/resources/types"
 export const whatToLookForInARetainingWallQuote: GuideDef = {
   "slug": "what-to-look-for-in-a-retaining-wall-quote",
   "title": "What to look for in a retaining wall quote",
-  "description": "A retaining wall quote checklist: wall height, footing, drainage, excavation, removal, delivery, engineering, and permits, with AI-assisted cost estimates.",
-  "dek": "Two retaining wall bids can name the same length and material and still leave out different work. Use this checklist to compare the wall itself, the work behind and below it, and the permit and delivery lines. Published ranges are the cited sources' figures. BuildItCost's own estimates on this page are AI-assisted planning estimates, not quotes.",
+  "description": "A retaining wall quote checklist: wall height, footing, drainage, excavation, removal, delivery, engineering, and permits, with cost estimates.",
+  "dek": "Two retaining wall bids can name the same length and material and still leave out different work. Use this checklist to compare the wall itself, the work behind and below it, and the permit and delivery lines. Published ranges are the cited sources' figures. BuildItCost's own estimates on this page are planning estimates, not quotes.",
   "updated": "December 31, 2026",
   "projectTypes": [
     "retaining",
@@ -147,11 +147,11 @@ export const whatToLookForInARetainingWallQuote: GuideDef = {
     },
     {
       "type": "p",
-      "text": "BuildItCost's mid-range estimate for a 40 foot by 3 foot wall at national prices is $2,861.29 for block, cap, drain pipe, gravel, and fabric, plus a separate labor range of $2,160–$3,600. Combined, that is $5,021.29–$6,461.29. These are AI-assisted planning estimates, not quotes. The materials list covers a garden wall and doesn't include excavation, removal of an old wall, permits, or engineering."
+      "text": "BuildItCost's mid-range estimate for a 40 foot by 3 foot wall at national prices is $2,861.29 for block, cap, drain pipe, gravel, and fabric, plus a separate labor range of $2,160–$3,600. Combined, that is $5,021.29–$6,461.29. These are planning estimates, not quotes. The materials list covers a garden wall and doesn't include excavation, removal of an old wall, permits, or engineering."
     },
     {
       "type": "table",
-      "caption": "BuildItCost national unit prices for retaining wall materials, November 2026. AI-assisted planning estimates, not quotes",
+      "caption": "BuildItCost national unit prices for retaining wall materials, November 2026. Planning estimates, not quotes",
       "headers": [
         "Material",
         "Budget",

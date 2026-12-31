@@ -4,6 +4,7 @@ import { WorkspaceLoader } from "@/components/workspace/loader"
 
 export const metadata = {
   title: "Project workspace",
+  description: "Sketch your project, compare quality levels, and see materials and labor costs. Share your plan before you spend.",
   robots: { index: false, follow: false },
 }
 

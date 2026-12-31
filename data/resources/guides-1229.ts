@@ -28,7 +28,7 @@ export const deckCost12x16: GuideDef = {
   "faq": [
     {
       "question": "How much does a 12x16 deck cost?",
-      "answer": "HomeGuide's February 10, 2026 size table lists a 12×16 pressure-treated pine deck attached to a one-story home at $4,800–$9,600 installed. BuildItCost's own AI-assisted planning estimate, including railing on three sides, is $5,718.40–$7,638.40 for pressure-treated pine and $11,220.85–$14,292.85 for mid-range composite. Neither includes stairs, a permit, or site work. [[homeguide-deck]]"
+      "answer": "HomeGuide's February 10, 2026 size table lists a 12×16 pressure-treated pine deck attached to a one-story home at $4,800–$9,600 installed. BuildItCost's own planning estimate, including railing on three sides, is $5,718.40–$7,638.40 for pressure-treated pine and $11,220.85–$14,292.85 for mid-range composite. Neither includes stairs, a permit, or site work. [[homeguide-deck]]"
     },
     {
       "question": "How many deck boards do I need for a 12x16 deck?",
@@ -36,11 +36,11 @@ export const deckCost12x16: GuideDef = {
     },
     {
       "question": "How much does the labor cost for a 12x16 deck?",
-      "answer": "HomeGuide lists labor for a new basic pressure-treated pine deck at $11–$22 per sq ft, which is $2,112–$4,224 over 192 sq ft. BuildItCost's AI-assisted planning estimate is $16–$26 per sq ft at budget ($3,072–$4,992), $26–$42 at mid-range ($4,992–$8,064), and $38–$58 at premium ($7,296–$11,136). [[homeguide-deck]]"
+      "answer": "HomeGuide lists labor for a new basic pressure-treated pine deck at $11–$22 per sq ft, which is $2,112–$4,224 over 192 sq ft. BuildItCost's planning estimate is $16–$26 per sq ft at budget ($3,072–$4,992), $26–$42 at mid-range ($4,992–$8,064), and $38–$58 at premium ($7,296–$11,136). [[homeguide-deck]]"
     },
     {
       "question": "What does a 12x16 composite deck cost?",
-      "answer": "HomeGuide lists composite decks at $40–$80 per sq ft installed. Multiplying by 192 sq ft gives $7,680–$15,360. BuildItCost's mid-range composite sample, with aluminum or composite railing, is an AI-assisted planning estimate of $11,220.85–$14,292.85. [[homeguide-deck]]"
+      "answer": "HomeGuide lists composite decks at $40–$80 per sq ft installed. Multiplying by 192 sq ft gives $7,680–$15,360. BuildItCost's mid-range composite sample, with aluminum or composite railing, is a planning estimate of $11,220.85–$14,292.85. [[homeguide-deck]]"
     },
     {
       "question": "Does a 12x16 deck need a railing?",
@@ -54,7 +54,7 @@ export const deckCost12x16: GuideDef = {
     },
     {
       "type": "p",
-      "text": "BuildItCost's AI-assisted planning estimate prices this single deck with railing on its three open sides: $5,718.40–$7,638.40 for budget pressure-treated pine, $11,220.85–$14,292.85 for mid-range capped composite, and $17,083.45–$20,923.45 for premium materials, at national prices. The mid-range version is the one the estimator button at the top of this page opens. [[hub:deck-building-cost|The new-deck cost page]] covers other sizes and every material tier."
+      "text": "BuildItCost's planning estimate prices this single deck with railing on its three open sides: $5,718.40–$7,638.40 for budget pressure-treated pine, $11,220.85–$14,292.85 for mid-range capped composite, and $17,083.45–$20,923.45 for premium materials, at national prices. The mid-range version is the one the estimator button at the top of this page opens. [[hub:deck-building-cost|The new-deck cost page]] covers other sizes and every material tier."
     },
     {
       "type": "h2",
@@ -84,25 +84,25 @@ export const deckCost12x16: GuideDef = {
           "Composite, new",
           "$40–$80 per sq ft",
           "$7,680–$15,360",
-          "AI-assisted planning estimate, not a quote"
+          "Planning estimate, not a quote"
         ],
         [
           "Trex composite, new",
           "$45–$70 per sq ft",
           "$8,640–$13,440",
-          "AI-assisted planning estimate, not a quote"
+          "Planning estimate, not a quote"
         ],
         [
           "Elevated wood deck, at least 3 ft above ground",
           "$30–$50 per sq ft",
           "$5,760–$9,600",
-          "AI-assisted planning estimate, not a quote"
+          "Planning estimate, not a quote"
         ],
         [
           "Pressure-treated pine, replacement",
           "$30–$55 per sq ft",
           "$5,760–$10,560",
-          "AI-assisted planning estimate, not a quote"
+          "Planning estimate, not a quote"
         ]
       ]
     },
@@ -116,11 +116,11 @@ export const deckCost12x16: GuideDef = {
     },
     {
       "type": "p",
-      "text": "Each tier below is from BuildItCost's estimator at national prices. Materials come from the BuildItCost price file (November 2026). Labor is a planning range per sq ft: $16–$26 at budget, $26–$42 at mid-range, and $38–$58 at premium, multiplied by 192 sq ft. Every figure in this table is an AI-assisted planning estimate, not a quote. Published material and labor rates are in [[homeguide-deck|HomeGuide's deck cost guide]]."
+      "text": "Each tier below is from BuildItCost's estimator at national prices. Materials come from the BuildItCost price file (November 2026). Labor is a planning range per sq ft: $16–$26 at budget, $26–$42 at mid-range, and $38–$58 at premium, multiplied by 192 sq ft. Every figure in this table is a planning estimate, not a quote. Published material and labor rates are in [[homeguide-deck|HomeGuide's deck cost guide]]."
     },
     {
       "type": "table",
-      "caption": "12×16 deck with railing: labor versus materials, national (AI-assisted planning estimate, not a quote)",
+      "caption": "12×16 deck with railing: labor versus materials, national (planning estimate, not a quote)",
       "headers": [
         "Tier",
         "Materials",
@@ -174,7 +174,7 @@ export const deckCost12x16: GuideDef = {
     },
     {
       "type": "table",
-      "caption": "12×16 deck materials, national prices, BuildItCost price file November 2026 (AI-assisted planning estimate, not a quote)",
+      "caption": "12×16 deck materials, national prices, BuildItCost price file November 2026 (planning estimate, not a quote)",
       "headers": [
         "Line",
         "Quantity",
@@ -288,7 +288,7 @@ export const deckCost12x16: GuideDef = {
     },
     {
       "type": "table",
-      "caption": "Mid-range 12×16 deck by region (AI-assisted planning estimate, not a quote)",
+      "caption": "Mid-range 12×16 deck by region (planning estimate, not a quote)",
       "headers": [
         "Region",
         "ZIP starts with",
@@ -376,12 +376,12 @@ export const deckCost12x16: GuideDef = {
         [
           "Gravel under the deck",
           "$0.85–$2.80 per sq ft, delivered and installed",
-          "$163.20–$537.60 over 192 sq ft (AI-assisted planning estimate)"
+          "$163.20–$537.60 over 192 sq ft (planning estimate)"
         ],
         [
           "Staining a wood deck",
           "$1.50–$4.00 per sq ft",
-          "$288–$768 over 192 sq ft (AI-assisted planning estimate)"
+          "$288–$768 over 192 sq ft (planning estimate)"
         ],
         [
           "Removing an old deck",
@@ -427,7 +427,7 @@ export const deckCost12x16: GuideDef = {
     },
     {
       "type": "note",
-      "text": "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor shares, the regional totals, and the per-deck products of published rates, is an AI-assisted planning estimate, not a quote."
+      "text": "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor shares, the regional totals, and the per-deck products of published rates, is a planning estimate, not a quote."
     }
   ]
 }

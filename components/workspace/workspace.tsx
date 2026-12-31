@@ -23,6 +23,7 @@ import { clearDraft, loadDraft, saveDraft } from "@/lib/drafts"
 import { computeEstimate, createInput, parseChoice } from "@/lib/estimate"
 import { cabinetFinishes, counterFinishes, floorFinishes, roofFinishes, wallFinishes } from "@/lib/finishes"
 import { formatMoney, formatPercent, formatQty, formatUnitPrice } from "@/lib/format"
+import { formatInstalledRange, installedCaption } from "@/lib/labor"
 import { buyPackages } from "@/lib/waste-copy"
 import { regionById, regionFromZip, regions } from "@/lib/regions"
 import { buildSlug, buildTitle } from "@/lib/content"
@@ -278,11 +279,12 @@ export function Workspace({
               </Field>
             </div>
             <div className="rounded-xl border border-border bg-card p-3" aria-live="polite">
-              <p className="text-xs tracking-wide text-muted-foreground uppercase">Materials</p>
-              <p className="font-display text-2xl">{formatMoney(estimate.materialTotal)}</p>
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">Estimated installed cost</p>
+              <p className="font-display text-2xl whitespace-nowrap">{formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                Labor {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}, not included.
+                Materials {formatMoney(estimate.materialTotal)}. Labor range {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}.
                 {estimate.multiplier !== 1 ? ` Prices include ${regionById(input.regionId).label} at ${estimate.multiplier}×.` : ""}
+                {" "}{installedCaption(input.projectType)}.
               </p>
             </div>
           </aside>

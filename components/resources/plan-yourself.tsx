@@ -11,9 +11,9 @@ export function PlanYourself({ projectType }: { projectType: ProjectType }) {
 
   return (
     <section className="no-print rounded-2xl border border-border bg-card p-5">
-      <h2 className="text-2xl">Plan it yourself</h2>
+      <h2 className="text-2xl">Plan this project</h2>
       <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
-        Count the pieces on a calculator, then read the guide that cites the price range. A full estimate still carries waste, packages, and a separate labor line. Before you order materials, use the{" "}
+        Compare materials and permits, and check quantities. Before you spend, use the{" "}
         <Link href="/guides/checklists" className="font-medium text-primary underline-offset-4 hover:underline">checklists</Link>.
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">

@@ -19,7 +19,6 @@ import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { computeEstimate, createInput } from "@/lib/estimate"
 import { guideFaqs } from "@/lib/guide-faq"
-import { formatMoney } from "@/lib/format"
 import { listEstimates } from "@/lib/estimates-store"
 import { projectPageUpdated, toIsoDate } from "@/lib/dates"
 import { webPageLd } from "@/lib/jsonld"
@@ -28,17 +27,19 @@ import { siteUrl } from "@/lib/site"
 import type { ProjectType } from "@/lib/types"
 import type { Metadata } from "next"
 import { defaultShareImages } from "@/lib/share-image"
+import { costPageDescription } from "@/lib/cost-meta"
+import { formatInstalledRange, installedCaption } from "@/lib/labor"
 
 export function guideMetadata(type: ProjectType): Metadata {
   const project = projectMeta(type)
   const title = project.seoTitle ?? project.guideTitle
   return {
     title,
-    description: project.guideDescription,
+    description: costPageDescription(project),
     alternates: { canonical: `/${project.guideSlug}` },
     openGraph: {
       title,
-      description: project.guideDescription,
+      description: costPageDescription(project),
       url: `/${project.guideSlug}`,
       images: defaultShareImages,
     },
@@ -61,8 +62,8 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
     }),
   )
   const ranges = project.typical.map((size) => {
-    const priced = (tier: "budget" | "midrange" | "premium") =>
-      computeEstimate(
+    const priced = (tier: "budget" | "midrange" | "premium") => {
+      const estimate = computeEstimate(
         createInput(type, {
           useSketch: false,
           lengthFt: size.length,
@@ -72,7 +73,9 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           tier,
           regionId: "national",
         }),
-      ).materialTotal
+      )
+      return formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)
+    }
     return { ...size, budget: priced("budget"), mid: priced("midrange"), premium: priced("premium") }
   })
   let estimates: Awaited<ReturnType<typeof listEstimates>> = []
@@ -168,9 +171,9 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             </ul>
           </section>
           <section>
-            <h2 className="text-2xl">Typical material ranges</h2>
+            <h2 className="text-2xl">Typical installed ranges</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              National average from the price file dated {PRICE_AS_OF}, for a single rectangle with standard openings. Labor is not included. Your sketch, tier, and region will move these numbers.
+              National average from the price file dated {PRICE_AS_OF}, for a single rectangle with standard openings. Each figure is materials plus labor. {installedCaption(type)}. Your sketch, tier, and region will move these numbers.
             </p>
             {/* CLEANUP item 12: stacked cards below 640 px, a scrolling table with an edge fade above. */}
             <ul className="mt-4 grid gap-3 sm:hidden" data-testid="ranges-cards">
@@ -178,16 +181,16 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
                 <li key={row.label} className="rounded-xl border border-border bg-card p-3 text-sm">
                   <div className="font-semibold">{row.label}</div>
                   <dl className="mt-2 grid grid-cols-3 gap-2">
-                    <div><dt className="text-xs text-muted-foreground">Budget</dt><dd className="mono">{formatMoney(row.budget)}</dd></div>
-                    <div><dt className="text-xs text-muted-foreground">Mid-range</dt><dd className="mono">{formatMoney(row.mid)}</dd></div>
-                    <div><dt className="text-xs text-muted-foreground">Premium</dt><dd className="mono">{formatMoney(row.premium)}</dd></div>
+                    <div><dt className="text-xs text-muted-foreground">Budget</dt><dd className="mono">{row.budget}</dd></div>
+                    <div><dt className="text-xs text-muted-foreground">Mid-range</dt><dd className="mono">{row.mid}</dd></div>
+                    <div><dt className="text-xs text-muted-foreground">Premium</dt><dd className="mono">{row.premium}</dd></div>
                   </dl>
                 </li>
               ))}
             </ul>
             <div className="table-scroll mt-4 hidden max-w-full min-w-0 overflow-x-auto rounded-xl border border-border sm:block">
               <table className="w-full min-w-[560px] text-left text-sm">
-                <caption className="sr-only">Material subtotals by size and tier</caption>
+                <caption className="sr-only">Installed totals by size and tier, materials plus labor</caption>
                 <thead className="bg-muted/70 text-xs tracking-wide text-muted-foreground uppercase">
                   <tr>
                     <th className="px-3 py-2 font-medium">Size</th>
@@ -200,9 +203,9 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
                   {ranges.map((row) => (
                     <tr key={row.label} className="border-t border-border">
                       <td className="px-3 py-3">{row.label}</td>
-                      <td className="px-3 py-3">{formatMoney(row.budget)}</td>
-                      <td className="px-3 py-3">{formatMoney(row.mid)}</td>
-                      <td className="px-3 py-3">{formatMoney(row.premium)}</td>
+                      <td className="px-3 py-3">{row.budget}</td>
+                      <td className="px-3 py-3">{row.mid}</td>
+                      <td className="px-3 py-3">{row.premium}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -215,11 +218,11 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             variant={sampleVariant}
             priceRegionId="national"
             illustrativeCost={sampleEstimate.materialTotal}
-            illustrativeLabel={`the mid-range material subtotal for ${sampleSize.label}`}
+            illustrativeLabel={`the mid-range materials figure for ${sampleSize.label}`}
           />
           <FaqSection
             title="Questions about this estimate"
-            intro={`Answers use the mid-range national estimate for ${middle.label.toLowerCase()}, the same size as the middle row above. Price file dated ${PRICE_AS_OF}. Labor is not in the material subtotal.`}
+            intro={`Answers use the mid-range national estimate for ${middle.label.toLowerCase()}, the same size as the middle row above. Price file dated ${PRICE_AS_OF}. Installed figures add materials and labor. ${installedCaption(type)}.`}
             items={faqs}
           />
           {/* Review follow-up 8: the section is left out when the library is empty or unavailable. */}
@@ -250,8 +253,8 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           <CostsByCity projectType={type} />
           <PlanYourself projectType={type} />
           <div>
-            <Link href={`/workspace?type=${type}`} className="btn-primary" aria-label={`Start your own ${project.name.toLowerCase()} estimate`}>
-              Start estimate
+            <Link href={`/workspace?type=${type}`} className="btn-primary whitespace-nowrap" aria-label={`Price this ${project.name.toLowerCase()} in the workspace`}>
+              Price mine
             </Link>
           </div>
           <Disclaimer />

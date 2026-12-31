@@ -42,10 +42,10 @@ export function SiteFooter({ leaveBarRoom = false }: { leaveBarRoom?: boolean } 
             {SITE_NAME}
           </div>
           <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-white/65">
-            Price the job, count the materials, and take a shopping list to the store. No account.
+            Measure twice. Spend once. Unbiased, pro-level planning so your project fits your needs and your budget. No account.
           </p>
           <p className="mt-4 max-w-[320px] text-[12px] text-white/45">
-            AI-assisted planning estimates from a dated price file and BLS wage data. Not quotes.
+            Planning estimates from a dated price file and BLS wage data. Not quotes.
           </p>
         </div>
         <FooterCol title="Plan" links={[
@@ -61,6 +61,7 @@ export function SiteFooter({ leaveBarRoom = false }: { leaveBarRoom?: boolean } 
           ["/guides/checklists", "Checklists"],
           ["/guides/permit-basics", "Permit basics"],
           ["/guides/how-to-read-a-quote", "How to read a quote"],
+          ["/estimate", "Projects"],
           ["/estimates", "Sample estimates"],
           ["/my-projects", "My projects"],
         ]} />

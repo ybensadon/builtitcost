@@ -4,7 +4,7 @@ import { CONTACT_EMAIL, OWNER_NAME, SITE_NAME } from "@/lib/site"
 import { defaultShareImages } from "@/lib/share-image"
 
 const description =
-  "Who runs BuildItCost, how its AI-assisted material lists and planning prices are made, and where the numbers come from. Corrections go to info@builditcost.com."
+  "Who runs BuildItCost, how its plans and prices are made, and where the numbers come from. Corrections go to info@builditcost.com."
 
 export const metadata: Metadata = {
   title: "About BuildItCost",
@@ -20,13 +20,13 @@ export default function AboutPage() {
         {SITE_NAME} is built and run by {OWNER_NAME}
       </p>
       <p>
-        <strong>What the site does.</strong> You pick a project, a size, and a city. The site uses AI tools to count each material, add a waste allowance, round up to whole boxes, sheets, or bags, and price each line from a dated price file. Labor is a separate range and is never folded into the materials total. The result is a shopping list you can take to a store or compare with a bid.
+        <strong>What the site does.</strong> You pick a project, a size and a city to plan before you spend. BuildItCost uses AI tools and a dated price file to estimate materials and labor, and links to guides that compare different approaches. Keep the plan for yourself, or use it later to compare a quote.
       </p>
       <p>
         <strong>A growing library.</strong> The site generates estimates with those same tools and keeps them for other visitors to use, including projects visitors create. That library is the starting point for a similar job, not a quote.
       </p>
       <p>
-        <strong>Where the numbers come from.</strong> The price file, labor ranges, and regional factors are AI-assisted planning figures dated November 2026. Guides summarize public cost pages and manufacturer data sheets, and each guide names its sources and the date they were read. When a page cites a source, the figures are checked against that source. Confirm materials and labor with a local contractor or supplier before you buy or sign. The <a className="font-medium text-primary underline-offset-4 hover:underline" href="/methodology">methodology page</a> shows the arithmetic and the sources.
+        <strong>Where the numbers come from.</strong> BuildItCost builds planning estimates from sourced material prices and published wage and price data. AI-assisted tools combine those figures into a planning estimate for your project, so you can plan before getting quotes. Guides name the public sources behind third-party figures, and the <a className="font-medium text-primary underline-offset-4 hover:underline" href="/methodology">methodology page</a> shows the arithmetic.
       </p>
       <p>
         <strong>What this is not.</strong> Nobody at {SITE_NAME} has surveyed contractors, collected bids, or priced these jobs at a supplier. Prices change.

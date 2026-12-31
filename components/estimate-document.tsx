@@ -15,6 +15,7 @@ import { formatMoney, formatPercent, formatQty, formatUnitPrice } from "@/lib/fo
 import { pickProjectPhoto } from "@/lib/project-photo"
 import { siteUrl } from "@/lib/site"
 import type { EstimateInput, EstimateLine, FaqItem } from "@/lib/types"
+import { formatInstalledRange, installedCaption } from "@/lib/labor"
 
 export function EstimateDocument({
   title,
@@ -87,9 +88,10 @@ export function EstimateDocument({
         ) : null}
       </header>
 
-      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Materials" value={formatMoney(materialTotal)} detail="Subtotal, before labor" />
-        <Stat label="Labor range" value={`${formatMoney(laborLow)}–${formatMoney(laborHigh)}`} detail={`Per ${laborBasis}. Not in the subtotal.`} />
+      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <Stat label="Estimated installed cost" value={formatInstalledRange(materialTotal, laborLow, laborHigh)} detail={installedCaption(input.projectType)} />
+        <Stat label="Materials" value={formatMoney(materialTotal)} detail="Itemized below" />
+        <Stat label="Labor range" value={`${formatMoney(laborLow)}–${formatMoney(laborHigh)}`} detail={`Per ${laborBasis}.`} />
         <Stat label="Region" value={regionLabel} detail={multiplier === 1 ? "National average" : `${multiplier}× price adjustment`} />
         <Stat
           label={showsFloor(input.projectType) ? "Floor" : "Size"}
@@ -188,11 +190,9 @@ export function EstimateDocument({
             )
           })}
         </div>
-        <p className="mt-4 text-right text-lg font-medium">Material subtotal {formatMoney(materialTotal)}</p>
-        <p className="mt-1 text-right text-sm text-muted-foreground">AI-assisted planning estimate, not a quote.</p>
-        <p className="mt-1 text-right text-sm text-muted-foreground">
-          Labor, not included: {formatMoney(laborLow)}–{formatMoney(laborHigh)}. It is not added to the subtotal.
-        </p>
+        <p className="mt-4 text-right text-lg font-medium">Installed {formatInstalledRange(materialTotal, laborLow, laborHigh)}</p>
+        <p className="mt-1 text-right text-sm text-muted-foreground">Materials {formatMoney(materialTotal)}. Labor range {formatMoney(laborLow)}–{formatMoney(laborHigh)}.</p>
+        <p className="mt-1 text-right text-sm text-muted-foreground">{installedCaption(input.projectType)}.</p>
         <p className="mt-2 text-right text-sm text-muted-foreground">
           Price file dated {PRICE_AS_OF}. {regionLabel} multiplier {multiplier}×.
         </p>

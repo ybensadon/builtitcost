@@ -7,6 +7,7 @@ import { tierLabel } from "@/data/projects"
 import { PlanningFields } from "@/components/planning-fields"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney, formatQty } from "@/lib/format"
+import { formatInstalledRange, installedCaption } from "@/lib/labor"
 import { appliedSize, placeById, planningInput, sizeProfile, workspaceHref } from "@/lib/planning"
 import { regionById } from "@/lib/regions"
 import type { ProjectType, Tier } from "@/lib/types"
@@ -37,8 +38,8 @@ export function QuickTakeoff() {
           </p>
         </div>
         <p className="text-right">
-          <span className="block font-display text-2xl">{formatMoney(estimate.materialTotal)}</span>
-          <span className="text-xs text-[#f3eee4]">materials subtotal</span>
+          <span className="block font-display text-2xl">{formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}</span>
+          <span className="text-xs text-[#f3eee4]">installed total</span>
         </p>
       </div>
       <div className="mt-4">
@@ -56,7 +57,7 @@ export function QuickTakeoff() {
           onTier={setTier}
         />
       </div>
-      <p className="mt-3 text-xs leading-5 text-muted-foreground">Updates as you type · materials only</p>
+      <p className="mt-3 text-xs leading-5 text-muted-foreground">Updates as you type · installed total {formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}</p>
       <ul className="mt-2 divide-y divide-border text-sm" aria-live="polite">
         {lines.map((line) => (
           <li key={line.id} className="flex items-baseline justify-between gap-3 py-2">
@@ -73,8 +74,8 @@ export function QuickTakeoff() {
         ))}
       </ul>
       <p className="mt-3 text-sm leading-6">
-        <span className="font-medium">Labor, not included:</span> {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}
-        <span className="mt-0.5 block text-xs text-muted-foreground">Per {estimate.laborBasis}. Not added to the materials subtotal.</span>
+        <span className="font-medium">Labor range:</span> {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}
+        <span className="mt-0.5 block text-xs text-muted-foreground">Per {estimate.laborBasis}. Included in the installed total. {installedCaption(type)}.</span>
       </p>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
         {where}

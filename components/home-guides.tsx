@@ -32,11 +32,11 @@ export function HomeGuides() {
         <div>
           <div className="text-[13px] font-semibold tracking-[.1em] text-brick uppercase">Tools and guides</div>
           <h2 id="guides-heading" className="mt-1.5 font-display text-[38px] leading-[1.05] font-extrabold lg:text-[46px]">
-            Price a specific job
+            Explore more projects
           </h2>
         </div>
         <p className="max-w-[400px] text-[16px] text-ink-soft">
-          Jump to a calculator, a cost page, or a guide. Figures on those pages are AI-assisted planning estimates, not quotes.
+          Jump to a calculator, a cost page, or a guide. BuildItCost&apos;s own figures are planning estimates, not quotes.
         </p>
       </div>
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">

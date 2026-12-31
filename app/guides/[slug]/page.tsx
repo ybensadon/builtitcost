@@ -20,6 +20,11 @@ import { organizationNode, reportDatasetNode } from "@/lib/jsonld"
 import { pageCreatedIso } from "@/lib/page-dates"
 import { siteUrl } from "@/lib/site"
 import { guidesShareImages } from "@/lib/share-image"
+import { OPTIONS_HREF, optionsHrefFor } from "@/lib/options"
+import { computeEstimate } from "@/lib/estimate"
+import { formatMoney } from "@/lib/format"
+import { formatInstalledRange, installedCaption } from "@/lib/labor"
+import { inputFromSearchParams } from "@/lib/planning"
 
 const REPORT_SLUG = "home-project-cost-report"
 
@@ -248,11 +253,14 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             {guide.slug === "plan-a-wood-fence" ? null : <CreatedDate iso={pageCreatedIso(`/guides/${guide.slug}`)} className="mt-2 text-base text-muted-foreground" />}
             {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-3 text-lg leading-8 text-muted-foreground"><RichText text={guide.dek} /></p>}
             {SAMPLE_JOB_ESTIMATOR[guide.slug] ? (
-              <p className="mt-5">
-                <Link href={SAMPLE_JOB_ESTIMATOR[guide.slug]} className="btn-primary">
-                  Price mine
-                </Link>
-              </p>
+              <div className="mt-5">
+                <SampleJobInstalled href={SAMPLE_JOB_ESTIMATOR[guide.slug]} />
+                <p className="mt-4">
+                  <Link href={SAMPLE_JOB_ESTIMATOR[guide.slug]} className="btn-primary">
+                    Price mine
+                  </Link>
+                </p>
+              </div>
             ) : null}
             {QUOTE_CHECK_GUIDES.has(guide.slug) ? (
               <p className="mt-5">
@@ -341,10 +349,10 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         <section className="rounded-2xl bg-primary px-5 py-5 text-primary-foreground">
           <h2 className="text-2xl text-primary-foreground">Turn the count into an estimate</h2>
           <p className="mt-2 max-w-2xl text-base leading-7 text-primary-foreground/80">
-            Sketch the work, keep the waste on each line, and publish a page. Labor stays beside the material total.
+            Sketch the work, compare materials and labor, and save the plan.
           </p>
-          <Link href={`/workspace?type=${guide.projectTypes[0]}`} className="mt-4 inline-flex min-h-12 items-center rounded-lg bg-white px-4 py-2 text-[18px] font-medium text-primary">
-            Start estimate
+          <Link href={guide.projectTypes[0] ? optionsHrefFor(guide.projectTypes[0]) : OPTIONS_HREF} className="mt-4 inline-flex min-h-12 items-center whitespace-nowrap rounded-lg bg-white px-4 py-2 text-[18px] font-medium text-primary">
+            See options
           </Link>
         </section>
         <section className="max-w-3xl">
@@ -365,6 +373,20 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
       </main>
       <SiteFooter />
     </>
+  )
+}
+
+function SampleJobInstalled({ href }: { href: string }) {
+  if (!href.startsWith("/workspace?")) return null
+  const params = Object.fromEntries(new URLSearchParams(href.slice(href.indexOf("?") + 1)))
+  const input = inputFromSearchParams(params)
+  if (!input) return null
+  const estimate = computeEstimate(input)
+  return (
+    <p className="text-base leading-7">
+      <span className="font-medium">Installed total {formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}.</span>{" "}
+      Materials {formatMoney(estimate.materialTotal)}. Labor {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}. {installedCaption(input.projectType)}.
+    </p>
   )
 }
 

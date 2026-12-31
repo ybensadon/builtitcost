@@ -10,15 +10,15 @@ const read = (path: string) => readFileSync(path, "utf8")
 
 describe("CLEANUP 2: header nav", () => {
   it("has four plain items and no Sample estimates or Projects item", () => {
-    expect(NAV_LINKS.map((link) => link.label)).toEqual(["Cost estimates", "Guides", "Calculators", "Check a quote"])
-    expect(NAV_LINKS.find((link) => link.label === "Cost estimates")?.href).toBe("/estimates")
+    expect(NAV_LINKS.map((link) => link.label)).toEqual(["Projects", "Options", "Quotes", "Guides"])
+    expect(NAV_LINKS.find((link) => link.label === "Projects")?.href).toBe("/estimate")
   })
   it("shows one CTA, hidden where an estimator is already on screen", () => {
     expect(showHeaderCta("/")).toBe(true)
     expect(showHeaderCta("/guides")).toBe(true)
     for (const path of ESTIMATOR_PAGE_PATHS) expect(showHeaderCta(path)).toBe(false)
     const nav = read("components/site-nav.tsx")
-    expect(nav).toContain("Start estimate")
+    expect(nav).toContain("See options")
     expect(nav).not.toContain("Start a project")
     expect(nav).not.toContain('href="/start"')
   })
@@ -39,10 +39,10 @@ describe("CLEANUP 3-5: home hero", () => {
 })
 
 describe("CLEANUP 6: estimate hub", () => {
-  it("is noindex and lists every project with a unit line", () => {
-    expect(hubMetadata.robots).toMatchObject({ index: false })
+  it("is indexable, in the sitemap, and lists every project with a unit line", () => {
+    expect(hubMetadata.robots?.index).not.toBe(false)
     for (const project of projectList) expect(hubUnitLabel(project)).toMatch(/^per /)
-    expect(read("app/sitemap.ts")).not.toContain('"/estimate"')
+    expect(read("app/sitemap.ts")).toContain('"/estimate"')
   })
 })
 
@@ -79,7 +79,7 @@ describe("CLEANUP 1, 11, 14, 15, 16: grid, footer, buttons, bars, spacing", () =
     const src = read("components/result-view.tsx")
     expect(src).toContain("<MobileSummaryBar")
     expect(src).toContain("Compare quality levels")
-    expect(src).toContain("Materials only; installed cost is on the")
+    expect(src).toContain("Estimated installed cost")
   })
   it("financing is a collapsed panel below the guide content", () => {
     const src = read("components/guide-screen.tsx")
@@ -103,8 +103,8 @@ describe("CLEANUP 10-11: trust strip, badge and footer copy", () => {
     const footer = read("components/site-chrome.tsx")
     expect(home).not.toContain("No account · Prices dated")
     expect(home).not.toContain("bg-tape-soft")
-    for (const title of ["No account", "Dated prices, AI-assisted", "Labor adjusted by ZIP", "No contact info needed"]) expect(home).not.toContain(`"${title}"`)
-    expect(footer).toContain("AI-assisted planning estimates from a dated price file and BLS wage data. Not quotes.")
+    for (const title of ["No account", "Dated prices, ", "Labor adjusted by ZIP", "No contact info needed"]) expect(home).not.toContain(`"${title}"`)
+    expect(footer).toContain("Planning estimates from a dated price file and BLS wage data. Not quotes.")
     expect(footer).toContain("Price file dated November 2026")
     for (const source of [home, footer]) {
       expect(source).not.toMatch(/Free, and no account|Free · No account|Free, no account/)

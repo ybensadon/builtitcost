@@ -9,6 +9,7 @@ import { PhotoStart } from "@/components/photo-start"
 import { PhotoCredit, PhotoScrim } from "@/components/unsplash-photo"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
+import { formatInstalledRange, installedCaption } from "@/lib/labor"
 import {
   clampDimension,
   displayValue,
@@ -295,9 +296,9 @@ export function Wizard() {
             <>
               <p className="mt-1 text-[13px] text-ink-mute">{project.name} · {place.label}</p>
               <div className="mt-5 border-t border-dashed border-line pt-4">
-                <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">Materials only</div>
-                <div className="mono font-display text-[32px] leading-none font-extrabold">{formatMoney(estimate.materialTotal)}</div>
-                <p className="mt-2 text-[13px] text-ink-soft">Labor is a separate range on the list. It is not in this number.</p>
+                <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">Estimated installed cost</div>
+                <div className="mono font-display text-[26px] leading-none font-extrabold">{formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}</div>
+                <p className="mt-2 text-[13px] text-ink-soft">Materials {formatMoney(estimate.materialTotal)} plus labor {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}. {installedCaption(project.type)}.</p>
               </div>
             </>
           ) : (
@@ -308,8 +309,8 @@ export function Wizard() {
       <div className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-3 border-t border-line bg-white/95 px-5 py-3 backdrop-blur lg:hidden">
         {estimate ? (
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold tracking-wider text-ink-mute uppercase">So far · materials only</div>
-            <div className="mono font-display text-[22px] leading-none font-extrabold">{formatMoney(estimate.materialTotal)}</div>
+            <div className="text-[11px] font-semibold tracking-wider text-ink-mute uppercase">So far · installed</div>
+            <div className="mono font-display text-[18px] leading-none font-extrabold">{formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}</div>
             <div data-testid="bar-place" className="mt-1 truncate text-[12px] text-ink-soft">{place.label}</div>
           </div>
         ) : (

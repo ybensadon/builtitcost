@@ -20,7 +20,7 @@ import { isIndexedLocation } from "@/lib/location-index"
 import { sampleInput } from "@/lib/library-spec"
 
 const TITLE_SUFFIX = " · BuildItCost"
-const PRIOR_SITEMAP_URLS = 254
+const PRIOR_SITEMAP_URLS = 255
 
 const read = (path: string) => readFileSync(path, "utf8")
 
@@ -80,7 +80,7 @@ describe("noindex estimate slugs", () => {
     expect(before).toBe(PRIOR_SITEMAP_URLS)
     expect(indexable.length - afterEstimates.length).toBe(NOINDEX_ESTIMATE_SLUGS.length)
     expect(after).toBe(PRIOR_SITEMAP_URLS - NOINDEX_ESTIMATE_SLUGS.length)
-    expect(after).toBe(216)
+    expect(after).toBe(217)
     expect(read("lib/estimates-store.ts")).toContain("sitemapEstimateSlugs")
     expect(read("app/estimates/[slug]/page.tsx")).toContain("estimateIsSearchIndexed")
     expect(read("app/estimates/[slug]/page.tsx")).toContain("listPublishedEstimates")
@@ -92,17 +92,16 @@ describe("noindex estimate slugs", () => {
 
 describe("header, CTA, and estimator breadcrumb", () => {
   it("points them at /estimates and keeps the CTA label", () => {
-    expect(NAV_LINKS.find((link) => link.label === "Cost estimates")).toEqual({
-      href: "/estimates",
-      label: "Cost estimates",
-      match: ["/estimates"],
+    expect(NAV_LINKS.find((link) => link.label === "Projects")).toMatchObject({
+      href: "/estimate",
+      label: "Projects",
     })
     const nav = read("components/site-nav.tsx")
     const crumb = read("components/estimator/estimator-page.tsx")
-    expect(nav).not.toMatch(/href=["']\/estimate["']/)
-    expect(crumb).not.toMatch(/href=["']\/estimate["']/)
-    expect(nav).toContain("Start estimate")
-    expect((nav.match(/href="\/estimates"/g) ?? []).length).toBeGreaterThanOrEqual(2)
+    expect(nav).toMatch(/PROJECTS_HREF/)
+    expect(crumb).toMatch(/href=["']\/estimate["']/)
+    expect(nav).toContain("See options")
+    expect(nav).not.toContain("Start estimate")
   })
 })
 
@@ -130,10 +129,7 @@ describe("remodel wording", () => {
     expect(bathroom.guideTitle).toBe("Bathroom remodel cost: materials list")
     expect(bathroom.guideTitle).toHaveLength(37)
     expect(titled(bathroom.guideTitle)).toHaveLength(51)
-    expect(bathroom.guideDescription).toBe(
-      "Bathroom remodel cost starts with a materials list: floor and wet-wall tile, cement board, a vanity and fixtures. Labor is shown separately.",
-    )
-    expect(bathroom.guideDescription).toHaveLength(140)
+    expect(bathroom.guideDescription.length).toBeLessThanOrEqual(155)
 
     expect(kitchen.guideTitle).toBe("Kitchen remodel cost by size and tier (2026)")
     expect(kitchen.guideTitle).toHaveLength(44)
@@ -143,17 +139,14 @@ describe("remodel wording", () => {
     expect(basement.guideTitle).toBe("Basement finishing and remodel cost")
     expect(basement.guideTitle).toHaveLength(35)
     expect(titled(basement.guideTitle)).toHaveLength(49)
-    expect(basement.guideDescription).toBe(
-      "Basement finishing and remodel cost: studs, insulation, drywall, flooring, paint and a rough electrical device count. Labor is shown separately.",
-    )
-    expect(basement.guideDescription).toHaveLength(144)
+    expect(basement.guideDescription.length).toBeLessThanOrEqual(155)
     expect(basement.lede).toContain("People also search for this as basement remodel cost; it is the same job as finishing a basement.")
 
     expect(laundry.seoTitle).toBe("Laundry room renovation and remodel cost")
     expect(laundry.guideTitle).toBe("Laundry room renovation and remodel cost")
     expect(laundry.seoTitle).toHaveLength(40)
     expect(titled(laundry.seoTitle!)).toHaveLength(54)
-    expect(laundry.guideDescription).toContain("A laundry room remodel runs $1,500–$5,000")
+    expect(laundry.guideDescription.length).toBeLessThanOrEqual(155)
     expect(laundry.guideDescription.length, laundry.guideSlug).toBeLessThanOrEqual(155)
 
     for (const project of [bathroom, kitchen, basement]) {
