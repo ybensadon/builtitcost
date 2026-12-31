@@ -81,7 +81,7 @@ export const whatToLookForInARetainingWallQuote: GuideDef = {
         [
           "Material",
           "Block, concrete, stone, or timber; brand and cap units",
-          "Interlocking blocks $2–$10 per block, materials only (HomeGuide)"
+          "Interlocking blocks $2–$10 per block, materials (HomeGuide)"
         ],
         [
           "Footing",

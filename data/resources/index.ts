@@ -76,7 +76,7 @@ export const checklists: Checklist[] = [
       { title: "Materials and labor split", detail: "HomeGuide’s deck page splits pine into a material band and a labor band. Ask for the same split." },
       { title: "Waste and short loads named", detail: "Concrete guidance is 5–10 percent extra. Loads under 10 yards pick up a short-load adder on the HomeGuide yard page." },
       { title: "Exclusions in writing", detail: "Old fence removal, furniture, a sink reconnect, and haul-away change the number if they are missing." },
-      { title: "Payment schedule", detail: "The hiring notes on the cost pages say not to pay the last dollar before the work is finished. This site does not send your contact details to a lead marketplace." },
+      { title: "Payment schedule", detail: "The hiring notes on the cost pages say not to pay the last dollar before the work is finished." },
     ],
   },
 ]

@@ -243,7 +243,7 @@ const panel: GuideDef = {
   title: "200 amp panel upgrade cost",
   description:
     "Sample job: a 100-amp to 200-amp electrical panel upgrade, with published ranges, labor split, price drivers, and extras that quotes leave out.",
-  dek: "One service upgrade, priced from published ranges: a 100-amp panel brought to 200 amps, with the panel, breakers, meter, and permit lines a quote should show. BuildItCost does not run an electrical estimator; compare a bid on the quote checker.",
+  dek: "One service upgrade, priced from published ranges: a 100-amp panel brought to 200 amps, with the panel, breakers, meter, and permit lines a quote should show. Compare a bid on the quote checker.",
   updated: UPDATED,
   projectTypes: ["addition"],
   toolSlugs: [],
@@ -367,7 +367,7 @@ const panel: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. This page does not invent a materials takeoff for a panel. Any figure BuildItCost calculates is a planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -517,7 +517,7 @@ const exteriorPaint = sampleJob({
     },
   ],
   splitIntro:
-    "HomeGuide does not print a materials-versus-labor split for exterior painting. The rows below are published installed totals. A materials-only dollar split is unavailable. These published ranges are planning prices, not quotes.",
+    "HomeGuide does not print a materials-versus-labor split for exterior painting. The rows below are published installed totals. A separate materials dollar figure is unavailable. These published ranges are planning prices, not quotes.",
   splitCaption: "Published exterior painting totals for a 2,000 sq ft house, HomeGuide, July 9, 2025",
   splitRowNames: ["Size-table row, 1,700 sq ft paintable", "Headline total, 2,000 sq ft house", "Vinyl siding, arithmetic on 1,700 sq ft"],
   splitHeaders: ["Scenario", "Materials", "Labor range", "Installed total", "Labor share of the total"],
@@ -861,7 +861,7 @@ const attic: GuideDef = {
   title: "1000 sq ft attic insulation cost",
   description:
     "Sample job: blown-in insulation for a 1,000 sq ft attic, with published ranges, labor split, price drivers, and extras contractor quotes leave out.",
-  dek: "One attic, priced from published ranges: 1,000 sq ft topped up toward R-49 with blown cellulose or fiberglass, plus air sealing, baffles, and the hatch. BuildItCost does not run an insulation estimator; compare a bid on the quote checker.",
+  dek: "One attic, priced from published ranges: 1,000 sq ft topped up toward R-49 with blown cellulose or fiberglass, plus air sealing, baffles, and the hatch. Compare a bid on the quote checker.",
   updated: UPDATED,
   projectTypes: ["basement"],
   toolSlugs: [],
@@ -982,7 +982,7 @@ const attic: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. This page does not invent a materials takeoff for attic insulation. Any figure BuildItCost calculates is a planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1308,7 +1308,7 @@ const electricalQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1396,7 +1396,7 @@ const plumbingQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1485,7 +1485,7 @@ const drywallQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1574,7 +1574,7 @@ const flooringQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1742,7 +1742,7 @@ const deckPermit: GuideDef = {
     },
     {
       type: "note",
-      text: "Code sentences and city fee schedules are copied from the named public sources. This page does not invent a national permit threshold or fee. Any figure BuildItCost calculates is a planning estimate, not a quote.",
+      text: "Code sentences and city fee schedules are copied from the named public sources. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }

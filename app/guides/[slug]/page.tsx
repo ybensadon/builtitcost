@@ -275,7 +275,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
                 <Link href="/quote-checker" className="font-medium text-primary underline-offset-4 hover:underline">
                   quote checker
                 </Link>
-                . Labor stays a separate range. The page does not store the quote.
+                . Labor stays a separate range. The quote is not stored.
               </p>
             ) : null}
           </header>

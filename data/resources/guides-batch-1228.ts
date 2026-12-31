@@ -415,7 +415,7 @@ const drywall = sampleJob({
   materialsAfter: [
     {
       type: "p",
-      text: "HomeGuide's how-to table says a 12×12 bedroom takes 10–12 sheets for the walls and 12–18 including the ceiling. This list buys 17 sheets, inside the ceiling-included count. HomeGuide prices materials only at $0.50–$0.80 per sq ft, hang-only at $0.85–$1.90, and tape and mud at $0.35–$1.10. Count sheets in the [[tool:drywall-calculator|drywall calculator]]. [[homeguide-drywall]]",
+      text: "HomeGuide's how-to table says a 12×12 bedroom takes 10–12 sheets for the walls and 12–18 including the ceiling. This list buys 17 sheets, inside the ceiling-included count. HomeGuide prices materials at $0.50–$0.80 per sq ft, hang-only at $0.85–$1.90, and tape and mud at $0.35–$1.10. Count sheets in the [[tool:drywall-calculator|drywall calculator]]. [[homeguide-drywall]]",
     },
   ],
   drivers: [
@@ -469,7 +469,7 @@ const heatPump: GuideDef = {
   title: "3 ton heat pump replacement cost",
   description:
     "Sample job: a 3-ton ducted heat pump and air handler replacement, with published ranges, labor split, price drivers, and extras quotes leave out.",
-  dek: "One replacement, priced from published ranges: a 3-ton (36,000 BTU) ducted heat pump and air handler for a roughly 1,500–1,800 sq ft home. The equipment lines, the labor share, the lines that move the price, and the extras that quotes often leave out. BuildItCost does not run a separate HVAC materials estimator; the published ranges and the system comparison live on the HVAC replacement guide.",
+  dek: "One replacement, priced from published ranges: a 3-ton (36,000 BTU) ducted heat pump and air handler for a roughly 1,500–1,800 sq ft home. The equipment lines, the labor share, the lines that move the price, and the extras that quotes often leave out. Published HVAC ranges and the system comparison live on the HVAC replacement guide.",
   updated: UPDATED,
   projectTypes: ["addition"],
   toolSlugs: [],
@@ -517,7 +517,7 @@ const heatPump: GuideDef = {
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the HVAC replacement cost guide, which is the planning page for this job. BuildItCost's workspace estimator does not price HVAC equipment. City pages with published estimates are listed from [[guide:hvac-replacement-cost-by-system]]. What a bid should itemize is on [[guide:what-to-look-for-in-an-hvac-quote]].",
+      text: "The \"Price mine\" button at the top of this page opens the HVAC replacement cost guide, which is the planning page for this job. The workspace estimator covers the other project types. City pages with published estimates are listed from [[guide:hvac-replacement-cost-by-system]]. What a bid should itemize is on [[guide:what-to-look-for-in-an-hvac-quote]].",
     },
     { type: "h2", text: "Published ranges for this size" },
     {
@@ -592,7 +592,7 @@ const heatPump: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. HomeGuide and Angi pages were read on December 28, 2026 or as dated in the source list. BuildItCost does not calculate an HVAC materials total on this page. Any planning figure elsewhere on the site is a planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. HomeGuide and Angi pages were read on December 28, 2026 or as dated in the source list. Any planning figure elsewhere on the site is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1043,7 +1043,7 @@ const fenceQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1556,7 +1556,7 @@ const retainingPermit: GuideDef = {
     },
     {
       type: "note",
-      text: "Code sentences and city handouts are copied from the named public sources. HomeGuide fee ranges are that site's summaries. This page does not invent a national permit threshold. Any figure BuildItCost calculates is a planning estimate, not a quote.",
+      text: "Code sentences and city handouts are copied from the named public sources. HomeGuide fee ranges are that site's summaries. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }

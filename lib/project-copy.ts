@@ -241,7 +241,7 @@ function timelineParagraph(input: EstimateInput, estimate: ComputedEstimate, sal
   const lead = pickVariant(
     [
       "Timeline. The on-site range assumes materials are already in the garage.",
-      "Timeline. Lead time for special orders sits in front of these days, and this page does not invent a shop date.",
+      "Timeline. Lead time for special orders sits in front of these days. A shop date is not included.",
       "Timeline. Weather, inspections, and a late delivery move this. The range is the work itself.",
     ],
     `${salt}-time`,

@@ -278,7 +278,7 @@ export const toolList: ToolDef[] = [
       },
       {
         question: "Does this price the mulch?",
-        answer: "No. Coverage here is a volume from UF/IFAS. A delivered price depends on the yard, and this page does not invent one.",
+        answer: "No. Coverage here is a volume from UF/IFAS. A delivered price depends on the yard.",
       },
     ],
     projectTypes: ["driveway", "patio"],
@@ -983,7 +983,7 @@ export const toolList: ToolDef[] = [
     defaults: { length: 40, width: 28, overhang: 0, pitch: 6, wasteMode: "pitch", waste: 14, bundlesPerSquare: 3 },
     tips: [
       "Simple gable only: two planes from a rectangular footprint, the same assumption as the roofing estimate. Hips, valleys, and dormers need more waste, so switch to your own waste and raise it.",
-      "The footprint is the outside of the walls. Add the overhang if your eaves and rakes stick out; 12 in is common, and the estimate itself does not add one.",
+      "The footprint is the outside of the walls. Add the overhang if your eaves and rakes stick out; 12 in is common.",
       "GAF says most 3-tab and architectural shingles come 3 bundles to a square, some lines are 4, and heavy specialty shingles can be 5. Check the wrapper and change bundles per square to match.",
       "Waste follows the estimate: 12% at 4/12 plus 1% for each inch of rise above that, so 14% at 6/12. GAF suggests 10–15% for trim and waste.",
     ],

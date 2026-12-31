@@ -25,7 +25,7 @@ export default function EstimatesPage(props: {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: "Remodel estimate library", path: "/estimates", modified: PROJECT_PAGES_UPDATED })) }} />
         <h1 className="text-4xl">Remodel estimate library</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Sample plans made with BuildItCost&apos;s AI tools, plus plans visitors chose to publish. Start from one close to yours, or browse by city in{" "}
+          Sample plans, plus plans visitors chose to publish. Start from one close to yours, or browse by city in{" "}
           <Link href="/locations" className="font-medium text-primary underline-offset-4 hover:underline">
             the city estimate index
           </Link>

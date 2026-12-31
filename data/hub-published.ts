@@ -71,7 +71,7 @@ export const laundryBlocks: Block[] = [
   { type: "h2", text: "Adding a laundry room versus renovating one" },
   {
     type: "p",
-    text: "This page prices a laundry room that already exists. Moving or adding one means plumbing and electrical work. HomeGuide lists plumbers at $75–$150 per hour and electricians at $50–$130 per hour, and says you may need a permit when you change plumbing or electrical systems, so ask your building department before you start. The sources this site uses do not publish a price for building a new laundry room from scratch, so this page does not give one. For adding floor area, start from [[hub:room-addition-cost]]. For a laundry in a basement, see [[hub:basement-finishing-cost]]. Count tile with the [[tool:tile-flooring-calculator|tile flooring calculator]] and paint with the [[tool:paint-calculator|paint calculator]]. Floor comparisons are on [[guide:lvp-vs-laminate-vs-hardwood]].",
+    text: "This page prices a laundry room that already exists. Moving or adding one means plumbing and electrical work. HomeGuide lists plumbers at $75–$150 per hour and electricians at $50–$130 per hour, and says you may need a permit when you change plumbing or electrical systems, so ask your building department before you start. The sources used here do not publish a price for building a new laundry room from scratch. For adding floor area, start from [[hub:room-addition-cost]]. For a laundry in a basement, see [[hub:basement-finishing-cost]]. Count tile with the [[tool:tile-flooring-calculator|tile flooring calculator]] and paint with the [[tool:paint-calculator|paint calculator]]. Floor comparisons are on [[guide:lvp-vs-laminate-vs-hardwood]].",
   },
   { type: "note", text: PUBLISHED_NOTE },
 ]
@@ -256,7 +256,7 @@ export const retainingBlocks: Block[] = [
   },
   {
     type: "p",
-    text: "For tall walls, the published tables here stop at about 6 feet. Angi’s per-linear-foot range for walls 2 to 6 feet tall is $40–$360. Past 4 feet, HomeGuide, Angi, Fixr, and Redi-Rock all point to an engineer, and a wall holding a slope, a driveway, or a building needs an engineered design at any height. This page does not give a price for a 10-foot wall because none of the sources do.",
+    text: "For tall walls, the published tables here stop at about 6 feet. Angi’s per-linear-foot range for walls 2 to 6 feet tall is $40–$360. Past 4 feet, HomeGuide, Angi, Fixr, and Redi-Rock all point to an engineer, and a wall holding a slope, a driveway, or a building needs an engineered design at any height. None of the sources give a price for a 10-foot wall.",
   },
   { type: "h2", text: "Cost per linear foot" },
   {

@@ -59,7 +59,7 @@ const homeProjectCostReport: GuideDef = {
     },
     {
       question: "How accurate are the prices on BuildItCost?",
-      answer: "BuildItCost's own project estimates are planning estimates built from public sources, not contractor or supplier quotes. This report does not use them. Every figure here is a range that a named public source printed, and the sources appendix shows where each one came from.",
+      answer: "BuildItCost's own project estimates are planning estimates built from public sources, not contractor or supplier quotes. Every figure here is a range that a named public source printed, and the sources appendix shows where each one came from.",
     },
   ],
   blocks: [
@@ -1065,7 +1065,7 @@ export const costGuides: GuideDef[] = [
     sources: ["homeguide-deck"],
     faq: [
       {
-        question: "What is materials only?",
+        question: "What does HomeGuide list for deck materials and labor?",
         answer: "HomeGuide’s February 10, 2026 deck page lists pressure-treated pine materials at $14–$28 per square foot and labor at $11–$22, totaling $25–$50. A DIY 12×12 is $2,000–$4,000 on that page, which is the material band times 144 square feet.",
       },
       {
@@ -1246,7 +1246,7 @@ export const costGuides: GuideDef[] = [
       },
       {
         type: "p",
-        text: "Adding the published parts gives a rough floor, not a price. A HomeGuide window unit at $1,000–$3,500, an Angi metal well at $200–$600, a ladder at $64.98, and one grate at $144.98–$313.98 add up to $1,409.96–$4,478.96 before the permit, digging, the foundation cut, and labor (arithmetic on the published figures). HomeGuide's $6,000–$8,000 average sits above that sum, and the difference pays for those missing lines. Neither source splits them out, so this page does not guess at a split. [[homeguide-window]] [[angi-egress-window]] [[aag-ladder]] [[aag-shop]] [[homeguide-egress]]",
+        text: "Adding the published parts gives a rough floor, not a price. A HomeGuide window unit at $1,000–$3,500, an Angi metal well at $200–$600, a ladder at $64.98, and one grate at $144.98–$313.98 add up to $1,409.96–$4,478.96 before the permit, digging, the foundation cut, and labor (arithmetic on the published figures). HomeGuide's $6,000–$8,000 average sits above that sum, and the difference pays for those missing lines. Neither source splits them out, so the missing lines stay unsplit. [[homeguide-window]] [[angi-egress-window]] [[aag-ladder]] [[aag-shop]] [[homeguide-egress]]",
       },
       { type: "h2", text: "What an egress window quote should show" },
       {
@@ -1428,7 +1428,7 @@ export const costGuides: GuideDef[] = [
           ["4 ft tall × 25 ft long", "$3,500–$6,500 (HomeGuide); $2,000–$6,000 (Fixr table); $2,500–$4,500 (HomeGuide, timber)", "Length and height tables. Fixr’s headline for a 25 × 4 concrete block wall is $3,500–$10,000, average $5,463"],
           ["4 ft tall × 40 ft long (160 sq ft), concrete", "$3,200–$9,600, average $6,400", "Angi concrete guide size table, October 29, 2026"],
           ["3 ft tall × 10 ft long, concrete block", "As low as $1,239", "Fixr, January 31, 2025. The low end of its range, not an average"],
-          ["3 ft tall × 25 ft long, concrete-bag wall, materials only", "$360–$600 (120 bags)", "HomeGuide concrete guide, December 23, 2025"],
+          ["3 ft tall × 25 ft long, concrete-bag wall, materials", "$360–$600 (120 bags)", "HomeGuide concrete guide, December 23, 2025"],
         ],
       },
       { type: "p", text: "Two things stand out. First, the sources disagree on the same wall: a 4 foot by 50 foot wall is $7,000–$13,000 on HomeGuide and $4,000–$10,000 on Fixr. Second, Fixr’s own pages do not match: the size table puts a 25 foot by 4 foot wall at $2,000–$6,000, and the headline puts a 25 by 4 concrete block wall at $3,500–$10,000. HomeGuide’s 10-foot table row is exactly its $35–$65 range times the wall height, so on that table a 6 foot wall costs three times a 2 foot wall. Fixr’s table works the same way at $20–$60. The engineering, permit, and footing costs that arrive with a taller wall are listed separately in the guides, not folded into those rows. [[homeguide-retaining]] [[homeguide-retaining-timber]] [[homeguide-retaining-concrete]] [[fixr-retaining]] [[angi-retaining-concrete]]" },
@@ -1977,7 +1977,7 @@ export const costGuides: GuideDef[] = [
           "ENERGY STAR gas furnaces: 95 percent AFUE or higher in the South and 97 percent in the North. Oil furnaces: 87 percent. [[energystar-furnaces]]",
         ],
       },
-      { type: "p", text: "None of the price pages say what a step up in SEER2 costs. HomeGuide only says higher-SEER units cost more than standard-efficiency ones, so this page does not price that step. [[homeguide-hvac]]" },
+      { type: "p", text: "None of the price pages say what a step up in SEER2 costs. HomeGuide only says higher-SEER units cost more than standard-efficiency ones. [[homeguide-hvac]]" },
       { type: "h2", text: "Refrigerant" },
       { type: "p", text: "EPA’s rule under the AIM Act bars installing new residential and light commercial air conditioning and heat pump systems that use refrigerant with a global warming potential of 700 or higher, effective January 1, 2025. It makes an exception for systems whose specified components were all manufactured or imported before that date. Ask a quote which refrigerant the new equipment uses and whether its parts were made after the cutoff. [[epa-hfc-technology-transitions]]" },
       { type: "h2", text: "Permit fees" },
@@ -2285,7 +2285,7 @@ export const costGuides: GuideDef[] = [
           ["Primary bath, 120 sq ft", "$2,276.85", "$5,667", "$12,692.30"],
         ],
       },
-      { type: "p", text: "These are materials only. They leave out the tub or shower base, demolition, plumbing and electrical work, permits, disposal, and the labor to set it all, and each of those is a separate line in the survey tables above. The vanity ($720), top ($280), faucet ($190), and mirror ($140) in the midrange list are the same unit prices the vanity replacement page uses, where a single vanity totals $1,437 once supply lines, traps, and sealant are added. See [[hub:vanity-replacement-cost]]. Quantities scale with the room, and the tile and paint lines can be reworked in the tile and paint calculators linked on this page." },
+      { type: "p", text: "This list covers materials. It leaves out the tub or shower base, demolition, plumbing and electrical work, permits, disposal, and the labor to set it all, and each of those is a separate line in the survey tables above. The vanity ($720), top ($280), faucet ($190), and mirror ($140) in the midrange list are the same unit prices the vanity replacement page uses, where a single vanity totals $1,437 once supply lines, traps, and sealant are added. See [[hub:vanity-replacement-cost]]. Quantities scale with the room, and the tile and paint lines can be reworked in the tile and paint calculators linked on this page." },
       { type: "h2", text: "What installers are paid" },
       {
         type: "table",
@@ -2610,7 +2610,7 @@ export const costGuides: GuideDef[] = [
           ["Large kitchen, 252 sq ft", "$12,131.33", "$25,316.23", "$47,887.50"],
         ],
       },
-      { type: "p", text: "These are materials only. They leave out appliances, lighting, plumbing and electrical work, demolition, permits, disposal, design, and every hour of installation, and each of those is a separate line above. Two comparisons to the survey tables: the midrange cabinets, 22 linear feet of base at $345 and 16 of wall at $255, come to $11,670 in materials, inside HomeGuide’s $4,500–$15,000 installed range for replacing cabinets and Angi’s $2,000–$28,000. The midrange quartz top, $78 a square foot for 69.34 square feet, is $5,408.21 in materials, at the upper end of HomeGuide’s $1,500–$6,000 installed range and above Angi’s $1,800–$4,400 average. BuildItCost’s per-square-foot figure is a standard-color quartz price, and Angi lists quartz at $15–$70. [[homeguide-kitchen]] [[angi-kitchen]]" },
+      { type: "p", text: "This list covers materials. It leaves out appliances, lighting, plumbing and electrical work, demolition, permits, disposal, design, and every hour of installation, and each of those is a separate line above. Two comparisons to the survey tables: the midrange cabinets, 22 linear feet of base at $345 and 16 of wall at $255, come to $11,670 in materials, inside HomeGuide’s $4,500–$15,000 installed range for replacing cabinets and Angi’s $2,000–$28,000. The midrange quartz top, $78 a square foot for 69.34 square feet, is $5,408.21 in materials, at the upper end of HomeGuide’s $1,500–$6,000 installed range and above Angi’s $1,800–$4,400 average. BuildItCost’s per-square-foot figure is a standard-color quartz price, and Angi lists quartz at $15–$70. [[homeguide-kitchen]] [[angi-kitchen]]" },
       { type: "h2", text: "What installers are paid" },
       {
         type: "table",
@@ -2771,7 +2771,7 @@ export const costGuides: GuideDef[] = [
       { type: "p", text: "These are what workers earn per hour, not what a contractor bills. Use them to sanity-check a labor line. A quote with a power run but no electrician line deserves a question. [[bls-oews-carpenters]] [[bls-oews-laborers]] [[bls-oews-electricians]]" },
       { type: "h2", text: "The BuildItCost shed estimate" },
       { type: "p", text: "The estimator at [[hub:shed-cost|shed material cost]] prices a wood shed on skids: skids and floor joists, floor sheathing, studs and plates, T1-11 siding, roof sheathing, shingles, and a door. On the price file dated November 2026, an 8×10 shed is $1,438.99 budget, $2,066.53 mid-range, and $3,325.27 premium in materials. An 8×12 is $1,565.21 / $2,233.33 / $3,564.67, and a 10×16 is $2,143.67 / $3,016.33 / $4,773.67. Labor for the mid-range 8×12 is shown separately as $1,920–$3,456." },
-      { type: "p", text: "That estimate is closest to the custom-build row on this page: lumber you buy and frame yourself, materials only. It assumes the ground under the skids is already prepared, and it leaves out sales tax, delivery, permits, and installation. If you want a slab under the shed, price it with [[guide:concrete-slab-and-gazebo-pad]] and the steps in [[guide:plan-a-concrete-slab]]." },
+      { type: "p", text: "That estimate is closest to the custom-build row on this page: lumber you buy and frame yourself. This list covers materials. It assumes the ground under the skids is already prepared, and it leaves out sales tax, delivery, permits, and installation. If you want a slab under the shed, price it with [[guide:concrete-slab-and-gazebo-pad]] and the steps in [[guide:plan-a-concrete-slab]]." },
       { type: "h2", text: "Put these in writing" },
       { type: "ul", items: [
         "Which of the three jobs the price is: kit only, prefab installed, or custom built. [[homeguide-shed]]",
@@ -2884,7 +2884,7 @@ export const costGuides: GuideDef[] = [
       { type: "p", text: "Angi says most shed pads run 12 to 24 inches past the walls on each side and are 4, 6, or 8 inches thick, with 4 to 6 inches enough for most sheds. A 10×12 shed with 1 foot of gravel past each wall needs a 12×14 pad, or 168 square feet. At 4 inches that is 2.07 cubic yards of stone (168 × 4/12 ÷ 27). [[angi-gravel-pad-shed]]" },
       {
         type: "table",
-        caption: "12×14 gravel pad for a 10×12 shed, materials only. BuildItCost price file dated November 2026, national, before delivery and sales tax",
+        caption: "12×14 gravel pad for a 10×12 shed. This list covers materials. BuildItCost price file dated November 2026, national, before delivery and sales tax",
         headers: ["Line", "Quantity", "Budget", "Mid-range"],
         rows: [
           ["Crushed gravel, 4 in deep", "2.28 cu yd (2.07 plus 10% waste)", "$86.64", "$104.88"],

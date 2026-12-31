@@ -182,7 +182,7 @@ export const planningGuides: GuideDef[] = [
       { type: "p", text: "A deck quote should be close to the joist and board counts from the deck calculator once you tell it the face width. A slab quote should be close to the yards, after waste. A flooring quote should say whether underlayment ($0.50–$3.50 per square foot on the February 2026 flooring guide) is in the number. When the quantities match and the dollars do not, you are arguing about price. When the quantities do not match, you are arguing about the job. [[homeguide-flooring]] [[homeguide-concrete]]" },
       { type: "h2", text: "Minimums and small rooms" },
       { type: "p", text: "Small work hits a minimum. HomeGuide’s painting guide says many painters charge $250–$500 as a minimum, and that labor is $1–$3 per square foot. A bathroom that “should” be cheap on a per-foot basis still trips that minimum. The same pattern shows up as a short-load fee on concrete: $53 per yard under 10 yards. [[homeguide-paint]] [[homeguide-concrete]]" },
-      { type: "p", text: "Get the payment schedule in the quote. The hiring sections on these HomeGuide pages repeat the same caution: do not pay the last dollar before the work is done. This site does not collect your contact details for a contractor marketplace. [[homeguide-fence]]" },
+      { type: "p", text: "Get the payment schedule in the quote. The hiring sections on these HomeGuide pages repeat the same caution: do not pay the last dollar before the work is done. [[homeguide-fence]]" },
     ],
   },
   {
@@ -238,7 +238,7 @@ export const planningGuides: GuideDef[] = [
           ["Install drywall on walls", "$1.50–$3.50"],
           ["Install drywall on a ceiling", "$1.50–$3.80"],
           ["Replace existing drywall (removal and disposal included)", "$2.00–$6.00"],
-          ["Materials only", "$0.50–$0.80"],
+          ["Materials", "$0.50–$0.80"],
           ["Labor and finishing", "$1.00–$2.70"],
           ["Hang only (no tape or finish)", "$0.85–$1.90"],
           ["Tape and mud", "$0.35–$1.10"],
@@ -416,7 +416,7 @@ export const planningGuides: GuideDef[] = [
       { type: "p", text: "Coverage is the face width in feet times the board length. The materials list’s 5.5 inch face is what a nominal 6 inch board actually shows. Composite and some hardwoods are sold in other widths, so the field is editable and the count rounds up after waste. Hidden clips and screws are on the full estimate, not in this count. [[homeguide-deck]]" },
       { type: "h2", text: "Price the height, not only the board" },
       { type: "p", text: "HomeGuide’s February 10, 2026 page: pine $25–$50 per square foot installed, cedar $30–$47, composite $40–$80. A ground-level wood deck is $25–$30. A second-story wood deck is $50–$60. Railing is $20–$60 per foot extra, and stairs are $1,400–$2,600. A 16×12 at the pine row is the 12×16 line in their size table: $4,800–$9,600. [[homeguide-deck]]" },
-      { type: "p", text: "Their DIY material band for pine is $14–$28 per square foot, or $2,000–$4,000 for a 12×12 you build yourself. That is the check on a materials-only estimate: if your published material total is far outside $14–$28 a foot for a simple pine deck, the tier or the railing is doing the work, not a quiet error in the joists. [[homeguide-deck]]" },
+      { type: "p", text: "Their DIY material band for pine is $14–$28 per square foot, or $2,000–$4,000 for a 12×12 you build yourself. That is the check on a material total: if your published material total is far outside $14–$28 a foot for a simple pine deck, the tier or the railing is doing the work, not a quiet error in the joists. [[homeguide-deck]]" },
     ],
   },
   {

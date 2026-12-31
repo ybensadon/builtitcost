@@ -1272,7 +1272,7 @@ const siding: GuideDef = {
       items: [
         "Vinyl: HomeGuide says vinyl requires minimal maintenance compared with most other siding materials, and should be cleaned at least once a year. Painting vinyl siding costs $1–$3 per sq ft, but may void the manufacturer's warranty. [[homeguide-vinyl-siding]]",
         "Fiber cement: HomeGuide says to repaint every 10 to 15 years, or sooner if needed. Exterior house painting costs $1.50–$5.00 per sq ft, or $3,000–$10,000 for an average home, and pre-primed fiber cement should be painted as soon as possible after installation. Fiber cement repair costs $4–$12 per sq ft. [[homeguide-fiber-cement-siding]]",
-        "Neither page prices a 20-year maintenance total, so this page does not add one. Compare the repaint cycle with the installed price difference for your house size.",
+        "Neither page prices a 20-year maintenance total. Compare the repaint cycle with the installed price difference for your house size.",
       ],
     },
     { type: "h2", text: "Climate, fire, and impact" },
@@ -1368,7 +1368,7 @@ const basementPermit: GuideDef = {
         "Egress. Boulder County's handout quotes 2021 IRC section R310: at least 5.7 sq ft of net clear area (5 sq ft at grade floor level), at least 24 inches of clear height, at least 20 inches of clear width, and a sill no more than 44 inches above the floor. Boulder County also requires a foundation wall cut for an egress window to be designed or inspected by a licensed design professional. HomeGuide puts an egress window at $6,000–$8,000 installed. The parts are priced on [[guide:basement-egress-window-cost]]. [[boulder-egress]] [[homeguide-egress]]",
         "Ceiling height. HomeGuide says a basement must be at least 7 to 8 feet tall to be considered a living space, and that lowering a basement floor costs $50–$100 per sq ft. [[homeguide-basement-remodel]]",
         "Moisture. HomeGuide says radon testing costs $125–$400 and a mold inspection costs $300–$650, and it lists waterproofing at $1,900–$6,300. [[homeguide-basement-remodel]]",
-        "Smoke and carbon monoxide alarms. These are commonly required in finished basements, but this page does not cite a published price for them. Confirm the requirement with your inspector.",
+        "Smoke and carbon monoxide alarms. These are commonly required in finished basements, and no published price for them is cited here. Confirm the requirement with your inspector.",
       ],
     },
     { type: "h2", text: "Inspections" },
