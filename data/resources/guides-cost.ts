@@ -4,6 +4,7 @@ import { batch1223Guides } from "@/data/resources/guides-batch-1223"
 import { batch1228Guides } from "@/data/resources/guides-batch-1228"
 import { deckCost12x16 } from "@/data/resources/guides-1229"
 import { batch1230Guides } from "@/data/resources/guides-batch-1230"
+import { whatToLookForInARetainingWallQuote } from "@/data/resources/guides-1231"
 
 const updated = "November 30, 2026"
 
@@ -541,37 +542,68 @@ export const costGuides: GuideDef[] = [
     slug: "concrete-cost-per-yard",
     title: "Concrete cost per cubic yard",
     description:
-      "Ready-mix from HomeGuide’s January 2026 page: $119–$147 a yard delivered, plus a $53 short-load adder. They also cite an NRMCA average of $108.",
-    dek: "A cubic yard is the unit on the truck ticket. The published page uses more than one number, and the short-load fee is why a small pad does not divide cleanly.",
-    updated,
+      "Concrete cost per cubic yard: $119–$147 delivered per HomeGuide, plus short-load fees, with worked costs for 4 and 6 inch slabs and bagged concrete.",
+    dek: "HomeGuide puts delivered concrete at $119–$147 per cubic yard. For an order under 10 cubic yards, it adds a short-load charge of $53 per yard. The tables below turn those rates into costs for common slab sizes. All dollar figures are AI-assisted planning estimates, not quotes.",
+    updated: "December 31, 2026",
     projectTypes: ["concrete", "driveway", "patio"],
     toolSlugs: ["concrete-slab", "cubic-yard-converter"],
-    related: ["bags-vs-ready-mix", "concrete-slab-and-gazebo-pad", "concrete-patio-cost"],
-    sources: ["homeguide-concrete", "quikrete-1101"],
+    related: ["bags-vs-ready-mix", "concrete-slab-and-gazebo-pad", "20x20-concrete-slab-cost", "concrete-patio-cost", "what-to-look-for-in-a-concrete-quote"],
+    sources: ["homeguide-concrete", "homeguide-concrete-slab", "quikrete-1101", "bls-oews-cement"],
     faq: [
-      {
-        question: "Why does the headline say $172 when the table says $147?",
-        answer: "HomeGuide’s January 6, 2026 page lists a base of $119–$147 per yard with delivery up to 20 miles, and says a short load adds $53 per yard, “or about $172 per yard.” $119 + $53 = $172. Adding $53 to the top of the base is $200, which that sentence does not print. Both pieces of arithmetic use only their figures.",
-      },
-      {
-        question: "How many bags replace a yard?",
-        answer: "QUIKRETE No. 1101 yields about 0.60 cubic feet from an 80 lb bag. A yard is 27 cubic feet, so 45 bags before waste. That is a product yield, not a price.",
-      },
+      { question: "How much is a yard of concrete?", answer: "HomeGuide's January 6, 2026 price page says most homeowners pay $119–$147 per cubic yard, including delivery up to 20 miles. With the $53 per yard short-load charge, that becomes $172–$200 per yard. These are AI-assisted planning estimates. [[homeguide-concrete]]" },
+      { question: "Why does the headline say $172 when the table says $147?", answer: "HomeGuide lists a base of $119–$147 per yard and says a short load adds $53 per yard, “or about $172 per yard.” $119 + $53 = $172. Adding $53 to the top of the base gives $200. [[homeguide-concrete]]" },
+      { question: "How much does a cubic yard of concrete cover?", answer: "A cubic yard is 27 cubic feet. At 4 inches thick, one yard covers 81 square feet; at 6 inches, it covers 54 square feet. Those figures are before waste." },
+      { question: "How many bags replace a yard?", answer: "QUIKRETE No. 1101 yields about 0.60 cubic feet from an 80 lb bag, so 45 bags make a cubic yard before waste. At BuildItCost's November 2026 mid-range price of $6.75 per 80 lb bag, 45 bags cost $303.75, an AI-assisted planning estimate. [[quikrete-1101]]" },
+      { question: "How many cubic yards of concrete are in a truck?", answer: "HomeGuide says a full truckload generally holds 10 cubic yards. It prices a full 10 yard truckload with delivery at $1,169–$1,444. Anything less is a short load. [[homeguide-concrete]]" },
+      { question: "Does the price per yard include pouring the concrete?", answer: "HomeGuide's $119–$147 per cubic yard includes delivery up to 20 miles. It lists pouring plain concrete separately at $5–$10 per square foot. Ask the supplier or contractor to list delivery, pouring, and finishing as separate lines. [[homeguide-concrete]]" },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide’s concrete price page, written January 6, 2026, says most homeowners pay $119–$147 per cubic yard with delivery up to 20 miles. The same page cites the NRMCA at $108 per yard on average. A full 10 yard truck, with delivery, is $1,169–$1,444 on that page. [[homeguide-concrete]]" },
+      { type: "p", text: "HomeGuide's concrete price page, written January 6, 2026 and still showing the same figures when checked on December 31, 2026, says most homeowners pay $119–$147 per cubic yard with delivery up to 20 miles. The same page cites the NRMCA at $108 per yard on average. A full 10 yard truck, with delivery, is $1,169–$1,444. Every dollar amount on this page is an AI-assisted planning estimate, not a quote. [[homeguide-concrete]]" },
+      { type: "h2", text: "Concrete cost by slab size" },
+      {
+        type: "table",
+        caption: "Concrete for common slabs at HomeGuide's rates, before waste and mixing fees. AI-assisted planning estimates, not quotes",
+        headers: ["Slab", "Thickness", "Cubic yards", "At $119–$147 per yard", "With $53 per yard short-load charge"],
+        rows: [
+          ["10×10 ft", "4 in", "1.23", "$147–$181", "$212–$247"],
+          ["10×10 ft", "6 in", "1.85", "$220–$272", "$319–$370"],
+          ["12×12 ft", "4 in", "1.78", "$212–$261", "$306–$356"],
+          ["12×12 ft", "6 in", "2.67", "$317–$392", "$459–$533"],
+          ["16×20 ft", "4 in", "3.95", "$470–$581", "$680–$790"],
+          ["16×20 ft", "6 in", "5.93", "$705–$871", "$1,019–$1,185"],
+          ["20×20 ft", "4 in", "4.94", "$588–$726", "$849–$988"],
+          ["20×20 ft", "6 in", "7.41", "$881–$1,089", "$1,274–$1,481"],
+        ],
+      },
+      { type: "p", text: "To work out cubic yards, multiply length by width by thickness in feet and divide by 27. A 12×12 patio 4 inches thick is 12 × 12 × 4/12 ÷ 27 = 1.78 cubic yards. Every slab in the table is under 10 yards, so each gets the short-load charge. HomeGuide says to add 5–10 percent for waste and spills; the [[tool:concrete-slab|concrete slab calculator]] starts with 10 percent waste. For other units, use the [[tool:cubic-yard-converter|cubic yard calculator]]. [[homeguide-concrete]]" },
       { type: "h2", text: "Short loads, Saturdays, and miles" },
       { type: "ul", items: [
         "Less than 10 cubic yards: add $53 per yard.",
         "Saturday delivery: add $8 per yard.",
         "Past 20 miles from the plant: $9.50 per mile.",
         "Color: add $31–$170 per yard. Stamped: add $45–$108 per yard.",
+        "On-site mixing fee: from $110 for 1–1.75 yards down to $60 for 6–6.75 yards.",
       ] },
-      { type: "p", text: "Those adders are the table on the same page. The prose also describes a mixing-on-site fee that climbs as the load gets smaller: $60 for about 6 yards, up to $110 for 1–1.75 yards. A small residential pour is rarely a full truck. [[homeguide-concrete]]" },
-      { type: "h2", text: "Their example pours are 6 inches thick" },
-      { type: "p", text: "The project table lists a 10×10 shed at 1.85 yards and $320 for concrete plus delivery, a 12×12 patio at 2.66 yards and $460, and a 20×24 driveway at 8.88 yards and $1,060. Divide yards by area and multiply by 12: each of those is a 6 inch pour (1.85 × 27 ÷ 100 = 0.50 feet). A 4 inch, 10×10 pad is 1.23 yards, not 1.85. Use the calculator if your thickness is not theirs. [[homeguide-concrete]]" },
-      { type: "p", text: "The same page says to add 5–10 percent for waste and spills, and that a second pour can leave a cold joint. The slab calculator’s waste field starts at 10 percent for that reason. [[homeguide-concrete]]" },
-      { type: "note", text: "Installed flatwork is a different unit. This page’s own square-foot line is $5–$10 for plain concrete and $8–$18 for colored, stamped, or stained work. That installed range is labor and prep, not the truck ticket." },
+      { type: "p", text: "Those adders are from the same HomeGuide page and are not in the slab-size table above. A small residential pour is rarely a full truck, so ask the supplier to list each fee on its price. [[homeguide-concrete]]" },
+      { type: "h2", text: "BuildItCost price file: ready-mix by strength" },
+      {
+        type: "table",
+        caption: "BuildItCost national material prices, November 2026, before regional adjustment. AI-assisted planning estimates, not quotes",
+        headers: ["Material", "Price", "Price for one cubic yard"],
+        rows: [
+          ["3,000 psi ready-mix", "$155 per cu yd", "$155.00"],
+          ["3,500 psi ready-mix", "$178 per cu yd", "$178.00"],
+          ["4,000 psi ready-mix with fiber", "$210 per cu yd", "$210.00"],
+          ["80 lb concrete mix, mid-range", "$6.75 per bag", "$303.75 for 45 bags"],
+        ],
+      },
+      { type: "p", text: "The estimator's ready-mix prices are higher than HomeGuide's published range, so get a local supplier price before ordering. Compare bags and ready-mix on [[guide:bags-vs-ready-mix|bagged concrete versus ready-mix]]." },
+      { type: "p", text: "To price your own slab: [[hub:concrete-slab-cost|Load into estimator & adjust for my ZIP]]. If a contractor has already sent a price, enter it in the [[tool:quote-checker|contractor quote checker]]." },
+      { type: "h2", text: "HomeGuide's example pours are 6 inches thick" },
+      { type: "p", text: "HomeGuide's own project table lists a 10×10 shed at 1.85 yards and $320 for concrete plus delivery, a 12×12 patio at 2.66 yards and $460, and a 20×24 driveway at 8.88 yards and $1,060. Each is a 6 inch pour (1.85 × 27 ÷ 100 = 0.50 feet). Use the table above if your slab is 4 inches thick. HomeGuide also notes that a second pour can leave a cold joint. [[homeguide-concrete]]" },
+      { type: "h2", text: "Delivered concrete versus installed flatwork" },
+      { type: "p", text: "Installed flatwork is priced per square foot. HomeGuide's concrete price page lists $5–$10 per square foot for plain concrete and $8–$18 for colored, stamped, or stained work. Its separate slab guide lists $6–$12 per square foot. The Bureau of Labor Statistics reports a May 2025 median wage of $27.41 an hour for cement masons and concrete finishers; that is a worker's wage, not a contractor's rate. [[homeguide-concrete]] [[homeguide-concrete-slab]] [[bls-oews-cement]]" },
+      { type: "p", text: "For complete jobs, see the [[guide:20x20-concrete-slab-cost|20x20 concrete slab sample job]], [[guide:concrete-patio-cost|concrete patio cost by finish]], and [[guide:concrete-vs-asphalt-driveway|how concrete and asphalt driveways compare]]. To check the lines on a bid, read [[guide:what-to-look-for-in-a-concrete-quote|what a concrete quote should list]]." },
     ],
   },
   {
@@ -3432,5 +3464,6 @@ export const costGuides: GuideDef[] = [
   ...batch1228Guides,
   deckCost12x16,
   ...batch1230Guides,
+  whatToLookForInARetainingWallQuote,
   homeProjectCostReport,
 ]

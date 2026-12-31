@@ -67,7 +67,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     faqs: retainingFaqs,
     materialsHeading: "A materials list for a straight garden wall",
     materialsIntro:
-      "The list below prices the block, cap, drain pipe, gravel, and fabric only, for a straight wall under 4 feet. Labor, excavation, footing, and permits are separate. BuildItCost’s own figures here are AI-assisted planning estimates, not quotes.",
+      "The list below prices the block, cap, drain pipe, gravel, and fabric only, for a straight wall under 4 feet. Labor, excavation, footing, and permits are separate. BuildItCost’s own figures here are AI-assisted planning estimates, not quotes. Before signing a bid for the items this list leaves out, use [[guide:what-to-look-for-in-a-retaining-wall-quote|this retaining wall quote checklist]].",
   },
   deck: {
     heading: "A new deck, or new boards on the old frame",

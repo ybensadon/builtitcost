@@ -41,6 +41,15 @@ export function projectPageUpdated(type: string): string {
 /** Static pages added or rewritten in the December 1 audit. */
 export const SITE_PAGES_UPDATED = "December 1, 2026"
 
+/**
+ * First-publish dates for pages added or refreshed in this content pass.
+ * The pending created-date file `data/page-dates.ts` is the source of truth when present.
+ */
+export const CONTENT_PAGE_CREATED: Readonly<Record<string, string>> = {
+  "/guides/concrete-cost-per-yard": "2026-11-30",
+  "/guides/what-to-look-for-in-a-retaining-wall-quote": "2026-12-31",
+}
+
 /** "November 30, 2026" to "2026-11-30". Falls back to the input when it cannot be read. */
 export function toIsoDate(display: string): string {
   const parsed = new Date(`${display} 12:00:00 UTC`)

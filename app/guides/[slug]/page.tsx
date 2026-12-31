@@ -158,6 +158,8 @@ const SAMPLE_JOB_ESTIMATOR: Record<string, string> = {
   "500-sq-ft-tile-floor-cost": "/flooring-cost?size=500&mat=tile",
   "quartz-vs-granite-cost": "/workspace?type=counters&length=12&width=14&variant=quartz",
   "deck-permit-guide": "/workspace?type=deck&length=16&width=12&height=3&tier=midrange",
+  "what-to-look-for-in-a-retaining-wall-quote": "/workspace?type=retaining&length=40&width=3&tier=midrange",
+  "concrete-cost-per-yard": "/workspace?type=concrete&length=20&width=20&variant=slab-4",
 }
 
 const QUOTE_CHECK_GUIDES = new Set(["200-amp-panel-upgrade-cost", "1000-sq-ft-attic-insulation-cost"])

@@ -4,7 +4,7 @@
  */
 export const GUIDE_LINK_NOTES: Record<string, string[]> = {
   "plan-a-concrete-slab": [
-    "A worked example of a 20x20 slab, with the materials list and labor split, is [[guide:20x20-concrete-slab-cost|the 20x20 concrete slab sample job]]. A 40x60 shop slab at 6 inches is [[guide:40x60-concrete-slab-cost|the 40x60 concrete slab sample job]].",
+    "A worked example of a 20x20 slab, with the materials list and labor split, is [[guide:20x20-concrete-slab-cost|the 20x20 concrete slab sample job]]. A 40x60 shop slab at 6 inches is [[guide:40x60-concrete-slab-cost|the 40x60 concrete slab sample job]]. When you are ready to order, work out the budget with [[guide:concrete-cost-per-yard|concrete prices per yard and by the bag]].",
   ],
   "concrete-slab-and-gazebo-pad": [
     "A 20x20 slab, 400 sq ft, priced line by line with a separate labor range, is [[guide:20x20-concrete-slab-cost|the 20x20 concrete slab sample job]]. A 12x16 shed on that pad is [[guide:12x16-shed-cost|the 12x16 shed sample job]].",
@@ -59,10 +59,14 @@ export const GUIDE_LINK_NOTES: Record<string, string[]> = {
     "Bed coverage that is not a driveway is the [[tool:mulch-calculator|mulch calculator]]. A wall at the edge of the drive is [[guide:retaining-wall-cost-by-material]].",
   ],
   "concrete-patio-cost": [
-    "Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. A wall at the patio edge is [[guide:retaining-wall-cost-by-material]]. Before you accept a patio bid, check it against [[guide:what-to-look-for-in-a-concrete-quote|what a concrete quote should itemize]]. One 12x12 paver patio is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]]. If the backyard is on a slope or the back door is above grade, compare the slab with [[guide:12x16-deck-cost|what it costs to build a 12x16 deck 3 feet up]].",
+    "Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. A wall at the patio edge is [[guide:retaining-wall-cost-by-material]]. Before you accept a patio bid, check it against [[guide:what-to-look-for-in-a-concrete-quote|what a concrete quote should itemize]]. One 12x12 paver patio is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]]. If the backyard is on a slope or the back door is above grade, compare the slab with [[guide:12x16-deck-cost|what it costs to build a 12x16 deck 3 feet up]]. If the patio sits beside a grade change, [[guide:what-to-look-for-in-a-retaining-wall-quote|comparing quotes for a garden retaining wall]] covers drainage and footings for that wall.",
   ],
   "concrete-vs-pavers": [
     "A retaining wall next to the patio is [[guide:retaining-wall-cost-by-material|retaining wall cost by material]]. One 12x12 paver patio priced line by line is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]].",
+    "Small concrete pours often carry a delivery surcharge; [[guide:concrete-cost-per-yard|the cost table for different slab sizes]] shows how much that adds.",
+  ],
+  "concrete-vs-asphalt-driveway": [
+    "To break a concrete driveway estimate down further, look at [[guide:concrete-cost-per-yard|what a cubic yard of delivered concrete costs]].",
   ],
   "cabinet-refacing-vs-new-doors": [
     "The kitchen around the cabinets is the [[tool:kitchen-remodel-cost-calculator|kitchen remodel cost calculator]].",
@@ -76,12 +80,17 @@ export const GUIDE_LINK_NOTES: Record<string, string[]> = {
   ],
   "retaining-wall-cost-by-material": [
     "When a wall needs a permit or engineering, with IRC R404.4 and two city handouts, is on [[guide:retaining-wall-permit-guide|the retaining wall permit guide]].",
+    "Once you have bids for your chosen material, compare them with [[guide:what-to-look-for-in-a-retaining-wall-quote|the lines every wall contractor should price]].",
+  ],
+  "retaining-wall-permit-guide": [
+    "The permit and engineering charges should also appear on the bid; see [[guide:what-to-look-for-in-a-retaining-wall-quote|how to review a landscaper's retaining wall estimate]].",
   ],
   "shed-cost-by-build-type": [
     "One 12x16 shed priced line by line, stick-built against the published kit ranges, is [[guide:12x16-shed-cost|the 12x16 shed sample job]].",
   ],
   "shed-foundation-cost": [
     "A 12x16 shed on a wood floor, with the slab priced as a separate line, is [[guide:12x16-shed-cost|the 12x16 shed sample job]].",
+    "For the concrete itself, see [[guide:concrete-cost-per-yard|ready-mix prices for 4 and 6 inch pours]].",
   ],
   "basement-finishing-permit-and-code-guide": [
     "Adding a bathroom in a basement, with the published plumbing ranges, is [[guide:cost-to-add-a-bathroom-in-basement|the basement bathroom sample job]].",

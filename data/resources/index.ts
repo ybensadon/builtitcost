@@ -103,7 +103,7 @@ const projectGuides: Record<ProjectType, string[]> = {
   siding: ["2000-sq-ft-exterior-painting-cost", "what-to-look-for-in-a-siding-quote", "vinyl-vs-fiber-cement-siding-cost", "how-to-read-a-quote", "permit-basics"],
   windows: ["10-window-replacement-cost", "interior-paint-planning", "how-to-read-a-quote", "basement-egress-window-cost"],
   driveway: ["gravel-driveway-cost", "concrete-vs-asphalt-driveway", "what-to-look-for-in-a-concrete-quote", "concrete-cost-per-yard", "concrete-patio-cost"],
-  retaining: ["retaining-wall-permit-guide", "retaining-wall-cost-by-material", "concrete-cost-per-yard", "permit-basics"],
+  retaining: ["what-to-look-for-in-a-retaining-wall-quote", "retaining-wall-permit-guide", "retaining-wall-cost-by-material", "concrete-cost-per-yard", "permit-basics"],
   shed: ["24x24-garage-cost", "12x16-shed-cost", "shed-foundation-cost", "shed-cost-by-build-type", "concrete-slab-and-gazebo-pad", "bags-vs-ready-mix"],
   closet: ["drywall-cost-and-quantities", "interior-paint-planning"],
   laundry: ["lvp-vs-laminate-vs-hardwood", "interior-paint-planning"],
