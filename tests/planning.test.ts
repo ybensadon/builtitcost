@@ -210,9 +210,11 @@ describe("faqs", () => {
       expect(faqs.length).toBeGreaterThanOrEqual(4)
       expect(faqs.length).toBeLessThanOrEqual(8)
       const labor = faqs.find((item) => item.question === "Does this include labor?")
+      expect(labor?.answer.startsWith("The installed total is ")).toBe(true)
       expect(labor?.answer).toContain(formatMoney(estimate.materialTotal))
       expect(labor?.answer).toContain(formatMoney(estimate.laborLow))
       expect(labor?.answer).toContain(formatMoney(estimate.laborHigh))
+      expect(labor?.answer).not.toContain("AI-assisted")
     }
   })
 })

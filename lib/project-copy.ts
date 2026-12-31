@@ -1,7 +1,6 @@
 import { planFor } from "@/data/plans"
 import { tierLabel } from "@/data/projects"
 import { formatMoney, formatPercent, formatQty, formatUnitPrice, lowerName } from "@/lib/format"
-import { formatInstalledRange } from "@/lib/labor"
 import { pickVariant } from "@/lib/hash"
 import type { ComputedEstimate, EstimateInput, FaqItem } from "@/lib/types"
 import { projectJobLabel, projectSizeLabel } from "@/lib/size-label"
@@ -177,7 +176,9 @@ function moneyParagraph(
       ? `Prices sit on the national average, with a regional factor of 1.00, even though the project is described in ${where}.`
       : `Unit prices include a ${estimate.multiplier}× ${estimate.regionLabel.toLowerCase()} factor, a planning figure, for ${where}. The same list at the national file price would land near ${formatMoney(estimate.materialTotal / estimate.multiplier)} before cents rounding.`
   const group = top ? `${top.name} is the largest group at ${formatMoney(top.total)}.` : ""
-  const labor = `Labor is not in that subtotal. A separate typical range for this ${job} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, figured per ${estimate.laborBasis}. Adding labor to materials is a planning band of about ${formatMoney(estimate.materialTotal + estimate.laborLow)} to ${formatMoney(estimate.materialTotal + estimate.laborHigh)}, and it is still not a quote.`
+  const labor = estimate.laborSource
+    ? `The installed total is ${formatMoney(estimate.materialTotal + estimate.laborLow)}–${formatMoney(estimate.materialTotal + estimate.laborHigh)}, materials plus labor. Materials alone are ${formatMoney(estimate.materialTotal)}. The labor range for this ${job} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, from ${estimate.laborSource.label}, figured per ${estimate.laborBasis}.`
+    : `The installed total is ${formatMoney(estimate.materialTotal + estimate.laborLow)}–${formatMoney(estimate.materialTotal + estimate.laborHigh)}, materials plus labor. Materials alone are ${formatMoney(estimate.materialTotal)}. The labor range for this ${job} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, figured per ${estimate.laborBasis}.`
   const tierNote = pickVariant(
     [
       `The ${tierLabel[input.tier].toLowerCase()} tier picks the product name and the unit price on every line. Swapping one line to another tier in the workspace does not rewrite the rest of the page.`,
@@ -186,7 +187,7 @@ function moneyParagraph(
     ],
     `${salt}-money`,
   )
-  return `Cost. The installed estimate is ${formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}, materials plus labor. Materials come to ${formatMoney(estimate.materialTotal)}. ${group} ${region} ${labor} ${tierNote}`
+  return `Cost. ${labor} ${group} ${region} ${tierNote}`
 }
 
 function stepsParagraph(input: EstimateInput, estimate: ComputedEstimate, job: string, salt: string): string {

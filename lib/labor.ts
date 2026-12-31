@@ -1,3 +1,4 @@
+import { laborOverride, laborSourceLabel, type LaborSourceOverride } from "@/data/labor-sources"
 import type { Tier } from "@/data/prices"
 import { formatMoney, money } from "@/lib/format"
 import type { ProjectType } from "@/lib/types"
@@ -159,8 +160,17 @@ export const UNCITED_LABOR_TYPES: readonly ProjectType[] = [
 ]
 
 export function laborRates(type: ProjectType, tier: Tier): { low: number; high: number; basis: string } {
+  const cited = laborOverride(type)
+  if (cited) return { low: cited.low, high: cited.high, basis: cited.basis }
   return LABOR_RATES[type][tier]
 }
+
+/** Cited HomeGuide band for fence, concrete slab, and paver patio. Other types stay on LABOR_RATES. */
+export function citedLaborSource(type: ProjectType): LaborSourceOverride | undefined {
+  return laborOverride(type)
+}
+
+export { laborSourceLabel }
 
 export function laborIsUncited(type: ProjectType): boolean {
   return (UNCITED_LABOR_TYPES as readonly string[]).includes(type)

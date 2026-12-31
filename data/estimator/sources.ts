@@ -35,6 +35,13 @@ export const ESTIMATOR_SOURCES = [
     url: "https://homeguide.com/costs/flooring-installation-cost",
     retrieved: "2026-12-13",
   },
+  {
+    id: "homeguide-tile-floor",
+    publisher: "HomeGuide",
+    title: "How Much Does It Cost to Install a Tile Floor? (2026)",
+    url: "https://homeguide.com/costs/cost-of-tile-flooring-and-installation",
+    retrieved: "2026-12-31",
+  },
 ] as const satisfies readonly EstimatorSource[]
 
 export type EstimatorSourceId = (typeof ESTIMATOR_SOURCES)[number]["id"]

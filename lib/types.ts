@@ -221,6 +221,15 @@ export interface ComputedEstimate {
   laborHigh: number
   laborBasis: string
   laborQuantity: number
+  /** Set when labor comes from a cited published band rather than the planning LABOR table. */
+  laborSource: {
+    publisher: string
+    title: string
+    url: string
+    published: string
+    quote: string
+    label: string
+  } | null
   regionId: string
   regionLabel: string
   multiplier: number

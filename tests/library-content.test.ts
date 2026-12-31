@@ -92,10 +92,34 @@ describe("copy fixes", () => {
     }
   })
 
-  it("keeps mid-range fence labor between $15 and $22 per linear foot", () => {
+  it("uses the cited HomeGuide privacy-fence labor band of $15 to $20 per linear foot", () => {
     const estimate = computeEstimate(createInput("fence", { tier: "midrange", lengthFt: 100, widthFt: 6, city: "Boise", state: "ID" }))
     expect(estimate.laborLow / 100).toBe(15)
-    expect(estimate.laborHigh / 100).toBe(22)
+    expect(estimate.laborHigh / 100).toBe(20)
+    expect(estimate.laborSource?.publisher).toBe("HomeGuide")
+  })
+
+  it("uses the cited HomeGuide labor bands for slabs and paver patios", () => {
+    const slab = computeEstimate(createInput("concrete", { tier: "midrange", lengthFt: 12, widthFt: 12, variant: "slab-4", regionId: "national" }))
+    expect(slab.laborLow / 144).toBe(3)
+    expect(slab.laborHigh / 144).toBe(5)
+    expect(slab.laborSource?.publisher).toBe("HomeGuide")
+    const patio = computeEstimate(createInput("patio", { tier: "midrange", lengthFt: 12, widthFt: 16, regionId: "national" }))
+    expect(patio.laborLow / 192).toBe(6)
+    expect(patio.laborHigh / 192).toBe(10)
+    expect(patio.laborSource?.publisher).toBe("HomeGuide")
+  })
+
+  it("keeps the tighter planning labor band for painting, drywall, siding, windows, driveway, and flooring", () => {
+    const painting = computeEstimate(createInput("painting", { tier: "midrange", regionId: "national" }))
+    const drywall = computeEstimate(createInput("drywall", { tier: "midrange", regionId: "national" }))
+    const siding = computeEstimate(createInput("siding", { tier: "midrange", regionId: "national" }))
+    const windows = computeEstimate(createInput("windows", { tier: "midrange", regionId: "national" }))
+    const driveway = computeEstimate(createInput("driveway", { tier: "midrange", regionId: "national" }))
+    const flooring = computeEstimate(createInput("flooring", { tier: "midrange", regionId: "national" }))
+    for (const estimate of [painting, drywall, siding, windows, driveway, flooring]) {
+      expect(estimate.laborSource).toBeNull()
+    }
   })
 
   it("singularizes package nouns", () => {

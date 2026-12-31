@@ -240,7 +240,9 @@ export function buildFaq(input: EstimateInput, estimate: ComputedEstimate): FaqI
   })
   questions.push({
     question: "Does this include labor?",
-    answer: `Yes. The installed estimate for this ${project.noun} adds materials of ${formatMoney(estimate.materialTotal)} and labor of ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, at the ${tierLabel[input.tier].toLowerCase()} rate per ${estimate.laborBasis}. That range is a planning estimate, not a quote.`,
+    answer: estimate.laborSource
+      ? `The installed total is ${formatMoney(estimate.materialTotal + estimate.laborLow)}–${formatMoney(estimate.materialTotal + estimate.laborHigh)}, materials plus labor. Materials alone are ${formatMoney(estimate.materialTotal)}. Labor for this ${project.noun} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, per ${estimate.laborBasis}. That labor range is the published band from ${estimate.laborSource.label}, not a bid.`
+      : `The installed total is ${formatMoney(estimate.materialTotal + estimate.laborLow)}–${formatMoney(estimate.materialTotal + estimate.laborHigh)}, materials plus labor. Materials alone are ${formatMoney(estimate.materialTotal)}. Labor for this ${project.noun} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, at the ${tierLabel[input.tier].toLowerCase()} rate per ${estimate.laborBasis}. That range is a planning estimate, not a quote.`,
   })
   questions.push({
     question: estimate.regionId === "national" || estimate.multiplier === 1 ? "How does the regional factor change the price?" : `How does the ${estimate.regionLabel} factor change the price?`,

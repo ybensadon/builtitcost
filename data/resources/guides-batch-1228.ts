@@ -150,14 +150,14 @@ const slab = sampleJob({
     "BuildItCost's slab estimate for a 40×60 ft slab at 6 inches lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost slab estimate, 40×60 ft (2,400 sq ft), 6 in slab, materials and labor, national",
   tiers: [
-    [10346.07, 9600, 16800],
-    [12300.06, 14400, 26400],
-    [15151.67, 21600, 36000],
+    [10346.07, 7200, 12000],
+    [12300.06, 7200, 12000],
+    [15151.67, 7200, 12000],
   ],
   splitAfter: [
     {
       type: "p",
-      text: "At mid-range, materials are $12,300.06 and labor is $14,400–$26,400, so labor is 54%–68% of the combined total. HomeGuide says labor makes up 40%–50% of a concrete slab's total cost and materials the remaining 50%–60%, and it prices slab labor at $3–$5 per sq ft, which is $7,200–$12,000 for 2,400 sq ft. The mid-range combined total, $26,700.06–$38,700.06, sits above the $14,400–$28,800 arithmetic on HomeGuide's $6–$12 rate, partly because this sample is 6 inches and the labor range is the estimator's own. Treat the published rates as the check on a quote, and the list below as the count of what is being bought. [[homeguide-concrete-slab]]",
+      text: "At mid-range, materials are $12,300.06 and labor is $7,200–$12,000, so labor is 37%–49% of the combined total. HomeGuide says labor makes up 40%–50% of a concrete slab's total cost and materials the remaining 50%–60%, and it prices slab labor at $3–$5 per sq ft, which is $7,200–$12,000 for 2,400 sq ft. The mid-range combined total, $19,500.06–$24,300.06, sits inside the $14,400–$28,800 arithmetic on HomeGuide's $6–$12 rate at the high end and above the low end, partly because this sample is 6 inches. Treat the published rates as the check on a quote, and the list below as the count of what is being bought. [[homeguide-concrete-slab]]",
     },
     {
       type: "p",
@@ -216,7 +216,7 @@ const slab = sampleJob({
     {
       question: "How much does a 40x60 concrete slab cost?",
       answer:
-        "HomeGuide's February 3, 2026 slab guide prices a slab at $6–$12 per sq ft installed and a 6 inch slab at $8–$10. Multiplying 2,400 sq ft by $6–$12 is $14,400–$28,800, and by $8–$10 is $19,200–$24,000. Those products are arithmetic on the published rates. BuildItCost's own estimate for this 6 inch sample, materials plus its labor planning range, is $19,946.07–$27,146.07 at budget, $26,700.06–$38,700.06 at mid-range, and $36,751.67–$51,151.67 at premium. [[homeguide-concrete-slab]]",
+        "HomeGuide's February 3, 2026 slab guide prices a slab at $6–$12 per sq ft installed and a 6 inch slab at $8–$10. Multiplying 2,400 sq ft by $6–$12 is $14,400–$28,800, and by $8–$10 is $19,200–$24,000. Those products are arithmetic on the published rates. BuildItCost's own estimate for this 6 inch sample, materials plus HomeGuide's $3–$5 labor band, is $17,546.07–$22,346.07 at budget, $19,500.06–$24,300.06 at mid-range, and $22,351.67–$27,151.67 at premium. [[homeguide-concrete-slab]]",
     },
     {
       question: "How many yards of concrete does a 40x60 slab need?",
@@ -272,13 +272,13 @@ const patio = sampleJob({
   splitCaption: "BuildItCost patio estimate, 12×12 ft (144 sq ft), materials and labor, national",
   tiers: [
     [639.78, 864, 1440],
-    [1004.66, 1296, 2304],
-    [1754.22, 2016, 3456],
+    [1004.66, 864, 1440],
+    [1754.22, 864, 1440],
   ],
   splitAfter: [
     {
       type: "p",
-      text: "At mid-range, materials are $1,004.66 and labor is $1,296–$2,304, so labor is 56%–70% of the combined total. HomeGuide prices paver labor at $6–$10 per sq ft, which is $864–$1,440 for 144 sq ft, and materials at $4–$7. The mid-range combined total, $2,300.66–$3,308.66, sits inside HomeGuide's $1,440–$2,448 arithmetic on the $10–$17 installed rate at the low end and above it at the high end. HomeGuide also says prices per square foot increase slightly for patios less than 200 sq ft because of minimum fees. [[homeguide-patio]]",
+      text: "At mid-range, materials are $1,004.66 and labor is $864–$1,440, so labor is 46%–59% of the combined total. HomeGuide prices paver labor at $6–$10 per sq ft, which is $864–$1,440 for 144 sq ft, and materials at $4–$7. The mid-range combined total, $1,868.66–$2,444.66, sits inside HomeGuide's $1,440–$2,448 arithmetic on the $10–$17 installed rate at the low end and matches the high end. HomeGuide also says prices per square foot increase slightly for patios less than 200 sq ft because of minimum fees. [[homeguide-patio]]",
     },
     {
       type: "p",
@@ -336,7 +336,7 @@ const patio = sampleJob({
     {
       question: "How much does a 12x12 paver patio cost?",
       answer:
-        "HomeGuide's December 23, 2025 patio guide lists a 12×12 patio at $720–$5,000 across materials, and brick or concrete pavers at $10–$17 per sq ft installed, which is $1,440–$2,448 for 144 sq ft. BuildItCost's own estimate for this sample, materials plus its labor planning range, is $1,503.78–$2,079.78 at budget, $2,300.66–$3,308.66 at mid-range, and $3,770.22–$5,210.22 at premium. [[homeguide-patio]]",
+        "HomeGuide's December 23, 2025 patio guide lists a 12×12 patio at $720–$5,000 across materials, and brick or concrete pavers at $10–$17 per sq ft installed, which is $1,440–$2,448 for 144 sq ft. BuildItCost's own estimate for this sample, materials plus HomeGuide's $6–$10 labor band, is $1,503.78–$2,079.78 at budget, $1,868.66–$2,444.66 at mid-range, and $2,618.22–$3,194.22 at premium. [[homeguide-patio]]",
     },
     {
       question: "How many pavers do I need for a 12x12 patio?",

@@ -25,7 +25,7 @@ import {
   variantOf,
   windowUnits,
 } from "@/lib/job-metrics"
-import { laborRates } from "@/lib/labor"
+import { citedLaborSource, laborRates, laborSourceLabel } from "@/lib/labor"
 import { regionById } from "@/lib/regions"
 import type {
   CategoryTotal,
@@ -233,6 +233,7 @@ export function computeEstimate(input: EstimateInput): ComputedEstimate {
     laborHigh: labor.high,
     laborBasis: labor.basis,
     laborQuantity: labor.quantity,
+    laborSource: labor.source,
     regionId: region.id,
     regionLabel: region.label,
     multiplier: region.multiplier,
@@ -262,12 +263,23 @@ export function indexability(
 
 function laborFor(input: EstimateInput, measured: Measured, multiplier: number) {
   const rates = laborRates(input.projectType, input.tier)
+  const cited = citedLaborSource(input.projectType)
   const quantity = laborQuantity(input, measured)
   return {
     low: money(rates.low * quantity * multiplier),
     high: money(rates.high * quantity * multiplier),
-    basis: rates.basis,
+    basis: cited ? `${cited.basis}. ${laborSourceLabel(cited)}` : rates.basis,
     quantity: round2(quantity),
+    source: cited
+      ? {
+          publisher: cited.publisher,
+          title: cited.title,
+          url: cited.url,
+          published: cited.published,
+          quote: cited.quote,
+          label: laborSourceLabel(cited),
+        }
+      : null,
   }
 }
 

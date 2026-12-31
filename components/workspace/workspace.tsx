@@ -283,6 +283,7 @@ export function Workspace({
               <p className="font-display text-2xl whitespace-nowrap">{formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 Materials {formatMoney(estimate.materialTotal)}. Labor range {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}.
+                {estimate.laborSource ? ` Labor source: ${estimate.laborSource.label}.` : ""}
                 {estimate.multiplier !== 1 ? ` Prices include ${regionById(input.regionId).label} at ${estimate.multiplier}×.` : ""}
                 {" "}{installedCaption(input.projectType)}.
               </p>

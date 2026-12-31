@@ -38,8 +38,13 @@ describe("per-unit estimator: national", () => {
       const result = estimate({ job: "flooring", size: 500, option: row.key })
       checkCommon(result)
       expect(result.perUnit).toMatchObject({ low: row.installed!.low, high: row.installed!.high })
-      const materials = result.lineItems.find((line) => line.kind === "materials")!
-      expect(materials.rate).toMatchObject({ low: row.material!.low, high: row.material!.high })
+      if (row.material) {
+        const materials = result.lineItems.find((line) => line.kind === "materials")!
+        expect(materials.rate).toMatchObject({ low: row.material.low, high: row.material.high })
+      } else {
+        expect(result.lineItems.find((line) => line.kind === "installed")).toBeTruthy()
+        expect(result.basis.reason).toBe("no-location")
+      }
     }
   })
 
@@ -73,8 +78,11 @@ describe("per-unit estimator: national", () => {
     const deck = estimate({ job: "roofing", size: 1000, tearOff: "none", decking: "replace" })
     expect(deck.low - base.low).toBe(2000)
     const floor = estimate({ job: "flooring", size: 100, option: "tile", removal: "tile", subfloor: "replace" })
-    expect(floor.low).toBe(Math.round((10 + 2 + 2.2) * 100 / 10) * 10)
-    expect(floor.high).toBe(Math.round((50 + 7 + 4.75) * 100 / 10) * 10)
+    expect(floor.option?.id).toBe("ceramic")
+    expect(estimate({ job: "flooring", size: 500, option: "porcelain" })).toMatchObject({ low: 7500, high: 25000 })
+    expect(estimate({ job: "flooring", size: 500, option: "ceramic" })).toMatchObject({ low: 6000, high: 20000 })
+    expect(floor.low).toBe(Math.round((12 + 2 + 2.2) * 100 / 10) * 10)
+    expect(floor.high).toBe(Math.round((40 + 7 + 4.75) * 100 / 10) * 10)
   })
 
   it("splits into materials and labor only with published figures", () => {
@@ -158,7 +166,7 @@ describe("catalog and helpers", () => {
     expect(roof.options.find((option) => option.id === "asphalt-architectural")?.localAdjustment).toBe(true)
     expect(roof.options.find((option) => option.id === "metal-standing-seam")?.localAdjustment).toBe(false)
     expect(getJobCatalog("painting").rooms).toHaveLength(8)
-    expect(getJobCatalog("flooring").options).toHaveLength(14)
+    expect(getJobCatalog("flooring").options).toHaveLength(15)
   })
 
   it("sizes a roof from the house-size table or footprint and slope", () => {
