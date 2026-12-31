@@ -246,7 +246,9 @@ export function buildFaq(input: EstimateInput, estimate: ComputedEstimate): FaqI
   })
   questions.push({
     question: "Does this include labor?",
-    answer: `No. The ${formatMoney(estimate.materialTotal)} subtotal is materials only. Labor for this ${project.noun} is shown separately as ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, at the ${tierLabel[input.tier].toLowerCase()} rate per ${estimate.laborBasis}. That range is an AI-assisted planning band, not a bid.`,
+    answer: estimate.laborSource
+      ? `No. The ${formatMoney(estimate.materialTotal)} subtotal is materials only. Labor for this ${project.noun} is shown separately as ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, per ${estimate.laborBasis}. That labor range is the published band from ${estimate.laborSource.label}, not a bid.`
+      : `No. The ${formatMoney(estimate.materialTotal)} subtotal is materials only. Labor for this ${project.noun} is shown separately as ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, at the ${tierLabel[input.tier].toLowerCase()} rate per ${estimate.laborBasis}. That range is an AI-assisted planning band, not a bid.`,
   })
   questions.push({
     question: estimate.regionId === "national" || estimate.multiplier === 1 ? "How does the regional factor change the price?" : `How does the ${estimate.regionLabel} factor change the price?`,

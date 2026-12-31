@@ -282,6 +282,7 @@ export function Workspace({
               <p className="font-display text-2xl">{formatMoney(estimate.materialTotal)}</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 Labor {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}, not included.
+                {estimate.laborSource ? ` Labor source: ${estimate.laborSource.label}.` : ""}
                 {estimate.multiplier !== 1 ? ` Prices include ${regionById(input.regionId).label} at ${estimate.multiplier}×.` : ""}
               </p>
             </div>

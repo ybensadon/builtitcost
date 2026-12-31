@@ -176,7 +176,9 @@ function moneyParagraph(
       ? `Prices sit on the national average, with a regional factor of 1.00, even though the project is described in ${where}.`
       : `Unit prices include a ${estimate.multiplier}× ${estimate.regionLabel.toLowerCase()} factor, an AI-assisted planning figure, for ${where}. The same list at the national file price would land near ${formatMoney(estimate.materialTotal / estimate.multiplier)} before cents rounding.`
   const group = top ? `${top.name} is the largest group at ${formatMoney(top.total)}.` : ""
-  const labor = `Labor is not in that subtotal. A separate typical range for this ${job} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, figured per ${estimate.laborBasis}. Adding labor to materials is a planning band of about ${formatMoney(estimate.materialTotal + estimate.laborLow)} to ${formatMoney(estimate.materialTotal + estimate.laborHigh)}, and it is still not a quote.`
+  const labor = estimate.laborSource
+    ? `Labor is not in that subtotal. The labor range for this ${job} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, from ${estimate.laborSource.label}, figured per ${estimate.laborBasis}. Adding labor to materials is a planning band of about ${formatMoney(estimate.materialTotal + estimate.laborLow)} to ${formatMoney(estimate.materialTotal + estimate.laborHigh)}, and it is still not a quote.`
+    : `Labor is not in that subtotal. A separate typical range for this ${job} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, figured per ${estimate.laborBasis}. Adding labor to materials is a planning band of about ${formatMoney(estimate.materialTotal + estimate.laborLow)} to ${formatMoney(estimate.materialTotal + estimate.laborHigh)}, and it is still not a quote.`
   const tierNote = pickVariant(
     [
       `The ${tierLabel[input.tier].toLowerCase()} tier picks the product name and the unit price on every line. Swapping one line to another tier in the workspace does not rewrite the rest of the page.`,

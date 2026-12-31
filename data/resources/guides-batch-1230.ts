@@ -632,7 +632,7 @@ const garage = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 24×24 ft slab and the 4 inch slab option already filled in. The mid-range AI-assisted planning estimate for that slab is $6,314.50–$9,194.50. That total is the slab, not the finished garage. Count yards with the [[tool:concrete-slab|concrete slab calculator]] and framing lumber with the [[tool:lumber-calculator|lumber calculator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 24×24 ft slab and the 4 inch slab option already filled in. The mid-range estimate for that slab is $4,586.50–$5,738.50. That total is the slab, not the finished garage. Count yards with the [[tool:concrete-slab|concrete slab calculator]] and framing lumber with the [[tool:lumber-calculator|lumber calculator]].",
     },
   ],
   splitIntro:
@@ -640,14 +640,14 @@ const garage = sampleJob({
   splitCaption: "24×24 garage: HomeGuide installed range, and BuildItCost slab estimate, national",
   splitRowNames: ["Slab, budget", "Slab, mid-range", "Slab, premium"],
   tiers: [
-    [2382.28, 2304, 4032],
-    [2858.5, 3456, 6336],
-    [3505.44, 5184, 8640],
+    [2382.28, 1728, 2880],
+    [2858.5, 1728, 2880],
+    [3505.44, 1728, 2880],
   ],
   splitAfter: [
     {
       type: "p",
-      text: "At mid-range the slab is $2,858.50 in materials and $3,456–$6,336 in labor, totaling $6,314.50–$9,194.50. HomeGuide's foundation line for a 2-car garage is $2,400–$6,900, which is a different scope from this 4-inch materials-plus-labor slab. The finished garage remains $28,800–$57,600 on HomeGuide. [[homeguide-garage]]",
+      text: "At mid-range the slab is $2,858.50 in materials and $1,728–$2,880 in labor, totaling $4,586.50–$5,738.50. Labor is HomeGuide's $3–$5 per sq ft slab band. HomeGuide's foundation line for a 2-car garage is $2,400–$6,900, which is a different scope from this 4-inch materials-plus-labor slab. The finished garage remains $28,800–$57,600 on HomeGuide. [[homeguide-garage]] [[homeguide-concrete-slab]]",
     },
     {
       type: "p",
@@ -722,7 +722,7 @@ const garage = sampleJob({
     {
       question: "How much does a 24x24 garage cost?",
       answer:
-        "HomeGuide's January 21, 2026 detached garage guide prices a 24×24 garage at $28,800–$57,600. BuildItCost's mid-range estimate for the 24×24 4-inch slab alone is $6,314.50–$9,194.50. [[homeguide-garage]]",
+        "HomeGuide's January 21, 2026 detached garage guide prices a 24×24 garage at $28,800–$57,600. BuildItCost's mid-range estimate for the 24×24 4-inch slab alone is $4,586.50–$5,738.50. [[homeguide-garage]]",
     },
     {
       question: "Does a detached garage need a permit?",
@@ -746,7 +746,7 @@ const chainLink = sampleJob({
   projectTypes: ["fence"],
   toolSlugs: ["fence-calculator", "concrete-post-holes"],
   related: ["wood-fence-cost-per-foot", "what-to-look-for-in-a-fence-quote", "plan-a-wood-fence", "permit-basics"],
-  sources: ["homeguide-chain-link", "bls-oews-fence-erectors"],
+  sources: ["homeguide-chain-link", "homeguide-fence", "bls-oews-fence-erectors"],
   intro: [
     {
       type: "p",
@@ -765,7 +765,7 @@ const chainLink = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 200 ft run, a 4 ft height, and the pressure-treated picket option already filled in. The mid-range AI-assisted planning estimate for that wood load is $5,546.90–$6,946.90. That total is a wood picket fence, not chain link. The fence estimator has no chain-link variant. Chain-link prices on this page come from HomeGuide. Count wood posts in the [[tool:fence-calculator|fence calculator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 200 ft run, a 4 ft height, and the pressure-treated picket option already filled in. The mid-range estimate for that wood load is $5,546.90–$6,546.90. That total is a wood picket fence, not chain link. The fence estimator has no chain-link variant. Chain-link prices on this page come from HomeGuide. Count wood posts in the [[tool:fence-calculator|fence calculator]].",
     },
   ],
   splitIntro:
@@ -776,17 +776,17 @@ const chainLink = sampleJob({
   splitRows: [
     ["Chain link, 4 ft, arithmetic", "$1,000–$2,000", "$1,000–$4,000", "$2,000–$6,000", "50%–67%"],
     ["Chain link, 200 ft table", "Not split on that page", "Not split on that page", "$2,000–$8,000", "Not split on that page"],
-    ["Wood picket estimator, mid-range", "$2,546.90", "$3,000–$4,400", "$5,546.90–$6,946.90", "54%–63%"],
+    ["Wood picket estimator, mid-range", "$2,546.90", "$3,000–$4,000", "$5,546.90–$6,546.90", "54%–61%"],
   ],
   tiers: [
     [1000, 1000, 4000],
     [0, 2000, 8000],
-    [2546.9, 3000, 4400],
+    [2546.9, 3000, 4000],
   ],
   splitAfter: [
     {
       type: "p",
-      text: "The first row multiplies 200 ft by HomeGuide's 4 ft material rate of $5–$10 and labor rate of $5–$20. The second row is HomeGuide's printed 200 ft total, $2,000–$8,000, which is not limited to 4 ft. The third row is the wood picket estimator the Load button opens: $2,546.90 materials plus $3,000–$4,400 labor, totaling $5,546.90–$6,946.90. [[homeguide-chain-link]]",
+      text: "The first row multiplies 200 ft by HomeGuide's 4 ft material rate of $5–$10 and labor rate of $5–$20. The second row is HomeGuide's printed 200 ft total, $2,000–$8,000, which is not limited to 4 ft. The third row is the wood picket estimator the Load button opens: $2,546.90 materials plus $3,000–$4,000 labor, totaling $5,546.90–$6,546.90. Labor is HomeGuide's $15–$20 per linear foot privacy-fence band. [[homeguide-chain-link]] [[homeguide-fence]]",
     },
     {
       type: "p",
@@ -846,7 +846,7 @@ const chainLink = sampleJob({
     {
       question: "Does the Load button price chain link?",
       answer:
-        "No. The fence estimator prices a wood fence. The button opens a 200 ft, 4 ft pressure-treated picket fence. The mid-range total for that wood load is $5,546.90–$6,946.90. Chain-link prices on this page are HomeGuide's.",
+        "No. The fence estimator prices a wood fence. The button opens a 200 ft, 4 ft pressure-treated picket fence. The mid-range total for that wood load is $5,546.90–$6,546.90. Chain-link prices on this page are HomeGuide's.",
     },
     {
       question: "What does a chain-link quote often leave out?",
@@ -1133,28 +1133,28 @@ const tile = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 500 sq ft and tile already filled in. The national AI-assisted planning estimate for that load, with no removal, is $5,000–$25,000. The estimator has a ZIP field to adjust labor for your area.",
+      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 500 sq ft and porcelain already filled in. The national estimate for that load, with no removal, is $7,500–$25,000. The estimator has a ZIP field to adjust labor for your area.",
     },
   ],
   splitIntro:
-    "The flooring estimator prices 500 sq ft of tile from HomeGuide's published split: materials $2–$30 per sq ft and installed tile $10–$50 per sq ft, so labor is the difference. BuildItCost's own materials list for the same floor, from the " + FILE + ", is in the next section. These are AI-assisted planning estimates, not quotes.",
-  splitCaption: "Flooring estimator, 500 sq ft of tile, national. AI-assisted planning estimate, not a quote.",
-  splitRowNames: ["Tile, no removal", "Tile, old tile removed", "Porcelain, arithmetic on $15–$50"],
+    "The flooring estimator prices 500 sq ft of porcelain from HomeGuide's tile-floor guide: materials $3–$20 per sq ft and installed porcelain $15–$50 per sq ft, so labor is the difference, $12–$30 per sq ft. BuildItCost's own materials list for the same floor, from the " + FILE + ", is in the next section.",
+  splitCaption: "Flooring estimator, 500 sq ft of porcelain, national.",
+  splitRowNames: ["Porcelain, no removal", "Porcelain, old tile removed", "Ceramic, no removal"],
   splitHeaders: ["Scenario", "Materials", "Labor range", "Total", "Labor share of the total"],
   splitRows: [
-    ["Tile, no removal", "$1,000–$15,000", "$4,000–$10,000", "$5,000–$25,000", "80%–40%"],
-    ["Tile, old tile removed", "$1,000–$15,000", "$5,000–$13,500", "$6,000–$28,500", "83%–47%"],
-    ["Porcelain, arithmetic on $15–$50", "Not split on that page", "Not split on that page", "$7,500–$25,000", "Not split on that page"],
+    ["Porcelain, no removal", "$1,500–$10,000", "$6,000–$15,000", "$7,500–$25,000", "80%–60%"],
+    ["Porcelain, old tile removed", "$1,500–$10,000", "$7,000–$18,500", "$8,500–$28,500", "82%–65%"],
+    ["Ceramic, no removal", "Not split on that page", "Not split on that page", "$6,000–$20,000", "Not split on that page"],
   ],
   tiers: [
-    [1000, 4000, 10000],
-    [1000, 5000, 13500],
-    [0, 7500, 25000],
+    [1500, 6000, 15000],
+    [1500, 7000, 18500],
+    [0, 6000, 20000],
   ],
   splitAfter: [
     {
       type: "p",
-      text: "The first row is the estimator with no removal: materials $1,000–$15,000 and labor $4,000–$10,000, totaling $5,000–$25,000. The second adds tile removal, so the total is $6,000–$28,500. The third row is arithmetic on HomeGuide's porcelain rate. HomeGuide prices tile labor at $8–$20 per sq ft on its tile installation guide, and floor-tile labor from $5 to over $20 on the tile floor guide. [[homeguide-tile-floor]]",
+      text: "The first row is the estimator with no removal: materials $1,500–$10,000 and labor $6,000–$15,000, totaling $7,500–$25,000. The second adds tile removal, so the total is $8,500–$28,500. The third row is ceramic, which the estimator prices as the published installed range $12–$40 per sq ft, $6,000–$20,000 for 500 sq ft, with no materials split stored. HomeGuide prices floor-tile labor from $5 to over $20 on the tile floor guide. [[homeguide-tile-floor]]",
     },
     {
       type: "p",
@@ -1210,7 +1210,7 @@ const tile = sampleJob({
     {
       question: "How much does it cost to tile 500 sq ft?",
       answer:
-        "HomeGuide prices porcelain tile at $15–$50 per sq ft installed, which is $7,500–$25,000 for 500 sq ft. The flooring estimator's AI-assisted planning estimate for 500 sq ft of tile with no removal is $5,000–$25,000. [[homeguide-tile-floor]]",
+        "HomeGuide prices porcelain tile at $15–$50 per sq ft installed, which is $7,500–$25,000 for 500 sq ft. The flooring estimator for 500 sq ft of porcelain with no removal is $7,500–$25,000. [[homeguide-tile-floor]]",
     },
     {
       question: "How much tile do I need for 500 sq ft?",

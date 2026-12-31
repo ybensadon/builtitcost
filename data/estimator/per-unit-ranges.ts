@@ -65,6 +65,7 @@ export interface PerUnitRange {
 const ROOF = "homeguide-roof-replacement" as const
 const PAINT = "homeguide-paint-a-room" as const
 const FLOOR = "homeguide-flooring-installation" as const
+const TILE_FLOOR = "homeguide-tile-floor" as const
 
 const roofOption = (key: string, label: string, low: number, high: number, evidence: string, note?: string): PerUnitRange => ({
   id: "roofing." + key,
@@ -312,7 +313,41 @@ export const PER_UNIT_RANGES: readonly PerUnitRange[] = [
   floorOption("hardwood", "Solid hardwood", { low: 4, high: 15 }, { low: 11, high: 25 }, "carpenters", "Hardwood $4 – $15 $11 – $25"),
   floorOption("bamboo", "Bamboo", { low: 3, high: 8 }, { low: 7, high: 17 }, "carpenters", "Bamboo $3 – $8 $7 – $17"),
   floorOption("cork", "Cork", { low: 4, high: 8 }, { low: 5, high: 15 }, "floorLayers", "Cork $4 – $8 $5 – $15"),
-  floorOption("tile", "Tile (ceramic or porcelain)", { low: 2, high: 30 }, { low: 10, high: 50 }, "tileSetters", "Tile $2 – $30 $10 – $50"),
+  // Ceramic: HomeGuide tile-floor guide publishes installed $12-$40. The same table also prints
+  // ceramic material $2-$20, but that material figure was not previously cited in this repo, so
+  // ceramic stays an installed range with no materials/labor split.
+  {
+    id: "flooring.ceramic",
+    job: "flooring",
+    kind: "material-option",
+    key: "ceramic",
+    label: "Ceramic tile",
+    unit: "sq_ft_floor",
+    unitLabel: "sq ft of floor",
+    installed: { low: 12, high: 40 },
+    trade: "tileSetters",
+    sourceId: TILE_FLOOR,
+    evidence: ["Ceramic tile costs $12 to $40 per square foot installed"],
+    note: "Installed only. No materials/labor split is stored, because the ceramic material figure was not already cited here.",
+  },
+  // Porcelain: installed $15-$50 and material $3-$20 are both cited from the same HomeGuide tile-floor guide.
+  {
+    id: "flooring.porcelain",
+    job: "flooring",
+    kind: "material-option",
+    key: "porcelain",
+    label: "Porcelain tile",
+    unit: "sq_ft_floor",
+    unitLabel: "sq ft of floor",
+    material: { low: 3, high: 20 },
+    installed: { low: 15, high: 50 },
+    trade: "tileSetters",
+    sourceId: TILE_FLOOR,
+    evidence: [
+      "Porcelain $3 – $20 $15 – $50",
+      "Porcelain tile flooring costs $15 to $50 per square foot total",
+    ],
+  },
   floorOption("marble", "Marble", { low: 5, high: 20 }, { low: 10, high: 40 }, "tileSetters", "Marble $5 – $20 $10 – $40"),
   {
     id: "flooring.remove-carpet",

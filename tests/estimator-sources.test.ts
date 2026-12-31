@@ -86,7 +86,7 @@ describe("per-unit range table", () => {
   it("covers the three phase 1 jobs", () => {
     const count = (job: string) => PER_UNIT_RANGES.filter((row) => row.job === job && (row.kind === "material-option" || row.kind === "room-type")).length
     expect(count("roofing")).toBe(16)
-    expect(count("flooring")).toBe(14)
+    expect(count("flooring")).toBe(15)
     expect(count("painting")).toBe(8)
   })
 

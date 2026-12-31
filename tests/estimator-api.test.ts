@@ -34,7 +34,7 @@ describe("/api/estimate", () => {
   })
 
   it("serves the catalog, states and the city typeahead", async () => {
-    expect((await (await get("job=flooring&catalog=1")).json()).options).toHaveLength(14)
+    expect((await (await get("job=flooring&catalog=1")).json()).options).toHaveLength(15)
     expect((await (await get("states=1")).json()).states).toHaveLength(51)
     expect((await (await get("cities=grand%20rap")).json()).cities[0].label).toBe("Grand Rapids, MI")
   })

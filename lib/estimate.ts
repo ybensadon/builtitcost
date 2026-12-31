@@ -1,3 +1,4 @@
+import { laborOverride, laborSourceLabel } from "@/data/labor-sources"
 import { defaultVariant, projectMeta } from "@/data/projects"
 import {
   PAINT_COVERAGE_SQFT,
@@ -365,6 +366,7 @@ export function computeEstimate(input: EstimateInput): ComputedEstimate {
     laborHigh: labor.high,
     laborBasis: labor.basis,
     laborQuantity: labor.quantity,
+    laborSource: labor.source,
     regionId: region.id,
     regionLabel: region.label,
     multiplier: region.multiplier,
@@ -393,13 +395,24 @@ export function indexability(
 }
 
 function laborFor(input: EstimateInput, measured: Measured, multiplier: number) {
-  const rates = LABOR[input.projectType][input.tier]
+  const cited = laborOverride(input.projectType)
+  const rates = cited ?? LABOR[input.projectType][input.tier]
   const quantity = laborQuantity(input, measured)
   return {
     low: money(rates.low * quantity * multiplier),
     high: money(rates.high * quantity * multiplier),
-    basis: rates.basis,
+    basis: cited ? `${cited.basis}. ${laborSourceLabel(cited)}` : rates.basis,
     quantity: round2(quantity),
+    source: cited
+      ? {
+          publisher: cited.publisher,
+          title: cited.title,
+          url: cited.url,
+          published: cited.published,
+          quote: cited.quote,
+          label: laborSourceLabel(cited),
+        }
+      : null,
   }
 }
 

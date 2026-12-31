@@ -24,7 +24,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     heading: "Paver patio cost per square foot",
     paragraphs: [
       "Published installed ranges for a paver patio are $10–$17 per square foot on HomeGuide’s December 23, 2025 patio guide, or $10–$30 on its July 10, 2025 concrete patio guide. The $10 floor is shared. The ceiling is not. Those figures are on [[guide:concrete-vs-pavers]], which also lists paver materials at $4–$7 per square foot and labor at $6–$10 on the December page.",
-      "This page is a materials list, not an installed bid. It itemizes pavers, a gravel base, bedding sand, and joint sand for a rectangle, at this site’s file prices. That materials-only subtotal is not the same number as the installed $10–$17 or $10–$30 ranges. For poured concrete instead, see [[guide:concrete-patio-cost]]. How the base is built is on [[guide:paver-base-sand-and-cost]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. One 12x12 patio priced line by line is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]].",
+      "This page is a materials list, not an installed bid. It itemizes pavers, a gravel base, bedding sand, and joint sand for a rectangle, at this site’s file prices. Labor is $6–$10 per sq ft from HomeGuide's December 23, 2025 patio guide. That materials-only subtotal is not the same number as the installed $10–$17 or $10–$30 ranges. For poured concrete instead, see [[guide:concrete-patio-cost]]. How the base is built is on [[guide:paver-base-sand-and-cost]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. One 12x12 patio priced line by line is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]].",
     ],
     faqs: [
       {
@@ -44,13 +44,14 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     paragraphs: [
       "HomeGuide’s asphalt guide prices a standard driveway at $5–$12+ per square foot installed and a concrete driveway at $6–$15. The side-by-side, including why gravel appears as both $1–$3 and $4–$10, is on [[guide:concrete-vs-asphalt-driveway|asphalt vs concrete driveway]]. Ready-mix yards stay on [[guide:concrete-cost-per-yard]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall beside the drive? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
       "This page is a materials list for a concrete or asphalt rectangle plus the gravel under it. For a patio rather than a drive, see [[guide:concrete-patio-cost]] and the [[hub:paver-patio-cost]] materials list. For a concrete drive, [[guide:what-to-look-for-in-a-concrete-quote|the lines a concrete bid should show]] include removal, grading, and thickness.",
+      "HomeGuide's June 3, 2025 concrete driveway guide prices labor at $3–$7 per sq ft. The labor range on this page is the tighter planning band.",
     ],
   },
   concrete: {
     blocks: slabBlocks,
     heading: "From a truck ticket to a patio or drive",
     paragraphs: [
-      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons, including asphalt against a concrete drive, are on [[guide:concrete-vs-asphalt-driveway|asphalt vs concrete driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. A slab under a shed, compared with a gravel shed pad, blocks, and pavers, is on [[guide:shed-foundation-cost|shed foundation cost]]. Holding a contractor's bid for a slab, patio, or drive? See [[guide:what-to-look-for-in-a-concrete-quote|what to look for in a concrete quote]]. One 40x60 shop slab at 6 inches is [[guide:40x60-concrete-slab-cost|the 40x60 concrete slab sample job]]. A 24x24 garage on a slab is [[guide:24x24-garage-cost|the 24x24 garage sample job]].",
+      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. Labor is $3–$5 per sq ft from HomeGuide's February 3, 2026 concrete slab guide, including the forms. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons, including asphalt against a concrete drive, are on [[guide:concrete-vs-asphalt-driveway|asphalt vs concrete driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. A slab under a shed, compared with a gravel shed pad, blocks, and pavers, is on [[guide:shed-foundation-cost|shed foundation cost]]. Holding a contractor's bid for a slab, patio, or drive? See [[guide:what-to-look-for-in-a-concrete-quote|what to look for in a concrete quote]]. One 40x60 shop slab at 6 inches is [[guide:40x60-concrete-slab-cost|the 40x60 concrete slab sample job]]. A 24x24 garage on a slab is [[guide:24x24-garage-cost|the 24x24 garage sample job]].",
     ],
     faqs: slabFaqs,
     materialsIntro: "The list below prices the concrete, base, and forms only. For the installed price, use the ranges above.",
@@ -104,18 +105,21 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     heading: "Flooring materials, and where they land",
     paragraphs: [
       "This page itemizes field material, underlayment, and baseboard. The published LVP, laminate, and hardwood ranges, including where two HomeGuide pages disagree, are on [[guide:lvp-vs-laminate-vs-hardwood]]. Those floors also show up in [[hub:kitchen-remodel-cost]], [[hub:bathroom-remodel-cost]], and [[hub:basement-finishing-cost]]. Tiling or re-flooring a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]]. One 12x12 carpet room is [[guide:cost-to-carpet-a-12x12-room|the 12x12 carpet sample job]]. One 500 sq ft tile floor is [[guide:500-sq-ft-tile-floor-cost|the 500 sq ft tile sample job]]. What a flooring bid should itemize is on [[guide:what-to-look-for-in-a-flooring-quote]].",
+      "HomeGuide's February 5, 2026 flooring installation guide lists engineered wood at $2–$9 per sq ft for material and $7–$20 installed, so the labor residual is $5–$11 per sq ft. The workspace flooring estimate keeps its tighter planning labor band.",
     ],
   },
   painting: {
     heading: "Interior paint, and the walls under it",
     paragraphs: [
       "This page is a materials list for interior paint. Coverage and room ranges are on [[guide:interior-paint-planning]]. If the walls are new or patched first, see [[guide:drywall-cost-and-quantities|drywall cost]] and [[hub:drywall-cost]]. Painting new drywall is the usual next step after that guide. Painting a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]]. What a painting bid should itemize is on [[guide:what-to-look-for-in-a-painting-quote]]. Exterior paint for a 2,000 sq ft house is [[guide:2000-sq-ft-exterior-painting-cost|the 2,000 sq ft exterior painting sample job]].",
+      "HomeGuide's February 6, 2026 guide prices painting labor at $1–$3 per sq ft of surface. The workspace painting estimate keeps its tighter planning labor band.",
     ],
   },
   drywall: {
     heading: "Drywall quantities, then paint",
     paragraphs: [
       "This page is a materials list. For what drywall costs installed, per sheet and per room, see [[guide:drywall-cost-and-quantities]]. Paint follows on [[hub:interior-painting-cost]] and [[guide:interior-paint-planning]]. In a basement, see also [[hub:basement-finishing-cost]] and [[guide:basement-egress-window-cost]]. One 12x12 room priced line by line is [[guide:cost-to-drywall-a-12x12-room|the 12x12 drywall sample job]]. What a drywall bid should itemize is on [[guide:what-to-look-for-in-a-drywall-quote]].",
+      "HomeGuide's September 8, 2025 drywall guide prices labor and finishing at $1.00–$2.70 per sq ft. The labor range on this page is the tighter planning band.",
     ],
   },
   basement: {
@@ -145,7 +149,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   fence: {
     heading: "A fence, and the wall beside it",
     paragraphs: [
-      "This page is a materials list for a wood fence. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a fence bid should itemize is on [[guide:what-to-look-for-in-a-fence-quote]]. A 200 ft chain-link run is [[guide:200-ft-chain-link-fence-cost|the 200 ft chain link sample job]].",
+      "This page is a materials list for a wood fence. Labor is $15–$20 per linear foot from HomeGuide's December 22, 2025 wood fence guide, the privacy-fence column for fences up to 6 feet. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a fence bid should itemize is on [[guide:what-to-look-for-in-a-fence-quote]]. A 200 ft chain-link run is [[guide:200-ft-chain-link-fence-cost|the 200 ft chain link sample job]].",
     ],
   },
   vanity: {
@@ -164,6 +168,14 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     heading: "Siding materials",
     paragraphs: [
       "This page is a materials list for siding. Count the squares in the [[tool:siding-calculator|siding calculator]]. What a siding bid should itemize is on [[guide:what-to-look-for-in-a-siding-quote]]. Exterior paint for a 2,000 sq ft house is [[guide:2000-sq-ft-exterior-painting-cost|the 2,000 sq ft exterior painting sample job]].",
+      "HomeGuide's October 29, 2025 siding guide prices labor at $2–$6 per sq ft. The labor range on this page is the tighter planning band.",
+    ],
+  },
+  windows: {
+    heading: "Window units, foam, and drip cap",
+    paragraphs: [
+      "This page is a materials list for replacement windows or patio doors. One job of 10 double-hung windows is [[guide:10-window-replacement-cost|the 10 window replacement sample job]].",
+      "HomeGuide's February 5, 2026 window replacement guide prices labor at $100–$500 per window. The labor range on this page is the tighter planning band.",
     ],
   },
   shed: {

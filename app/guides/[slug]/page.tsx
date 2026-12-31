@@ -157,7 +157,7 @@ const SAMPLE_JOB_ESTIMATOR: Record<string, string> = {
   "24x24-garage-cost": "/workspace?type=concrete&length=24&width=24&variant=slab-4",
   "200-ft-chain-link-fence-cost": "/workspace?type=fence&length=200&width=4&height=4&variant=pt-picket",
   "12x12-room-addition-cost": "/workspace?type=addition&length=12&width=12&height=8",
-  "500-sq-ft-tile-floor-cost": "/flooring-cost?size=500&mat=tile",
+  "500-sq-ft-tile-floor-cost": "/flooring-cost?size=500&mat=porcelain",
   "quartz-vs-granite-cost": "/workspace?type=counters&length=12&width=14&variant=quartz",
   "deck-permit-guide": "/workspace?type=deck&length=16&width=12&height=3&tier=midrange",
   "what-to-look-for-in-a-retaining-wall-quote": "/workspace?type=retaining&length=40&width=3&tier=midrange",

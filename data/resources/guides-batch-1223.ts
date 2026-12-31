@@ -645,14 +645,14 @@ const slab = sampleJob({
     "BuildItCost's slab estimate for a 20×20 ft slab at 4 inches lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
   splitCaption: "BuildItCost slab estimate, 20×20 ft (400 sq ft), 4 in slab, materials and labor, national",
   tiers: [
-    [1831.07, 1600, 2800],
-    [2147.08, 2400, 4400],
-    [2629.26, 3600, 6000],
+    [1831.07, 1200, 2000],
+    [2147.08, 1200, 2000],
+    [2629.26, 1200, 2000],
   ],
   splitAfter: [
     {
       type: "p",
-      text: "At mid-range, materials are $2,147.08 and labor is $2,400–$4,400, so labor is 53%–67% of the combined total. HomeGuide says labor makes up 40%–50% of a concrete slab's total cost and materials the remaining 50%–60%, and it prices slab labor at $3–$5 per sq ft, which is $1,200–$2,000 for 400 sq ft. The mid-range combined total, $4,547.08–$6,547.08, is above HomeGuide's $2,400–$4,800 for a 20×20 slab, partly because the materials list carries the short-load fees. The budget total, $3,431.07–$4,631.07, overlaps that range. [[homeguide-concrete-slab]]",
+      text: "At mid-range, materials are $2,147.08 and labor is $1,200–$2,000, so labor is 36%–48% of the combined total. HomeGuide says labor makes up 40%–50% of a concrete slab's total cost and materials the remaining 50%–60%, and it prices slab labor at $3–$5 per sq ft, which is $1,200–$2,000 for 400 sq ft. The mid-range combined total, $3,347.08–$4,147.08, sits inside HomeGuide's $2,400–$4,800 for a 20×20 slab. The budget total, $3,031.07–$3,831.07, also overlaps that range. [[homeguide-concrete-slab]]",
     },
     {
       type: "p",
@@ -713,7 +713,7 @@ const slab = sampleJob({
     {
       question: "How much does a 20x20 concrete slab cost?",
       answer:
-        "HomeGuide's February 3, 2026 slab guide lists a 20×20 slab, 400 sq ft, at $2,400–$4,800 installed. BuildItCost's own estimate for this 4 inch slab, materials plus its labor planning range, is $3,431.07–$4,631.07 at budget, $4,547.08–$6,547.08 at mid-range, and $6,229.26–$8,629.26 at premium. [[homeguide-concrete-slab]]",
+        "HomeGuide's February 3, 2026 slab guide lists a 20×20 slab, 400 sq ft, at $2,400–$4,800 installed. BuildItCost's own estimate for this 4 inch slab, materials plus HomeGuide's $3–$5 labor band, is $3,031.07–$3,831.07 at budget, $3,347.08–$4,147.08 at mid-range, and $3,829.26–$4,629.26 at premium. [[homeguide-concrete-slab]]",
     },
     {
       question: "How much concrete does a 20x20 slab need?",
