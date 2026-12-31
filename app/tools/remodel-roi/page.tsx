@@ -44,7 +44,6 @@ export default function RemodelRoiPage() {
             <Link href="/guides/3-ton-heat-pump-replacement-cost" className="font-medium text-primary underline-offset-4 hover:underline">3 ton heat pump replacement cost</Link>
             .
           </p>
-          <p className="mt-2 text-base text-muted-foreground">Updated {CALCULATOR_LINKS_UPDATED}</p>
         </header>
         <section className="max-w-3xl text-base leading-7">
           <h2 className="text-2xl">2025 Cost vs. Value</h2>

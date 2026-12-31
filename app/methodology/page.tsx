@@ -5,6 +5,8 @@ import { PRICE_AS_OF } from "@/data/prices"
 import { Disclaimer } from "@/components/disclaimer"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { SITE_PAGES_UPDATED } from "@/lib/dates"
+import { webPageLd } from "@/lib/jsonld"
 import { regions } from "@/lib/regions"
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site"
 import { methodologyShareImages } from "@/lib/share-image"
@@ -24,6 +26,7 @@ export default function MethodologyPage() {
     <>
       <SiteHeader />
       <main className="mx-auto grid max-w-3xl gap-6 px-4 py-10">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: `How ${SITE_NAME} estimates`, path: "/methodology", modified: SITE_PAGES_UPDATED })) }} />
         <ResourceCrumbs items={[{ href: "/", label: "Home" }, { href: "/guides", label: "Guides" }, { label: "Methodology" }]} />
         <header>
           <h1 className="text-4xl">How {SITE_NAME} estimates</h1>

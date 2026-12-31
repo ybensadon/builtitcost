@@ -309,6 +309,8 @@ export interface LocationSummary {
   state: string
   /** Public estimates only. */
   count: number
+  /** Earliest public estimate createdAt for this city page. */
+  publishedAt: string
   updatedAt: string
 }
 
@@ -322,17 +324,19 @@ export async function listLocations(): Promise<LocationSummary[]> {
   const rows = await readDb(() =>
     prisma.estimate.findMany({
       where: { ...PUBLIC_WHERE, locationSlug: { not: "" } },
-      select: { locationSlug: true, city: true, state: true, updatedAt: true },
+      select: { locationSlug: true, city: true, state: true, createdAt: true, updatedAt: true },
     }),
   )
   const map = new Map<string, LocationSummary>()
   for (const row of rows) {
     const existing = map.get(row.locationSlug)
+    const created = row.createdAt.toISOString()
     const updated = row.updatedAt.toISOString()
     if (existing) {
       existing.count += 1
+      if (created < existing.publishedAt) existing.publishedAt = created
       if (updated > existing.updatedAt) existing.updatedAt = updated
-    } else map.set(row.locationSlug, { slug: row.locationSlug, city: row.city, state: row.state, count: 1, updatedAt: updated })
+    } else map.set(row.locationSlug, { slug: row.locationSlug, city: row.city, state: row.state, count: 1, publishedAt: created, updatedAt: updated })
   }
   return [...map.values()].sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city))
 }

@@ -11,6 +11,7 @@ import { formatMoney } from "@/lib/format"
 import { regionById, regions } from "@/lib/regions"
 import { siteUrl } from "@/lib/site"
 import { locationMeta } from "@/lib/location-meta"
+import { webPageLd } from "@/lib/jsonld"
 import { defaultShareImages } from "@/lib/share-image"
 
 export async function generateStaticParams() {
@@ -55,6 +56,7 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
   }
   const crumbName = `${location.city}, ${location.state}`
   const region = regionById(estimates[0]?.regionId)
+  const indexed = isIndexedLocation(location)
   return (
     <>
       <SiteHeader />
@@ -73,6 +75,21 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
             }),
           }}
         />
+        {indexed ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(
+                webPageLd({
+                  name: `Remodel estimates in ${location.city}, ${location.state}`,
+                  path: `/locations/${slug}`,
+                  published: location.publishedAt,
+                  modified: location.updatedAt,
+                }),
+              ),
+            }}
+          />
+        ) : null}
         <Breadcrumbs
           items={[
             { href: "/", label: "Home" },
@@ -84,7 +101,6 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Prices here use BuildItCost&apos;s {region.label} factor of {region.multiplier.toFixed(2)}× on the national price file. That factor is an AI-assisted planning figure, not a quote for {location.city}.
         </p>
-        <p className="mt-1 text-sm text-muted-foreground">Updated {formatUpdated(location.updatedAt)}</p>
         <div className="mt-6">
           <EstimateCards estimates={estimates} />
         </div>
@@ -264,10 +280,6 @@ function NearbyCities({
       <p className="sr-only">Shown from {city}.</p>
     </section>
   )
-}
-
-function formatUpdated(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
 }
 
 /** Content that already exists in the repo: the factor, where it sits among the nine, and one list priced at the two ends. */

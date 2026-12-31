@@ -69,7 +69,6 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         <header className="max-w-3xl">
           <h1 className="text-4xl">{tool.title}</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">{tool.summary}</p>
-          <p className="mt-2 text-base text-muted-foreground">Updated {tool.updated ?? TOOLS_UPDATED}</p>
         </header>
         <ToolCalculator tool={tool} />
         {tool.diagram === "none" ? null : <ToolDiagram kind={tool.diagram} />}

@@ -1,6 +1,7 @@
 import { sourceById } from "@/data/resources/sources"
 import type { GuideDef } from "@/data/resources/types"
 import { toIsoDate } from "@/lib/dates"
+import { isoDate, pageCreatedIso } from "@/lib/page-dates"
 import { SITE_NAME, siteUrl } from "@/lib/site"
 
 export interface FaqEntry {
@@ -51,6 +52,7 @@ export function reportDatasetNode(guide: GuideDef) {
     description:
       "Installed cost ranges for common home projects, Cost vs. Value average job cost and resale value, regional averages, and BLS trade wages, each with the source and date it was published.",
     url: `${siteUrl()}/guides/${guide.slug}`,
+    datePublished: pageCreatedIso(`/guides/${guide.slug}`),
     dateModified: modified,
     temporalCoverage: `2023-09/${modified.slice(0, 7)}`,
     spatialCoverage: { "@type": "Country" as const, name: "United States" },
@@ -81,8 +83,22 @@ export function webApplicationLd(tool: { name: string; description: string; href
     browserRequirements: "Requires JavaScript",
     inLanguage: "en-US",
     isAccessibleForFree: true,
+    datePublished: pageCreatedIso(tool.href),
     dateModified: toIsoDate(tool.updated),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: organizationNode(),
+  }
+}
+
+/** WebPage dates for indexable pages that are not Articles or WebApplications. dateModified stays the existing updated source. */
+export function webPageLd(page: { name: string; path: string; modified: string; published?: string }): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.name,
+    url: `${siteUrl()}${page.path === "/" ? "/" : page.path}`,
+    datePublished: page.published ? isoDate(page.published) : pageCreatedIso(page.path),
+    dateModified: isoDate(page.modified),
     publisher: organizationNode(),
   }
 }

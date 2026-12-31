@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <InfoPage title="Terms of use" crumb="Terms" lede={`By using ${SITE_NAME} you agree to the points below. They are short on purpose.`}>
+    <InfoPage title="Terms of use" crumb="Terms" path="/terms" lede={`By using ${SITE_NAME} you agree to the points below. They are short on purpose.`}>
       <h2>Planning estimates, not bids</h2>
       <p>
         Every list, price, labor range, and regional factor on this site is an AI-assisted planning figure. None of it is a bid, a quote, a supplier price, or professional advice. Prices change, and your local price will differ.

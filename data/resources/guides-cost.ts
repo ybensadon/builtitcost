@@ -313,7 +313,7 @@ const homeProjectCostReport: GuideDef = {
     { type: "p", text: "You are welcome to quote any figure on this page. Please link to this page and name the original source shown in the row, since we compiled the numbers and did not produce them." },
     { type: "p", text: "Suggested citation (APA style): BuildItCost. (2026, December 5). 2027 Home Project Cost Statistics and Ranges. https://builditcost.com/guides/home-project-cost-report" },
     { type: "p", text: "Suggested short credit for a chart or caption: Source: BuildItCost, 2027 Home Project Cost Statistics and Ranges (updated December 5, 2026), https://builditcost.com/guides/home-project-cost-report" },
-    { type: "p", text: "Last updated: December 5, 2026. The date changes only when the numbers do." },
+    { type: "p", text: "The figures on this page change only when the numbers do." },
     { type: "h2", text: "Sources appendix" },
     { type: "p", text: "Every figure above, the BuildItCost guide that holds it, and its source are listed in the table below. The full source list with printed and read dates follows under Sources." },
     {

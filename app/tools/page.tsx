@@ -5,7 +5,8 @@ import type { ToolDef } from "@/data/resources/types"
 import { CONCRETE_TOOL_SLUGS, toolList } from "@/data/resources/tools"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { toolsItemListLd } from "@/lib/jsonld"
+import { HOME_AND_TOOLS_INDEX_UPDATED } from "@/lib/dates"
+import { toolsItemListLd, webPageLd } from "@/lib/jsonld"
 import { toolsShareImages } from "@/lib/share-image"
 import { TOOL_JOB_PAGE, TOOL_PARENT_EXEMPT } from "@/lib/estimate-hub"
 
@@ -45,6 +46,7 @@ export default function ToolsPage() {
       <SiteHeader />
       <main className="mx-auto grid max-w-[1280px] gap-8 px-5 lg:px-10 py-10">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsItemListLd(navTools)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: title, path: "/tools", modified: HOME_AND_TOOLS_INDEX_UPDATED })) }} />
         <ResourceCrumbs items={[{ href: "/", label: "Home" }, { label: "Calculators" }]} />
         <header className="max-w-3xl">
           <h1 className="text-4xl">{title}</h1>

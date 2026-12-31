@@ -8,6 +8,7 @@ import { guidePath, projectLinkLabel, projectMeta } from "@/data/projects"
 import { RELATED_TYPES } from "@/data/related-types"
 import { hubCopy } from "@/data/hub-copy"
 import { CostsByCity } from "@/components/costs-by-city"
+import { CreatedDate } from "@/components/created-date"
 import { Disclaimer } from "@/components/disclaimer"
 import { EstimateCards } from "@/components/estimate-cards"
 import { PlanYourself } from "@/components/resources/plan-yourself"
@@ -19,7 +20,10 @@ import { listStates } from "@/lib/estimator/location"
 import { inputFromQuery } from "@/lib/estimator/query"
 import type { EstimateResult } from "@/lib/estimator/types"
 import { apiParams, canEstimate, initialState, monthYear, reconcileResult, unitHint, type JobId, type UiState } from "@/lib/estimator/ui"
+import { projectPageUpdated, toIsoDate } from "@/lib/dates"
 import { listEstimates } from "@/lib/estimates-store"
+import { webPageLd } from "@/lib/jsonld"
+import { pageCreatedIso } from "@/lib/page-dates"
 import { JobSavedBar } from "@/components/visualizer/saved-bar"
 import { VIZ_PAGE_PATH, visualizerOnFor } from "@/lib/visualizer/config"
 import { VIZ_OPTIONS } from "@/lib/visualizer/options"
@@ -93,6 +97,12 @@ export async function EstimatorPage({
             }),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(webPageLd({ name: copy.h1, path: `/${project.guideSlug}`, modified: toIsoDate(projectPageUpdated(type)) })),
+          }}
+        />
         <div className="est">
           {banner ??
             (vizPath ? (
@@ -113,6 +123,7 @@ export async function EstimatorPage({
               </nav>
               <div className="page-head s8">
                 <h1>{copy.h1}</h1>
+                <CreatedDate iso={pageCreatedIso(`/${project.guideSlug}`)} className="meta" />
                 <p className="lead">{copy.lead}</p>
                 <p className="meta">Prices dated {priceMonth} · AI-assisted planning estimate, not a quote</p>
               </div>

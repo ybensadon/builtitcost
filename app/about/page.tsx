@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <InfoPage title={`Who's behind ${SITE_NAME}`} crumb="About">
+    <InfoPage title={`Who's behind ${SITE_NAME}`} crumb="About" path="/about">
       <p>
         {SITE_NAME} is built and run by {OWNER_NAME}
       </p>
