@@ -27,6 +27,7 @@ describe("page created dates", () => {
       "/tools/financing-calculator",
       "/tools/remodel-roi",
       "/locations",
+      "/estimate",
       "/estimates",
       "/methodology",
       "/about",

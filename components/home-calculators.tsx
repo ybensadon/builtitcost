@@ -11,9 +11,9 @@ export function HomeCalculators() {
       <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-[13px] font-semibold tracking-[.1em] text-brick uppercase">Calculators</div>
-          <h2 id="calculators-heading" className="mt-1.5 font-display text-[38px] leading-[1.05] font-extrabold lg:text-[46px]">Quick counts for any part of the job</h2>
+          <h2 id="calculators-heading" className="mt-1.5 font-display text-[38px] leading-[1.05] font-extrabold lg:text-[46px]">Check quantities</h2>
         </div>
-        <p className="max-w-[400px] text-[16px] text-ink-soft">Type a size, get the quantity with waste counted and rounded up to what you buy.</p>
+        <p className="max-w-[400px] text-[16px] text-ink-soft">Enter a size to see how much material a job needs.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {navGroups().map((group) => (

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: `%s · ${SITE_NAME}`,
   },
   description:
-    "Sketch a remodel, count the materials with waste, price them at three quality levels, and publish a shareable estimate.",
+    "Unbiased, pro-level planning so your project fits your needs and your budget.",
   twitter: { card: "summary_large_image" },
 }
 

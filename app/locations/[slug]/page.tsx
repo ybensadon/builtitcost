@@ -13,6 +13,7 @@ import { siteUrl } from "@/lib/site"
 import { locationMeta } from "@/lib/location-meta"
 import { webPageLd } from "@/lib/jsonld"
 import { defaultShareImages } from "@/lib/share-image"
+import { OPTIONS_HREF } from "@/lib/options"
 
 export async function generateStaticParams() {
   try {
@@ -99,7 +100,7 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
         />
         <h1 className="mt-4 text-4xl">Remodel estimates in {location.city}, {location.state}</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Prices here use BuildItCost&apos;s {region.label} factor of {region.multiplier.toFixed(2)}× on the national price file. That factor is an AI-assisted planning figure, not a quote for {location.city}.
+          Prices here use BuildItCost&apos;s {region.label} factor of {region.multiplier.toFixed(2)}× on the national price file. That factor is a planning figure, not a quote for {location.city}.
         </p>
         <div className="mt-6">
           <EstimateCards estimates={estimates} />
@@ -210,11 +211,11 @@ export default async function LocationPage(props: { params: Promise<{ slug: stri
           city={location.city}
           regionLabel={region.label}
           multiplier={region.multiplier}
-          example={estimates[0] ? { title: estimates[0].title, total: estimates[0].materialTotal } : null}
+          example={estimates[0] ? { title: estimates[0].title, total: estimates[0].materialTotal + estimates[0].laborLow } : null}
         />
         <p className="mt-8">
-          <Link href="/workspace" className="inline-flex min-h-12 items-center rounded-lg bg-primary px-4 py-2 text-base font-medium text-primary-foreground" aria-label="Start your own estimate">
-            Start estimate
+          <Link href={OPTIONS_HREF} className="inline-flex min-h-12 items-center whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-base font-medium text-primary-foreground" aria-label="See options">
+            See options
           </Link>
         </p>
       </main>

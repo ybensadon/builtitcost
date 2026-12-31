@@ -230,13 +230,13 @@ export function ResultCard({
           <span className="bd" />
           {badge.text}
         </span>
-        <span className="badge ai">AI-assisted estimate</span>
+        <span className="badge ai">planning estimate</span>
       </div>
       {zipMatters ? (
         <p className="basis" data-testid="basis-line">{result.labels.basisLine}</p>
       ) : (
         <p className="basis" data-testid="basis-line">
-          AI-assisted national average planning estimate. {ZIP_NO_CHANGE}
+          National average planning estimate. {ZIP_NO_CHANGE}
         </p>
       )}
       {basisNotes(result).map((note) => (

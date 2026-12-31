@@ -3,20 +3,42 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
+import { projectList } from "@/data/projects"
+import { COMPARISON_GUIDES, OPTIONS_HREF, PROJECTS_HREF, QUOTES_HREF } from "@/lib/options"
 
-/** CLEANUP item 2: four plain nav items and one CTA. Sample estimates moved to the hub and the footer. */
+const PROJECT_PATHS = [
+  PROJECTS_HREF,
+  "/estimates",
+  "/locations",
+  ...projectList.map((project) => `/${project.guideSlug}`),
+]
+
+const OPTION_PATHS = COMPARISON_GUIDES.map((item) => item.href)
+
+/** Four stage links and one CTA. Calculators and My projects stay in the footer and the mobile menu. */
 export const NAV_LINKS = [
-  { href: "/estimates", label: "Cost estimates", match: ["/estimates"] },
+  { href: PROJECTS_HREF, label: "Projects", match: PROJECT_PATHS },
+  { href: OPTIONS_HREF, label: "Options", match: OPTION_PATHS },
+  { href: QUOTES_HREF, label: "Quotes", match: [QUOTES_HREF] },
   { href: "/guides", label: "Guides", match: ["/guides", "/methodology"] },
-  { href: "/tools", label: "Calculators", match: ["/tools"] },
-  { href: "/quote-checker", label: "Check a quote", match: ["/quote-checker"] },
+]
+
+export const MOBILE_SECONDARY_LINKS = [
+  { href: "/tools", label: "Calculators" },
+  { href: "/my-projects", label: "My projects" },
 ]
 
 /** Pages where an estimator is already on screen, so the header CTA is hidden. */
-export const ESTIMATOR_PAGE_PATHS: readonly string[] = ["/estimate", "/roofing-cost", "/interior-painting-cost", "/flooring-cost"]
+export const ESTIMATOR_PAGE_PATHS: readonly string[] = ["/roofing-cost", "/interior-painting-cost", "/flooring-cost"]
 
 export function showHeaderCta(pathname: string | null): boolean {
   return !ESTIMATOR_PAGE_PATHS.includes(pathname ?? "")
+}
+
+function pathMatches(pathname: string | null, prefix: string): boolean {
+  if (!pathname) return false
+  const path = prefix.split("#")[0]
+  return pathname === path || pathname.startsWith(`${path}/`)
 }
 
 export function SiteNav() {
@@ -40,7 +62,7 @@ export function SiteNav() {
     <div className="ml-auto flex items-center gap-2">
       <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 text-[15px] font-medium md:flex md:max-lg:static md:max-lg:ml-auto md:max-lg:translate-x-0 md:max-lg:gap-0 md:max-lg:text-[14px]">
         {NAV_LINKS.map((link) => {
-          const active = link.match.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+          const active = link.match.some((prefix) => pathMatches(pathname, prefix))
           return (
             <Link
               key={link.href}
@@ -80,17 +102,27 @@ export function SiteNav() {
                 {link.label}
               </Link>
             ))}
+            {MOBILE_SECONDARY_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-11 items-center rounded-xl px-3 text-base font-medium text-ink-soft"
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
             {cta ? (
-              <Link href="/estimates" className="btn-primary mt-2" onClick={() => setOpen(false)}>
-                Start estimate <span aria-hidden>→</span>
+              <Link href={OPTIONS_HREF} className="btn-primary mt-2 whitespace-nowrap" onClick={() => setOpen(false)}>
+                See options
               </Link>
             ) : null}
           </nav>
         </div>
       ) : null}
       {cta ? (
-        <Link href="/estimates" className="btn-primary header-cta hidden whitespace-nowrap sm:inline-flex">
-          Start estimate <span aria-hidden>→</span>
+        <Link href={OPTIONS_HREF} className="btn-primary header-cta hidden whitespace-nowrap sm:inline-flex">
+          See options
         </Link>
       ) : null}
     </div>

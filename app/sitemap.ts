@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const url = (path: string) => `${base}${path || "/"}`
   const staticPages: { path: string; date: string; priority: number }[] = [
     { path: "", date: HOME_AND_TOOLS_INDEX_UPDATED, priority: 1 },
+    { path: "/estimate", date: PROJECT_PAGES_UPDATED, priority: 0.8 },
     { path: "/estimates", date: PROJECT_PAGES_UPDATED, priority: 0.7 },
     { path: "/locations", date: PROJECT_PAGES_UPDATED, priority: 0.5 },
     { path: "/tools", date: HOME_AND_TOOLS_INDEX_UPDATED, priority: 0.7 },

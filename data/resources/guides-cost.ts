@@ -59,7 +59,7 @@ const homeProjectCostReport: GuideDef = {
     },
     {
       question: "How accurate are the prices on BuildItCost?",
-      answer: "BuildItCost's own project estimates are AI-assisted estimates built from public sources, not contractor or supplier quotes. This report does not use them. Every figure here is a range that a named public source printed, and the sources appendix shows where each one came from.",
+      answer: "BuildItCost's own project estimates are planning estimates built from public sources, not contractor or supplier quotes. Every figure here is a range that a named public source printed, and the sources appendix shows where each one came from.",
     },
   ],
   blocks: [
@@ -543,7 +543,7 @@ export const costGuides: GuideDef[] = [
     title: "Concrete cost per cubic yard",
     description:
       "Concrete cost per cubic yard: $119–$147 delivered per HomeGuide, plus short-load fees, with worked costs for 4 and 6 inch slabs and bagged concrete.",
-    dek: "HomeGuide puts delivered concrete at $119–$147 per cubic yard. For an order under 10 cubic yards, it adds a short-load charge of $53 per yard. The tables below turn those rates into costs for common slab sizes. HomeGuide's ranges are HomeGuide's published figures. The slab-size costs calculated from those rates are AI-assisted planning estimates, not quotes.",
+    dek: "HomeGuide puts delivered concrete at $119–$147 per cubic yard. For an order under 10 cubic yards, it adds a short-load charge of $53 per yard. The tables below turn those rates into costs for common slab sizes. HomeGuide's ranges are HomeGuide's published figures. The slab-size costs calculated from those rates are planning estimates, not quotes.",
     updated: "December 31, 2026",
     projectTypes: ["concrete", "driveway", "patio"],
     toolSlugs: ["concrete-slab", "cubic-yard-converter"],
@@ -553,16 +553,16 @@ export const costGuides: GuideDef[] = [
       { question: "How much is a yard of concrete?", answer: "HomeGuide's January 6, 2026 price page says most homeowners pay $119–$147 per cubic yard, including delivery up to 20 miles. With the $53 per yard short-load charge, that becomes $172–$200 per yard. Those are HomeGuide's published figures. [[homeguide-concrete]]" },
       { question: "Why does the headline say $172 when the table says $147?", answer: "HomeGuide lists a base of $119–$147 per yard and says a short load adds $53 per yard, “or about $172 per yard.” $119 + $53 = $172. Adding $53 to the top of the base gives $200. [[homeguide-concrete]]" },
       { question: "How much does a cubic yard of concrete cover?", answer: "A cubic yard is 27 cubic feet. At 4 inches thick, one yard covers 81 square feet; at 6 inches, it covers 54 square feet. Those figures are before waste." },
-      { question: "How many bags replace a yard?", answer: "QUIKRETE No. 1101 yields about 0.60 cubic feet from an 80 lb bag, so 45 bags make a cubic yard before waste. At BuildItCost's November 2026 mid-range price of $6.75 per 80 lb bag, 45 bags cost $303.75, an AI-assisted planning estimate. [[quikrete-1101]]" },
+      { question: "How many bags replace a yard?", answer: "QUIKRETE No. 1101 yields about 0.60 cubic feet from an 80 lb bag, so 45 bags make a cubic yard before waste. At BuildItCost's November 2026 mid-range price of $6.75 per 80 lb bag, 45 bags cost $303.75, a planning estimate. [[quikrete-1101]]" },
       { question: "How many cubic yards of concrete are in a truck?", answer: "HomeGuide says a full truckload generally holds 10 cubic yards. It prices a full 10 yard truckload with delivery at $1,169–$1,444. Anything less is a short load. [[homeguide-concrete]]" },
       { question: "Does the price per yard include pouring the concrete?", answer: "HomeGuide's $119–$147 per cubic yard includes delivery up to 20 miles. It lists pouring plain concrete separately at $5–$10 per square foot. Ask the supplier or contractor to list delivery, pouring, and finishing as separate lines. [[homeguide-concrete]]" },
     ],
     blocks: [
-      { type: "p", text: "HomeGuide's concrete price page, written January 6, 2026, says most homeowners pay $119–$147 per cubic yard with delivery up to 20 miles. The same page cites the NRMCA at $108 per yard on average. A full 10 yard truck, with delivery, is $1,169–$1,444. HomeGuide's ranges on this page are HomeGuide's published figures. BuildItCost's own calculated figures, including the slab-size cost table and the price-file amounts, are AI-assisted planning estimates, not quotes. [[homeguide-concrete]]" },
+      { type: "p", text: "HomeGuide's concrete price page, written January 6, 2026, says most homeowners pay $119–$147 per cubic yard with delivery up to 20 miles. The same page cites the NRMCA at $108 per yard on average. A full 10 yard truck, with delivery, is $1,169–$1,444. HomeGuide's ranges on this page are HomeGuide's published figures. BuildItCost's own calculated figures, including the slab-size cost table and the price-file amounts, are planning estimates, not quotes. [[homeguide-concrete]]" },
       { type: "h2", text: "Concrete cost by slab size" },
       {
         type: "table",
-        caption: "Concrete for common slabs at HomeGuide's rates, before waste and mixing fees. AI-assisted planning estimates, not quotes",
+        caption: "Concrete for common slabs at HomeGuide's rates, before waste and mixing fees. Planning estimates, not quotes",
         headers: ["Slab", "Thickness", "Cubic yards", "At $119–$147 per yard", "With $53 per yard short-load charge"],
         rows: [
           ["10×10 ft", "4 in", "1.23", "$147–$181", "$212–$247"],
@@ -588,7 +588,7 @@ export const costGuides: GuideDef[] = [
       { type: "h2", text: "BuildItCost price file: ready-mix by strength" },
       {
         type: "table",
-        caption: "BuildItCost national material prices, November 2026, before regional adjustment. AI-assisted planning estimates, not quotes",
+        caption: "BuildItCost national material prices, November 2026, before regional adjustment. Planning estimates, not quotes",
         headers: ["Material", "Price", "Price for one cubic yard"],
         rows: [
           ["3,000 psi ready-mix", "$155 per cu yd", "$155.00"],
@@ -775,7 +775,7 @@ export const costGuides: GuideDef[] = [
       { type: "p", text: "Labor is the larger half of a concrete patio, and the finisher’s wage changes with the metro. The BLS May 2025 national median for cement masons and concrete finishers is $27.41 an hour. The metro medians range from $23.45 in Dallas-Fort Worth-Arlington to $38.88 in Seattle-Tacoma-Bellevue and $38.95 in Chicago-Naperville-Elgin. These are wages, not billing rates. Use them to check whether a labor line is plausible for your area. [[bls-oews-cement]] [[bls-oews-metro-cement-2025]]" },
       { type: "h2", text: "How a concrete patio compares with pavers" },
       { type: "p", text: "On the same two HomeGuide pages, a paver patio is $10–$30 per square foot on the July guide and $10–$17 on the December guide, so concrete holds the low end of the published tables. The side-by-side, including a 12×14 example, is on [[guide:concrete-vs-pavers]]. The [[hub:paver-patio-cost]] page itemizes pavers, base, and sand as a materials list, and you can count the stone under either surface with the [[tool:gravel-calculator|gravel tonnage calculator]]. The base itself is on [[guide:paver-base-sand-and-cost]]. [[homeguide-concrete-patio]] [[homeguide-patio]]" },
-      { type: "note", text: "Ranges marked “published” are copied from the named source on the date shown; every source on this page was re-read on December 17, 2026. Any figure BuildItCost calculates, including the 12×12 line-item table and its labor planning range, is an AI-assisted planning estimate, not a quote." },
+      { type: "note", text: "Ranges marked “published” are copied from the named source on the date shown; every source on this page was re-read on December 17, 2026. Any figure BuildItCost calculates, including the 12×12 line-item table and its labor planning range, is a planning estimate, not a quote." },
     ],
   },
   {
@@ -1065,7 +1065,7 @@ export const costGuides: GuideDef[] = [
     sources: ["homeguide-deck"],
     faq: [
       {
-        question: "What is materials only?",
+        question: "What does HomeGuide list for deck materials and labor?",
         answer: "HomeGuide’s February 10, 2026 deck page lists pressure-treated pine materials at $14–$28 per square foot and labor at $11–$22, totaling $25–$50. A DIY 12×12 is $2,000–$4,000 on that page, which is the material band times 144 square feet.",
       },
       {
@@ -1246,7 +1246,7 @@ export const costGuides: GuideDef[] = [
       },
       {
         type: "p",
-        text: "Adding the published parts gives a rough floor, not a price. A HomeGuide window unit at $1,000–$3,500, an Angi metal well at $200–$600, a ladder at $64.98, and one grate at $144.98–$313.98 add up to $1,409.96–$4,478.96 before the permit, digging, the foundation cut, and labor (arithmetic on the published figures). HomeGuide's $6,000–$8,000 average sits above that sum, and the difference pays for those missing lines. Neither source splits them out, so this page does not guess at a split. [[homeguide-window]] [[angi-egress-window]] [[aag-ladder]] [[aag-shop]] [[homeguide-egress]]",
+        text: "Adding the published parts gives a rough floor, not a price. A HomeGuide window unit at $1,000–$3,500, an Angi metal well at $200–$600, a ladder at $64.98, and one grate at $144.98–$313.98 add up to $1,409.96–$4,478.96 before the permit, digging, the foundation cut, and labor (arithmetic on the published figures). HomeGuide's $6,000–$8,000 average sits above that sum, and the difference pays for those missing lines. Neither source splits them out, so the missing lines stay unsplit. [[homeguide-window]] [[angi-egress-window]] [[aag-ladder]] [[aag-shop]] [[homeguide-egress]]",
       },
       { type: "h2", text: "What an egress window quote should show" },
       {
@@ -1301,7 +1301,7 @@ export const costGuides: GuideDef[] = [
       },
       {
         type: "note",
-        text: "The optional egress line in a BuildItCost basement estimate is the window unit only. The price file uses HomeGuide's unit-only range of $1,000–$3,500: $1,000 budget, $2,250 mid-range (the midpoint of that range), and $3,500 premium. Treat those as planning figures until a supplier quotes the actual unit, and add the well, ladder, permit, and labor from this page. Ranges marked as published are copied from the named source; the Angi pages were read on December 24, 2026. Any figure this page calculates, including the sum of the priced parts, is an AI-assisted planning estimate, not a quote.",
+        text: "The optional egress line in a BuildItCost basement estimate is the window unit only. The price file uses HomeGuide's unit-only range of $1,000–$3,500: $1,000 budget, $2,250 mid-range (the midpoint of that range), and $3,500 premium. Treat those as planning figures until a supplier quotes the actual unit, and add the well, ladder, permit, and labor from this page. Ranges marked as published are copied from the named source; the Angi pages were read on December 24, 2026. Any figure this page calculates, including the sum of the priced parts, is a planning estimate, not a quote.",
       },
     ],
   },
@@ -1428,11 +1428,11 @@ export const costGuides: GuideDef[] = [
           ["4 ft tall × 25 ft long", "$3,500–$6,500 (HomeGuide); $2,000–$6,000 (Fixr table); $2,500–$4,500 (HomeGuide, timber)", "Length and height tables. Fixr’s headline for a 25 × 4 concrete block wall is $3,500–$10,000, average $5,463"],
           ["4 ft tall × 40 ft long (160 sq ft), concrete", "$3,200–$9,600, average $6,400", "Angi concrete guide size table, October 29, 2026"],
           ["3 ft tall × 10 ft long, concrete block", "As low as $1,239", "Fixr, January 31, 2025. The low end of its range, not an average"],
-          ["3 ft tall × 25 ft long, concrete-bag wall, materials only", "$360–$600 (120 bags)", "HomeGuide concrete guide, December 23, 2025"],
+          ["3 ft tall × 25 ft long, concrete-bag wall, materials", "$360–$600 (120 bags)", "HomeGuide concrete guide, December 23, 2025"],
         ],
       },
       { type: "p", text: "Two things stand out. First, the sources disagree on the same wall: a 4 foot by 50 foot wall is $7,000–$13,000 on HomeGuide and $4,000–$10,000 on Fixr. Second, Fixr’s own pages do not match: the size table puts a 25 foot by 4 foot wall at $2,000–$6,000, and the headline puts a 25 by 4 concrete block wall at $3,500–$10,000. HomeGuide’s 10-foot table row is exactly its $35–$65 range times the wall height, so on that table a 6 foot wall costs three times a 2 foot wall. Fixr’s table works the same way at $20–$60. The engineering, permit, and footing costs that arrive with a taller wall are listed separately in the guides, not folded into those rows. [[homeguide-retaining]] [[homeguide-retaining-timber]] [[homeguide-retaining-concrete]] [[fixr-retaining]] [[angi-retaining-concrete]]" },
-      { type: "p", text: "For scale, BuildItCost’s own retaining wall estimate uses a different method. For a 40 foot by 3 foot wall at national prices, it totals mid-range block, cap, drain pipe, gravel, and fabric at $2,861.29 and shows labor as a separate $2,160–$3,600 band. Those are AI-assisted planning figures, not quotes." },
+      { type: "p", text: "For scale, BuildItCost’s own retaining wall estimate uses a different method. For a 40 foot by 3 foot wall at national prices, it totals mid-range block, cap, drain pipe, gravel, and fabric at $2,861.29 and shows labor as a separate $2,160–$3,600 band. Those are planning figures, not quotes." },
       { type: "h2", text: "Block, Redi-Rock, brick, stone, timber, and gabion" },
       { type: "h3", text: "Concrete block and segmental block" },
       { type: "p", text: "HomeGuide’s concrete guide lists material-only prices per block by brand: Allan Block $5–$10, Belgard $3–$6, Keystone $7–$9, Pavestone $2–$5, Unilock $4–$9, and Versa-Lok $4–$10. Its general range for interlocking blocks is $2–$10 per block or $4–$20 per square foot of face, and for cinder block (CMU) $1.25–$2.50 per block or $1.35–$2.75 per square foot. Labor alone is $10–$25 per square foot for interlocking block, $10–$17 for cinder block, and $10–$15 for poured concrete. Fixr’s by-company table, labor included, lists EP Henry $10–$27, Versa-Lok $16–$28, Unilock $18–$29, Besser $20–$35, Dincel $22–$40, Redi-Rock $25–$40, and Allan $25–$45 per square foot. [[homeguide-retaining-concrete]] [[fixr-retaining]]" },
@@ -1745,7 +1745,7 @@ export const costGuides: GuideDef[] = [
           ["Materials total", "$226", "$374", "$568"],
         ],
       },
-      { type: "p", text: "Budget sits inside HomeGuide’s $150–$300. Mid-range and premium sit above it for two reasons: the list adds ceiling paint, primer, and trim enamel, and its per-gallon prices are higher. BuildItCost’s mid-range wall paint is $58 a gallon and premium is $88, against HomeGuide’s $15–$50 and Angi’s typical $20–$70, so treat the premium column as a high-end brand price. These are AI-assisted planning estimates, not quotes. [[homeguide-paint]] [[angi-paint-room]]" },
+      { type: "p", text: "Budget sits inside HomeGuide’s $150–$300. Mid-range and premium sit above it for two reasons: the list adds ceiling paint, primer, and trim enamel, and its per-gallon prices are higher. BuildItCost’s mid-range wall paint is $58 a gallon and premium is $88, against HomeGuide’s $15–$50 and Angi’s typical $20–$70, so treat the premium column as a high-end brand price. These are planning estimates, not quotes. [[homeguide-paint]] [[angi-paint-room]]" },
       { type: "h2", text: "Pro or DIY" },
       {
         type: "ul",
@@ -1977,7 +1977,7 @@ export const costGuides: GuideDef[] = [
           "ENERGY STAR gas furnaces: 95 percent AFUE or higher in the South and 97 percent in the North. Oil furnaces: 87 percent. [[energystar-furnaces]]",
         ],
       },
-      { type: "p", text: "None of the price pages say what a step up in SEER2 costs. HomeGuide only says higher-SEER units cost more than standard-efficiency ones, so this page does not price that step. [[homeguide-hvac]]" },
+      { type: "p", text: "None of the price pages say what a step up in SEER2 costs. HomeGuide only says higher-SEER units cost more than standard-efficiency ones. [[homeguide-hvac]]" },
       { type: "h2", text: "Refrigerant" },
       { type: "p", text: "EPA’s rule under the AIM Act bars installing new residential and light commercial air conditioning and heat pump systems that use refrigerant with a global warming potential of 700 or higher, effective January 1, 2025. It makes an exception for systems whose specified components were all manufactured or imported before that date. Ask a quote which refrigerant the new equipment uses and whether its parts were made after the cutoff. [[epa-hfc-technology-transitions]]" },
       { type: "h2", text: "Permit fees" },
@@ -2285,7 +2285,7 @@ export const costGuides: GuideDef[] = [
           ["Primary bath, 120 sq ft", "$2,276.85", "$5,667", "$12,692.30"],
         ],
       },
-      { type: "p", text: "These are materials only. They leave out the tub or shower base, demolition, plumbing and electrical work, permits, disposal, and the labor to set it all, and each of those is a separate line in the survey tables above. The vanity ($720), top ($280), faucet ($190), and mirror ($140) in the midrange list are the same unit prices the vanity replacement page uses, where a single vanity totals $1,437 once supply lines, traps, and sealant are added. See [[hub:vanity-replacement-cost]]. Quantities scale with the room, and the tile and paint lines can be reworked in the tile and paint calculators linked on this page." },
+      { type: "p", text: "This list covers materials. It leaves out the tub or shower base, demolition, plumbing and electrical work, permits, disposal, and the labor to set it all, and each of those is a separate line in the survey tables above. The vanity ($720), top ($280), faucet ($190), and mirror ($140) in the midrange list are the same unit prices the vanity replacement page uses, where a single vanity totals $1,437 once supply lines, traps, and sealant are added. See [[hub:vanity-replacement-cost]]. Quantities scale with the room, and the tile and paint lines can be reworked in the tile and paint calculators linked on this page." },
       { type: "h2", text: "What installers are paid" },
       {
         type: "table",
@@ -2610,7 +2610,7 @@ export const costGuides: GuideDef[] = [
           ["Large kitchen, 252 sq ft", "$12,131.33", "$25,316.23", "$47,887.50"],
         ],
       },
-      { type: "p", text: "These are materials only. They leave out appliances, lighting, plumbing and electrical work, demolition, permits, disposal, design, and every hour of installation, and each of those is a separate line above. Two comparisons to the survey tables: the midrange cabinets, 22 linear feet of base at $345 and 16 of wall at $255, come to $11,670 in materials, inside HomeGuide’s $4,500–$15,000 installed range for replacing cabinets and Angi’s $2,000–$28,000. The midrange quartz top, $78 a square foot for 69.34 square feet, is $5,408.21 in materials, at the upper end of HomeGuide’s $1,500–$6,000 installed range and above Angi’s $1,800–$4,400 average. BuildItCost’s per-square-foot figure is a standard-color quartz price, and Angi lists quartz at $15–$70. [[homeguide-kitchen]] [[angi-kitchen]]" },
+      { type: "p", text: "This list covers materials. It leaves out appliances, lighting, plumbing and electrical work, demolition, permits, disposal, design, and every hour of installation, and each of those is a separate line above. Two comparisons to the survey tables: the midrange cabinets, 22 linear feet of base at $345 and 16 of wall at $255, come to $11,670 in materials, inside HomeGuide’s $4,500–$15,000 installed range for replacing cabinets and Angi’s $2,000–$28,000. The midrange quartz top, $78 a square foot for 69.34 square feet, is $5,408.21 in materials, at the upper end of HomeGuide’s $1,500–$6,000 installed range and above Angi’s $1,800–$4,400 average. BuildItCost’s per-square-foot figure is a standard-color quartz price, and Angi lists quartz at $15–$70. [[homeguide-kitchen]] [[angi-kitchen]]" },
       { type: "h2", text: "What installers are paid" },
       {
         type: "table",
@@ -2771,7 +2771,7 @@ export const costGuides: GuideDef[] = [
       { type: "p", text: "These are what workers earn per hour, not what a contractor bills. Use them to sanity-check a labor line. A quote with a power run but no electrician line deserves a question. [[bls-oews-carpenters]] [[bls-oews-laborers]] [[bls-oews-electricians]]" },
       { type: "h2", text: "The BuildItCost shed estimate" },
       { type: "p", text: "The estimator at [[hub:shed-cost|shed material cost]] prices a wood shed on skids: skids and floor joists, floor sheathing, studs and plates, T1-11 siding, roof sheathing, shingles, and a door. On the price file dated November 2026, an 8×10 shed is $1,438.99 budget, $2,066.53 mid-range, and $3,325.27 premium in materials. An 8×12 is $1,565.21 / $2,233.33 / $3,564.67, and a 10×16 is $2,143.67 / $3,016.33 / $4,773.67. Labor for the mid-range 8×12 is shown separately as $1,920–$3,456." },
-      { type: "p", text: "That estimate is closest to the custom-build row on this page: lumber you buy and frame yourself, materials only. It assumes the ground under the skids is already prepared, and it leaves out sales tax, delivery, permits, and installation. If you want a slab under the shed, price it with [[guide:concrete-slab-and-gazebo-pad]] and the steps in [[guide:plan-a-concrete-slab]]." },
+      { type: "p", text: "That estimate is closest to the custom-build row on this page: lumber you buy and frame yourself. This list covers materials. It assumes the ground under the skids is already prepared, and it leaves out sales tax, delivery, permits, and installation. If you want a slab under the shed, price it with [[guide:concrete-slab-and-gazebo-pad]] and the steps in [[guide:plan-a-concrete-slab]]." },
       { type: "h2", text: "Put these in writing" },
       { type: "ul", items: [
         "Which of the three jobs the price is: kit only, prefab installed, or custom built. [[homeguide-shed]]",
@@ -2823,7 +2823,7 @@ export const costGuides: GuideDef[] = [
       },
       {
         question: "What is the cheapest shed foundation?",
-        answer: "Angi names skids, deck blocks, and concrete blocks as the most affordable options, at $50–$200, $50–$200, and $50–$100 on its table, and recommends deck blocks of the three. It also says deck blocks do not resist soil movement or frost heave, so they are not ideal with expansive soil or a deep frost line. A 2026 planning price for a concrete block or pier foundation on a small-to-medium shed is roughly $200–$800 total, typically 6–12 solid blocks at about $2–$5 each. Those figures are AI-assisted planning estimates, not quotes. [[angi-shed-foundation-types]] [[metal-america-shed-foundation]]",
+        answer: "Angi names skids, deck blocks, and concrete blocks as the most affordable options, at $50–$200, $50–$200, and $50–$100 on its table, and recommends deck blocks of the three. It also says deck blocks do not resist soil movement or frost heave, so they are not ideal with expansive soil or a deep frost line. A 2026 planning price for a concrete block or pier foundation on a small-to-medium shed is roughly $200–$800 total, typically 6–12 solid blocks at about $2–$5 each. Those figures are planning estimates, not quotes. [[angi-shed-foundation-types]] [[metal-america-shed-foundation]]",
       },
       {
         question: "How much does a gravel shed pad cost per square foot?",
@@ -2831,7 +2831,7 @@ export const costGuides: GuideDef[] = [
       },
       {
         question: "How much does a cheap or budget shed foundation cost?",
-        answer: "Budget options sit below a poured slab. A concrete block or pier foundation is a 2026 planning price of roughly $200–$800 total for a small-to-medium shed. A paver base is roughly $4–$8 per square foot installed as a planning price; Angi lists a paver shed foundation at $200–$1,000. A poured concrete slab is roughly $6–$12 per square foot installed on HomeGuide’s February 3, 2026 slab page, and small-job contractor minimums often apply. These planning price ranges are AI-assisted planning estimates, not quotes. [[metal-america-shed-foundation]] [[angi-shed-foundation-types]] [[homeguide-concrete-slab]]",
+        answer: "Budget options sit below a poured slab. A concrete block or pier foundation is a 2026 planning price of roughly $200–$800 total for a small-to-medium shed. A paver base is roughly $4–$8 per square foot installed as a planning price; Angi lists a paver shed foundation at $200–$1,000. A poured concrete slab is roughly $6–$12 per square foot installed on HomeGuide’s February 3, 2026 slab page, and small-job contractor minimums often apply. These planning price ranges are planning estimates, not quotes. [[metal-america-shed-foundation]] [[angi-shed-foundation-types]] [[homeguide-concrete-slab]]",
       },
       {
         question: "Do I need a permit for a shed foundation?",
@@ -2864,10 +2864,10 @@ export const costGuides: GuideDef[] = [
       { type: "note", text: "Angi publishes both gravel pad rows. The $100–$400 row is from its foundation-types table, which does not say what it includes. The $1,100–$1,700 range is from its separate gravel pad article, which says the labor covers site prep, excavation, grading, gravel delivery, compaction, and any borders or weed barrier. The two are shown side by side, not averaged." },
       { type: "h2", text: "Gravel shed pad: 2026 planning prices" },
       { type: "p", text: "A gravel shed pad is crushed stone, usually inside a timber or other border, with the shed sitting on its own floor. HomeGuide’s February 3, 2026 concrete slab page prices gravel stone materials at $1–$3 per square foot, or $10–$50 per ton, before site prep. That stone line is not an installed pad. [[homeguide-concrete-slab]]" },
-      { type: "p", text: "A 2026 planning price for a professionally installed gravel shed pad is about $2–$5 per square foot on a straightforward site. Metal America Concrete’s March 10, 2026 shed foundation guide and American Rock Supply’s gravel shed foundation article, updated October 21, 2026, both print $2–$5 per square foot for a compacted gravel pad. When full excavation, geotextile fabric, a timber or edging border, delivery, and compaction are included, a 2026 planning price is about $3–$8 per square foot. These planning price ranges are AI-assisted planning estimates, not quotes. [[metal-america-shed-foundation]] [[american-rock-gravel-shed]]" },
+      { type: "p", text: "A 2026 planning price for a professionally installed gravel shed pad is about $2–$5 per square foot on a straightforward site. Metal America Concrete’s March 10, 2026 shed foundation guide and American Rock Supply’s gravel shed foundation article, updated October 21, 2026, both print $2–$5 per square foot for a compacted gravel pad. When full excavation, geotextile fabric, a timber or edging border, delivery, and compaction are included, a 2026 planning price is about $3–$8 per square foot. These planning price ranges are planning estimates, not quotes. [[metal-america-shed-foundation]] [[american-rock-gravel-shed]]" },
       {
         type: "table",
-        caption: "2026 planning price ranges for a gravel shed pad, shown beside the published Angi totals. Planning prices are AI-assisted planning estimates, not quotes.",
+        caption: "2026 planning price ranges for a gravel shed pad, shown beside the published Angi totals. Planning prices are planning estimates, not quotes.",
         headers: ["Scope", "Planning price", "What it covers"],
         rows: [
           ["Gravel stone materials", "$1–$3 per sq ft", "Stone only, before site prep. [[homeguide-concrete-slab|HomeGuide, slab]]"],
@@ -2884,7 +2884,7 @@ export const costGuides: GuideDef[] = [
       { type: "p", text: "Angi says most shed pads run 12 to 24 inches past the walls on each side and are 4, 6, or 8 inches thick, with 4 to 6 inches enough for most sheds. A 10×12 shed with 1 foot of gravel past each wall needs a 12×14 pad, or 168 square feet. At 4 inches that is 2.07 cubic yards of stone (168 × 4/12 ÷ 27). [[angi-gravel-pad-shed]]" },
       {
         type: "table",
-        caption: "12×14 gravel pad for a 10×12 shed, materials only. BuildItCost price file dated November 2026, national, before delivery and sales tax",
+        caption: "12×14 gravel pad for a 10×12 shed. This list covers materials. BuildItCost price file dated November 2026, national, before delivery and sales tax",
         headers: ["Line", "Quantity", "Budget", "Mid-range"],
         rows: [
           ["Crushed gravel, 4 in deep", "2.28 cu yd (2.07 plus 10% waste)", "$86.64", "$104.88"],
@@ -2923,10 +2923,10 @@ export const costGuides: GuideDef[] = [
       { type: "p", text: "At this size the estimate prices bagged mix, because its own comparison finds bags cheaper than a short ready-mix load for a small pad. Published installed prices for the same slab: HomeGuide's shed guide says $5–$10 per square foot, or $600–$1,200 for 120 square feet (arithmetic). HomeGuide's slab guide prices a 4 inch slab at $6–$8 per square foot installed, or $720–$960, and splits a typical slab into $3–$7 for materials and $3–$5 for labor per square foot. [[homeguide-shed]] [[homeguide-concrete-slab]]" },
       { type: "p", text: "For a 6 inch slab, HomeGuide's concrete price page lists a 10×10 shed at 1.85 cubic yards and $320 for concrete plus delivery. That is the truck ticket only. On the same page, a load under 10 yards adds $53 per yard, and a compacted gravel and sand subbase is $10–$20 per cubic yard. Price your own pad with the [[hub:concrete-slab-cost|concrete slab cost estimator]] or the [[tool:concrete-slab|slab calculator]]. The bags-or-truck choice is on [[guide:bags-vs-ready-mix]]. [[homeguide-concrete]]" },
       { type: "h2", text: "Budget shed foundations: blocks, pavers, or a slab" },
-      { type: "p", text: "A cheap or budget shed foundation is usually blocks, a gravel pad, or pavers, not a poured slab. The table below uses 2026 planning price ranges. They are AI-assisted planning estimates, not quotes, and they sit beside the published Angi and HomeGuide figures already on this page rather than replacing them." },
+      { type: "p", text: "A cheap or budget shed foundation is usually blocks, a gravel pad, or pavers, not a poured slab. The table below uses 2026 planning price ranges. They are planning estimates, not quotes, and they sit beside the published Angi and HomeGuide figures already on this page rather than replacing them." },
       {
         type: "table",
-        caption: "2026 planning price ranges for budget shed foundations versus a poured slab. Planning prices are AI-assisted planning estimates, not quotes.",
+        caption: "2026 planning price ranges for budget shed foundations versus a poured slab. Planning prices are planning estimates, not quotes.",
         headers: ["Option", "Planning price", "Best fit"],
         rows: [
           ["Concrete block / pier foundation", "~$200–$800 total", "Lowest-cost DIY or budget option for a small-to-medium shed. Typically 6–12 solid blocks at ~$2–$5 each, on compacted gravel pads every 4–6 ft. [[metal-america-shed-foundation|Metal America Concrete]]"],
@@ -2972,7 +2972,7 @@ export const costGuides: GuideDef[] = [
         "The slab size measured against the shed maker's floor system, before the pour. [[tuffshed-prepurchase]]",
         "For a slab, the planning steps are on [[guide:plan-a-concrete-slab]]. The shed's own materials list is on [[hub:shed-cost|the shed cost estimator]].",
       ] },
-      { type: "note", text: "Ranges marked “published” are copied from the named source on the date shown. Angi, HomeGuide, Tuff Shed, QUIKRETE, and BLS figures on this page were read on the dates in the Sources list; the March 10, 2026 Metal America Concrete guide and the American Rock Supply gravel shed article were read on December 28, 2026. The 2026 planning price ranges, the price-file tables, the per-pier materials, and the labor planning range are AI-assisted planning estimates, not quotes." },
+      { type: "note", text: "Ranges marked “published” are copied from the named source on the date shown. Angi, HomeGuide, Tuff Shed, QUIKRETE, and BLS figures on this page were read on the dates in the Sources list; the March 10, 2026 Metal America Concrete guide and the American Rock Supply gravel shed article were read on December 28, 2026. The 2026 planning price ranges, the price-file tables, the per-pier materials, and the labor planning range are planning estimates, not quotes." },
     ],
   },
   {
@@ -3158,7 +3158,7 @@ export const costGuides: GuideDef[] = [
     faq: [
       {
         question: "How much does it cost to replace a 2,000 sq ft roof with architectural shingles?",
-        answer: "BuildItCost's roofing estimator prices 2,000 sq ft of architectural shingles with one layer torn off at $10,000–$18,000 nationally, or $5–$9 per sq ft. HomeGuide's architectural shingles table lists a 2,000 sq ft roof at $8,000–$12,000 installed, which matches the estimator's figure with no tear-off ($8,000–$12,000). Both are AI-assisted planning estimates or published ranges, not quotes. [[homeguide-architectural-shingles]]"
+        answer: "BuildItCost's roofing estimator prices 2,000 sq ft of architectural shingles with one layer torn off at $10,000–$18,000 nationally, or $5–$9 per sq ft. HomeGuide's architectural shingles table lists a 2,000 sq ft roof at $8,000–$12,000 installed, which matches the estimator's figure with no tear-off ($8,000–$12,000). Both are planning estimates or published ranges, not quotes. [[homeguide-architectural-shingles]]"
       },
       {
         question: "Does \"2,000 sq ft\" mean the house or the roof?",
@@ -3202,7 +3202,7 @@ export const costGuides: GuideDef[] = [
       },
       {
         type: "table",
-        caption: "2,000 sq ft architectural shingle roof, one layer torn off, decking kept. BuildItCost roofing estimator, national, HomeGuide per-unit ranges read December 13, 2026. AI-assisted planning estimate, not a quote.",
+        caption: "2,000 sq ft architectural shingle roof, one layer torn off, decking kept. BuildItCost roofing estimator, national, HomeGuide per-unit ranges read December 13, 2026. Planning estimate, not a quote.",
         headers: [
           "Line",
           "Published rate",
@@ -3456,7 +3456,7 @@ export const costGuides: GuideDef[] = [
       },
       {
         type: "note",
-        text: "Ranges marked as published are copied from the named source; both HomeGuide pages were read on December 22, 2026. Any figure BuildItCost calculates, including the estimator totals and splits, the materials list, the labor shares, and the ZIP examples, is an AI-assisted planning estimate, not a quote."
+        text: "Ranges marked as published are copied from the named source; both HomeGuide pages were read on December 22, 2026. Any figure BuildItCost calculates, including the estimator totals and splits, the materials list, the labor shares, and the ZIP examples, is a planning estimate, not a quote."
       }
     ]
   },

@@ -4,13 +4,13 @@ import type { Block, Faq, GuideDef } from "@/data/resources/types"
  * BuildItCost search-validated batch, December 28, 2026: seven sample jobs, four quote guides, and two guides.
  * The 100 ft wood fence sample job from the same list is not in this batch.
  * Every dollar figure is a published range from a cited source, a BuildItCost estimator result, or the
- * BuildItCost price file (November 2026). Calculated figures are labeled as AI-assisted planning estimates.
+ * BuildItCost price file (November 2026). Calculated figures are labeled as planning estimates.
  */
 
 const UPDATED = "December 28, 2026"
 const FILE = "BuildItCost price file, November 2026, national"
 const NOTE_FILE =
-  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor and materials shares, and the estimator totals, is an AI-assisted planning estimate, not a quote."
+  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor and materials shares, and the estimator totals, is a planning estimate, not a quote."
 
 const money = (n: number) =>
   "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
@@ -147,7 +147,7 @@ const slab = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's slab estimate for a 40×60 ft slab at 6 inches lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's slab estimate for a 40×60 ft slab at 6 inches lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost slab estimate, 40×60 ft (2,400 sq ft), 6 in slab, materials and labor, national",
   tiers: [
     [10346.07, 9600, 16800],
@@ -268,7 +268,7 @@ const patio = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's patio estimate for a 12×12 ft paver patio lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's patio estimate for a 12×12 ft paver patio lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost patio estimate, 12×12 ft (144 sq ft), materials and labor, national",
   tiers: [
     [639.78, 864, 1440],
@@ -383,7 +383,7 @@ const drywall = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's drywall estimate for a 12×12 ft room with an 8 ft ceiling lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's drywall estimate for a 12×12 ft room with an 8 ft ceiling lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost drywall estimate, 12×12 ft room, 8 ft ceiling, materials and labor, national",
   tiers: [
     [357, 871.18, 1451.97],
@@ -415,7 +415,7 @@ const drywall = sampleJob({
   materialsAfter: [
     {
       type: "p",
-      text: "HomeGuide's how-to table says a 12×12 bedroom takes 10–12 sheets for the walls and 12–18 including the ceiling. This list buys 17 sheets, inside the ceiling-included count. HomeGuide prices materials only at $0.50–$0.80 per sq ft, hang-only at $0.85–$1.90, and tape and mud at $0.35–$1.10. Count sheets in the [[tool:drywall-calculator|drywall calculator]]. [[homeguide-drywall]]",
+      text: "HomeGuide's how-to table says a 12×12 bedroom takes 10–12 sheets for the walls and 12–18 including the ceiling. This list buys 17 sheets, inside the ceiling-included count. HomeGuide prices materials at $0.50–$0.80 per sq ft, hang-only at $0.85–$1.90, and tape and mud at $0.35–$1.10. Count sheets in the [[tool:drywall-calculator|drywall calculator]]. [[homeguide-drywall]]",
     },
   ],
   drivers: [
@@ -469,7 +469,7 @@ const heatPump: GuideDef = {
   title: "3 ton heat pump replacement cost",
   description:
     "Sample job: a 3-ton ducted heat pump and air handler replacement, with published ranges, labor split, price drivers, and extras quotes leave out.",
-  dek: "One replacement, priced from published ranges: a 3-ton (36,000 BTU) ducted heat pump and air handler for a roughly 1,500–1,800 sq ft home. The equipment lines, the labor share, the lines that move the price, and the extras that quotes often leave out. BuildItCost does not run a separate HVAC materials estimator; the published ranges and the system comparison live on the HVAC replacement guide.",
+  dek: "One replacement, priced from published ranges: a 3-ton (36,000 BTU) ducted heat pump and air handler for a roughly 1,500–1,800 sq ft home. The equipment lines, the labor share, the lines that move the price, and the extras that quotes often leave out. Published HVAC ranges and the system comparison live on the HVAC replacement guide.",
   updated: UPDATED,
   projectTypes: ["addition"],
   toolSlugs: [],
@@ -517,7 +517,7 @@ const heatPump: GuideDef = {
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the HVAC replacement cost guide, which is the planning page for this job. BuildItCost's workspace estimator does not price HVAC equipment. City pages with published estimates are listed from [[guide:hvac-replacement-cost-by-system]]. What a bid should itemize is on [[guide:what-to-look-for-in-an-hvac-quote]].",
+      text: "The \"Price mine\" button at the top of this page opens the HVAC replacement cost guide, which is the planning page for this job. HVAC equipment depends on load calculations and brand, so get it priced by two or three licensed installers. City pages with published estimates are listed from [[guide:hvac-replacement-cost-by-system]]. What a bid should itemize is on [[guide:what-to-look-for-in-an-hvac-quote]].",
     },
     { type: "h2", text: "Published ranges for this size" },
     {
@@ -592,7 +592,7 @@ const heatPump: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. HomeGuide and Angi pages were read on December 28, 2026 or as dated in the source list. BuildItCost does not calculate an HVAC materials total on this page. Any planning figure elsewhere on the site is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. HomeGuide and Angi pages were read on December 28, 2026 or as dated in the source list. Any planning figure elsewhere on the site is a planning estimate, not a quote.",
     },
   ],
 }
@@ -629,7 +629,7 @@ const tub = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's bathroom estimate for a 5×8 ft hall bath with a walk-in shower lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total for the whole hall bath, not only the tub-to-shower swap. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's bathroom estimate for a 5×8 ft hall bath with a walk-in shower lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total for the whole hall bath, not only the tub-to-shower swap. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost bathroom estimate, 5×8 ft hall bath with a walk-in shower, materials and labor, national",
   tiers: [
     [1864.6, 3400, 5600],
@@ -747,7 +747,7 @@ const shed = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's shed estimate for a 12×16 ft shed lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's shed estimate for a 12×16 ft shed lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost shed estimate, 12×16 ft (192 sq ft), materials and labor, national",
   tiers: [
     [2337.83, 2304, 4224],
@@ -871,7 +871,7 @@ const basementBath = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's basement estimate for an 8×8 ft basement lists finish materials from the " + FILE + ", before sales tax, and a separate labor planning range. It does not include plumbing fixtures, a drain cut, or an ejector pump. Adding materials and labor gives a planning total for finishing that small room. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's basement estimate for an 8×8 ft basement lists finish materials from the " + FILE + ", before sales tax, and a separate labor planning range. It does not include plumbing fixtures, a drain cut, or an ejector pump. Adding materials and labor gives a planning total for finishing that small room. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost basement finish estimate, 8×8 ft, materials and labor, national. Plumbing fixtures are not included.",
   tiers: [
     [1152.73, 1408, 2304],
@@ -1043,7 +1043,7 @@ const fenceQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1135,7 +1135,7 @@ const deckQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1226,7 +1226,7 @@ const sidingQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1318,7 +1318,7 @@ const paintingQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1380,7 +1380,7 @@ const metalRoof: GuideDef = {
     { type: "h2", text: "BuildItCost roofing estimator, same 2,000 sq ft roof" },
     {
       type: "table",
-      caption: "BuildItCost roofing estimator, 2,000 sq ft, one layer torn off, national. AI-assisted planning estimates, not quotes.",
+      caption: "BuildItCost roofing estimator, 2,000 sq ft, one layer torn off, national. Planning estimates, not quotes.",
       headers: ["Material", "Estimator total", "Per sq ft of roof"],
       rows: [
         ["Architectural shingles", "$10,000–$18,000", "$5–$9"],
@@ -1432,7 +1432,7 @@ const metalRoof: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. HomeGuide pages were read on December 28, 2026 or as dated in the source list. Any figure BuildItCost calculates, including the estimator totals and the cost-per-year arithmetic, is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. HomeGuide pages were read on December 28, 2026 or as dated in the source list. Any figure BuildItCost calculates, including the estimator totals and the cost-per-year arithmetic, is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1556,7 +1556,7 @@ const retainingPermit: GuideDef = {
     },
     {
       type: "note",
-      text: "Code sentences and city handouts are copied from the named public sources. HomeGuide fee ranges are that site's summaries. This page does not invent a national permit threshold. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote.",
+      text: "Code sentences and city handouts are copied from the named public sources. HomeGuide fee ranges are that site's summaries. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }

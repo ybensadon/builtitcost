@@ -47,7 +47,7 @@ export const financingFaq: FaqEntry[] = [
   {
     question: "Why is there no default interest rate?",
     answer:
-      "A rate you did not type would look like a market fact. This page does not know today’s offers. The example buttons fill the field so you can see the math. They are labeled as examples and are not a quote, an average, or a recommendation.",
+      "A rate you did not type would look like a market fact. Today’s lender offers are not listed here. The example buttons fill the field so you can see the math. They are labeled as examples and are not a quote, an average, or a recommendation.",
   },
   {
     question: "Does the number I type include lender fees?",

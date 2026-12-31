@@ -178,7 +178,7 @@ describe("possible extras (not in the range)", () => {
       const html = card(state)
       expect(html).toContain("Possible extras (not in the range)")
       expect(html).toContain('data-testid="possible-extras"')
-      expect(html).toContain("AI-assisted planning estimate, not a quote")
+      expect(html).toContain("Planning estimate, not a quote")
     }
   })
 
@@ -362,7 +362,7 @@ describe("review round 2 (#53)", () => {
     expect(page).not.toContain("FaqSection")
     expect(page).not.toContain("library is unavailable")
     expect(page).not.toContain("No estimates in the library yet")
-    expect(page).toContain('<Link href="/">Home</Link> / <Link href="/estimates">Cost estimates</Link> / {catalog.job.label}')
+    expect(page).toContain('<Link href="/">Home</Link> / <Link href="/estimate">Projects</Link> / {catalog.job.label}')
   })
 
   it("location notes (unknown ZIP) sit under the basis line, not in Possible extras", () => {

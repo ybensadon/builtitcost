@@ -3,13 +3,13 @@ import type { Block, Faq, GuideDef } from "@/data/resources/types"
 /**
  * BuildItCost search-validated batch, December 23, 2026: six sample jobs, four quote guides, and two guides.
  * Every dollar figure is a published range from a cited source, a BuildItCost estimator result, or the
- * BuildItCost price file (November 2026). Calculated figures are labeled as AI-assisted planning estimates.
+ * BuildItCost price file (November 2026). Calculated figures are labeled as planning estimates.
  */
 
 const UPDATED = "December 23, 2026"
 const FILE = "BuildItCost price file, November 2026, national"
 const NOTE_FILE =
-  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor and materials shares, and the estimator totals, is an AI-assisted planning estimate, not a quote."
+  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor and materials shares, and the estimator totals, is a planning estimate, not a quote."
 
 const money = (n: number) =>
   "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
@@ -148,7 +148,7 @@ const kitchen = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's kitchen estimate for a 10×10 ft kitchen lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's kitchen estimate for a 10×10 ft kitchen lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost kitchen estimate, 10×10 ft (100 sq ft), materials and labor, national",
   tiers: [
     [7167.79, 7500, 11500],
@@ -220,7 +220,7 @@ const kitchen = sampleJob({
     {
       question: "How much does a 10x10 kitchen remodel cost?",
       answer:
-        "HomeGuide's 100 sq ft row is $6,000–$15,000 for a small or partial remodel, $15,000–$25,000 for an average full remodel, and $25,000–$35,000 for high-end. Angi's 100 sq ft row is $7,500–$25,000. BuildItCost's own estimate for this sample job, materials plus its labor planning range, is $14,667.79–$18,667.79 at budget, $27,075.37–$33,075.37 at mid-range, and $49,027.50–$61,027.50 at premium. These are published ranges and AI-assisted planning estimates, not quotes. [[homeguide-kitchen]] [[angi-kitchen]]",
+        "HomeGuide's 100 sq ft row is $6,000–$15,000 for a small or partial remodel, $15,000–$25,000 for an average full remodel, and $25,000–$35,000 for high-end. Angi's 100 sq ft row is $7,500–$25,000. BuildItCost's own estimate for this sample job, materials plus its labor planning range, is $14,667.79–$18,667.79 at budget, $27,075.37–$33,075.37 at mid-range, and $49,027.50–$61,027.50 at premium. These are published ranges and planning estimates, not quotes. [[homeguide-kitchen]] [[angi-kitchen]]",
     },
     {
       question: "How much of a 10x10 kitchen remodel is labor?",
@@ -274,7 +274,7 @@ const basement = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's basement estimate for a 40×25 ft basement, with LVP as the floor, lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's basement estimate for a 40×25 ft basement, with LVP as the floor, lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost basement estimate, 1,000 sq ft with LVP flooring, materials and labor, national",
   tiers: [
     [6800.58, 22000, 36000],
@@ -407,7 +407,7 @@ const lvp = sampleJob({
   ],
   splitIntro:
     "BuildItCost's flooring estimator prices 1,000 sq ft of LVP from HomeGuide's published split: materials $2–$10 per sq ft and installation labor $2–$6 per sq ft, $4–$16 installed. Removing old carpet adds $0.70–$1.60 per sq ft of labor. BuildItCost's own materials list for the same floor, from the " + FILE + ", is in the next section.",
-  splitCaption: "Flooring estimator, 1,000 sq ft of LVP, national. AI-assisted planning estimate, not a quote.",
+  splitCaption: "Flooring estimator, 1,000 sq ft of LVP, national. Planning estimate, not a quote.",
   splitRowNames: ["LVP, no removal", "LVP, carpet removed", "LVP, tile removed"],
   splitHeaders: ["Scenario", "Materials", "Labor range", "Total", "Labor share of the total"],
   tiers: [
@@ -475,7 +475,7 @@ const lvp = sampleJob({
     {
       question: "How much does it cost to install 1,000 sq ft of LVP flooring?",
       answer:
-        "HomeGuide's luxury vinyl guide lists 1,000 sq ft at $4,000–$16,000 installed, at $4–$16 per sq ft. With old carpet removed, BuildItCost's flooring estimator gives $4,700–$17,600. Both are published ranges or AI-assisted planning estimates, not quotes. [[homeguide-lvp]]",
+        "HomeGuide's luxury vinyl guide lists 1,000 sq ft at $4,000–$16,000 installed, at $4–$16 per sq ft. With old carpet removed, BuildItCost's flooring estimator gives $4,700–$17,600. Both are published ranges or planning estimates, not quotes. [[homeguide-lvp]]",
     },
     {
       question: "How much of an LVP installation is labor?",
@@ -522,7 +522,7 @@ const painting = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's painting estimate for a 50×30 ft area, 1,500 sq ft, with ceiling and trim included, lists materials from the " + FILE + ", and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's painting estimate for a 50×30 ft area, 1,500 sq ft, with ceiling and trim included, lists materials from the " + FILE + ", and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost painting estimate, 1,500 sq ft, walls, ceiling, and trim, materials and labor, national",
   tiers: [
     [882, 4396.78, 7144.77],
@@ -594,7 +594,7 @@ const painting = sampleJob({
     {
       question: "How much does it cost to paint the interior of a 1,500 sq ft house?",
       answer:
-        "HomeGuide lists $1,300–$4,400 for a 1,500 sq ft house, walls only at the low end and baseboards, trim, and ceilings at the high end. BuildItCost's painting estimator, pricing 1,500 sq ft as four rooms with walls, trim, and ceiling, gives $5,030–$18,520, or $2,480–$9,290 for walls only. These are published ranges and AI-assisted planning estimates, not quotes. [[homeguide-paint]]",
+        "HomeGuide lists $1,300–$4,400 for a 1,500 sq ft house, walls only at the low end and baseboards, trim, and ceilings at the high end. BuildItCost's painting estimator, pricing 1,500 sq ft as four rooms with walls, trim, and ceiling, gives $5,030–$18,520, or $2,480–$9,290 for walls only. These are published ranges and planning estimates, not quotes. [[homeguide-paint]]",
     },
     {
       question: "How much of an interior paint job is labor?",
@@ -642,7 +642,7 @@ const slab = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's slab estimate for a 20×20 ft slab at 4 inches lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's slab estimate for a 20×20 ft slab at 4 inches lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost slab estimate, 20×20 ft (400 sq ft), 4 in slab, materials and labor, national",
   tiers: [
     [1831.07, 1600, 2800],
@@ -761,7 +761,7 @@ const windows = sampleJob({
     },
   ],
   splitIntro:
-    "BuildItCost's window estimate for 10 double-hung windows lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's window estimate for 10 double-hung windows lists materials from the " + FILE + ", before sales tax and delivery, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost window estimate, 10 double-hung windows, materials and labor, national",
   tiers: [
     [2971.58, 1500, 2800],
@@ -919,7 +919,7 @@ const roofingQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the estimator totals and splits, is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the estimator totals and splits, is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1006,7 +1006,7 @@ const hvacQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. BuildItCost figures are AI-assisted planning estimates, not quotes.",
+      text: "Ranges marked as published are copied from the named source. BuildItCost figures are planning estimates, not quotes.",
     },
   ],
 }
@@ -1096,7 +1096,7 @@ const bathroomQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. BuildItCost figures are AI-assisted planning estimates, not quotes.",
+      text: "Ranges marked as published are copied from the named source. BuildItCost figures are planning estimates, not quotes.",
     },
   ],
 }
@@ -1187,7 +1187,7 @@ const kitchenQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. BuildItCost figures are AI-assisted planning estimates, not quotes.",
+      text: "Ranges marked as published are copied from the named source. BuildItCost figures are planning estimates, not quotes.",
     },
   ],
 }
@@ -1272,7 +1272,7 @@ const siding: GuideDef = {
       items: [
         "Vinyl: HomeGuide says vinyl requires minimal maintenance compared with most other siding materials, and should be cleaned at least once a year. Painting vinyl siding costs $1–$3 per sq ft, but may void the manufacturer's warranty. [[homeguide-vinyl-siding]]",
         "Fiber cement: HomeGuide says to repaint every 10 to 15 years, or sooner if needed. Exterior house painting costs $1.50–$5.00 per sq ft, or $3,000–$10,000 for an average home, and pre-primed fiber cement should be painted as soon as possible after installation. Fiber cement repair costs $4–$12 per sq ft. [[homeguide-fiber-cement-siding]]",
-        "Neither page prices a 20-year maintenance total, so this page does not add one. Compare the repaint cycle with the installed price difference for your house size.",
+        "Neither page prices a 20-year maintenance total. Compare the repaint cycle with the installed price difference for your house size.",
       ],
     },
     { type: "h2", text: "Climate, fire, and impact" },
@@ -1296,7 +1296,7 @@ const siding: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. BuildItCost figures are AI-assisted planning estimates, not quotes.",
+      text: "Ranges marked as published are copied from the named source. BuildItCost figures are planning estimates, not quotes.",
     },
   ],
 }
@@ -1368,7 +1368,7 @@ const basementPermit: GuideDef = {
         "Egress. Boulder County's handout quotes 2021 IRC section R310: at least 5.7 sq ft of net clear area (5 sq ft at grade floor level), at least 24 inches of clear height, at least 20 inches of clear width, and a sill no more than 44 inches above the floor. Boulder County also requires a foundation wall cut for an egress window to be designed or inspected by a licensed design professional. HomeGuide puts an egress window at $6,000–$8,000 installed. The parts are priced on [[guide:basement-egress-window-cost]]. [[boulder-egress]] [[homeguide-egress]]",
         "Ceiling height. HomeGuide says a basement must be at least 7 to 8 feet tall to be considered a living space, and that lowering a basement floor costs $50–$100 per sq ft. [[homeguide-basement-remodel]]",
         "Moisture. HomeGuide says radon testing costs $125–$400 and a mold inspection costs $300–$650, and it lists waterproofing at $1,900–$6,300. [[homeguide-basement-remodel]]",
-        "Smoke and carbon monoxide alarms. These are commonly required in finished basements, but this page does not cite a published price for them. Confirm the requirement with your inspector.",
+        "Smoke and carbon monoxide alarms. These are commonly required in finished basements, and no published price for them is cited here. Confirm the requirement with your inspector.",
       ],
     },
     { type: "h2", text: "Inspections" },
@@ -1383,7 +1383,7 @@ const basementPermit: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. BuildItCost figures are AI-assisted planning estimates, not quotes. This guide is not a substitute for your local building department.",
+      text: "Ranges marked as published are copied from the named source. BuildItCost figures are planning estimates, not quotes. This guide is not a substitute for your local building department.",
     },
   ],
 }
@@ -1470,7 +1470,7 @@ const whatToLookForInAConcreteQuote: GuideDef = {
     { type: "h2", text: "A 20×20 concrete driveway as a benchmark" },
     {
       type: "table",
-      caption: "BuildItCost driveway estimate, 20×20 ft (400 sq ft), concrete, 4 in, national price file. Materials, then the site's labor planning range. AI-assisted planning estimates, not quotes",
+      caption: "BuildItCost driveway estimate, 20×20 ft (400 sq ft), concrete, 4 in, national price file. Materials, then the site's labor planning range. Planning estimates, not quotes",
       headers: ["Tier", "Materials", "Labor range", "Materials plus labor"],
       rows: [
         ["Budget", "$1,782.08", "$1,200–$2,400", "$2,982.08–$4,182.08"],
@@ -1523,7 +1523,7 @@ const whatToLookForInAConcreteQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. HomeGuide pages were read on December 24, 2026 or as dated in the repo source list. Any figure BuildItCost calculates, including the 20×20 driveway estimate and the arithmetic on published rates, is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. HomeGuide pages were read on December 24, 2026 or as dated in the repo source list. Any figure BuildItCost calculates, including the 20×20 driveway estimate and the arithmetic on published rates, is a planning estimate, not a quote.",
     },
   ],
 }

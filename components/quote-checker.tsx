@@ -8,6 +8,7 @@ import { PlanningFields } from "@/components/planning-fields"
 import { PrintButton } from "@/components/print-button"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney, formatQty } from "@/lib/format"
+import { formatInstalledRange, installedCaption } from "@/lib/labor"
 import { appliedSize, isProjectType, placeById, planningInput, sizeProfile } from "@/lib/planning"
 import { parseQuoteSize, quoteCheck, type QuoteScope } from "@/lib/quote-check"
 import { regionById } from "@/lib/regions"
@@ -89,14 +90,18 @@ export function QuoteChecker({ initialType = "kitchen" }: { initialType?: string
           <PrintButton />
         </div>
         {sizeReady ? (
-        <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+        <dl className="mt-4 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl bg-[#2c241e] px-3 py-3 text-white">
-            <dt className="text-xs tracking-wide text-[#f3eee4] uppercase">Materials subtotal</dt>
-            <dd className="mt-1 font-display text-2xl">{formatMoney(estimate.materialTotal)}</dd>
-            <p className="mt-1 text-xs leading-5 text-[#f3eee4]">Materials only. Labor is not included.</p>
+            <dt className="text-xs tracking-wide text-[#f3eee4] uppercase">Installed total</dt>
+            <dd className="mt-1 font-display text-2xl">{formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}</dd>
+            <p className="mt-1 text-xs leading-5 text-[#f3eee4]">{installedCaption(type)}.</p>
           </div>
           <div className="rounded-xl border border-border bg-[#f8f4ec] px-3 py-3">
-            <dt className="text-xs tracking-wide text-muted-foreground uppercase">Labor, not included</dt>
+            <dt className="text-xs tracking-wide text-muted-foreground uppercase">Materials</dt>
+            <dd className="mt-1 font-display text-2xl">{formatMoney(estimate.materialTotal)}</dd>
+          </div>
+          <div className="rounded-xl border border-border bg-[#f8f4ec] px-3 py-3">
+            <dt className="text-xs tracking-wide text-muted-foreground uppercase">Labor range</dt>
             <dd className="mt-1 font-display text-2xl">
               {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}
             </dd>

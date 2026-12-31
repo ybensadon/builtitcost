@@ -119,13 +119,13 @@ export async function EstimatorPage({
           <div className="wrap">
             <div className="g12">
               <nav className="crumbs s12" aria-label="Breadcrumb">
-                <Link href="/">Home</Link> / <Link href="/estimates">Cost estimates</Link> / {catalog.job.label}
+                <Link href="/">Home</Link> / <Link href="/estimate">Projects</Link> / {catalog.job.label}
               </nav>
               <div className="page-head s8">
                 <h1>{copy.h1}</h1>
                 <CreatedDate iso={pageCreatedIso(`/${project.guideSlug}`)} className="meta" />
                 <p className="lead">{copy.lead}</p>
-                <p className="meta">Prices dated {priceMonth} · AI-assisted planning estimate, not a quote</p>
+                <p className="meta">Prices dated {priceMonth} · planning estimate, not a quote</p>
               </div>
             </div>
           </div>

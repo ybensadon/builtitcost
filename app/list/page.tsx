@@ -6,7 +6,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { inputFromSearchParams } from "@/lib/planning"
 
 export const metadata: Metadata = {
-  title: "Your shopping list",
+  title: "Your plan",
   robots: { index: false, follow: false },
 }
 

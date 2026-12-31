@@ -16,7 +16,7 @@ import { webPageLd } from "@/lib/jsonld"
 import { defaultShareImages } from "@/lib/share-image"
 
 const description =
-  "Compare a contractor's total with a materials subtotal and a separate labor range. Free, nothing saved. An AI-assisted planning check, not an appraisal."
+  "Have a quote? Compare its total with materials and labor for the same project. Free, nothing saved. A planning check, not an appraisal."
 
 export const metadata: Metadata = {
   title: "Contractor quote checker for remodel bids",
@@ -42,7 +42,7 @@ export default function QuoteCheckerPage(props: {
         <header className="max-w-3xl">
           <h1 className="text-4xl leading-tight">Check a contractor quote</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            Pick the project, the size, the city, and the finish. Type the total on the quote. The check uses the same materials estimate and labor range as a full estimate. It is a planning check, not an appraisal.
+            Already have a quote? Enter the project, size, city, finish and quoted total to compare it with our estimate. A planning check, not an appraisal.
           </p>
         </header>
         <Suspense fallback={<p className="text-base text-muted-foreground">Opening the checker…</p>}>
@@ -219,7 +219,7 @@ function QuoteComparison() {
         . How the price file is built is on <Link href="/methodology" className="font-medium text-primary underline-offset-4 hover:underline">the methodology page</Link>.
       </p>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
-        Ranges marked “published” are copied from the named source on the date shown. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote.
+        Ranges marked “published” are copied from the named source on the date shown. Any figure BuildItCost calculates is a planning estimate, not a quote.
       </p>
     </section>
   )

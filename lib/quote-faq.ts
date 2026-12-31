@@ -10,7 +10,7 @@ export function quoteCheckerFaqs(): FaqItem[] {
     },
     {
       question: "Is the quote I type saved or sent anywhere?",
-      answer: "No. The check runs in your browser. This page does not store the quote or send it to a server.",
+      answer: "No. The check runs in your browser. The quote is not stored or sent to a server.",
     },
     {
       question: "Does the materials subtotal include labor?",
@@ -19,7 +19,7 @@ export function quoteCheckerFaqs(): FaqItem[] {
     },
     {
       question: "Where do the comparison numbers come from?",
-      answer: `They come from the price file dated ${PRICE_AS_OF}. The methodology page at /methodology describes the file. The checker does not invent a cost.`,
+      answer: `They come from the price file dated ${PRICE_AS_OF}. The methodology page at /methodology describes the file.`,
     },
     {
       question: "What should a quote list before I trust the comparison?",

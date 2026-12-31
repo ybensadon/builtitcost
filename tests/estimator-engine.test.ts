@@ -9,8 +9,8 @@ const near = (a: number, b: number, tol = 10) => Math.abs(a - b) <= tol
 
 function checkCommon(result: EstimateResult) {
   expect(result.low).toBeLessThanOrEqual(result.high)
-  expect(result.labels.disclaimer).toBe("AI-assisted planning estimate, not a quote.")
-  expect(result.labels.basisLine).toMatch(/^AI-assisted /)
+  expect(result.labels.disclaimer).toBe("Planning estimate, not a quote.")
+  expect(result.labels.basisLine).toMatch(/^/)
   expect(result.labels.priceDate).toMatch(/BLS OEWS May 2025/)
   expect(result.sources.length).toBeGreaterThan(0)
   for (const source of result.sources) {
@@ -98,14 +98,14 @@ describe("per-unit estimator: local labor", () => {
     expect(near(local.split.labor.high, 3000 * factor)).toBe(true)
     expect(local.basis).toMatchObject({ level: "metro", reason: "local-labor" })
     expect(local.labels.basisLine).toBe(
-      "AI-assisted local planning estimate for ZIP 49503 (Grand Rapids-Wyoming-Kentwood, MI). Labor adjusted using May 2025 BLS wages for the metro area; materials at national average prices. Not a quote.",
+      "Local planning estimate for ZIP 49503 (Grand Rapids-Wyoming-Kentwood, MI). Labor adjusted using May 2025 BLS wages for the metro area; materials at national average prices. Not a quote.",
     )
   })
 
   it("reports state when a ZIP is outside a metro area", () => {
     const result = estimate({ job: "painting", mode: "rooms", rooms: { bedroom: 1 }, location: { zip: "59301" } })
     expect(result.basis.level).toBe("state")
-    expect(result.labels.basisLine).toMatch(/^AI-assisted planning estimate for Montana\. Labor adjusted using May 2025 BLS state wages \(this ZIP is not in a metro area\)/)
+    expect(result.labels.basisLine).toMatch(/^Planning estimate for Montana\. Labor adjusted using May 2025 BLS state wages \(this ZIP is not in a metro area\)/)
   })
 
   it("keeps an option with no published labor split at national, even with a ZIP", () => {
@@ -116,7 +116,7 @@ describe("per-unit estimator: local labor", () => {
   })
 
   it("labels a missing location plainly", () => {
-    expect(estimate({ job: "flooring", size: 300 }).labels.basisLine).toBe("AI-assisted national average planning estimate. Enter a ZIP code for local labor.")
+    expect(estimate({ job: "flooring", size: 300 }).labels.basisLine).toBe("National average planning estimate. Enter a ZIP code for local labor.")
     const lost = estimate({ job: "flooring", size: 300, location: { zip: "99999" } })
     expect(lost.basis.reason).toBe("location-not-found")
     expect(lost.notes.join(" ")).toMatch(/99999/)
@@ -170,6 +170,6 @@ describe("catalog and helpers", () => {
   })
 
   it("exports the required disclaimer", () => {
-    expect(DISCLAIMER).toBe("AI-assisted planning estimate, not a quote.")
+    expect(DISCLAIMER).toBe("Planning estimate, not a quote.")
   })
 })

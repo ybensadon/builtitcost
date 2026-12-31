@@ -19,6 +19,7 @@ import { MobileSummaryBar } from "@/components/mobile-summary-bar"
 import { estimateToCsv } from "@/lib/csv"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
+import { formatInstalledRange, installedCaption } from "@/lib/labor"
 import { adjustedTotal } from "@/lib/owned-qty"
 import { workspaceHref } from "@/lib/planning"
 import { shortHeadline } from "@/lib/size-label"
@@ -98,7 +99,7 @@ export function ResultView({
               {project.name} · {tierLabel[input.tier]} · {Math.round(estimate.floorArea).toLocaleString("en-US")} sq ft
             </div>
             <h1 className="mt-1 font-display text-[38px] leading-[1.02] font-extrabold lg:text-[52px]">{headline}</h1>
-            <p className="mt-1.5 text-[16px] text-ink-soft">Materials list, with the waste already counted. Prices from the {PRICE_AS_OF} price file.</p>
+            <p className="mt-1.5 text-[16px] text-ink-soft">A sample plan, with costs and materials broken down. Prices from the {PRICE_AS_OF} price file.</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-[16px] font-semibold">
@@ -146,11 +147,10 @@ export function ResultView({
 
         <aside className="min-w-0 self-start lg:sticky lg:top-[88px] lg:col-span-4">
           <section className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm">
-            <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">Materials subtotal</div>
-            <div className="mono mt-1 font-display text-[34px] leading-none font-extrabold">{formatMoney(materialsTotal)}</div>
+            <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">Estimated installed cost</div>
+            <div className="mono mt-1 font-display text-[26px] leading-none font-extrabold">{formatInstalledRange(materialsTotal, estimate.laborLow, estimate.laborHigh)}</div>
             <p className="mt-2 text-[13.5px] text-ink-soft">
-              Materials only; installed cost is on the{" "}
-              <Link href={`/${project.guideSlug}`} className="font-semibold text-brick underline underline-offset-2">estimate →</Link>
+              Materials {formatMoney(materialsTotal)}. Labor {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}. {installedCaption(input.projectType)}.
             </p>
             <div className="mt-6 grid gap-6">
               <NumberField label="Length" value={input.lengthFt} onChange={(lengthFt) => setInput({ ...input, lengthFt })} />
@@ -168,7 +168,7 @@ export function ResultView({
         </aside>
 
         <div className="min-w-0 space-y-4 lg:col-span-8">
-          <Collapsed title="Is this a DIY job?">
+          <Collapsed title="Could you do it yourself?">
             <DiyPanel type={input.projectType} />
           </Collapsed>
           <Collapsed title="Build checklist">
@@ -279,7 +279,7 @@ export function ResultView({
         </div>
       </div>
 
-      <MobileSummaryBar label="Materials total" value={formatMoney(materialsTotal)} href="#shopping-list" action="View list" testId="list-mobile-bar" />
+      <MobileSummaryBar label="Installed cost" value={formatInstalledRange(materialsTotal, estimate.laborLow, estimate.laborHigh)} href="#shopping-list" action="View list" testId="list-mobile-bar" />
       <SharePanel input={input} name={headline} materialTotal={estimate.materialTotal} open={shareOpen} onClose={() => setShareOpen(false)} />
     </div>
   )

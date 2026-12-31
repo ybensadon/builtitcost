@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { projectList, projectMeta } from "@/data/projects"
+import { projectList } from "@/data/projects"
 import type { ProjectType } from "@/lib/types"
+import { optionsHrefFor } from "@/lib/options"
 
 /**
  * Home hero job picker (CLEANUP item 3): one typed choice that routes to the job's cost estimate page.
@@ -27,7 +28,7 @@ export function QuickStart({ id = "hero-job" }: { id?: string }) {
           document.getElementById(id)?.focus()
           return
         }
-        router.push(`/${projectMeta(type).guideSlug}`)
+        router.push(optionsHrefFor(type))
       }}
     >
       <div className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-2.5 shadow-sm md:flex-row md:items-stretch">
@@ -51,12 +52,12 @@ export function QuickStart({ id = "hero-job" }: { id?: string }) {
             ))}
           </select>
         </label>
-        <button type="submit" className="btn-primary whitespace-nowrap px-7" aria-label="See the cost">
-          Show cost <span aria-hidden>→</span>
+        <button type="submit" className="btn-primary whitespace-nowrap px-7" aria-label="See options">
+          See options
         </button>
       </div>
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-2 text-[14px] font-medium text-[#9f2d2d]">Choose a project to see its cost.</p>
+        <p id={`${id}-error`} role="alert" className="mt-2 text-[14px] font-medium text-[#9f2d2d]">Choose a project to see its options.</p>
       ) : null}
     </form>
   )

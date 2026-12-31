@@ -9,7 +9,7 @@ Jobs in v1: `roofing`, `painting` (interior), `flooring`.
 
 Rules the UI must keep:
 
-- Show `labels.disclaimer` ("AI-assisted planning estimate, not a quote.") under every price.
+- Show `labels.disclaimer` ("Planning estimate, not a quote.") under every price.
 - Show `labels.basisLine` with the result; it names the data level (metro, state or national) and the wage year.
 - Show `labels.priceDate` and link `sources[].url` in the "How we got this" panel.
 - Only offer options from the catalog (`GET /api/estimate?job=<job>&catalog=1`). Options without a sourced price are
@@ -80,7 +80,7 @@ Size helpers for "Not sure of my size?" (in `lib/estimator/jobs.ts`, pure functi
 | `location` | `{ status, zip, state, cbsa, label, note? }` | `status`: `zip \| city \| state \| none \| not_found`; `cbsa`: `{ code, title, type: "metro" \| "micro" }` or null. |
 | `assumptions[]` | string[] | Plain-language defaults and method notes, starting with "Assumes: ...". |
 | `notes[]` | string[] | Other things to show (e.g. painters' minimum fee, ZIP not found). |
-| `labels.disclaimer` | string | Always "AI-assisted planning estimate, not a quote." |
+| `labels.disclaimer` | string | Always "Planning estimate, not a quote." |
 | `labels.basisLine` | string | Spec 3.6 sentence for the level used. |
 | `labels.priceDate` | string | "Per-unit ranges read December 13, 2026 (HomeGuide). Wages: BLS OEWS May 2025." |
 | `sources[]` | `{ id, publisher, title, url, retrieved, quotes[] }` | Pages behind this result and the exact figures used. |
@@ -102,10 +102,10 @@ Size helpers for "Not sure of my size?" (in `lib/estimator/jobs.ts`, pure functi
 
 Basis line patterns (from spec 3.6):
 
-- Metro: "AI-assisted local planning estimate for ZIP 49503 (Grand Rapids-Wyoming-Kentwood, MI). Labor adjusted using May 2025 BLS wages for the metro area; materials at national average prices. Not a quote."
-- State: "AI-assisted planning estimate for Montana. Labor adjusted using May 2025 BLS state wages (this ZIP is not in a metro area); materials at national average prices. Not a quote." (or "(metro data not published for this trade)")
-- National, no location: "AI-assisted national average planning estimate. Enter a ZIP code for local labor."
-- National, option has no labor split: "AI-assisted national average planning estimate. The source publishes no labor share for this option, so local labor is not applied. Not a quote."
+- Metro: "Local planning estimate for ZIP 49503 (Grand Rapids-Wyoming-Kentwood, MI). Labor adjusted using May 2025 BLS wages for the metro area; materials at national average prices. Not a quote."
+- State: "Planning estimate for Montana. Labor adjusted using May 2025 BLS state wages (this ZIP is not in a metro area); materials at national average prices. Not a quote." (or "(metro data not published for this trade)")
+- National, no location: "National average planning estimate. Enter a ZIP code for local labor."
+- National, option has no labor split: "National average planning estimate. The source publishes no labor share for this option, so local labor is not applied. Not a quote."
 
 ## Example: roofing, 1,675 sq ft, defaults, ZIP 49503
 
@@ -273,8 +273,8 @@ this example's shape in sync with the engine):
   ],
   "notes": [],
   "labels": {
-    "disclaimer": "AI-assisted planning estimate, not a quote.",
-    "basisLine": "AI-assisted local planning estimate for ZIP 49503 (Grand Rapids-Wyoming-Kentwood, MI). Labor adjusted using May 2025 BLS wages for the metro area; materials at national average prices. Not a quote.",
+    "disclaimer": "Planning estimate, not a quote.",
+    "basisLine": "Local planning estimate for ZIP 49503 (Grand Rapids-Wyoming-Kentwood, MI). Labor adjusted using May 2025 BLS wages for the metro area; materials at national average prices. Not a quote.",
     "priceDate": "Per-unit ranges read December 13, 2026 (HomeGuide). Wages: BLS OEWS May 2025."
   },
   "sources": [
