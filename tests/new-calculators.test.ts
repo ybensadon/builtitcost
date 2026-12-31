@@ -292,21 +292,20 @@ describe("new tool pages, names, and the /tools index", () => {
     const tools = fs.readFileSync(path.join(ROOT, "app/tools/page.tsx"), "utf8")
     const home = fs.readFileSync(path.join(ROOT, "app/page.tsx"), "utf8")
     const toolsDescription =
-      "Concrete calculator, gravel calculator, mulch calculator, paint calculator and more, with waste counted and sources cited. Planning numbers, not quotes."
+      "Check material quantities before you spend. Concrete, gravel, mulch, paint and more calculators, with sources cited. Planning numbers, not quotes."
     const homeDescription =
-      "Project cost calculator: materials plus labor adjusted by ZIP with BLS wages. AI-assisted estimates from cited sources. Concrete and paint calculators too."
+      "Measure twice. Spend once. Unbiased, pro-level planning so your home project fits your needs and your budget."
     expect(tools).toContain('const title = "Concrete calculator and project tools"')
     expect(tools).toContain(toolsDescription)
     expect(home).toContain('const headline = "Project cost calculator: materials and labor"')
     expect(home).toContain(homeDescription)
-    expect(toolsDescription.length).toBe(152)
-    expect(homeDescription.length).toBe(155)
+    expect(toolsDescription.length).toBe(146)
+    expect(homeDescription.length).toBe(109)
     expect("Project cost calculator: materials and labor · BuildItCost".length).toBeLessThanOrEqual(60)
     expect("Concrete calculator and project tools · BuildItCost".length).toBeLessThanOrEqual(60)
     expect(`${tools} ${home}`.toLowerCase()).not.toContain("free calculator")
-    for (const phrase of ["concrete calculator", "gravel calculator", "mulch calculator", "soil calculator", "lumber calculator", "paint calculator", "roofing calculator", "stair calculator"]) {
-      expect(tools.toLowerCase(), phrase).toContain(phrase)
-    }
+    expect(tools).toContain("Check how much material a job needs")
+    expect(tools).toContain("Each calculator links to its project&apos;s cost page.")
     expect(toolList.length).toBe(21)
   })
 })

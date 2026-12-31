@@ -42,7 +42,7 @@ export default function MethodologyPage() {
           <h2 className="text-2xl">Packages</h2>
           <p>Tile boxes, drywall sheets, and paint gallons round up the same way. Thinset and grout follow Custom’s coverage charts. Joint compound follows USG’s 10 gallons per 1,000 square feet. Paint coverage starts from Sherwin-Williams SuperPaint’s 350–400 square feet per gallon. Where a chart prints a range, the tool shows both ends.</p>
           <h2 className="text-2xl">Prices</h2>
-          <p>The material file, the labor ranges, and the regional factors are AI-assisted planning figures dated {PRICE_AS_OF}. They are generated with AI tools and checked against the published sources a page cites. They are not a contractor bid, a supplier quote, or a live market survey.</p>
+          <p>The material file, the labor ranges, and the regional factors are planning figures dated {PRICE_AS_OF}. They are generated with AI tools and checked against the published sources a page cites. They are not a contractor bid, a supplier quote, or a live market survey.</p>
           <p>Dollar ranges in the guides are copied from public pages fetched while those articles were written. If two of those pages disagree, the article prints both and names them. A figure that could not be checked was left out.</p>
           <p>Unit prices are shown rounded to the nearest dollar, or the nearest 50 cents on cheaper items, because cents would suggest precision the file does not have. Line totals are calculated from the unrounded price. Treat every figure as a planning number, and confirm materials and labor with a local supplier or contractor before you buy or sign.</p>
           <h2 className="text-2xl">Labor</h2>
@@ -50,7 +50,7 @@ export default function MethodologyPage() {
           <h2 className="text-2xl">Quartz countertops</h2>
           <p>Two price lines cover quartz. Kitchen remodels use a countertop allowance of $78 per square foot at mid-range. The countertop-replacement project uses shop-fabricated quartz at $92, and its line includes standard fabrication and a sink cutout, with installation labor kept separate. Premium quartz is capped at $125 per square foot on both lines, so that even with the highest regional factor (1.34×) the unit price stays under $170, the top of HomeGuide&apos;s materials range for quartz (read December 1, 2026).</p>
           <h2 className="text-2xl">Regional factors</h2>
-          <p>Regional factors scale the whole material file for one of nine broad regions, from 0.90× to 1.34× the national price. These factors are AI-assisted planning figures, not a published cost index and not a local price. A city page is a regional planning figure, not a quote for that city. The city pages that are published are listed under <Link href="/locations" className="font-medium text-primary underline-offset-4 hover:underline">estimates by city</Link>.</p>
+          <p>Regional factors scale the whole material file for one of nine broad regions, from 0.90× to 1.34× the national price. These factors are planning figures, not a published cost index and not a local price. A city page is a regional planning figure, not a quote for that city. The city pages that are published are listed under <Link href="/locations" className="font-medium text-primary underline-offset-4 hover:underline">estimates by city</Link>.</p>
           <ul className="grid gap-1 pl-5">
             {regions.map((region) => (
               <li key={region.id} className="list-disc">{region.label}: {region.multiplier.toFixed(2)}×</li>

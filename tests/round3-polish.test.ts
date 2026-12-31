@@ -20,7 +20,7 @@ describe("round 3 polish", () => {
     expect(read("components/estimator/estimator.css")).toContain("@media (max-width:1023px){.est{--pad:20px}}")
   })
   it("3: home card prices do not break mid-number", () => {
-    expect(read("app/page.tsx")).toContain('<span className="whitespace-nowrap">{formatMoney(estimate.materialTotal)}</span>')
+    expect(read("app/page.tsx")).toContain('<span className="whitespace-nowrap">{formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}</span>')
   })
   it("4: nav labels stay on one line", () => {
     const nav = read("components/site-nav.tsx")

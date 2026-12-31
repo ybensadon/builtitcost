@@ -3,7 +3,8 @@
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { formatMoney } from "@/lib/format"
+import { computeEstimate } from "@/lib/estimate"
+import { formatInstalledRange, installedCaption } from "@/lib/labor"
 import { listHref, readSavedProjects, removeSavedProject, type SavedProject } from "@/lib/saved-projects"
 
 export default function MyProjectsPage() {
@@ -26,7 +27,8 @@ export default function MyProjectsPage() {
             {projects.map((project) => (
               <li key={project.id} className="rounded-2xl border border-line bg-white p-5">
                 <h2 className="font-display text-2xl font-bold">{project.name}</h2>
-                <p className="mono mt-1 text-lg">{formatMoney(project.materialTotal)} materials</p>
+                <p className="mono mt-1 text-lg">{(() => { const estimate = computeEstimate(project.input); return formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh) })()}</p>
+                <p className="mt-1 text-sm text-ink-mute">{installedCaption(project.input.projectType)}</p>
                 <p className="mt-1 text-sm text-ink-mute">{new Date(project.savedAt).toLocaleString()}</p>
                 <div className="mt-4 flex gap-3">
                   <Link href={listHref(project.input)} className="inline-flex min-h-11 items-center text-[16px] font-semibold text-brick">Open</Link>

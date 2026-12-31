@@ -77,7 +77,7 @@ export interface EstimateLineItem {
   id: string
   label: string
   /** materials: national material prices. labor: the part adjusted by BLS wages. installed: a published
-   *  materials-plus-labor figure with no split (never adjusted). */
+    * materials-plus-labor figure with no split (never adjusted). */
   kind: "materials" | "labor" | "installed"
   low: number
   high: number
@@ -135,7 +135,7 @@ export interface EstimateResult {
   /** Things the user should know that are not assumptions (e.g. minimum job charge). */
   notes: string[]
   labels: {
-    /** Always "AI-assisted planning estimate, not a quote." Show under every price. */
+    /** Always "Planning estimate, not a quote." Show under every price. */
     disclaimer: string
     /** One sentence naming the data level and year (spec 3.6). */
     basisLine: string

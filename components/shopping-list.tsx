@@ -58,7 +58,7 @@ export function ShoppingList({
     <div id="shopping-list" data-list={storageKey} className="receipt mt-[9px] flex flex-col rounded-b-xl shadow-[0_2px_4px_rgba(35,26,20,.07),0_24px_48px_-18px_rgba(35,26,20,.35)] lg:max-h-[calc(100vh-112px)]">
       <div className="border-b border-dashed border-line px-6 pt-6 pb-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-[26px] leading-none font-extrabold">Shopping list</h2>
+          <h2 className="font-display text-[26px] leading-none font-extrabold">Materials list</h2>
           <span className="mono text-[12px] text-ink-mute">{lines.length} items</span>
         </div>
         <div className="mt-4 inline-flex rounded-full bg-sand p-1 text-[16px] font-semibold">
@@ -120,8 +120,8 @@ export function ShoppingList({
       <div className="rounded-b-xl border-t border-dashed border-line bg-white px-6 pt-4 pb-5">
         <div className="flex items-end justify-between">
           <div>
-            <div className="text-[12px] font-semibold tracking-[.09em] text-ink-mute uppercase">Materials total</div>
-            <div className="mono mt-1 font-display text-[40px] leading-none font-extrabold">{formatMoney(total)}</div>
+            <div className="text-[12px] font-semibold tracking-[.09em] text-ink-mute uppercase">Materials</div>
+            <div className="mono mt-1 font-display text-[28px] leading-none font-extrabold">{formatMoney(total)}</div>
           </div>
           <div className="text-right text-[12px] leading-snug text-ink-mute">
             {regionLabel} {multiplier}×
@@ -130,7 +130,7 @@ export function ShoppingList({
           </div>
         </div>
         <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-sand px-4 py-3 text-[13.5px]">
-          <span className="text-ink-soft">If you hire out the labor <span className="block text-[12px] text-ink-mute">Not included in the total</span></span>
+          <span className="text-ink-soft">Labor range <span className="block text-[12px] text-ink-mute">Included in the installed cost</span></span>
           <span className="mono text-right text-[14px] font-semibold">{formatMoney(laborLow)}–{formatMoney(laborHigh)}</span>
         </div>
         <div className="mt-4 grid grid-cols-[1fr_auto_auto] gap-2 text-[16px] font-semibold">

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import { tierLabel } from "@/data/projects"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
+import { formatInstalledRange } from "@/lib/labor"
 import type { EstimateInput, Tier } from "@/lib/types"
 
 const TIERS: Tier[] = ["budget", "midrange", "premium"]
@@ -37,7 +38,8 @@ export function TierPreview({ input }: { input: EstimateInput }) {
         {compared.map(({ tier, estimate }) => (
           <div key={tier} className={`rounded-2xl border px-4 py-3 ${tier === input.tier ? "border-brick bg-brick-soft" : "border-line"}`}>
             <div className="text-[12px] font-semibold tracking-[.08em] text-ink-mute uppercase">{tierLabel[tier]}{tier === input.tier ? " · this list" : ""}</div>
-            <div className="mono mt-1 text-[22px] font-semibold">{formatMoney(estimate.materialTotal)}</div>
+            <div className="mono mt-1 text-[22px] font-semibold">{formatInstalledRange(estimate.materialTotal, estimate.laborLow, estimate.laborHigh)}</div>
+            <div className="mt-1 text-[12px] text-ink-mute">Materials plus labor</div>
           </div>
         ))}
       </div>

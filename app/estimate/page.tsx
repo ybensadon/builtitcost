@@ -6,13 +6,12 @@ import { projectList } from "@/data/projects"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { hubUnitLabel } from "@/lib/estimate-hub"
+import { optionsHrefFor } from "@/lib/options"
 
 export const metadata: Metadata = {
   title: "Cost estimates for home projects",
   description: "Pick a home project to see its cost estimate page.",
   alternates: { canonical: "/estimate" },
-  // CLEANUP item 6: the hub stays noindex until it has content of its own. Not in the sitemap.
-  robots: { index: false, follow: true },
 }
 
 export default function EstimateHub(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -24,7 +23,7 @@ export default function EstimateHub(props: { searchParams: Promise<Record<string
       <SiteHeader />
       <main className="mx-auto grid max-w-[1280px] min-w-0 gap-6 px-5 py-10 lg:grid-cols-12 lg:px-10 [&>*]:min-w-0">
         <div className="lg:col-span-12">
-          <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Cost estimates" }]} />
+          <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Projects" }]} />
         </div>
         <header className="lg:col-span-8">
           <h1 className="font-display text-[36px] leading-tight font-extrabold lg:text-[44px]">Cost estimates</h1>
@@ -42,7 +41,9 @@ export default function EstimateHub(props: { searchParams: Promise<Record<string
           ))}
         </ul>
         <p className="text-[15px] lg:col-span-8">
-          Looking for finished examples? <Link href="/estimates" className="font-semibold text-brick underline underline-offset-4">Browse sample estimates</Link>.
+          Sample estimates: <Link href="/estimates" className="font-semibold text-brick underline underline-offset-4">Sample estimates</Link>
+          {" · "}
+          By city: <Link href="/locations" className="font-semibold text-brick underline underline-offset-4">estimates by city</Link>.
         </p>
       </main>
       <SiteFooter />
@@ -50,11 +51,11 @@ export default function EstimateHub(props: { searchParams: Promise<Record<string
   )
 }
 
-/** No-JS job picker lands on /estimate?job=.... The read stays inside Suspense so the hub can prerender. */
+/** No-JS job picker lands on /estimate?job=.... Until an options intake exists, that opens the project's comparison content. */
 async function JobRedirect({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams
   const job = typeof params.job === "string" ? params.job : ""
   const picked = projectList.find((project) => project.type === job)
-  if (picked) redirect(`/${picked.guideSlug}`)
+  if (picked) redirect(optionsHrefFor(picked.type))
   return null
 }

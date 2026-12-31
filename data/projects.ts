@@ -168,7 +168,7 @@ export const projectList: ProjectMeta[] = [
     guideTitle: "Deck material cost",
     guideDescription:
       "Deck board counts, joists, beams, posts, concrete bags, fasteners, and railing from a rectangular deck size.",
-    lede: "Boards, joists, footings, and railing for a rectangular deck — a materials list, not a stamp.",
+    lede: "See what a new deck should cost, and compare it with keeping the frame and replacing only the boards.",
     blurb: "Decking, joists, beams, posts, concrete, and railing.",
     includes: [
       "Decking with 10% waste and 12-ft board counts",

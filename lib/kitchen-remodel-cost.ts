@@ -295,7 +295,7 @@ function qty(n: number): string {
   return n.toLocaleString("en-US", { maximumFractionDigits: 2 })
 }
 
-export const KITCHEN_DISCLAIMER = "AI-assisted planning estimate from cited public sources, not a quote."
+export const KITCHEN_DISCLAIMER = "Planning estimate from cited public sources, not a quote."
 
 export function kitchenRemodelTool(inputs: ToolInputs): CalcResult {
   const options = kitchenOptionsFromInputs(inputs)

@@ -40,7 +40,7 @@ export default function FinancingCalculatorPage() {
         <section id="home-improvement-loan" className="max-w-3xl">
           <h2 className="text-2xl">Home improvement loan calculator</h2>
           <p className="mt-3 text-base leading-7">
-            A home improvement loan is borrowed money for a project, repaid in fixed monthly payments. Enter the project cost, any down payment, the rate your lender quotes, and the term. The result is the monthly payment, the total interest, and the total paid. The rate field starts blank on purpose: this page does not know today’s offers. Personal loans, home equity loans, HELOCs, cash-out refinances, and credit cards work differently. The notes in the calculator describe each and link to the Consumer Financial Protection Bureau.
+            A home improvement loan is borrowed money for a project, repaid in fixed monthly payments. Enter the project cost, any down payment, the rate your lender quotes, and the term. The result is the monthly payment, the total interest, and the total paid. The rate field starts blank on purpose, because today’s lender offers are not listed here. Personal loans, home equity loans, HELOCs, cash-out refinances, and credit cards work differently. The notes in the calculator describe each and link to the Consumer Financial Protection Bureau.
           </p>
         </section>
         <section id="rehab-loan" className="max-w-3xl">

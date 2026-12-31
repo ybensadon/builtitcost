@@ -200,7 +200,7 @@ describe("wizard source", () => {
     // CLEANUP items 3-5: the hero is a job picker only. No canned Size or City dropdowns.
     expect(quick).not.toContain("project.typical")
     expect(quick).not.toContain("planningPlaces")
-    expect(quick).toContain("guideSlug")
+    expect(quick).toContain("optionsHrefFor")
     expect(wizard).not.toMatch(/useState<ProjectType>\(/)
     expect(wizard).toContain("useState<ProjectType | null>")
     expect(wizard).toContain('id === "single-36"')
@@ -209,7 +209,7 @@ describe("wizard source", () => {
   })
 
   it("shows the city and 'materials only' on the mobile bar, and hides the duplicate in-page buttons below lg", () => {
-    expect(wizard).toContain("So far · materials only")
+    expect(wizard).toContain("So far · installed")
     expect(wizard).toContain('data-testid="bar-place"')
     expect(wizard).toContain('"hidden min-h-16 items-center rounded-full bg-brick px-9 py-4 text-[19px] font-semibold text-white lg:inline-flex"')
   })

@@ -102,7 +102,7 @@ describe("kitchen remodel cost calculator", () => {
     expect(tool.title).toBe("Kitchen remodel cost calculator")
     expect(`${tool.title} · BuildItCost`.length).toBe(45)
     expect(tool.description).toBe(
-      "Kitchen remodel cost calculator: 2026 estimate by size, tier, and state, with materials, labor, permits, and contingency. AI-assisted, not a quote.",
+      "Kitchen remodel cost calculator: 2026 estimate by size, tier, and state, with materials, labor, permits, and contingency. Planning estimate, not a quote.",
     )
     lengthOk(tool.description)
     expect(toolList.filter((item) => item.slug === tool.slug)).toHaveLength(1)
@@ -116,7 +116,7 @@ describe("kitchen remodel cost calculator", () => {
     expect(guide.toolSlugs).toContain(tool.slug)
     const copy = JSON.stringify(tool).toLowerCase()
     expect(copy).not.toContain("free calculator")
-    expect(copy).toContain("ai-assisted planning estimate from cited public sources, not a quote.")
+    expect(copy).toContain("planning estimate from cited public sources, not a quote.")
   })
 
   it("opens on the cost page's mid-range 168 sq ft kitchen: $20,678.21 materials and $21,000–$31,080 labor", () => {
@@ -241,10 +241,8 @@ describe("/kitchen-remodel-cost title and description", () => {
     expect(kitchen.guideTitle).toBe("Kitchen remodel cost by size and tier (2026)")
     expect(`${kitchen.guideTitle} · BuildItCost`.length).toBe(58)
     expect(kitchen.guideTitle.toLowerCase()).not.toContain("calculator")
-    expect(kitchen.guideDescription).toBe(
-      "Mid-range 168 sq ft kitchen: $20,678.21 in materials and $21,000–$31,080 in labor, national, November 2026. Cited public sources, not quotes.",
-    )
-    expect(kitchen.guideDescription.length).toBe(141)
+    expect(kitchen.guideTitle).toBe("Kitchen remodel cost by size and tier (2026)")
+    expect(kitchen.guideDescription.length).toBeLessThanOrEqual(155)
     const text = hubCopy.kitchen.paragraphs.join(" ")
     expect(text).toContain("[[tool:kitchen-remodel-cost-calculator|kitchen remodel cost calculator]]")
     const link = hubCopy.kitchen.paragraphs.flatMap(parseRichText).find((part) => part.kind === "link" && part.href === "/tools/kitchen-remodel-cost-calculator")

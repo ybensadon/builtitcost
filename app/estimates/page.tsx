@@ -11,7 +11,7 @@ import type { ProjectType } from "@/lib/types"
 export const metadata = {
   title: "Remodel estimate library",
   description:
-    "Browse remodel material estimates by project type and city. Each page is an itemized materials list with quantities, waste, and labor range kept separate.",
+    "Browse sample home projects by type and city. Compare materials and labor costs before you plan your own.",
   alternates: { canonical: "/estimates" },
 }
 
@@ -25,7 +25,7 @@ export default function EstimatesPage(props: {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: "Remodel estimate library", path: "/estimates", modified: PROJECT_PAGES_UPDATED })) }} />
         <h1 className="text-4xl">Remodel estimate library</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Every project BuildItCost generates with its AI tools gets its own page, and projects visitors create are kept for others to use. Start from one close to your job, or open a blank workspace. To browse the published estimates for one city, open{" "}
+          Sample plans, plus plans visitors chose to publish. Start from one close to yours, or browse by city in{" "}
           <Link href="/locations" className="font-medium text-primary underline-offset-4 hover:underline">
             the city estimate index
           </Link>

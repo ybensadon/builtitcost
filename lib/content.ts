@@ -52,7 +52,8 @@ export function locationSlug(city: string, state: string): string {
 
 export { hashString } from "@/lib/hash"
 
-export type ContentEstimate = Pick<ComputedEstimate, "floorArea" | "laborQuantity" | "materialTotal" | "laborLow" | "laborHigh"> & {
+export type ContentEstimate = Pick<ComputedEstimate, "floorArea" | "materialTotal" | "laborLow" | "laborHigh"> & {
+  laborQuantity?: number
   lines?: ComputedEstimate["lines"]
 }
 
@@ -123,9 +124,9 @@ function titleSize(input: EstimateInput, estimate: ContentEstimate): string {
     case "vanity":
       return ""
     case "backsplash":
-      return `${round(estimate.laborQuantity)} sq ft of tile`
+      return `${round(estimate.laborQuantity ?? 0)} sq ft of tile`
     case "counters":
-      return `${round(estimate.laborQuantity)} sq ft`
+      return `${round(estimate.laborQuantity ?? 0)} sq ft`
     case "cabinets":
       return `${cabinetDoorCount(estimate)} doors`
     default: {
@@ -141,7 +142,7 @@ function titleSize(input: EstimateInput, estimate: ContentEstimate): string {
 /** Doors on the page's door line. Drawer fronts are a separate line and are not counted here. */
 function cabinetDoorCount(estimate: ContentEstimate): number {
   const doors = estimate.lines?.find((line) => line.id === "doors")
-  return round(doors ? doors.netQuantity : estimate.laborQuantity)
+  return round(doors ? doors.netQuantity : (estimate.laborQuantity ?? 0))
 }
 
 function placeShort(input: EstimateInput): string {
@@ -175,29 +176,22 @@ function whole(n: number): string {
  * Tries wordings from the most to the least detailed and keeps the first that fits.
  */
 export function buildMetaDescription(input: EstimateInput, estimate: ContentEstimate & { lines?: ComputedEstimate["lines"] }): string {
-  const tier = TIER_TITLE[input.tier].toLowerCase()
   const item = titleItems(input)[0]
   const size = titleSize(input, estimate)
   const place = placeShort(input)
-  const mat = whole(estimate.materialTotal)
-  const labor = `${whole(estimate.laborLow)}–${whole(estimate.laborHigh)}`
   const top = estimate.lines ? [...estimate.lines].sort((a, b) => b.lineTotal - a.lineTotal)[0] : undefined
   const leads = [
-    `${TIER_TITLE[input.tier]} ${item} materials list${size ? ` for ${size}` : ""}${place ? ` in ${place}` : ""}.`,
-    `${TIER_TITLE[input.tier]} ${item} materials list${place ? ` for ${place}` : ""}.`,
-    `Itemized ${tier} ${item} materials${size ? `, ${size}` : ""}${place ? `, ${place}` : ""}.`,
-    `${TIER_TITLE[input.tier]} ${item}${size ? `, ${size}` : ""}${place ? `, ${place}` : ""}.`,
+    `${TIER_TITLE[input.tier]} ${item} plan${size ? ` for ${size}` : ""}${place ? ` in ${place}` : ""}.`,
+    `${TIER_TITLE[input.tier]} ${item} plan${place ? ` for ${place}` : ""}.`,
+    `${TIER_TITLE[input.tier]} ${item} plan${size ? `, ${size}` : ""}.`,
+    `${TIER_TITLE[input.tier]} ${item} plan.`,
   ]
   const tails = [
-    ` About ${mat} before labor, with waste and package rounding on every line. Labor ${labor} is separate. Not a quote.`,
-    ` About ${mat} before labor, with waste and package rounding on every line. Not a quote.`,
-    ` About ${mat} in materials, with waste counted per line. Labor, ${labor}, is a separate range. Not a quote.`,
-    ` About ${mat} in materials before labor, which is a separate ${labor} range. Planning averages, not a quote.`,
-    ` About ${mat} before labor, with waste counted on every line. Planning averages, not a quote.`,
-    ` About ${mat} in materials, with waste counted on every line and labor kept apart. Not a quote.`,
-    ` About ${mat} before labor, with waste counted per line and labor kept separate. Not a quote.`,
-    ` About ${mat} before labor. Waste is counted on every line, and labor is a separate range. Not a quote.`,
-    ` About ${mat} before labor, with waste counted per line. Not a quote.`,
+    " Compare materials and labor costs, with every material itemized. Planning estimate, not a quote.",
+    " Compare materials and labor costs, with every material itemized. Planning estimate, not a quote.",
+    " Compare materials and labor costs. Every material is itemized. Planning estimate, not a quote.",
+    " Compare materials and labor costs before you plan your own. Planning estimate, not a quote.",
+    " Compare materials and labor costs. Planning estimate, not a quote.",
   ]
   const pool: string[] = []
   for (const lead of leads) for (const tail of tails) pool.push(`${lead}${tail}`)
@@ -248,14 +242,14 @@ export function buildFaq(input: EstimateInput, estimate: ComputedEstimate): FaqI
     question: "Does this include labor?",
     answer: estimate.laborSource
       ? `The installed total is ${formatMoney(estimate.materialTotal + estimate.laborLow)}–${formatMoney(estimate.materialTotal + estimate.laborHigh)}, materials plus labor. Materials alone are ${formatMoney(estimate.materialTotal)}. Labor for this ${project.noun} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, per ${estimate.laborBasis}. That labor range is the published band from ${estimate.laborSource.label}, not a bid.`
-      : `The installed total is ${formatMoney(estimate.materialTotal + estimate.laborLow)}–${formatMoney(estimate.materialTotal + estimate.laborHigh)}, materials plus labor. Materials alone are ${formatMoney(estimate.materialTotal)}. Labor for this ${project.noun} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, at the ${tierLabel[input.tier].toLowerCase()} rate per ${estimate.laborBasis}.`,
+      : `The installed total is ${formatMoney(estimate.materialTotal + estimate.laborLow)}–${formatMoney(estimate.materialTotal + estimate.laborHigh)}, materials plus labor. Materials alone are ${formatMoney(estimate.materialTotal)}. Labor for this ${project.noun} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, at the ${tierLabel[input.tier].toLowerCase()} rate per ${estimate.laborBasis}. That range is a planning estimate, not a quote.`,
   })
   questions.push({
     question: estimate.regionId === "national" || estimate.multiplier === 1 ? "How does the regional factor change the price?" : `How does the ${estimate.regionLabel} factor change the price?`,
     answer:
       estimate.multiplier === 1
         ? "This estimate uses the national average, so the regional factor is 1.00. Choose another region if the project is in a market that usually prices above or below that average."
-        : `Every non-overridden unit price is multiplied by ${estimate.multiplier} for the ${estimate.regionLabel} region. That factor is an AI-assisted planning figure, not a local price. The material subtotal is ${formatMoney(estimate.materialTotal)}. Dividing the factor back out gives about ${formatMoney(estimate.materialTotal / estimate.multiplier)} at the national file price.`,
+        : `Every non-overridden unit price is multiplied by ${estimate.multiplier} for the ${estimate.regionLabel} region. That factor is a planning figure, not a local price. The material subtotal is ${formatMoney(estimate.materialTotal)}. Dividing the factor back out gives about ${formatMoney(estimate.materialTotal / estimate.multiplier)} at the national file price.`,
   })
   questions.push({
     question: "What is not included?",
@@ -280,7 +274,7 @@ function sizeToken(input: EstimateInput, estimate: ContentEstimate): string {
       return `${windowUnits(input)}-units`
     case "counters":
     case "backsplash":
-      return `${Math.round(estimate.laborQuantity)}-sq-ft`
+      return `${Math.round(estimate.laborQuantity ?? 0)}-sq-ft`
     case "cabinets":
       return `${cabinetDoorCount(estimate)}-doors`
     case "vanity":

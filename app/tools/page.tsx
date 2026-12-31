@@ -12,7 +12,7 @@ import { TOOL_JOB_PAGE, TOOL_PARENT_EXEMPT } from "@/lib/estimate-hub"
 
 const title = "Concrete calculator and project tools"
 const description =
-  "Concrete calculator, gravel calculator, mulch calculator, paint calculator and more, with waste counted and sources cited. Planning numbers, not quotes."
+  "Check material quantities before you spend. Concrete, gravel, mulch, paint and more calculators, with sources cited. Planning numbers, not quotes."
 
 export const metadata: Metadata = {
   title,
@@ -52,7 +52,7 @@ export default function ToolsPage() {
           <h1 className="text-4xl">{title}</h1>
           <p className="mt-2 text-[13px] font-semibold tracking-[.08em] text-brick uppercase">Quantity calculators (materials only)</p>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            Start with the concrete slab calculator, then the asphalt calculator, paint calculator, drywall calculator, roofing calculator, stair calculator, siding calculator, paver calculator, and fence calculator. A footing, piers, and fence post holes sit with the slab. For the yard, the gravel calculator, mulch calculator, and soil calculator turn a bed or a drive into cubic yards, and the lumber calculator covers board feet. Each card names the cost page it belongs to. Volumes use the same yard conversion as the materials list, and bags, boxes, bundles, and sheets round up. A payment calculator and published resale figures sit with the quote checker.
+            Check how much material a job needs, whether you&apos;re planning, pricing or reviewing a quote. Each calculator links to its project&apos;s cost page.
           </p>
         </header>
         <section aria-labelledby="concrete-tools" className="grid gap-4">

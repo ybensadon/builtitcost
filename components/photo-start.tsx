@@ -84,7 +84,7 @@ export function PhotoStart({
   return (
     <div className="rounded-2xl border border-dashed border-line bg-white p-5">
       <h2 className="font-display text-[22px] font-bold">Start from a photo</h2>
-      <p className="mt-1 text-[14.5px] leading-6 text-ink-soft">The photo stays private. It is not published, and it is not put on the share link. You confirm the suggestion before the list is built.</p>
+      <p className="mt-1 text-[14.5px] leading-6 text-ink-soft">The photo stays private. It is not published, and it is not put on the share link. You confirm the suggestion before the plan is built.</p>
       <label className="btn-secondary mt-4 cursor-pointer">
         {busy ? "Reading…" : "Choose photo"}
         <input type="file" accept="image/*" className="sr-only" disabled={busy} onChange={(event) => void upload(event.target.files?.[0] ?? null)} />

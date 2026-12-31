@@ -111,8 +111,10 @@ describe("homepage Calculators section", () => {
 })
 
 describe("header and footer", () => {
-  it("keeps a Calculators link to /tools in the header nav", () => {
-    expect(NAV_LINKS.find((link) => link.href === "/tools")?.label).toBe("Calculators")
+  it("keeps Calculators as a mobile secondary link and in the footer", () => {
+    expect(NAV_LINKS.find((link) => link.label === "Projects")?.href).toBe("/estimate")
+    expect(fs.readFileSync(path.join(ROOT, "components/site-nav.tsx"), "utf8")).toContain('href: "/tools", label: "Calculators"')
+    expect(renderToStaticMarkup(createElement(SiteFooter))).toContain('href="/tools"')
   })
 
   it("lists 8 to 11 popular calculators by search phrase in the footer", () => {

@@ -24,7 +24,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     heading: "Paver patio cost per square foot",
     paragraphs: [
       "Published installed ranges for a paver patio are $10–$17 per square foot on HomeGuide’s December 23, 2025 patio guide, or $10–$30 on its July 10, 2025 concrete patio guide. The $10 floor is shared. The ceiling is not. Those figures are on [[guide:concrete-vs-pavers]], which also lists paver materials at $4–$7 per square foot and labor at $6–$10 on the December page.",
-      "This page is a materials list, not an installed bid. It itemizes pavers, a gravel base, bedding sand, and joint sand for a rectangle, at this site’s file prices. Labor is $6–$10 per sq ft from HomeGuide's December 23, 2025 patio guide. That materials-only subtotal is not the same number as the installed $10–$17 or $10–$30 ranges. For poured concrete instead, see [[guide:concrete-patio-cost]]. How the base is built is on [[guide:paver-base-sand-and-cost]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. One 12x12 patio priced line by line is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]].",
+      "This list covers materials. It itemizes pavers, a gravel base, bedding sand, and joint sand for a rectangle, at this site’s file prices. Labor is $6–$10 per sq ft from HomeGuide's December 23, 2025 patio guide. That materials subtotal is not the same number as the installed $10–$17 or $10–$30 ranges. For poured concrete instead, see [[guide:concrete-patio-cost]]. How the base is built is on [[guide:paver-base-sand-and-cost]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. One 12x12 patio priced line by line is [[guide:12x12-paver-patio-cost|the 12x12 paver patio sample job]].",
     ],
     faqs: [
       {
@@ -61,14 +61,14 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     faqs: laundryFaqs,
     materialsHeading: "A materials list for a basic refresh",
     materialsIntro:
-      "The list below is a materials-only starting point for a refresh with a utility sink, a short cabinet run, waterproof flooring, and paint. Appliances are not in it. Labor and permits are separate. BuildItCost’s figures on this page are AI-assisted planning estimates, not quotes.",
+      "The list below covers materials for a refresh with a utility sink, a short cabinet run, waterproof flooring, and paint. Appliances are not in it. Labor and permits are separate. BuildItCost’s figures on this page are planning estimates, not quotes.",
   },
   retaining: {
     blocks: retainingBlocks,
     faqs: retainingFaqs,
     materialsHeading: "A materials list for a straight garden wall",
     materialsIntro:
-      "The list below prices the block, cap, drain pipe, gravel, and fabric only, for a straight wall under 4 feet. Labor, excavation, footing, and permits are separate. BuildItCost’s own figures here are AI-assisted planning estimates, not quotes. Before signing a bid for the items this list leaves out, use [[guide:what-to-look-for-in-a-retaining-wall-quote|this retaining wall quote checklist]].",
+      "The list below prices the block, cap, drain pipe, gravel, and fabric only, for a straight wall under 4 feet. Labor, excavation, footing, and permits are separate. BuildItCost’s own figures here are planning estimates, not quotes. Before signing a bid for the items this list leaves out, use [[guide:what-to-look-for-in-a-retaining-wall-quote|this retaining wall quote checklist]].",
   },
   deck: {
     heading: "A new deck, or new boards on the old frame",

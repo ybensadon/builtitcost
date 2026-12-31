@@ -5,8 +5,8 @@
  * and the cited band is narrower than, or equal to, the current LABOR band on every tier.
  * Wider cited bands are listed in the pull request and are not applied here.
  *
- * The LABOR table in lib/estimate.ts stays the fallback for every other project type.
- * Phase 1 can read the same override through laborOverride() without editing LABOR.
+ * lib/labor.ts is the single lookup. laborRates() returns these cited bands for fence,
+ * concrete slab, and paver patio, and LABOR_RATES for every other project type.
  */
 import type { ProjectType } from "@/lib/types"
 

@@ -6,9 +6,10 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { TOOLS_UPDATED } from "@/lib/dates"
 import { webPageLd } from "@/lib/jsonld"
 import { guidesShareImages } from "@/lib/share-image"
+import { COMPARISON_GUIDES } from "@/lib/options"
 
 const description =
-  "Cost guides, a glossary, and checklists for planning a remodel. Dollar figures in the articles name the public source and the date they were read."
+  "Unbiased guides to planning a home project: options, costs and checklists, with public sources named."
 
 export const metadata: Metadata = {
   title: "Guides",
@@ -27,14 +28,31 @@ export default function GuidesPage() {
         <header className="max-w-3xl">
           <h1 className="text-4xl">Guides</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            Articles on cost ranges and how to plan the work, plus a glossary and checklists.
+            Weigh your options, understand the costs, and plan your project before you spend.
           </p>
           <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-base">
+            <a className="font-medium text-primary underline-offset-4 hover:underline" href="#comparisons">Comparisons</a>
             <a className="font-medium text-primary underline-offset-4 hover:underline" href="#articles">Articles</a>
             <a className="font-medium text-primary underline-offset-4 hover:underline" href="#glossary">Glossary</a>
             <a className="font-medium text-primary underline-offset-4 hover:underline" href="#checklists">Checklists</a>
           </nav>
         </header>
+
+        <section id="comparisons">
+          <h2 className="text-3xl">Comparison guides</h2>
+          <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
+            Side-by-side options that already exist on this site. Until an options intake launches, See options opens these pages.
+          </p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {COMPARISON_GUIDES.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section id="articles">
           <h2 className="text-3xl">Articles</h2>

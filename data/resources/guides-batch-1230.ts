@@ -3,13 +3,13 @@ import type { Block, Faq, GuideDef } from "@/data/resources/types"
 /**
  * BuildItCost search-validated batch, December 30, 2026: nine sample jobs, four quote guides, and two guides.
  * Every dollar figure is a published range from a cited source, a BuildItCost estimator result, or the
- * BuildItCost price file (November 2026). Calculated figures are labeled as AI-assisted planning estimates.
+ * BuildItCost price file (November 2026). Calculated figures are labeled as planning estimates.
  */
 
 const UPDATED = "December 30, 2026"
 const FILE = "BuildItCost price file, November 2026, national"
 const NOTE_FILE =
-  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor and materials shares, and the estimator totals, is an AI-assisted planning estimate, not a quote."
+  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor and materials shares, and the estimator totals, is a planning estimate, not a quote."
 
 const money = (n: number) =>
   "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
@@ -145,12 +145,12 @@ const carpet = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 144 sq ft and carpet already filled in. The national AI-assisted planning estimate shown for that load, with no removal, is $280–$1,150. The estimator has a ZIP field to adjust labor for your area. [[hub:flooring-cost|The flooring cost estimator]] is the same page.",
+      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 144 sq ft and carpet already filled in. The national planning estimate shown for that load, with no removal, is $280–$1,150. The estimator has a ZIP field to adjust labor for your area. [[hub:flooring-cost|The flooring cost estimator]] is the same page.",
     },
   ],
   splitIntro:
-    "The flooring estimator prices 144 sq ft of carpet from HomeGuide's published split: materials $1–$5 per sq ft and installation labor $2–$8, which the estimator uses as the installed band. BuildItCost's own materials list for the same room, from the " + FILE + ", is in the next section. These are AI-assisted planning estimates, not quotes.",
-  splitCaption: "Flooring estimator, 144 sq ft of carpet, national. AI-assisted planning estimate, not a quote.",
+    "The flooring estimator prices 144 sq ft of carpet from HomeGuide's published split: materials $1–$5 per sq ft and installation labor $2–$8, which the estimator uses as the installed band. BuildItCost's own materials list for the same room, from the " + FILE + ", is in the next section. These are planning estimates, not quotes.",
+  splitCaption: "Flooring estimator, 144 sq ft of carpet, national. Planning estimate, not a quote.",
   splitRowNames: ["Carpet, no removal", "Carpet, old carpet removed", "HomeGuide 12×12 room"],
   splitHeaders: ["Scenario", "Materials", "Labor range", "Total", "Labor share of the total"],
   splitRows: [
@@ -223,7 +223,7 @@ const carpet = sampleJob({
     {
       question: "How much does it cost to carpet a 12x12 room?",
       answer:
-        "HomeGuide's October 31, 2025 carpet guide prices a 12×12 room at $250–$1,100 installed. The flooring estimator's AI-assisted planning estimate for 144 sq ft of carpet with no removal is $280–$1,150. With old carpet removed, the estimator shows $380–$1,380. [[homeguide-carpet]]",
+        "HomeGuide's October 31, 2025 carpet guide prices a 12×12 room at $250–$1,100 installed. The flooring estimator's planning estimate for 144 sq ft of carpet with no removal is $280–$1,150. With old carpet removed, the estimator shows $380–$1,380. [[homeguide-carpet]]",
     },
     {
       question: "How much carpet do I need for a 12x12 room?",
@@ -243,7 +243,7 @@ const panel: GuideDef = {
   title: "200 amp panel upgrade cost",
   description:
     "Sample job: a 100-amp to 200-amp electrical panel upgrade, with published ranges, labor split, price drivers, and extras that quotes leave out.",
-  dek: "One service upgrade, priced from published ranges: a 100-amp panel brought to 200 amps, with the panel, breakers, meter, and permit lines a quote should show. BuildItCost does not run an electrical estimator; compare a bid on the quote checker.",
+  dek: "One service upgrade, priced from published ranges: a 100-amp panel brought to 200 amps, with the panel, breakers, meter, and permit lines a quote should show. Compare a bid on the quote checker.",
   updated: UPDATED,
   projectTypes: ["addition"],
   toolSlugs: [],
@@ -367,7 +367,7 @@ const panel: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. This page does not invent a materials takeoff for a panel. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -400,11 +400,11 @@ const gutters = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the project estimator with 90 ft of eave, 28 ft of house depth, a 10 ft eave height, and aluminum already filled in. The mid-range AI-assisted planning estimate is $3,157.84–$3,877.84. The estimator has a ZIP field to adjust it for your area. The materials list for your own house is on [[hub:gutter-cost|the gutter cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with 90 ft of eave, 28 ft of house depth, a 10 ft eave height, and aluminum already filled in. The mid-range planning estimate is $3,157.84–$3,877.84. The estimator has a ZIP field to adjust it for your area. The materials list for your own house is on [[hub:gutter-cost|the gutter cost estimator]].",
     },
   ],
   splitIntro:
-    "BuildItCost's gutter estimate for 180 linear feet of aluminum lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's gutter estimate for 180 linear feet of aluminum lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost gutter estimate, 180 lin ft aluminum, materials and labor, national",
   tiers: [
     [1463.76, 720, 1260],
@@ -517,7 +517,7 @@ const exteriorPaint = sampleJob({
     },
   ],
   splitIntro:
-    "HomeGuide does not print a materials-versus-labor split for exterior painting. The rows below are published installed totals. A materials-only dollar split is unavailable. These published ranges are planning prices, not quotes.",
+    "HomeGuide does not print a materials-versus-labor split for exterior painting. The rows below are published installed totals. A separate materials dollar figure is unavailable. These published ranges are planning prices, not quotes.",
   splitCaption: "Published exterior painting totals for a 2,000 sq ft house, HomeGuide, July 9, 2025",
   splitRowNames: ["Size-table row, 1,700 sq ft paintable", "Headline total, 2,000 sq ft house", "Vinyl siding, arithmetic on 1,700 sq ft"],
   splitHeaders: ["Scenario", "Materials", "Labor range", "Installed total", "Labor share of the total"],
@@ -609,7 +609,7 @@ const garage = sampleJob({
   title: "24x24 garage cost",
   description:
     "Sample job: a 24x24 detached garage, 576 sq ft, with published ranges, the slab materials list, price drivers, and extras contractor quotes leave out.",
-  dek: "One 2-car garage, priced from published ranges and a slab list: a 24×24 ft detached garage, 576 sq ft. HomeGuide's installed range, the lines that move the price, and the extras quotes often leave out. The Load button opens the 24×24 slab estimator, because BuildItCost has no garage estimator.",
+  dek: "One 2-car garage, priced from published ranges and a slab list: a 24×24 ft detached garage, 576 sq ft. HomeGuide's installed range, the lines that move the price, and the extras quotes often leave out. The Price mine button opens the 24×24 slab estimator, because BuildItCost has no garage estimator.",
   projectTypes: ["concrete", "shed"],
   toolSlugs: ["concrete-slab", "lumber-calculator"],
   related: ["20x20-concrete-slab-cost", "12x16-shed-cost", "shed-foundation-cost", "what-to-look-for-in-a-concrete-quote"],
@@ -626,13 +626,13 @@ const garage = sampleJob({
       type: "ul",
       items: [
         "576 sq ft of floor. HomeGuide's size table prices this footprint at $28,800–$57,600.",
-        "A 4-inch slab as the foundation the Load button opens. HomeGuide prices a 2-car garage foundation at $2,400–$6,900.",
+        "A 4-inch slab as the foundation the Price mine button opens. HomeGuide prices a 2-car garage foundation at $2,400–$6,900.",
         "Framing, siding, roof, a garage door, an entry door, and basic electrical, using HomeGuide's 2-car component table.",
       ],
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 24×24 ft slab and the 4 inch slab option already filled in. The mid-range estimate for that slab is $4,586.50–$5,738.50. That total is the slab, not the finished garage. Count yards with the [[tool:concrete-slab|concrete slab calculator]] and framing lumber with the [[tool:lumber-calculator|lumber calculator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 24×24 ft slab and the 4 inch slab option already filled in. The mid-range planning estimate for that slab is $4,586.50–$5,738.50. That total is the slab, not the finished garage. Count yards with the [[tool:concrete-slab|concrete slab calculator]] and framing lumber with the [[tool:lumber-calculator|lumber calculator]].",
     },
   ],
   splitIntro:
@@ -655,7 +655,7 @@ const garage = sampleJob({
     },
   ],
   materialsIntro:
-    "The first table is HomeGuide's published 2-car component ranges. The second is BuildItCost's 24×24 slab recipe, which is the list the Load button opens.",
+    "The first table is HomeGuide's published 2-car component ranges. The second is BuildItCost's 24×24 slab recipe, which is the list the Price mine button opens.",
   materialsCaption: "Published 2-car detached garage lines, HomeGuide, January 21, 2026",
   materialsHeaders: ["Line", "Published cost", "Notes", "Source"],
   materials: [
@@ -692,7 +692,7 @@ const garage = sampleJob({
     },
   ],
   drivers: [
-    "Foundation. HomeGuide prices a 2-car garage foundation at $2,400–$6,900. The Load button prices a 24×24 4-inch slab. [[homeguide-garage]]",
+    "Foundation. HomeGuide prices a 2-car garage foundation at $2,400–$6,900. The Price mine button prices a 24×24 4-inch slab. [[homeguide-garage]]",
     "Finish level and electrical. HomeGuide prices garage drywall at $1,000–$3,900, insulation at $800–$5,100, and electrical wiring at $1,600–$5,200. [[homeguide-garage]]",
     "Kit versus stick-built. HomeGuide prices prefabricated or modular garages at $7,200–$26,000, not including installation or the foundation. [[homeguide-garage]]",
   ],
@@ -742,7 +742,7 @@ const chainLink = sampleJob({
   title: "200 ft chain link fence cost",
   description:
     "Sample job: 200 ft of 4 ft chain link fence, with published ranges, labor split, price drivers, and extras contractor fence quotes leave out.",
-  dek: "One run, priced from published ranges: 200 linear ft of 4 ft galvanized chain link, with a walk gate and a drive gate. The Load button opens the wood-fence estimator at 200 ft and 4 ft, because that estimator has no chain-link option.",
+  dek: "One run, priced from published ranges: 200 linear ft of 4 ft galvanized chain link, with a walk gate and a drive gate. The Price mine button opens the wood-fence estimator at 200 ft and 4 ft, because that estimator has no chain-link option.",
   projectTypes: ["fence"],
   toolSlugs: ["fence-calculator", "concrete-post-holes"],
   related: ["wood-fence-cost-per-foot", "what-to-look-for-in-a-fence-quote", "plan-a-wood-fence", "permit-basics"],
@@ -765,12 +765,12 @@ const chainLink = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 200 ft run, a 4 ft height, and the pressure-treated picket option already filled in. The mid-range estimate for that wood load is $5,546.90–$6,546.90. That total is a wood picket fence, not chain link. The fence estimator has no chain-link variant. Chain-link prices on this page come from HomeGuide. Count wood posts in the [[tool:fence-calculator|fence calculator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 200 ft run, a 4 ft height, and the pressure-treated picket option already filled in. The mid-range planning estimate for that wood load is $5,546.90–$6,546.90. That total is a wood picket fence, not chain link. The fence estimator has no chain-link variant. Chain-link prices on this page come from HomeGuide. Count wood posts in the [[tool:fence-calculator|fence calculator]].",
     },
   ],
   splitIntro:
-    "HomeGuide says labor is about 50% of a chain-link fence, at $5–$20 per linear foot. The wood-estimator rows are the Load button's output. These are planning prices, not quotes.",
-  splitCaption: "200 ft fence: HomeGuide chain-link ranges, and the wood estimator the Load button opens",
+    "HomeGuide says labor is about 50% of a chain-link fence, at $5–$20 per linear foot. The wood-estimator rows are the Price mine button's output. These are planning prices, not quotes.",
+  splitCaption: "200 ft fence: HomeGuide chain-link ranges, and the wood estimator the Price mine button opens",
   splitRowNames: ["Chain link, 4 ft, arithmetic", "Chain link, 200 ft table", "Wood picket estimator, mid-range"],
   splitHeaders: ["Scenario", "Materials", "Labor range", "Total", "Labor share of the total"],
   splitRows: [
@@ -786,7 +786,7 @@ const chainLink = sampleJob({
   splitAfter: [
     {
       type: "p",
-      text: "The first row multiplies 200 ft by HomeGuide's 4 ft material rate of $5–$10 and labor rate of $5–$20. The second row is HomeGuide's printed 200 ft total, $2,000–$8,000, which is not limited to 4 ft. The third row is the wood picket estimator the Load button opens: $2,546.90 materials plus $3,000–$4,000 labor, totaling $5,546.90–$6,546.90. Labor is HomeGuide's $15–$20 per linear foot privacy-fence band. [[homeguide-chain-link]] [[homeguide-fence]]",
+      text: "The first row multiplies 200 ft by HomeGuide's 4 ft material rate of $5–$10 and labor rate of $5–$20. The second row is HomeGuide's printed 200 ft total, $2,000–$8,000, which is not limited to 4 ft. The third row is the wood picket estimator the Price mine button opens: $2,546.90 materials plus $3,000–$4,000 labor, totaling $5,546.90–$6,546.90. Labor is HomeGuide's $15–$20 per linear foot privacy-fence band. [[homeguide-chain-link]] [[homeguide-fence]]",
     },
     {
       type: "p",
@@ -844,7 +844,7 @@ const chainLink = sampleJob({
         "HomeGuide's August 4, 2025 chain-link guide prices 200 ft at $2,000–$8,000 installed. A 4 ft fence is $10–$20+ per linear foot, which is $2,000–$4,000+ for 200 ft. [[homeguide-chain-link]]",
     },
     {
-      question: "Does the Load button price chain link?",
+      question: "Does the Price mine button price chain link?",
       answer:
         "No. The fence estimator prices a wood fence. The button opens a 200 ft, 4 ft pressure-treated picket fence. The mid-range total for that wood load is $5,546.90–$6,546.90. Chain-link prices on this page are HomeGuide's.",
     },
@@ -861,7 +861,7 @@ const attic: GuideDef = {
   title: "1000 sq ft attic insulation cost",
   description:
     "Sample job: blown-in insulation for a 1,000 sq ft attic, with published ranges, labor split, price drivers, and extras contractor quotes leave out.",
-  dek: "One attic, priced from published ranges: 1,000 sq ft topped up toward R-49 with blown cellulose or fiberglass, plus air sealing, baffles, and the hatch. BuildItCost does not run an insulation estimator; compare a bid on the quote checker.",
+  dek: "One attic, priced from published ranges: 1,000 sq ft topped up toward R-49 with blown cellulose or fiberglass, plus air sealing, baffles, and the hatch. Compare a bid on the quote checker.",
   updated: UPDATED,
   projectTypes: ["basement"],
   toolSlugs: [],
@@ -982,7 +982,7 @@ const attic: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. This page does not invent a materials takeoff for attic insulation. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1015,11 +1015,11 @@ const addition = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 12×12 ft addition and an 8 ft wall already filled in. The mid-range AI-assisted planning estimate is $22,793.41–$32,873.41. The estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:room-addition-cost|the room addition cost estimator]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 12×12 ft addition and an 8 ft wall already filled in. The mid-range planning estimate is $22,793.41–$32,873.41. The estimator has a ZIP field to adjust it for your area. The materials list for your own size is on [[hub:room-addition-cost|the room addition cost estimator]].",
     },
   ],
   splitIntro:
-    "BuildItCost's addition estimate for a 12×12 ft room lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are AI-assisted planning estimates, not quotes.",
+    "BuildItCost's addition estimate for a 12×12 ft room lists materials from the " + FILE + ", before sales tax, and a separate labor planning range. Adding the two gives a planning total. These are planning estimates, not quotes.",
   splitCaption: "BuildItCost addition estimate, 12×12 ft (144 sq ft), materials and labor, national",
   tiers: [
     [4465.1, 10080, 17280],
@@ -1133,12 +1133,12 @@ const tile = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 500 sq ft and ceramic already filled in. The national estimate for that load, with no removal, is $6,000–$20,000. The estimator leaves that ceramic price at the national figure, because the source does not publish a labor share for ceramic.",
+      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 500 sq ft and ceramic already filled in. The national planning estimate for that load, with no removal, is $6,000–$20,000. The estimator leaves that ceramic price at the national figure, because the source does not publish a labor share for ceramic.",
     },
   ],
   splitIntro:
-    "The flooring estimator prices 500 sq ft of ceramic from HomeGuide's tile-floor guide at $12–$40 per sq ft installed, $6,000–$20,000 for 500 sq ft. That page does not publish a materials and labor split for ceramic, so the estimator shows the installed range only. Porcelain stays a selectable option at $15–$50 per sq ft installed. BuildItCost's own materials list for the same floor, from the " + FILE + ", is in the next section.",
-  splitCaption: "Flooring estimator, 500 sq ft of ceramic, national.",
+    "The flooring estimator prices 500 sq ft of ceramic from HomeGuide's tile-floor guide at $12–$40 per sq ft installed, $6,000–$20,000 for 500 sq ft. That page does not publish a materials and labor split for ceramic, so the estimator shows the installed range only. Porcelain stays a selectable option at $15–$50 per sq ft installed. BuildItCost's own materials list for the same floor, from the " + FILE + ", is in the next section. These are planning estimates, not quotes.",
+  splitCaption: "Flooring estimator, 500 sq ft of ceramic, national. Planning estimate, not a quote.",
   splitRowNames: ["Ceramic, no removal", "Ceramic, old tile removed", "Porcelain, no removal"],
   splitHeaders: ["Scenario", "Materials", "Labor range", "Installed total", "Labor share of the total"],
   splitRows: [
@@ -1210,7 +1210,7 @@ const tile = sampleJob({
     {
       question: "How much does it cost to tile 500 sq ft?",
       answer:
-        "HomeGuide prices ceramic tile at $12–$40 per sq ft installed, which is $6,000–$20,000 for 500 sq ft. The flooring estimator for 500 sq ft of ceramic with no removal is $6,000–$20,000. Porcelain remains a separate option at $15–$50 per sq ft installed. [[homeguide-tile-floor]]",
+        "HomeGuide prices ceramic tile at $12–$40 per sq ft installed, which is $6,000–$20,000 for 500 sq ft. The flooring estimator's planning estimate for 500 sq ft of ceramic with no removal is $6,000–$20,000. Porcelain remains a separate option at $15–$50 per sq ft installed. [[homeguide-tile-floor]]",
     },
     {
       question: "How much tile do I need for 500 sq ft?",
@@ -1308,7 +1308,7 @@ const electricalQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1396,7 +1396,7 @@ const plumbingQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1485,7 +1485,7 @@ const drywallQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1574,7 +1574,7 @@ const flooringQuote: GuideDef = {
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote. This page does not invent contractor names or sample bids.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1584,7 +1584,7 @@ const quartzGranite: GuideDef = {
   title: "Quartz vs granite cost",
   description:
     "Quartz vs granite installed cost per sq ft, with a 40 sq ft kitchen example, fabrication extras, sealing, resale, and a countertop estimator link.",
-  dek: "Quartz and granite, side by side: installed cost per sq ft, a 40 sq ft kitchen, fabrication extras, sealing, and resale. The Load button opens the countertop estimator with quartz preloaded; granite is not a variant in that estimator.",
+  dek: "Quartz and granite, side by side: installed cost per sq ft, a 40 sq ft kitchen, fabrication extras, sealing, and resale. The Price mine button opens the countertop estimator with quartz preloaded; granite is not a variant in that estimator.",
   updated: UPDATED,
   projectTypes: ["counters"],
   toolSlugs: ["countertop-calculator"],
@@ -1645,11 +1645,11 @@ const quartzGranite: GuideDef = {
     { type: "h2", text: "Load the estimator" },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 12×14 ft kitchen and the quartz option already filled in. That kitchen prices 46.2 sq ft of top. The mid-range AI-assisted planning estimate is $5,503.03–$6,149.83. The countertop estimator has quartz, laminate, and butcher block; it has no granite variant. Granite prices on this page come from HomeGuide. The estimator has a ZIP field to adjust it for your area.",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 12×14 ft kitchen and the quartz option already filled in. That kitchen prices 46.2 sq ft of top. The mid-range planning estimate is $5,503.03–$6,149.83. The countertop estimator has quartz, laminate, and butcher block; it has no granite variant. Granite prices on this page come from HomeGuide. The estimator has a ZIP field to adjust it for your area.",
     },
     {
       type: "note",
-      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the estimator total, is an AI-assisted planning estimate, not a quote.",
+      text: "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the estimator total, is a planning estimate, not a quote.",
     },
   ],
 }
@@ -1727,7 +1727,7 @@ const deckPermit: GuideDef = {
     { type: "h2", text: "Load the deck estimator" },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 16×12 ft deck, 3 ft above grade, and the mid-range tier already filled in. The mid-range AI-assisted planning estimate is $11,220.85–$14,292.85. That list does not include a permit line. A 3 ft deck is 36 inches, above the 30 inch line in R105.2, and the sample is treated as a permitted deck. One priced deck is on [[guide:12x16-deck-cost]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]].",
+      text: "The \"Price mine\" button at the top of this page opens the project estimator with a 16×12 ft deck, 3 ft above grade, and the mid-range tier already filled in. The mid-range planning estimate is $11,220.85–$14,292.85. That list does not include a permit line. A 3 ft deck is 36 inches, above the 30 inch line in R105.2, and the sample is treated as a permitted deck. One priced deck is on [[guide:12x16-deck-cost]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]].",
     },
     { type: "h2", text: "Check your city" },
     {
@@ -1742,7 +1742,7 @@ const deckPermit: GuideDef = {
     },
     {
       type: "note",
-      text: "Code sentences and city fee schedules are copied from the named public sources. This page does not invent a national permit threshold or fee. Any figure BuildItCost calculates is an AI-assisted planning estimate, not a quote.",
+      text: "Code sentences and city fee schedules are copied from the named public sources. Any figure BuildItCost calculates is a planning estimate, not a quote.",
     },
   ],
 }

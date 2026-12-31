@@ -174,7 +174,7 @@ function moneyParagraph(
   const region =
     estimate.multiplier === 1
       ? `Prices sit on the national average, with a regional factor of 1.00, even though the project is described in ${where}.`
-      : `Unit prices include a ${estimate.multiplier}× ${estimate.regionLabel.toLowerCase()} factor, an AI-assisted planning figure, for ${where}. The same list at the national file price would land near ${formatMoney(estimate.materialTotal / estimate.multiplier)} before cents rounding.`
+      : `Unit prices include a ${estimate.multiplier}× ${estimate.regionLabel.toLowerCase()} factor, a planning figure, for ${where}. The same list at the national file price would land near ${formatMoney(estimate.materialTotal / estimate.multiplier)} before cents rounding.`
   const group = top ? `${top.name} is the largest group at ${formatMoney(top.total)}.` : ""
   const labor = estimate.laborSource
     ? `The installed total is ${formatMoney(estimate.materialTotal + estimate.laborLow)}–${formatMoney(estimate.materialTotal + estimate.laborHigh)}, materials plus labor. Materials alone are ${formatMoney(estimate.materialTotal)}. The labor range for this ${job} is ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}, from ${estimate.laborSource.label}, figured per ${estimate.laborBasis}.`
@@ -187,7 +187,7 @@ function moneyParagraph(
     ],
     `${salt}-money`,
   )
-  return `Cost. Materials come to ${formatMoney(estimate.materialTotal)}. ${group} ${region} ${labor} ${tierNote}`
+  return `Cost. ${labor} ${group} ${region} ${tierNote}`
 }
 
 function stepsParagraph(input: EstimateInput, estimate: ComputedEstimate, job: string, salt: string): string {
@@ -242,7 +242,7 @@ function timelineParagraph(input: EstimateInput, estimate: ComputedEstimate, sal
   const lead = pickVariant(
     [
       "Timeline. The on-site range assumes materials are already in the garage.",
-      "Timeline. Lead time for special orders sits in front of these days, and this page does not invent a shop date.",
+      "Timeline. Lead time for special orders sits in front of these days. A shop date is not included.",
       "Timeline. Weather, inspections, and a late delivery move this. The range is the work itself.",
     ],
     `${salt}-time`,
@@ -281,7 +281,7 @@ function closeParagraph(input: EstimateInput, estimate: ComputedEstimate, job: s
   return pickVariant(
     [
       `How to use this page. Copy it into the workspace if ${where} and this ${job} are close to yours, then fix the one or two lines that are not. Publishing again creates a new page and leaves this one as it was. Sales tax, delivery, and a contractor's overhead are not included. The prices are approximate U.S. averages from the BuildItCost price file, not a supplier quote.`,
-      `How to use this page. Treat ${formatMoney(estimate.materialTotal)} as the material bag for this ${job}, then keep the labor range beside it instead of adding it in your head and calling the sum a bid. If the sketch is not your room, start a new estimate. The contractor section below is not a recommendation of a business unless a live directory is configured.`,
+      `How to use this page. The installed estimate for this ${job} adds materials of ${formatMoney(estimate.materialTotal)} and labor of ${formatMoney(estimate.laborLow)} to ${formatMoney(estimate.laborHigh)}. If the sketch is not your room, start a new estimate. The contractor section below is not a recommendation of a business unless a live directory is configured.`,
       `How to use this page. The useful part is the quantity, the waste, and the package count. The dollar column will move when the price file moves, and a page that is already published keeps the numbers it was saved with. Start from this ${job} only if the size is honestly close.`,
     ],
     `${salt}-close`,

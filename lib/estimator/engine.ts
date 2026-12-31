@@ -2,13 +2,13 @@
  * Per-unit installed estimate (phase 1). Pure and synchronous: same input, same output.
  *
  * Method (docs/estimator/README.md):
- *   1. Take the published installed $ per unit for the chosen option (data/estimator/per-unit-ranges.ts).
- *   2. Split it into materials and labor only with published figures (installed minus a published material or
- *      labor cost, or a published labor share). If no split is published, the option stays at the national
- *      installed figure and the result says so.
- *   3. Materials stay at national prices. The labor part is multiplied by the BLS OEWS May 2025 median wage
- *      ratio for the install trade: metro -> state -> national (lib/estimator/location.ts).
- *   4. Low and high are computed separately and rounded to $10 at the end.
+ *  1. Take the published installed $ per unit for the chosen option (data/estimator/per-unit-ranges.ts).
+ *  2. Split it into materials and labor only with published figures (installed minus a published material or
+ *   labor cost, or a published labor share). If no split is published, the option stays at the national
+ *   installed figure and the result says so.
+ *  3. Materials stay at national prices. The labor part is multiplied by the BLS OEWS May 2025 median wage
+ *   ratio for the install trade: metro -> state -> national (lib/estimator/location.ts).
+ *  4. Low and high are computed separately and rounded to $10 at the end.
  */
 import { getRange, rangesFor, type PerUnitRange, type TradeKey } from "@/data/estimator/per-unit-ranges"
 import { getEstimatorSource } from "@/data/estimator/sources"
@@ -34,7 +34,7 @@ import {
   type RoomTypeKey,
 } from "./types"
 
-export const DISCLAIMER = "AI-assisted planning estimate, not a quote."
+export const DISCLAIMER = "Planning estimate, not a quote."
 
 interface Draft {
   lines: EstimateLineItem[]
@@ -336,17 +336,17 @@ function roundTen(value: number): number {
 }
 
 function basisLine(level: BasisLevel, reason: EstimateResult["basis"]["reason"], location: ResolvedLocation, trades: TradeFactor[], wageRef: string): string {
-  if (reason === "no-location") return "AI-assisted national average planning estimate. Enter a ZIP code for local labor."
-  if (reason === "location-not-found") return "AI-assisted national average planning estimate (location not found). Enter a 5-digit ZIP code for local labor."
+  if (reason === "no-location") return "National average planning estimate. Enter a ZIP code for local labor."
+  if (reason === "location-not-found") return "National average planning estimate (location not found). Enter a 5-digit ZIP code for local labor."
   if (reason === "no-labor-split") {
-    return "AI-assisted national average planning estimate. The source publishes no labor share for this option, so local labor is not applied. Not a quote."
+    return "National average planning estimate. The source publishes no labor share for this option, so local labor is not applied. Not a quote."
   }
   if (reason === "no-wage-data") {
-    return "AI-assisted national average planning estimate. BLS does not publish wages for this trade in " + (location.state?.name ?? "this area") + ". Not a quote."
+    return "National average planning estimate. BLS does not publish wages for this trade in " + (location.state?.name ?? "this area") + ". Not a quote."
   }
   if (level === "metro") {
     const where = location.status === "zip" ? "ZIP " + location.zip + " (" + location.cbsa!.title + ")" : location.label
-    return "AI-assisted local planning estimate for " + where + ". Labor adjusted using " + wageRef + " BLS wages for the metro area; materials at national average prices. Not a quote."
+    return "Local planning estimate for " + where + ". Labor adjusted using " + wageRef + " BLS wages for the metro area; materials at national average prices. Not a quote."
   }
   const why = trades.find((trade) => trade.level === "state")?.fallbackReason ?? ""
   let detail = ""
@@ -354,7 +354,7 @@ function basisLine(level: BasisLevel, reason: EstimateResult["basis"]["reason"],
   else if (why.includes("micropolitan")) detail = " (BLS publishes metro areas only; this is a micropolitan area)"
   else if (why.startsWith("This ZIP is not in a metro area")) detail = " (this ZIP is not in a metro area)"
   else if (why.startsWith("No metro area found")) detail = " (no metro area found for this city)"
-  return "AI-assisted planning estimate for " + location.state!.name + ". Labor adjusted using " + wageRef + " BLS state wages" + detail + "; materials at national average prices. Not a quote."
+  return "Planning estimate for " + location.state!.name + ". Labor adjusted using " + wageRef + " BLS state wages" + detail + "; materials at national average prices. Not a quote."
 }
 
 const LONG_DATE = (iso: string) =>
