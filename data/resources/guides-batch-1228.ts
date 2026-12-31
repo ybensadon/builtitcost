@@ -517,7 +517,7 @@ const heatPump: GuideDef = {
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the HVAC replacement cost guide, which is the planning page for this job. The workspace estimator covers the other project types. City pages with published estimates are listed from [[guide:hvac-replacement-cost-by-system]]. What a bid should itemize is on [[guide:what-to-look-for-in-an-hvac-quote]].",
+      text: "The \"Price mine\" button at the top of this page opens the HVAC replacement cost guide, which is the planning page for this job. HVAC equipment depends on load calculations and brand, so get it priced by two or three licensed installers. City pages with published estimates are listed from [[guide:hvac-replacement-cost-by-system]]. What a bid should itemize is on [[guide:what-to-look-for-in-an-hvac-quote]].",
     },
     { type: "h2", text: "Published ranges for this size" },
     {
