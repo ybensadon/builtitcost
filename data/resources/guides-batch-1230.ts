@@ -1109,8 +1109,8 @@ const tile = sampleJob({
   slug: "500-sq-ft-tile-floor-cost",
   title: "500 sq ft tile floor cost",
   description:
-    "Sample job: 500 sq ft of porcelain floor tile, with the materials list, labor split, price drivers, and the extras contractor quotes leave out.",
-  dek: "One floor, priced line by line: 500 sq ft of porcelain tile for a kitchen and hall, with thinset, grout, and trim. The materials list, the labor split, the price drivers, and the extras quotes often leave out.",
+    "Sample job: 500 sq ft of ceramic floor tile, with the materials list, installed range, price drivers, and the extras contractor quotes leave out.",
+  dek: "One floor, priced line by line: 500 sq ft of ceramic tile for a kitchen and hall, with thinset, grout, and trim. The materials list, the installed range, the price drivers, and the extras quotes often leave out.",
   projectTypes: ["flooring"],
   toolSlugs: ["tile-flooring-calculator"],
   related: ["lvp-vs-laminate-vs-hardwood", "1000-sq-ft-lvp-flooring-cost", "what-to-look-for-in-a-flooring-quote"],
@@ -1118,7 +1118,7 @@ const tile = sampleJob({
   intro: [
     {
       type: "p",
-      text: "HomeGuide's August 12, 2025 tile floor guide prices porcelain at $15–$50 per sq ft installed. Multiplying 500 sq ft by $15–$50 is $7,500–$25,000. Tile overall is $12–$50 per sq ft. Those products are arithmetic on the published rates. This page takes one 500 sq ft porcelain floor and shows where the money goes. Count boxes with the [[tool:tile-flooring-calculator|tile flooring calculator]]. [[homeguide-tile-floor]]",
+      text: "HomeGuide's August 12, 2025 tile floor guide prices ceramic at $12–$40 per sq ft installed. Multiplying 500 sq ft by $12–$40 is $6,000–$20,000. Porcelain on the same page is $15–$50 per sq ft installed. Those products are arithmetic on the published rates. This page takes one 500 sq ft ceramic floor and shows where the money goes. Count boxes with the [[tool:tile-flooring-calculator|tile flooring calculator]]. [[homeguide-tile-floor]]",
     },
   ],
   answerHeading: "What this sample job includes",
@@ -1133,28 +1133,28 @@ const tile = sampleJob({
     },
     {
       type: "p",
-      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 500 sq ft and porcelain already filled in. The national estimate for that load, with no removal, is $7,500–$25,000. The estimator has a ZIP field to adjust labor for your area.",
+      text: "The \"Price mine\" button at the top of this page opens the flooring installation estimator with 500 sq ft and ceramic already filled in. The national estimate for that load, with no removal, is $6,000–$20,000. The estimator leaves that ceramic price at the national figure, because the source does not publish a labor share for ceramic.",
     },
   ],
   splitIntro:
-    "The flooring estimator prices 500 sq ft of porcelain from HomeGuide's tile-floor guide: materials $3–$20 per sq ft and installed porcelain $15–$50 per sq ft, so labor is the difference, $12–$30 per sq ft. BuildItCost's own materials list for the same floor, from the " + FILE + ", is in the next section.",
-  splitCaption: "Flooring estimator, 500 sq ft of porcelain, national.",
-  splitRowNames: ["Porcelain, no removal", "Porcelain, old tile removed", "Ceramic, no removal"],
-  splitHeaders: ["Scenario", "Materials", "Labor range", "Total", "Labor share of the total"],
+    "The flooring estimator prices 500 sq ft of ceramic from HomeGuide's tile-floor guide at $12–$40 per sq ft installed, $6,000–$20,000 for 500 sq ft. That page does not publish a materials and labor split for ceramic, so the estimator shows the installed range only. Porcelain stays a selectable option at $15–$50 per sq ft installed. BuildItCost's own materials list for the same floor, from the " + FILE + ", is in the next section.",
+  splitCaption: "Flooring estimator, 500 sq ft of ceramic, national.",
+  splitRowNames: ["Ceramic, no removal", "Ceramic, old tile removed", "Porcelain, no removal"],
+  splitHeaders: ["Scenario", "Materials", "Labor range", "Installed total", "Labor share of the total"],
   splitRows: [
-    ["Porcelain, no removal", "$1,500–$10,000", "$6,000–$15,000", "$7,500–$25,000", "80%–60%"],
-    ["Porcelain, old tile removed", "$1,500–$10,000", "$7,000–$18,500", "$8,500–$28,500", "82%–65%"],
     ["Ceramic, no removal", "Not split on that page", "Not split on that page", "$6,000–$20,000", "Not split on that page"],
+    ["Ceramic, old tile removed", "Not split on that page", "Removal $1,000–$3,500", "$7,000–$23,500", "Not split on that page"],
+    ["Porcelain, no removal", "$1,500–$10,000", "$6,000–$15,000", "$7,500–$25,000", "80%–60%"],
   ],
   tiers: [
-    [1500, 6000, 15000],
-    [1500, 7000, 18500],
     [0, 6000, 20000],
+    [0, 7000, 23500],
+    [1500, 6000, 15000],
   ],
   splitAfter: [
     {
       type: "p",
-      text: "The first row is the estimator with no removal: materials $1,500–$10,000 and labor $6,000–$15,000, totaling $7,500–$25,000. The second adds tile removal, so the total is $8,500–$28,500. The third row is ceramic, which the estimator prices as the published installed range $12–$40 per sq ft, $6,000–$20,000 for 500 sq ft, with no materials split stored. HomeGuide prices floor-tile labor from $5 to over $20 on the tile floor guide. [[homeguide-tile-floor]]",
+      text: "The first row is the estimator with no removal: the installed total is $6,000–$20,000. The second adds tile removal at $2–$7 per sq ft, so the installed total is $7,000–$23,500. The third row is porcelain, which the estimator still offers: materials $1,500–$10,000 and labor $6,000–$15,000, for an installed total of $7,500–$25,000. HomeGuide prices floor-tile labor from $5 to over $20 on the tile floor guide. [[homeguide-tile-floor]]",
     },
     {
       type: "p",
@@ -1177,7 +1177,7 @@ const tile = sampleJob({
   materialsAfter: [
     {
       type: "p",
-      text: "Porcelain is the largest mid-range line, at $4,560. HomeGuide prices porcelain material at $3–$20 per sq ft. Count boxes, thinset, and grout for your own floor in the [[tool:tile-flooring-calculator|tile flooring calculator]]. [[homeguide-tile-floor]]",
+      text: "Tile is the largest mid-range line, at $4,560. HomeGuide prices ceramic at $12–$40 per sq ft installed. Count boxes, thinset, and grout for your own floor in the [[tool:tile-flooring-calculator|tile flooring calculator]]. [[homeguide-tile-floor]]",
     },
   ],
   drivers: [
@@ -1210,7 +1210,7 @@ const tile = sampleJob({
     {
       question: "How much does it cost to tile 500 sq ft?",
       answer:
-        "HomeGuide prices porcelain tile at $15–$50 per sq ft installed, which is $7,500–$25,000 for 500 sq ft. The flooring estimator for 500 sq ft of porcelain with no removal is $7,500–$25,000. [[homeguide-tile-floor]]",
+        "HomeGuide prices ceramic tile at $12–$40 per sq ft installed, which is $6,000–$20,000 for 500 sq ft. The flooring estimator for 500 sq ft of ceramic with no removal is $6,000–$20,000. Porcelain remains a separate option at $15–$50 per sq ft installed. [[homeguide-tile-floor]]",
     },
     {
       question: "How much tile do I need for 500 sq ft?",

@@ -78,11 +78,11 @@ describe("per-unit estimator: national", () => {
     const deck = estimate({ job: "roofing", size: 1000, tearOff: "none", decking: "replace" })
     expect(deck.low - base.low).toBe(2000)
     const floor = estimate({ job: "flooring", size: 100, option: "tile", removal: "tile", subfloor: "replace" })
-    expect(floor.option?.id).toBe("porcelain")
+    expect(floor.option?.id).toBe("ceramic")
     expect(estimate({ job: "flooring", size: 500, option: "porcelain" })).toMatchObject({ low: 7500, high: 25000 })
     expect(estimate({ job: "flooring", size: 500, option: "ceramic" })).toMatchObject({ low: 6000, high: 20000 })
-    expect(floor.low).toBe(Math.round((15 + 2 + 2.2) * 100 / 10) * 10)
-    expect(floor.high).toBe(Math.round((50 + 7 + 4.75) * 100 / 10) * 10)
+    expect(floor.low).toBe(Math.round((12 + 2 + 2.2) * 100 / 10) * 10)
+    expect(floor.high).toBe(Math.round((40 + 7 + 4.75) * 100 / 10) * 10)
   })
 
   it("splits into materials and labor only with published figures", () => {

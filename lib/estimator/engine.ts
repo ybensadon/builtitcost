@@ -199,8 +199,8 @@ function roofing(input: Extract<EstimateInput, { job: "roofing" }>, factors: Fac
 function flooring(input: Extract<EstimateInput, { job: "flooring" }>, factors: FactorCache, draft: Draft) {
   const size = finite(input.size, "size", FLOORING_LIMITS.min, FLOORING_LIMITS.max)
   // Legacy links used mat=tile for the old combined ceramic-or-porcelain option.
-  // The 500 sq ft sample job is porcelain, so tile maps to porcelain.
-  const optionId = input.option === "tile" ? "porcelain" : (input.option ?? DEFAULT_OPTION.flooring)
+  // The 500 sq ft sample job is ceramic, so tile maps to ceramic.
+  const optionId = input.option === "tile" ? "ceramic" : (input.option ?? DEFAULT_OPTION.flooring)
   const row = rangesFor("flooring", "material-option").find((item) => item.key === optionId)
   if (!row) throw new EstimateInputError("option", "Unknown flooring material " + optionId + ".")
   cite(draft, row)

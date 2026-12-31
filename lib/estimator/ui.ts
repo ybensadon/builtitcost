@@ -425,7 +425,7 @@ export function initialState(job: JobId, catalog: JobCatalog, params: Record<str
   const roomIds = new Set((catalog.rooms ?? []).map((r) => r.id as string))
   let option = catalog.defaultOption ?? "bedroom"
   const mat = get("mat") || get("option")
-  const mappedMat = job === "flooring" && mat === "tile" ? "porcelain" : mat
+  const mappedMat = job === "flooring" && mat === "tile" ? "ceramic" : mat
   if (job !== "painting" && mappedMat && optionIds.has(mappedMat)) option = mappedMat
   if (job === "painting" && roomIds.has(get("type"))) option = get("type")
   let rooms: RoomRow[] | null = null

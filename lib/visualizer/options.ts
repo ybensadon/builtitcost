@@ -108,7 +108,7 @@ export const VIZ_OPTIONS: Record<JobId, VizJobOptions> = {
     maxMaterials: 2,
     materials: [
       { id: "wood-look", label: "LVP or wood look", noun: "wood-look floor", estimatorOption: "lvp", prompt: "wood-look plank flooring" },
-      { id: "tile", label: "Tile", noun: "tile", estimatorOption: "porcelain", prompt: "large-format porcelain floor tile" },
+      { id: "tile", label: "Tile", noun: "tile", estimatorOption: "ceramic", prompt: "ceramic floor tile" },
       { id: "carpet", label: "Carpet", noun: "carpet", estimatorOption: "carpet", prompt: "wall-to-wall carpet" },
     ],
     colorLabel: "Tone",
