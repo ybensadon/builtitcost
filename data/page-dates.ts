@@ -112,6 +112,7 @@ export const PAGE_CREATED: Readonly<Record<string, string>> = {
   "/guides/what-to-look-for-in-a-kitchen-remodel-quote": "2026-12-23",
   "/guides/what-to-look-for-in-a-painting-quote": "2026-12-28",
   "/guides/what-to-look-for-in-a-plumbing-quote": "2026-12-30",
+  "/guides/what-to-look-for-in-a-retaining-wall-quote": "2026-12-31",
   "/guides/what-to-look-for-in-a-roofing-quote": "2026-12-23",
   "/guides/what-to-look-for-in-a-siding-quote": "2026-12-28",
   "/guides/what-to-look-for-in-an-electrical-quote": "2026-12-30",

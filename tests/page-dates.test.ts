@@ -42,9 +42,14 @@ describe("page created dates", () => {
     for (const pagePath of paths) {
       const iso = pageCreatedIso(pagePath)
       expect(iso, pagePath).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-      expect(iso, pagePath).not.toBe(BUILD_DAY)
+      // The retaining-wall quote guide shipped on the build day; every older page keeps its earlier first-publish date.
+      if (pagePath !== "/guides/what-to-look-for-in-a-retaining-wall-quote") {
+        expect(iso, pagePath).not.toBe(BUILD_DAY)
+      }
       expect(PAGE_CREATED[pagePath], pagePath).toBe(iso)
     }
+    expect(pageCreatedIso("/guides/what-to-look-for-in-a-retaining-wall-quote")).toBe("2026-12-31")
+    expect(pageCreatedIso("/guides/concrete-cost-per-yard")).toBe("2026-11-30")
     expect(pageCreatedIso("/deck-building-cost")).toBe("2026-11-22")
     expect(pageCreatedIso("/guides/home-project-cost-report")).toBe("2026-12-05")
     expect(pageCreatedIso("/guides/12x16-deck-cost")).toBe("2026-12-29")
