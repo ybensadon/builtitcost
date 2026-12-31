@@ -6,6 +6,7 @@ import { hubCopy } from "@/data/hub-copy"
 import { photoForProject } from "@/data/photos"
 import { UnsplashPhoto } from "@/components/unsplash-photo"
 import { Breadcrumbs } from "@/components/breadcrumbs"
+import { CreatedDate } from "@/components/created-date"
 import { Disclaimer } from "@/components/disclaimer"
 import { FaqSection } from "@/components/faq-section"
 import { FinancingCalculator } from "@/components/financing-calculator"
@@ -20,7 +21,9 @@ import { computeEstimate, createInput } from "@/lib/estimate"
 import { guideFaqs } from "@/lib/guide-faq"
 import { formatMoney } from "@/lib/format"
 import { listEstimates } from "@/lib/estimates-store"
-import { projectPageUpdated } from "@/lib/dates"
+import { projectPageUpdated, toIsoDate } from "@/lib/dates"
+import { webPageLd } from "@/lib/jsonld"
+import { pageCreatedIso } from "@/lib/page-dates"
 import { siteUrl } from "@/lib/site"
 import type { ProjectType } from "@/lib/types"
 import type { Metadata } from "next"
@@ -101,26 +104,32 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             }),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(webPageLd({ name: project.guideTitle, path: `/${project.guideSlug}`, modified: toIsoDate(projectPageUpdated(type)) })),
+          }}
+        />
         <div className="lg:col-span-12">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: project.guideTitle }]} />
         </div>
         {photoForProject(type) ? (
           <div className="relative min-h-[280px] overflow-hidden rounded-[1.75rem] lg:col-span-12">
-            <UnsplashPhoto photo={photoForProject(type)!} width={1600} height={800} className="absolute inset-0 size-full object-cover" alt="" linked />
+            <UnsplashPhoto photo={photoForProject(type)!} width={1600} height={800} className="absolute inset-0 size-full object-cover" alt="" linked fill />
             <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
             <div className="relative z-20 flex min-h-[280px] items-end p-7 text-white lg:p-12">
               <div>
                 <h1 className="font-display text-[40px] leading-[1.02] font-extrabold text-white lg:text-[56px]">{project.guideTitle}</h1>
+                <CreatedDate iso={pageCreatedIso(`/${project.guideSlug}`)} className="mt-3 text-[14px] text-white/80" />
                 <p className="mt-3 max-w-xl text-[18px] text-white/90">{project.lede}</p>
-                <p className="mt-3 text-[14px] text-white/80">Updated {projectPageUpdated(type)}</p>
               </div>
             </div>
           </div>
         ) : (
           <header className="lg:col-span-8">
             <h1 className="text-4xl leading-tight">{project.guideTitle}</h1>
+            <CreatedDate iso={pageCreatedIso(`/${project.guideSlug}`)} className="mt-2 text-sm text-muted-foreground" />
             <p className="mt-3 text-lg leading-8 text-muted-foreground">{project.lede}</p>
-            <p className="mt-2 text-sm text-muted-foreground">Updated {projectPageUpdated(type)}</p>
             <p className="mt-3 text-sm leading-6">{project.dimensionHint}</p>
           </header>
         )}

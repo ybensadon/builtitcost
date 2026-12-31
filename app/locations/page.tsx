@@ -1,6 +1,8 @@
 import Link from "next/link"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { PROJECT_PAGES_UPDATED } from "@/lib/dates"
 import { listLocations } from "@/lib/estimates-store"
+import { webPageLd } from "@/lib/jsonld"
 import { isIndexedLocation } from "@/lib/location-index"
 
 export const metadata = {
@@ -21,6 +23,7 @@ export default async function LocationsPage() {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-[1280px] px-5 lg:px-10 py-10">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: "Estimates by location", path: "/locations", modified: PROJECT_PAGES_UPDATED })) }} />
         <h1 className="text-4xl">Estimates by location</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           City and state are optional. When someone includes them, the estimate is listed here and linked from the project page.

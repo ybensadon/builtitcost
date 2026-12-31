@@ -3,7 +3,9 @@ import { Suspense, type ReactNode } from "react"
 import { projectList, projectMeta } from "@/data/projects"
 import { EstimateCards } from "@/components/estimate-cards"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { PROJECT_PAGES_UPDATED } from "@/lib/dates"
 import { listEstimates } from "@/lib/estimates-store"
+import { webPageLd } from "@/lib/jsonld"
 import type { ProjectType } from "@/lib/types"
 
 export const metadata = {
@@ -20,6 +22,7 @@ export default function EstimatesPage(props: {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-[1280px] px-5 lg:px-10 py-10">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: "Remodel estimate library", path: "/estimates", modified: PROJECT_PAGES_UPDATED })) }} />
         <h1 className="text-4xl">Remodel estimate library</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Every project BuildItCost generates with its AI tools gets its own page, and projects visitors create are kept for others to use. Start from one close to your job, or open a blank workspace. To browse the published estimates for one city, open{" "}

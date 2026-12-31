@@ -3,6 +3,8 @@ import Link from "next/link"
 import { checklists, glossary, guideList } from "@/data/resources"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
+import { TOOLS_UPDATED } from "@/lib/dates"
+import { webPageLd } from "@/lib/jsonld"
 import { guidesShareImages } from "@/lib/share-image"
 
 const description =
@@ -20,6 +22,7 @@ export default function GuidesPage() {
     <>
       <SiteHeader />
       <main className="mx-auto grid max-w-[1280px] gap-10 px-5 lg:px-10 py-10">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: "Guides", path: "/guides", modified: TOOLS_UPDATED })) }} />
         <ResourceCrumbs items={[{ href: "/", label: "Home" }, { label: "Guides" }]} />
         <header className="max-w-3xl">
           <h1 className="text-4xl">Guides</h1>

@@ -37,6 +37,7 @@ export function UnsplashPhoto({
   className = "",
   priority = false,
   linked = false,
+  fill = false,
   corner = "end",
 }: {
   photo: ProjectPhotoCredit
@@ -47,12 +48,14 @@ export function UnsplashPhoto({
   priority?: boolean
   /** Real link. Leave false when a parent link or button would nest it; place PhotoCredit beside that control instead. */
   linked?: boolean
+  /** Cover a positioned parent so overlay text can sit on the photo. */
+  fill?: boolean
   /** end is the top-right corner. start is the top-left, used when the top-right is already taken. */
   corner?: "end" | "start"
 }) {
   const place = corner === "start" ? "top-0 left-0" : "top-0 right-0"
   return (
-    <span className="relative block h-full w-full">
+    <span className={fill ? "absolute inset-0 block" : "relative block h-full w-full"}>
       {/* Hotlinked under the Unsplash License. The credit is a real link unless it would sit inside another link. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

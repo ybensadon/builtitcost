@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <InfoPage title="Contact" crumb="Contact" showDisclaimer={false}>
+    <InfoPage title="Contact" crumb="Contact" path="/contact" showDisclaimer={false}>
       <p>
         Questions or corrections: <MailLink email={CONTACT_EMAIL} />.
       </p>

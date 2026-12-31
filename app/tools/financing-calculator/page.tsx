@@ -35,7 +35,6 @@ export default function FinancingCalculatorPage() {
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
             Turn a project cost into a monthly payment. You type the rate. The page does not assume one, and it does not send you to a lender.
           </p>
-          <p className="mt-2 text-base text-muted-foreground">Updated December 14, 2026</p>
         </header>
         <FinancingCalculator mode="page" />
         <section id="home-improvement-loan" className="max-w-3xl">

@@ -78,6 +78,7 @@ describe("home project cost report guide", () => {
     const node = reportDatasetNode(guide)
     expect(node["@type"]).toBe("Dataset")
     expect(node.url).toMatch(/\/guides\/home-project-cost-report$/)
+    expect(node.datePublished).toBe("2026-12-05")
     expect(node.dateModified).toBe("2026-12-05")
     expect(node.temporalCoverage).toBe("2023-09/2026-12")
     expect(node.isBasedOn).toHaveLength(guide.sources.length)

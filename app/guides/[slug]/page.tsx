@@ -8,6 +8,7 @@ import { sourceById } from "@/data/resources/sources"
 import { getTool } from "@/data/resources/tools"
 import { unsplashPhotos } from "@/data/photos"
 import { UnsplashPhoto } from "@/components/unsplash-photo"
+import { CreatedDate } from "@/components/created-date"
 import { Disclaimer } from "@/components/disclaimer"
 import { ResourceCrumbs } from "@/components/resources/crumbs"
 import { RelatedProjects } from "@/components/resources/related-projects"
@@ -16,6 +17,7 @@ import { RichText } from "@/components/resources/rich-text"
 import { SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { toIsoDate } from "@/lib/dates"
 import { organizationNode, reportDatasetNode } from "@/lib/jsonld"
+import { pageCreatedIso } from "@/lib/page-dates"
 import { siteUrl } from "@/lib/site"
 import { guidesShareImages } from "@/lib/share-image"
 
@@ -199,7 +201,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         "@type": "Article",
         headline: heading,
         description: guide.description,
-        datePublished: toIsoDate(guide.updated),
+        datePublished: pageCreatedIso(`/guides/${guide.slug}`),
         dateModified: toIsoDate(guide.updated),
         author: organizationNode(),
         publisher: organizationNode(),
@@ -225,14 +227,14 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         <ResourceCrumbs items={crumbs} />
         {guide.slug === "plan-a-wood-fence" ? (
           <div className="relative min-h-[400px] overflow-hidden rounded-[1.75rem]">
-            <UnsplashPhoto photo={unsplashPhotos.fencefield} width={1800} height={900} className="absolute inset-0 size-full object-cover" alt="A long wooden fence across a green field" priority linked />
+            <UnsplashPhoto photo={unsplashPhotos.fencefield} width={1800} height={900} className="absolute inset-0 size-full object-cover" alt="A long wooden fence across a green field" priority linked fill />
             <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
             <div className="relative z-20 flex min-h-[400px] max-w-[820px] items-end p-7 text-white lg:p-12">
               <div>
                 <div className="inline-flex rounded-full bg-tape px-3 py-1 text-[12.5px] font-semibold tracking-[.1em] text-ink uppercase">Plan it · Fence</div>
                 <h1 className="mt-4 font-display text-[40px] leading-[1.02] font-extrabold text-white lg:text-[64px]">{guide.title}</h1>
+                <CreatedDate iso={pageCreatedIso(`/guides/${guide.slug}`)} className="mt-3 text-[14px] text-white/80" />
                 <p className="mt-4 max-w-[640px] text-[18px] leading-relaxed text-white/90">{guide.dek}</p>
-                <p className="mt-5 text-[14px] text-white/80">Updated {guide.updated}</p>
               </div>
             </div>
           </div>
@@ -241,8 +243,8 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         <article className="max-w-3xl">
           <header>
             {guide.slug === "plan-a-wood-fence" ? null : <h1 className="text-4xl">{heading}</h1>}
+            {guide.slug === "plan-a-wood-fence" ? null : <CreatedDate iso={pageCreatedIso(`/guides/${guide.slug}`)} className="mt-2 text-base text-muted-foreground" />}
             {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-3 text-lg leading-8 text-muted-foreground"><RichText text={guide.dek} /></p>}
-            {guide.slug === "plan-a-wood-fence" ? null : <p className="mt-2 text-base text-muted-foreground">Updated {guide.updated}</p>}
             {SAMPLE_JOB_ESTIMATOR[guide.slug] ? (
               <p className="mt-5">
                 <Link href={SAMPLE_JOB_ESTIMATOR[guide.slug]} className="btn-primary">
