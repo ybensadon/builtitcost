@@ -104,7 +104,7 @@ export function ResultView({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-[16px] font-semibold">
-          <button type="button" onClick={() => window.print()} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-white">Print list</button>
+          <button type="button" onClick={() => window.print()} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-white">Print plan</button>
           <button type="button" onClick={() => setShareOpen(true)} className="min-h-12 rounded-full border border-line bg-white px-5 py-2.5">Share link</button>
           <Link href={`/${project.guideSlug}`} className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-5 py-2.5" aria-label="Back to the cost page">View costs</Link>
         </div>
@@ -280,7 +280,7 @@ export function ResultView({
         </div>
       </div>
 
-      <MobileSummaryBar label="Installed cost" value={formatInstalledRange(materialsTotal, estimate.laborLow, estimate.laborHigh)} href="#shopping-list" action="View list" testId="list-mobile-bar" />
+      <MobileSummaryBar label="Installed cost" value={formatInstalledRange(materialsTotal, estimate.laborLow, estimate.laborHigh)} href="#shopping-list" action="See materials" testId="list-mobile-bar" />
       <SharePanel input={input} name={headline} materialTotal={estimate.materialTotal} open={shareOpen} onClose={() => setShareOpen(false)} />
     </div>
   )
