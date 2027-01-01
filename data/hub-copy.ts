@@ -43,7 +43,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     heading: "Asphalt vs. concrete, and the gravel split",
     paragraphs: [
       "HomeGuide’s asphalt guide prices a standard driveway at $5–$12+ per square foot installed and a concrete driveway at $6–$15. The side-by-side, including why gravel appears as both $1–$3 and $4–$10, is on [[guide:concrete-vs-asphalt-driveway|asphalt vs concrete driveway]]. Ready-mix yards stay on [[guide:concrete-cost-per-yard]]. Slab cost by size is on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall beside the drive? See [[hub:retaining-wall-cost|retaining wall cost per square foot]].",
-      "This page is a materials list for a concrete or asphalt rectangle plus the gravel under it. For a patio rather than a drive, see [[guide:concrete-patio-cost]] and the [[hub:paver-patio-cost]] materials list. For a concrete drive, [[guide:what-to-look-for-in-a-concrete-quote|the lines a concrete bid should show]] include removal, grading, and thickness.",
+      "This page prices a driveway, installed, with materials and labor. For a patio rather than a drive, see [[guide:concrete-patio-cost]] and the [[hub:paver-patio-cost]] installed estimate. For a concrete drive, [[guide:what-to-look-for-in-a-concrete-quote|the lines a concrete bid should show]] include removal, grading, and thickness.",
       "HomeGuide's June 3, 2025 concrete driveway guide prices labor at $3–$7 per sq ft. The labor range on this page is the tighter planning band.",
     ],
   },
@@ -51,7 +51,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
     blocks: slabBlocks,
     heading: "From a truck ticket to a patio or drive",
     paragraphs: [
-      "This page prices a rectangular slab as a materials list. The list below prices the concrete, base, and forms only. Labor is $3–$5 per sq ft from HomeGuide's February 3, 2026 concrete slab guide, including the forms. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons, including asphalt against a concrete drive, are on [[guide:concrete-vs-asphalt-driveway|asphalt vs concrete driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. A slab under a shed, compared with a gravel shed pad, blocks, and pavers, is on [[guide:shed-foundation-cost|shed foundation cost]]. Holding a contractor's bid for a slab, patio, or drive? See [[guide:what-to-look-for-in-a-concrete-quote|what to look for in a concrete quote]]. One 40x60 shop slab at 6 inches is [[guide:40x60-concrete-slab-cost|the 40x60 concrete slab sample job]]. A 24x24 garage on a slab is [[guide:24x24-garage-cost|the 24x24 garage sample job]].",
+      "This page prices a rectangular slab, installed, with materials and labor. The list below prices the concrete, base, and forms. Labor is $3–$5 per sq ft from HomeGuide's February 3, 2026 concrete slab guide, including the forms. For the installed price, use the ranges above. Installed patio ranges, and the gap between a truck ticket and a finished patio, are on [[guide:concrete-patio-cost]]. Driveway surface comparisons, including asphalt against a concrete drive, are on [[guide:concrete-vs-asphalt-driveway|asphalt vs concrete driveway]]. The yard price itself is on [[guide:concrete-cost-per-yard]]. Building a retaining wall on the same site? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. A slab under a shed, compared with a gravel shed pad, blocks, and pavers, is on [[guide:shed-foundation-cost|shed foundation cost]]. Holding a contractor's bid for a slab, patio, or drive? See [[guide:what-to-look-for-in-a-concrete-quote|what to look for in a concrete quote]]. One 40x60 shop slab at 6 inches is [[guide:40x60-concrete-slab-cost|the 40x60 concrete slab sample job]]. A 24x24 garage on a slab is [[guide:24x24-garage-cost|the 24x24 garage sample job]].",
     ],
     faqs: slabFaqs,
     materialsIntro: "The list below prices the concrete, base, and forms only. For the installed price, use the ranges above.",
@@ -73,7 +73,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   deck: {
     heading: "A new deck, or new boards on the old frame",
     paragraphs: [
-      "This page is a materials list for a new deck — boards, joists, and hardware. It prices a new deck, not replacement boards on a frame you already have. If you are replacing boards on an existing frame, use [[hub:deck-board-cost]]. Published installed ranges for pine, cedar, and composite are on [[guide:wood-vs-composite-deck]] and [[guide:deck-boards-joists-and-cost]]. Footings under the posts are on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall at the grade change? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]]. For one complete build, see the [[guide:12x16-deck-cost|12x16 deck sample job]]. Whether a deck needs a permit is on [[guide:deck-permit-guide|the deck permit guide]].",
+      "This page prices a new deck, installed: boards, joists, hardware, and labor, not replacement boards on an existing frame. If you are replacing boards on an existing frame, use [[hub:deck-board-cost]]. Published installed ranges for pine, cedar, and composite are on [[guide:wood-vs-composite-deck]] and [[guide:deck-boards-joists-and-cost]]. Footings under the posts are on [[hub:concrete-slab-cost|concrete slab cost]]. Building a retaining wall at the grade change? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a deck bid should itemize is on [[guide:what-to-look-for-in-a-deck-quote]]. For one complete build, see the [[guide:12x16-deck-cost|12x16 deck sample job]]. Whether a deck needs a permit is on [[guide:deck-permit-guide|the deck permit guide]].",
     ],
   },
   decking: {
@@ -92,7 +92,7 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   counters: {
     heading: "Countertop materials, and the kitchen around them",
     paragraphs: [
-      "This page is a materials list for the top only. Installed prices by material, including prefab tops, are on [[guide:countertop-cost-by-material]]. For a whole kitchen, use [[hub:kitchen-remodel-cost]]. Cabinet doors and refacing are on [[hub:cabinet-refacing-cost]] and [[guide:cabinet-refacing-vs-new-doors]]. Quartz versus granite installed cost is on [[guide:quartz-vs-granite-cost]].",
+      "This page prices a countertop replacement, installed, with materials and labor. Installed prices by material, including prefab tops, are on [[guide:countertop-cost-by-material]]. For a whole kitchen, use [[hub:kitchen-remodel-cost]]. Cabinet doors and refacing are on [[hub:cabinet-refacing-cost]] and [[guide:cabinet-refacing-vs-new-doors]]. Quartz versus granite installed cost is on [[guide:quartz-vs-granite-cost]].",
     ],
   },
   bathroom: {
@@ -111,14 +111,14 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   painting: {
     heading: "Interior paint, and the walls under it",
     paragraphs: [
-      "This page is a materials list for interior paint. Coverage and room ranges are on [[guide:interior-paint-planning]]. If the walls are new or patched first, see [[guide:drywall-cost-and-quantities|drywall cost]] and [[hub:drywall-cost]]. Painting new drywall is the usual next step after that guide. Painting a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]]. What a painting bid should itemize is on [[guide:what-to-look-for-in-a-painting-quote]]. Exterior paint for a 2,000 sq ft house is [[guide:2000-sq-ft-exterior-painting-cost|the 2,000 sq ft exterior painting sample job]].",
+      "This page prices interior painting, installed, with materials and labor. Coverage and room ranges are on [[guide:interior-paint-planning]]. If the walls are new or patched first, see [[guide:drywall-cost-and-quantities|drywall cost]] and [[hub:drywall-cost]]. Painting new drywall is the usual next step after that guide. Painting a laundry room? See [[hub:laundry-room-cost|laundry room renovation cost]]. What a painting bid should itemize is on [[guide:what-to-look-for-in-a-painting-quote]]. Exterior paint for a 2,000 sq ft house is [[guide:2000-sq-ft-exterior-painting-cost|the 2,000 sq ft exterior painting sample job]].",
       "HomeGuide's February 6, 2026 guide prices painting labor at $1–$3 per sq ft of surface. The workspace painting estimate keeps its tighter planning labor band.",
     ],
   },
   drywall: {
     heading: "Drywall quantities, then paint",
     paragraphs: [
-      "This page is a materials list. For what drywall costs installed, per sheet and per room, see [[guide:drywall-cost-and-quantities]]. Paint follows on [[hub:interior-painting-cost]] and [[guide:interior-paint-planning]]. In a basement, see also [[hub:basement-finishing-cost]] and [[guide:basement-egress-window-cost]]. One 12x12 room priced line by line is [[guide:cost-to-drywall-a-12x12-room|the 12x12 drywall sample job]]. What a drywall bid should itemize is on [[guide:what-to-look-for-in-a-drywall-quote]].",
+      "This page prices drywall, installed, with materials and labor. For what drywall costs installed, per sheet and per room, see [[guide:drywall-cost-and-quantities]]. Paint follows on [[hub:interior-painting-cost]] and [[guide:interior-paint-planning]]. In a basement, see also [[hub:basement-finishing-cost]] and [[guide:basement-egress-window-cost]]. One 12x12 room priced line by line is [[guide:cost-to-drywall-a-12x12-room|the 12x12 drywall sample job]]. What a drywall bid should itemize is on [[guide:what-to-look-for-in-a-drywall-quote]].",
       "HomeGuide's September 8, 2025 drywall guide prices labor and finishing at $1.00–$2.70 per sq ft. The labor range on this page is the tighter planning band.",
     ],
   },
@@ -137,51 +137,51 @@ export const hubCopy: Partial<Record<ProjectType, HubCopy>> = {
   gutters: {
     heading: "Gutters, both eaves",
     paragraphs: [
-      "This page is a materials list for gutters on both eaves of a simple house. One 2,000 sq ft house, about 180 linear feet of aluminum, is [[guide:gutter-cost-2000-sq-ft-house|the 2,000 sq ft gutter sample job]].",
+      "This page prices gutters, installed, with materials and labor, for both eaves of a simple house. One 2,000 sq ft house, about 180 linear feet of aluminum, is [[guide:gutter-cost-2000-sq-ft-house|the 2,000 sq ft gutter sample job]].",
     ],
   },
   addition: {
     heading: "Adding floor area",
     paragraphs: [
-      "This page is a materials list for a room addition. A laundry room that already exists is a different job: [[hub:laundry-room-cost|laundry room renovation cost]]. Paying for an addition? See the [[tool:financing-calculator|home addition loan calculator]]. One 12x12 addition priced line by line is [[guide:12x12-room-addition-cost|the 12x12 room addition sample job]].",
+      "This page prices a room addition, installed, with materials and labor. A laundry room that already exists is a different job: [[hub:laundry-room-cost|laundry room renovation cost]]. Paying for an addition? See the [[tool:financing-calculator|home addition loan calculator]]. One 12x12 addition priced line by line is [[guide:12x12-room-addition-cost|the 12x12 room addition sample job]].",
     ],
   },
   fence: {
     heading: "A fence, and the wall beside it",
     paragraphs: [
-      "This page is a materials list for a wood fence. Labor is $15–$20 per linear foot from HomeGuide's December 22, 2025 wood fence guide, the privacy-fence column for fences up to 6 feet. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a fence bid should itemize is on [[guide:what-to-look-for-in-a-fence-quote]]. A 200 ft chain-link run is [[guide:200-ft-chain-link-fence-cost|the 200 ft chain link sample job]].",
+      "This page prices a wood fence, installed, with materials and labor. Labor is $15–$20 per linear foot from HomeGuide's December 22, 2025 wood fence guide, the privacy-fence column for fences up to 6 feet. Building a retaining wall? See [[hub:retaining-wall-cost|retaining wall cost per square foot]]. What a fence bid should itemize is on [[guide:what-to-look-for-in-a-fence-quote]]. A 200 ft chain-link run is [[guide:200-ft-chain-link-fence-cost|the 200 ft chain link sample job]].",
     ],
   },
   vanity: {
     heading: "A vanity, and the laundry next door",
     paragraphs: [
-      "This page is a materials list for a vanity replacement. Related: [[hub:laundry-room-cost|laundry room renovation cost]]. A tub replaced with a walk-in shower is [[guide:tub-to-shower-conversion-cost|the tub to shower conversion sample job]].",
+      "This page prices a vanity replacement, installed, with materials and labor. Related: [[hub:laundry-room-cost|laundry room renovation cost]]. A tub replaced with a walk-in shower is [[guide:tub-to-shower-conversion-cost|the tub to shower conversion sample job]].",
     ],
   },
   closet: {
     heading: "A closet system, and the laundry next to it",
     paragraphs: [
-      "This page is a materials list for rods, shelves, and brackets. Related: [[hub:laundry-room-cost|laundry room renovation cost]] and [[guide:drywall-cost-and-quantities|drywall cost]].",
+      "This page prices a closet system, installed, with materials and labor. Related: [[hub:laundry-room-cost|laundry room renovation cost]] and [[guide:drywall-cost-and-quantities|drywall cost]].",
     ],
   },
   siding: {
     heading: "Siding materials",
     paragraphs: [
-      "This page is a materials list for siding. Count the squares in the [[tool:siding-calculator|siding calculator]]. What a siding bid should itemize is on [[guide:what-to-look-for-in-a-siding-quote]]. Exterior paint for a 2,000 sq ft house is [[guide:2000-sq-ft-exterior-painting-cost|the 2,000 sq ft exterior painting sample job]].",
+      "This page prices siding, installed, with materials and labor. Count the squares in the [[tool:siding-calculator|siding calculator]]. What a siding bid should itemize is on [[guide:what-to-look-for-in-a-siding-quote]]. Exterior paint for a 2,000 sq ft house is [[guide:2000-sq-ft-exterior-painting-cost|the 2,000 sq ft exterior painting sample job]].",
       "HomeGuide's October 29, 2025 siding guide prices labor at $2–$6 per sq ft. The labor range on this page is the tighter planning band.",
     ],
   },
   windows: {
     heading: "Window units, foam, and drip cap",
     paragraphs: [
-      "This page is a materials list for replacement windows or patio doors. One job of 10 double-hung windows is [[guide:10-window-replacement-cost|the 10 window replacement sample job]].",
+      "This page prices replacement windows or patio doors, installed, with materials and labor. One job of 10 double-hung windows is [[guide:10-window-replacement-cost|the 10 window replacement sample job]].",
       "HomeGuide's February 5, 2026 window replacement guide prices labor at $100–$500 per window. The labor range on this page is the tighter planning band.",
     ],
   },
   shed: {
     heading: "A shed, and the slab under it",
     paragraphs: [
-      "This page is a materials list for a shed. Slab cost by size, including a shed foundation, is on [[hub:concrete-slab-cost|concrete slab cost]]. Gravel pad, block, pier, and slab prices side by side, with the site prep, are on [[guide:shed-foundation-cost|what a shed foundation costs]]. One 12x16 shed priced line by line is [[guide:12x16-shed-cost|the 12x16 shed sample job]]. A 24x24 detached garage is [[guide:24x24-garage-cost|the 24x24 garage sample job]].",
+      "This page prices a shed, installed, with materials and labor. Slab cost by size, including a shed foundation, is on [[hub:concrete-slab-cost|concrete slab cost]]. Gravel pad, block, pier, and slab prices side by side, with the site prep, are on [[guide:shed-foundation-cost|what a shed foundation costs]]. One 12x16 shed priced line by line is [[guide:12x16-shed-cost|the 12x16 shed sample job]]. A 24x24 detached garage is [[guide:24x24-garage-cost|the 24x24 garage sample job]].",
     ],
   },
 }

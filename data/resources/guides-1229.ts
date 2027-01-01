@@ -4,7 +4,7 @@ export const deckCost12x16: GuideDef = {
   "slug": "12x16-deck-cost",
   "title": "12x16 deck cost",
   "description": "Sample job: a 192 sq ft 12x16 deck with railing, priced in wood and composite, with every materials line, the labor split, and extras quotes leave out.",
-  "dek": "One new deck, priced line by line: 16 ft along the house, 12 ft out, 3 ft above grade, with railing on three sides. The materials list, the labor split, the main price drivers, and the extras to ask about.",
+  "dek": "One new deck, priced line by line: 16 ft along the house, 12 ft out, 3 ft above grade, with railing on three sides. Every material line, the labor split, the main price drivers, and the extras to ask about.",
   "updated": "December 29, 2026",
   "projectTypes": [
     "deck"

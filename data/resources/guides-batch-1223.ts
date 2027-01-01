@@ -9,7 +9,7 @@ import type { Block, Faq, GuideDef } from "@/data/resources/types"
 const UPDATED = "December 23, 2026"
 const FILE = "BuildItCost price file, November 2026, national"
 const NOTE_FILE =
-  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor and materials shares, and the estimator totals, is a planning estimate, not a quote."
+  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including every material line, the labor range, the labor and materials shares, and the estimator totals, is a planning estimate, not a quote."
 
 const money = (n: number) =>
   "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
@@ -118,8 +118,8 @@ const kitchen = sampleJob({
   slug: "10x10-kitchen-remodel-cost",
   title: "10x10 kitchen remodel cost",
   description:
-    "Sample job: a 10x10 kitchen remodel, line by line, with the materials list, labor split, price drivers, and the extras that quotes leave out.",
-  dek: "One realistic kitchen, priced line by line: a 10×10 ft kitchen, 100 sq ft, with new stock or semi-custom cabinets, a quartz countertop, a tile backsplash, a new sink and faucet, and the same layout. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+    "Sample job: a 10x10 kitchen remodel, line by line, with every material line, labor split, price drivers, and the extras that quotes leave out.",
+  dek: "One realistic kitchen, priced line by line: a 10×10 ft kitchen, 100 sq ft, with new stock or semi-custom cabinets, a quartz countertop, a tile backsplash, a new sink and faucet, and the same layout. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["kitchen"],
   toolSlugs: ["kitchen-remodel-cost-calculator", "countertop-calculator"],
   related: ["kitchen-remodel-cost-breakdown", "countertop-cost-by-material", "cabinet-refacing-vs-new-doors", "how-to-read-a-quote"],
@@ -139,7 +139,7 @@ const kitchen = sampleJob({
         "A quartz countertop of 38.56 sq ft as ordered, which is about 25 inches deep along the base run with 8% waste.",
         "A tile backsplash, 25.5 sq ft net along the base run, with thinset and grout.",
         "New flooring, a new sink and faucet with supplies and trap, and paint for the walls, ceiling, and trim.",
-        "The same layout: no wall removed, and no plumbing or gas moved. Appliances are not in the materials list.",
+        "The same layout: no wall removed, and no plumbing or gas moved. Appliances are not in every material line.",
       ],
     },
     {
@@ -205,7 +205,7 @@ const kitchen = sampleJob({
   omissionsAfter: [
     {
       type: "p",
-      text: "Appliances are not in the materials list above, so appliance hookup is easy to miss when a quote is compared with it. Cabinet hardware is in the list, at $136–$748, but a quote may price it separately or leave it to the homeowner. Ask each bidder to say in writing whether appliance installation, hardware, demolition, haul-away, and the permit are included. Then compare the total on the [[tool:quote-checker|quote checker]]. What to check on a kitchen bid line by line is on [[guide:what-to-look-for-in-a-kitchen-remodel-quote]], and how to compare scope is on [[guide:how-to-read-a-quote]]. [[homeguide-kitchen]] [[angi-kitchen]]",
+      text: "Appliances are not in every material line above, so appliance hookup is easy to miss when a quote is compared with it. Cabinet hardware is in the list, at $136–$748, but a quote may price it separately or leave it to the homeowner. Ask each bidder to say in writing whether appliance installation, hardware, demolition, haul-away, and the permit are included. Then compare the total on the [[tool:quote-checker|quote checker]]. What to check on a kitchen bid line by line is on [[guide:what-to-look-for-in-a-kitchen-remodel-quote]], and how to compare scope is on [[guide:how-to-read-a-quote]]. [[homeguide-kitchen]] [[angi-kitchen]]",
     },
   ],
   writing: [
@@ -245,7 +245,7 @@ const basement = sampleJob({
   title: "1,000 sq ft basement finishing cost",
   description:
     "Sample job: finishing a 1,000 sq ft basement as a rec room, line by line, with materials, labor split, price drivers, and extras quotes leave out.",
-  dek: "One realistic basement, priced line by line: 1,000 sq ft finished from bare concrete into a rec room, with framed and insulated walls, drywall, paint, an LVP floor, lighting, and trim, and no bathroom. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+  dek: "One realistic basement, priced line by line: 1,000 sq ft finished from bare concrete into a rec room, with framed and insulated walls, drywall, paint, an LVP floor, lighting, and trim, and no bathroom. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["basement"],
   toolSlugs: ["drywall-calculator", "paint-calculator"],
   related: ["basement-egress-window-cost", "basement-finishing-permit-and-code-guide", "drywall-cost-and-quantities", "how-to-read-a-quote"],
@@ -313,7 +313,7 @@ const basement = sampleJob({
   materialsAfter: [
     {
       type: "p",
-      text: "Published prices for the same parts, from HomeGuide's basement guide: framing $18–$24 per lin ft, insulation $1.00–$4.50 per sq ft or $500–$4,500 for 500 to 1,000 sq ft, drywall $1.50–$3.50 per sq ft or $1,500–$7,000 for a 1,000 sq ft basement, electrical wiring $4–$9 per sq ft with labor or $2,000–$9,000 for 500 to 1,000 sq ft, recessed lighting $125–$300 per light, and trim $4–$10 per lin ft. Those are installed prices, so they include labor that the materials list leaves out. Count drywall sheets in the [[tool:drywall-calculator|drywall calculator]]. [[homeguide-basement-remodel]] [[homeguide-drywall]]",
+      text: "Published prices for the same parts, from HomeGuide's basement guide: framing $18–$24 per lin ft, insulation $1.00–$4.50 per sq ft or $500–$4,500 for 500 to 1,000 sq ft, drywall $1.50–$3.50 per sq ft or $1,500–$7,000 for a 1,000 sq ft basement, electrical wiring $4–$9 per sq ft with labor or $2,000–$9,000 for 500 to 1,000 sq ft, recessed lighting $125–$300 per light, and trim $4–$10 per lin ft. Those are installed prices, so they include labor that every material line leaves out. Count drywall sheets in the [[tool:drywall-calculator|drywall calculator]]. [[homeguide-basement-remodel]] [[homeguide-drywall]]",
     },
   ],
   drivers: [
@@ -374,8 +374,8 @@ const lvp = sampleJob({
   slug: "1000-sq-ft-lvp-flooring-cost",
   title: "1,000 sq ft LVP flooring installation cost",
   description:
-    "Sample job: 1,000 sq ft of LVP flooring, line by line, with the materials list, labor split, carpet tear-out, price drivers, and extras quotes leave out.",
-  dek: "One realistic floor, priced line by line: 1,000 sq ft of main-level floor in 20 mil click-lock LVP, with underlayment, transitions, and shoe molding, over old carpet that is torn out. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+    "Sample job: 1,000 sq ft of LVP flooring, line by line, with every material line, labor split, carpet tear-out, price drivers, and extras quotes leave out.",
+  dek: "One realistic floor, priced line by line: 1,000 sq ft of main-level floor in 20 mil click-lock LVP, with underlayment, transitions, and shoe molding, over old carpet that is torn out. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["flooring"],
   toolSlugs: ["tile-flooring-calculator"],
   related: ["lvp-vs-laminate-vs-hardwood", "how-to-read-a-quote", "1000-sq-ft-basement-finishing-cost"],
@@ -495,7 +495,7 @@ const painting = sampleJob({
   title: "Cost to paint a 1,500 sq ft house interior",
   description:
     "Sample job: painting the inside of a 1,500 sq ft house, line by line, with materials, labor split, price drivers, and extras quotes leave out.",
-  dek: "One realistic repaint, priced line by line: the interior of a 1,500 sq ft single-story house, with walls, ceilings, and trim in two coats of mid-grade paint, plus primer, caulk, and masking. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+  dek: "One realistic repaint, priced line by line: the interior of a 1,500 sq ft single-story house, with walls, ceilings, and trim in two coats of mid-grade paint, plus primer, caulk, and masking. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["painting"],
   toolSlugs: ["paint-calculator"],
   related: ["interior-painting-cost-by-room", "interior-paint-planning", "drywall-cost-and-quantities", "how-to-read-a-quote"],
@@ -614,7 +614,7 @@ const slab = sampleJob({
   title: "20x20 concrete slab cost",
   description:
     "Sample job: a 20x20 concrete slab, 400 sq ft at 4 inches, with materials, labor split, short-load fees, price drivers, and extras quotes leave out.",
-  dek: "One realistic slab, priced line by line: a 20×20 ft concrete slab, 400 sq ft, 4 inches thick, for a garage or workshop, with a gravel base, vapor barrier, wire mesh, forms, and a short load of ready-mix. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+  dek: "One realistic slab, priced line by line: a 20×20 ft concrete slab, 400 sq ft, 4 inches thick, for a garage or workshop, with a gravel base, vapor barrier, wire mesh, forms, and a short load of ready-mix. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["concrete"],
   toolSlugs: ["concrete-slab", "gravel-calculator"],
   related: ["concrete-cost-per-yard", "concrete-slab-and-gazebo-pad", "plan-a-concrete-slab", "shed-foundation-cost"],
@@ -732,8 +732,8 @@ const windows = sampleJob({
   slug: "10-window-replacement-cost",
   title: "Cost to replace 10 windows",
   description:
-    "Sample job: replacing 10 double-hung vinyl windows, line by line, with the materials list, labor split, price drivers, and the extras quotes leave out.",
-  dek: "One realistic window job, priced line by line: 10 double-hung vinyl windows with low-E glass, replaced in the same openings, with low-expansion foam and drip cap. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+    "Sample job: replacing 10 double-hung vinyl windows, line by line, with every material line, labor split, price drivers, and the extras quotes leave out.",
+  dek: "One realistic window job, priced line by line: 10 double-hung vinyl windows with low-E glass, replaced in the same openings, with low-expansion foam and drip cap. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["windows"],
   toolSlugs: [],
   related: ["how-to-read-a-quote", "permit-basics", "basement-egress-window-cost"],
@@ -861,7 +861,7 @@ const roofingQuote: GuideDef = {
     {
       question: "How do I compare two roofing quotes?",
       answer:
-        "Put the lines side by side and check that both count the same squares, the same layers torn off, and the same decking allowance. Then enter each total on the [[tool:quote-checker|quote checker]] to compare it with a materials subtotal and a separate labor range. The general method is on [[guide:how-to-read-a-quote]].",
+        "Put the lines side by side and check that both count the same squares, the same layers torn off, and the same decking allowance. Then enter each total on the [[tool:quote-checker|quote checker]] to compare it with the installed estimate, materials plus labor, for the same project. The general method is on [[guide:how-to-read-a-quote]].",
     },
   ],
   blocks: [
@@ -915,7 +915,7 @@ const roofingQuote: GuideDef = {
     { type: "h2", text: "Check a live bid" },
     {
       type: "p",
-      text: "Enter the total on the roofing bid, with roofing preselected, on the [[tool:quote-checker|quote checker]]: it compares the bid with a materials subtotal and a separate labor range. Then check the squares in the [[tool:roofing-calculator|roofing calculator]] and compare the lines with [[guide:roof-replacement-cost-2000-sq-ft|the 2,000 sq ft roof sample job]]. Price your own roof on [[hub:roofing-cost|the roof replacement cost estimator]].",
+      text: "Enter the total on the roofing bid, with roofing preselected, on the [[tool:quote-checker|quote checker]]: it compares the bid with the installed estimate, materials plus labor, for the same project. Then check the squares in the [[tool:roofing-calculator|roofing calculator]] and compare the lines with [[guide:roof-replacement-cost-2000-sq-ft|the 2,000 sq ft roof sample job]]. Price your own roof on [[hub:roofing-cost|the roof replacement cost estimator]].",
     },
     {
       type: "note",
@@ -1002,7 +1002,7 @@ const hvacQuote: GuideDef = {
     { type: "h2", text: "Check a live bid" },
     {
       type: "p",
-      text: "Enter the total on the bid on the [[tool:quote-checker|quote checker]] to compare it with a materials subtotal and a separate labor range. Then compare the package with the system prices on [[guide:hvac-replacement-cost-by-system]], and use the short version on [[guide:checklists|planning checklists]]. The general method is on [[guide:how-to-read-a-quote]].",
+      text: "Enter the total on the bid on the [[tool:quote-checker|quote checker]] to compare it with the installed estimate, materials plus labor, for the same project. Then compare the package with the system prices on [[guide:hvac-replacement-cost-by-system]], and use the short version on [[guide:checklists|planning checklists]]. The general method is on [[guide:how-to-read-a-quote]].",
     },
     {
       type: "note",
@@ -1092,7 +1092,7 @@ const bathroomQuote: GuideDef = {
     { type: "h2", text: "Check a live bid" },
     {
       type: "p",
-      text: "Enter the total on the bid, with bathroom remodel preselected, on the [[tool:quote-checker|quote checker]]: it compares the bid with a materials subtotal and a separate labor range. Price your own bathroom on [[hub:bathroom-remodel-cost|the bathroom remodel cost estimator]], and see the general method on [[guide:how-to-read-a-quote]].",
+      text: "Enter the total on the bid, with bathroom remodel preselected, on the [[tool:quote-checker|quote checker]]: it compares the bid with the installed estimate, materials plus labor, for the same project. Price your own bathroom on [[hub:bathroom-remodel-cost|the bathroom remodel cost estimator]], and see the general method on [[guide:how-to-read-a-quote]].",
     },
     {
       type: "note",
@@ -1183,7 +1183,7 @@ const kitchenQuote: GuideDef = {
     { type: "h2", text: "Check a live bid" },
     {
       type: "p",
-      text: "Enter the total on the bid, with kitchen remodel preselected, on the [[tool:quote-checker|quote checker]]: it compares the bid with a materials subtotal and a separate labor range. Price your own kitchen on [[hub:kitchen-remodel-cost|the kitchen remodel cost estimator]], and see the general method on [[guide:how-to-read-a-quote]].",
+      text: "Enter the total on the bid, with kitchen remodel preselected, on the [[tool:quote-checker|quote checker]]: it compares the bid with the installed estimate, materials plus labor, for the same project. Price your own kitchen on [[hub:kitchen-remodel-cost|the kitchen remodel cost estimator]], and see the general method on [[guide:how-to-read-a-quote]].",
     },
     {
       type: "note",
@@ -1228,7 +1228,7 @@ const siding: GuideDef = {
   blocks: [
     {
       type: "p",
-      text: "HomeGuide's October 29, 2025 siding guide prices vinyl at $4–$12 per sq ft installed and fiber cement at $6–$15. Its vinyl siding guide, January 28, 2025, gives the same $4–$12, and its fiber cement guide, June 23, 2025, gives the same $6–$15. Count squares for your own walls in the [[tool:siding-calculator|siding calculator]], and see the materials list on [[hub:siding-cost|siding cost]]. [[homeguide-siding]] [[homeguide-vinyl-siding]] [[homeguide-fiber-cement-siding]]",
+      text: "HomeGuide's October 29, 2025 siding guide prices vinyl at $4–$12 per sq ft installed and fiber cement at $6–$15. Its vinyl siding guide, January 28, 2025, gives the same $4–$12, and its fiber cement guide, June 23, 2025, gives the same $6–$15. Count squares for your own walls in the [[tool:siding-calculator|siding calculator]], and see every material line on [[hub:siding-cost|siding cost]]. [[homeguide-siding]] [[homeguide-vinyl-siding]] [[homeguide-fiber-cement-siding]]",
     },
     { type: "h2", text: "Side by side" },
     {
@@ -1426,7 +1426,7 @@ const whatToLookForInAConcreteQuote: GuideDef = {
     {
       question: "How do I compare two concrete quotes?",
       answer:
-        "Put the lines side by side and check that both count the same square footage, thickness, base, and reinforcement. Then enter each total on the [[tool:quote-checker|quote checker]] to compare it with a materials subtotal and a separate labor range. The general method is on [[guide:how-to-read-a-quote]].",
+        "Put the lines side by side and check that both count the same square footage, thickness, base, and reinforcement. Then enter each total on the [[tool:quote-checker|quote checker]] to compare it with the installed estimate, materials plus labor, for the same project. The general method is on [[guide:how-to-read-a-quote]].",
     },
   ],
   blocks: [
@@ -1519,7 +1519,7 @@ const whatToLookForInAConcreteQuote: GuideDef = {
     { type: "h2", text: "Check a live bid" },
     {
       type: "p",
-      text: "Enter the total on the concrete bid on the [[tool:quote-checker|quote checker]]: it compares the bid with a materials subtotal and a separate labor range. Pick Concrete for a slab or patio, or Driveway with the concrete option for a drive. Then compare the lines with [[guide:20x20-concrete-slab-cost|the 20x20 concrete slab sample job]] and the patio lines on [[guide:concrete-patio-cost]], check the yards on [[guide:concrete-cost-per-yard]], and review the prep steps on [[guide:plan-a-concrete-slab]]. For a drive, the surface comparison is on [[guide:concrete-vs-asphalt-driveway]].",
+      text: "Enter the total on the concrete bid on the [[tool:quote-checker|quote checker]]: it compares the bid with the installed estimate, materials plus labor, for the same project. Pick Concrete for a slab or patio, or Driveway with the concrete option for a drive. Then compare the lines with [[guide:20x20-concrete-slab-cost|the 20x20 concrete slab sample job]] and the patio lines on [[guide:concrete-patio-cost]], check the yards on [[guide:concrete-cost-per-yard]], and review the prep steps on [[guide:plan-a-concrete-slab]]. For a drive, the surface comparison is on [[guide:concrete-vs-asphalt-driveway]].",
     },
     {
       type: "note",

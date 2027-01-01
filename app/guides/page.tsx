@@ -41,7 +41,7 @@ export default function GuidesPage() {
         <section id="comparisons">
           <h2 className="text-3xl">Comparison guides</h2>
           <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
-            Side-by-side options that already exist on this site. Until an options intake launches, See options opens these pages.
+            Side-by-side comparisons to help you weigh your options.
           </p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {COMPARISON_GUIDES.map((item) => (

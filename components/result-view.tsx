@@ -19,7 +19,7 @@ import { MobileSummaryBar } from "@/components/mobile-summary-bar"
 import { estimateToCsv } from "@/lib/csv"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
-import { formatInstalledRange, installedCaption } from "@/lib/labor"
+import { formatInstalledRange, formatInstalledRangeWhole, installedCaption } from "@/lib/labor"
 import { adjustedTotal } from "@/lib/owned-qty"
 import { workspaceHref } from "@/lib/planning"
 import { shortHeadline } from "@/lib/size-label"
@@ -55,6 +55,7 @@ export function ResultView({
     try {
       const ownedRaw = localStorage.getItem(`builditcost.owned.${storageKey}`)
       const toolsRaw = localStorage.getItem(`builditcost.tools.${storageKey}`)
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restore device-only owned quantities after mount
       if (ownedRaw) setOwned(JSON.parse(ownedRaw) as Record<string, number>)
       if (toolsRaw) setOwnedTools(JSON.parse(toolsRaw) as Record<string, boolean>)
     } catch {
@@ -103,7 +104,7 @@ export function ResultView({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-[16px] font-semibold">
-          <button type="button" onClick={() => window.print()} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-white">Print list</button>
+          <button type="button" onClick={() => window.print()} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-white">Print plan</button>
           <button type="button" onClick={() => setShareOpen(true)} className="min-h-12 rounded-full border border-line bg-white px-5 py-2.5">Share link</button>
           <Link href={`/${project.guideSlug}`} className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-5 py-2.5" aria-label="Back to the cost page">View costs</Link>
         </div>
@@ -116,9 +117,31 @@ export function ResultView({
         <Cue icon="permit" label="Permit" title={plan.permits[0]?.title ?? "Check locally"} detail={plan.permits[0]?.detail ?? "Ask your building department."} clamp={!permitOpen} onMore={() => setPermitOpen(true)} href="#permits" />
       </div>
 
-      {/* CLEANUP item 8: the list leads (8 columns) with the summary beside it (4, sticky). How-to sections follow, collapsed. */}
+      {/* Installed total leads, then the materials list. How-to sections follow, collapsed. */}
       <div className="mt-9 grid items-start gap-8 lg:grid-cols-12 lg:gap-6">
-        <div className="min-w-0 lg:col-span-8">
+        <aside className="min-w-0 lg:col-span-12">
+          <section className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm">
+            <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">Estimated installed cost</div>
+            <div className="mono mt-1 font-display text-[26px] leading-none font-extrabold">{formatInstalledRange(materialsTotal, estimate.laborLow, estimate.laborHigh)}</div>
+            <p className="mt-2 text-[13.5px] text-ink-soft">
+              Materials {formatMoney(materialsTotal)}. Labor {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}. {installedCaption(input.projectType)}.
+            </p>
+            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              <NumberField label="Length" value={input.lengthFt} onChange={(lengthFt) => setInput({ ...input, lengthFt })} />
+              <NumberField label="Width" value={input.widthFt} onChange={(widthFt) => setInput({ ...input, widthFt })} />
+              <div>
+                <div className="text-[14px] font-semibold">Where is it?</div>
+                <p className="mt-2.5 flex min-h-11 items-center justify-between gap-2 rounded-full border border-line bg-paper px-4 py-2.5 text-[15px] font-medium">
+                  {input.city && input.state ? `${input.city}, ${input.state}` : "National average"}
+                  <span className="mono text-[12px] text-ink-mute">{estimate.regionLabel} · {estimate.multiplier}×</span>
+                </p>
+              </div>
+              <Link href={workspaceHref(input)} className="btn-tertiary self-end text-[16px]">Sketch layout</Link>
+            </div>
+          </section>
+        </aside>
+
+        <div className="min-w-0 lg:col-span-12">
           <ShoppingList
             lines={estimate.lines}
             laborLow={estimate.laborLow}
@@ -145,28 +168,6 @@ export function ResultView({
           />
         </div>
 
-        <aside className="min-w-0 self-start lg:sticky lg:top-[88px] lg:col-span-4">
-          <section className="rounded-[1.75rem] border border-line bg-white p-6 shadow-sm">
-            <div className="text-[11.5px] font-semibold tracking-[.09em] text-ink-mute uppercase">Estimated installed cost</div>
-            <div className="mono mt-1 font-display text-[26px] leading-none font-extrabold">{formatInstalledRange(materialsTotal, estimate.laborLow, estimate.laborHigh)}</div>
-            <p className="mt-2 text-[13.5px] text-ink-soft">
-              Materials {formatMoney(materialsTotal)}. Labor {formatMoney(estimate.laborLow)}–{formatMoney(estimate.laborHigh)}. {installedCaption(input.projectType)}.
-            </p>
-            <div className="mt-6 grid gap-6">
-              <NumberField label="Length" value={input.lengthFt} onChange={(lengthFt) => setInput({ ...input, lengthFt })} />
-              <NumberField label="Width" value={input.widthFt} onChange={(widthFt) => setInput({ ...input, widthFt })} />
-              <div>
-                <div className="text-[14px] font-semibold">Where is it?</div>
-                <p className="mt-2.5 flex min-h-11 items-center justify-between gap-2 rounded-full border border-line bg-paper px-4 py-2.5 text-[15px] font-medium">
-                  {input.city && input.state ? `${input.city}, ${input.state}` : "National average"}
-                  <span className="mono text-[12px] text-ink-mute">{estimate.regionLabel} · {estimate.multiplier}×</span>
-                </p>
-              </div>
-              <Link href={workspaceHref(input)} className="btn-tertiary text-[16px]">Sketch layout</Link>
-            </div>
-          </section>
-        </aside>
-
         <div className="min-w-0 space-y-4 lg:col-span-8">
           <Collapsed title="Could you do it yourself?">
             <DiyPanel type={input.projectType} />
@@ -174,7 +175,7 @@ export function ResultView({
           <Collapsed title="Build checklist">
             <BuildChecklist steps={plan.steps} lines={estimate.lines} storageKey={storageKey} />
           </Collapsed>
-          <Collapsed title="Tools and permits" id="tools">
+          <Collapsed title="Tools & permits" id="tools">
             <p className="text-[14.5px] text-ink-soft">Tick what you already own. The rest is to buy or rent, and none of it is in the materials total.</p>
             <ul className="mt-4 grid grid-cols-2 gap-2.5 text-[15px] font-medium md:grid-cols-3">
               {plan.tools.map((tool) => (
@@ -220,7 +221,7 @@ export function ResultView({
               The <Link href="/tools/financing-calculator" className="font-semibold text-brick underline underline-offset-2">payment calculator</Link> shows monthly payments for any total.
             </p>
           </Collapsed>
-          <Collapsed title="Sketch and 3D preview">
+          <Collapsed title="Sketch & 3D">
             <div className="inline-flex rounded-full bg-sand p-1 text-[16px] font-semibold">
               {(["sketch", "preview", "photos"] as const).map((item) => (
                 <button key={item} type="button" onClick={() => setTab(item)} className={`min-h-12 rounded-full px-4 py-2 ${tab === item ? "bg-white shadow-sm" : "text-ink-soft"}`} aria-label={item === "preview" ? "3D preview" : undefined}>
@@ -237,7 +238,7 @@ export function ResultView({
             </div>
             {tab === "sketch" ? <p className="mt-2 text-[12.5px] text-ink-mute">Planning sketch, not a survey.</p> : null}
           </Collapsed>
-          <Collapsed title="Compare quality levels">
+          <Collapsed title="Quality levels">
             <div className="text-[14px] font-semibold">Finish level</div>
             <div className="mt-2.5 grid max-w-md grid-cols-3 rounded-full bg-sand p-1 text-[16px] font-semibold">
               {(["budget", "midrange", "premium"] as const).map((tier) => (
@@ -279,7 +280,7 @@ export function ResultView({
         </div>
       </div>
 
-      <MobileSummaryBar label="Installed cost" value={formatInstalledRange(materialsTotal, estimate.laborLow, estimate.laborHigh)} href="#shopping-list" action="View list" testId="list-mobile-bar" />
+      <MobileSummaryBar label="Installed cost" value={formatInstalledRangeWhole(materialsTotal, estimate.laborLow, estimate.laborHigh)} href="#shopping-list" action="Materials" testId="list-mobile-bar" />
       <SharePanel input={input} name={headline} materialTotal={estimate.materialTotal} open={shareOpen} onClose={() => setShareOpen(false)} />
     </div>
   )

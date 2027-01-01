@@ -147,7 +147,7 @@ function verdict(status: "below" | "within" | "above", band: "installed" | "mate
       ? "the materials subtotal"
       : band === "labor"
         ? "the labor range"
-        : "the planning range, which is the materials subtotal plus the labor range"
+        : "the installed estimate, materials plus labor"
   if (status === "below") {
     return `This quote sits below ${what}. A lower number often means a thinner scope, not a better price on the same list. This is a planning check, not an appraisal.`
   }
@@ -166,5 +166,5 @@ function bandNote(band: "installed" | "materials" | "labor", low: number, high: 
   }
   const same = Math.abs(low - high) < 0.005
   const range = same ? formatMoney(low) : `${formatMoney(low)}–${formatMoney(high)}`
-  return `For this check, the planning range is ${range}. It adds the labor range to the materials subtotal so a combined quote has a band to sit against. Labor is still not inside the materials subtotal.`
+  return `For this check, the planning range is ${range}. It compares the quote with the installed estimate, materials plus labor, for the same project.`
 }

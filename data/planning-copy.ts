@@ -57,7 +57,7 @@ export const financingFaq: FaqEntry[] = [
   {
     question: "What does the labor toggle add?",
     answer:
-      "On an estimate, the project cost starts as the material subtotal. Labor is a separate range and is not inside that subtotal. The toggle adds the midpoint of that range, the average of the low and high ends, and the label says so. You can still type a different project cost.",
+      "On an estimate, the project cost starts as the mid-range installed estimate, materials plus labor. You can still type a different project cost.",
   },
   {
     question: "Does this page connect me with a lender?",

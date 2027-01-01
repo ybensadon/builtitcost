@@ -12,10 +12,22 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "app/opengraph-image.png"
-DISPLAY = Path(
-    "/usr/share/fonts/truetype/sand-box/google/Plus Jakarta Sans/PlusJakartaSans-VariableFont_wght.ttf"
+def _font_path(*candidates: str) -> Path:
+    for candidate in candidates:
+        path = Path(candidate)
+        if path.exists():
+            return path
+    raise FileNotFoundError(candidates[0])
+
+
+DISPLAY = _font_path(
+    "/usr/share/fonts/truetype/sand-box/google/Plus Jakarta Sans/PlusJakartaSans-VariableFont_wght.ttf",
+    "/tmp/og-fonts/PlusJakartaSans-VariableFont_wght.ttf",
 )
-SANS = Path("/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf")
+SANS = _font_path(
+    "/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf",
+    "/tmp/og-fonts/Inter-VariableFont.ttf",
+)
 
 FILL = (246, 240, 228)
 LINE = (240, 230, 217)
@@ -50,18 +62,18 @@ SECTIONS = [
     {
         "path": ROOT / "app/estimates/opengraph-image.png",
         "alt_path": ROOT / "app/estimates/opengraph-image.alt.txt",
-        "lines": ["A material list", "with the waste", "already counted"],
-        "highlight": "already counted",
-        "body": "Pick a project, enter the size and your ZIP, and get a planning price with local labor.",
-        "alt": "BuildItCost estimate library. A material list with the waste already counted.",
+        "lines": ["Sample project", "plans"],
+        "highlight": "plans",
+        "body": "Compare materials and labor costs before you plan your own.",
+        "alt": "BuildItCost sample estimates. Sample project plans. Compare materials and labor costs before you plan your own.",
     },
     {
         "path": ROOT / "app/methodology/opengraph-image.png",
         "alt_path": ROOT / "app/methodology/opengraph-image.alt.txt",
-        "lines": ["How a", "measurement", "becomes a", "material list"],
-        "highlight": "material list",
-        "body": "Quantities you can check. Dollar figures only with a source.",
-        "alt": "How BuildItCost estimates. How a measurement becomes a material list.",
+        "lines": ["How", "BuildItCost", "estimates"],
+        "highlight": "estimates",
+        "body": "Installed cost, materials plus labor, from a measurement.",
+        "alt": "How BuildItCost estimates. Installed cost, materials plus labor, from a measurement.",
     },
 ]
 

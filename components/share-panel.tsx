@@ -50,7 +50,7 @@ export function SharePanel({
         {qr ? (
           // The QR is a data URL generated in the browser.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={qr} alt="QR code for this shopping list" className="mx-auto mt-4 size-48" />
+          <img src={qr} alt="QR code for this plan" className="mx-auto mt-4 size-48" />
         ) : null}
         <div className="mt-4 grid gap-2">
           <button

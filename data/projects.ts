@@ -47,7 +47,7 @@ export const projectList: ProjectMeta[] = [
     linkLabel: "Kitchen remodel cost by size and tier",
     guideDescription:
       "Mid-range 168 sq ft kitchen: $20,678.21 in materials and $21,000–$31,080 in labor, national, November 2026. Cited public sources, not quotes.",
-    lede: "Cabinets, counters, tile, and the boxes of backsplash you will actually order.",
+    lede: "See what a kitchen remodel should cost, and compare keeping, refacing, or replacing cabinets.",
     blurb: "Cabinets by the foot, counters, backsplash boxes, flooring, and fixtures.",
     includes: [
       "Base and wall cabinets",
@@ -72,7 +72,7 @@ export const projectList: ProjectMeta[] = [
     linkLabel: "Bathroom remodel cost",
     guideDescription:
       "Bathroom remodel cost starts with a materials list: floor and wet-wall tile, cement board, a vanity and fixtures. Labor is shown separately.",
-    lede: "Tile, cement board, a vanity, and the fixture set — counted before you open a wall.",
+    lede: "See what a bathroom remodel should cost, and compare a refresh with a full remodel.",
     blurb: "Wet-wall tile, floor tile, vanity, toilet, and a shower enclosure.",
     includes: [
       "Floor and wet-wall tile with waste",
@@ -96,7 +96,7 @@ export const projectList: ProjectMeta[] = [
     guideTitle: "Flooring material cost",
     guideDescription:
       "Flooring materials lists for LVP, laminate, engineered hardwood, tile, and carpet, with waste, box counts, underlayment, and baseboard.",
-    lede: "Boxes, rolls, and baseboard sticks for the floor you are about to cover.",
+    lede: "See what new flooring should cost, and compare vinyl, laminate, tile, and hardwood.",
     blurb: "Field material, underlayment, transitions, and baseboard.",
     includes: [
       "Field flooring with a waste factor",
@@ -120,7 +120,7 @@ export const projectList: ProjectMeta[] = [
     guideTitle: "Interior painting material cost",
     guideDescription:
       "Gallons of paint, primer, and trim coating from room size, ceiling height, coats, and door and window deductions.",
-    lede: "Gallons, not guesses: walls, ceiling, primer, and trim from the room you measure.",
+    lede: "See what interior painting should cost for the rooms you plan to paint.",
     blurb: "Wall and ceiling gallons, primer, tape, and caulk.",
     includes: [
       "Wall paint by coverage and coat count",
@@ -144,7 +144,7 @@ export const projectList: ProjectMeta[] = [
     guideTitle: "Drywall material cost",
     guideDescription:
       "Drywall sheet counts, screws, joint compound, tape, and corner bead from wall and ceiling area, with a waste factor.",
-    lede: "Sheets, mud, and tape from the walls and ceiling, rounded up to whole boards.",
+    lede: "See what hanging and finishing drywall should cost for the rooms you plan.",
     blurb: "4×8 sheets, screws, compound, tape, and corner bead.",
     includes: [
       "4×8 sheets with 10% waste",
@@ -192,7 +192,7 @@ export const projectList: ProjectMeta[] = [
     guideTitle: "Roofing material cost",
     guideDescription:
       "Shingle bundles, underlayment, ice-and-water, drip edge, and ridge materials from footprint and roof pitch.",
-    lede: "Bundles, rolls, and sticks for a simple gable, adjusted for pitch and waste.",
+    lede: "See what a roof replacement should cost, and compare shingles with metal.",
     blurb: "Shingles, underlayment, ice-and-water, drip edge, and ridge.",
     includes: [
       "Field shingles in bundles",
@@ -216,7 +216,7 @@ export const projectList: ProjectMeta[] = [
     guideTitle: "Basement finishing and remodel cost",
     guideDescription:
       "Basement finishing and remodel cost: studs, insulation, drywall, flooring, paint and a rough electrical device count. Labor is shown separately.",
-    lede: "Studs, insulation, drywall, a floor, and a device count for finishing an existing basement. People also search for this as basement remodel cost; it is the same job as finishing a basement.",
+    lede: "See what finishing an existing basement should cost. People also search for this as basement remodel cost; it is the same job as finishing a basement.",
     blurb: "Framing, insulation, drywall, flooring, paint, and rough electrical.",
     includes: [
       "2×4 studs and plates",

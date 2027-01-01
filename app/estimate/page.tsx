@@ -26,7 +26,7 @@ export default function EstimateHub(props: { searchParams: Promise<Record<string
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Projects" }]} />
         </div>
         <header className="lg:col-span-8">
-          <h1 className="font-display text-[36px] leading-tight font-extrabold lg:text-[44px]">Cost estimates</h1>
+          <h1 className="font-display text-[36px] leading-tight font-extrabold lg:text-[44px]">Projects</h1>
           <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">Pick the project you are planning. Each page has its own cost estimate and guide.</p>
         </header>
         <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-3 lg:gap-6">

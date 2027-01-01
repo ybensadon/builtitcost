@@ -9,7 +9,7 @@ import { webPageLd } from "@/lib/jsonld"
 import type { ProjectType } from "@/lib/types"
 
 export const metadata = {
-  title: "Remodel estimate library",
+  title: "Sample estimates",
   description:
     "Browse sample home projects by type and city. Compare materials and labor costs before you plan your own.",
   alternates: { canonical: "/estimates" },
@@ -22,8 +22,8 @@ export default function EstimatesPage(props: {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-[1280px] px-5 lg:px-10 py-10">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: "Remodel estimate library", path: "/estimates", modified: PROJECT_PAGES_UPDATED })) }} />
-        <h1 className="text-4xl">Remodel estimate library</h1>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd({ name: "Sample estimates", path: "/estimates", modified: PROJECT_PAGES_UPDATED })) }} />
+        <h1 className="text-4xl">Sample estimates</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Sample plans, plus plans visitors chose to publish. Start from one close to yours, or browse by city in{" "}
           <Link href="/locations" className="font-medium text-primary underline-offset-4 hover:underline">
@@ -82,7 +82,7 @@ async function Library({
       </div>
       <p className="mt-8 text-sm">
         <Link className="font-medium text-primary underline-offset-4 hover:underline" href="/workspace">
-          Start your own estimate
+          New estimate
         </Link>
       </p>
     </>

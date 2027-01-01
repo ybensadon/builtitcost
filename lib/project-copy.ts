@@ -129,8 +129,8 @@ function scopeParagraph(
   const names = estimate.lines.slice(0, 4).map((line) => lowerName(line.name))
   const lead = names.length ? `The ordering list starts with ${names.join(", ")}.` : ""
   const openers = [
-    `Scope of work. This page is a materials list for a ${tier} ${job}, ${size}, planned in ${where}. Every quantity is computed from those dimensions by the same estimator the workspace uses, so the dollar totals match the line quantities.`,
-    `Scope of work. A homeowner planning a ${tier} ${job} in ${where} can read this as the shopping list for ${size}. It is not a bid and it is not a generic cost-per-foot article. The sketch, the quantities, and the subtotal are the same project.`,
+    `Scope of work. This page is a sample plan for a ${tier} ${job}, ${size}, planned in ${where}. The installed total is materials plus labor. Every quantity is computed from those dimensions by the same estimator the workspace uses, so the dollar totals match the line quantities.`,
+    `Scope of work. A homeowner planning a ${tier} ${job} in ${where} can read this as the installed plan for ${size}. It is not a bid and it is not a generic cost-per-foot article. The sketch, the quantities, and the installed total are the same project.`,
     `Scope of work. Use this ${tier} ${job} in ${where} when your job is close to ${size}. Change a dimension in the workspace and the quantities move with it. The numbers below are the ones for this exact size.`,
   ]
   const areaNote = CLASSIC.has(input.projectType)

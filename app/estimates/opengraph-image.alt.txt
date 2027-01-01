@@ -1,1 +1,1 @@
-BuildItCost estimate library. A material list with the waste already counted.
+BuildItCost sample estimates. Sample project plans. Compare materials and labor costs before you plan your own.

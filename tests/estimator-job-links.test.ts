@@ -51,7 +51,7 @@ describe("quote and financing links on the three estimator pages", () => {
       expect(links.filter((href) => href === "/tools/financing-calculator" || href.startsWith("/tools/financing-calculator"))).toEqual([
         "/tools/financing-calculator",
       ])
-      expect(html).toContain("Starts at the middle of your installed estimate")
+      expect(html).toContain("Project cost starts as the mid-range installed estimate, materials plus labor")
       const extras = html.indexOf("Possible extras")
       const finance = html.indexOf('data-testid="financing-panel"')
       const how = html.indexOf("How we got this")

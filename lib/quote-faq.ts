@@ -6,16 +6,16 @@ export function quoteCheckerFaqs(): FaqItem[] {
     {
       question: "What does the quote checker compare?",
       answer:
-        "It compares the total you type with a materials subtotal and a separate labor range from the same estimator a full estimate uses. Where the quote falls is a planning check, not an appraisal and not a statement that the price is fair.",
+        "It compares the total you type with the installed estimate, materials plus labor, for the same project. Where the quote falls is a planning check, not an appraisal and not a statement that the price is fair.",
     },
     {
       question: "Is the quote I type saved or sent anywhere?",
       answer: "No. The check runs in your browser. The quote is not stored or sent to a server.",
     },
     {
-      question: "Does the materials subtotal include labor?",
+      question: "Does the installed estimate include labor?",
       answer:
-        "No. Labor stays in its own range, labeled as not included. If you say the quote covers materials and labor, or you do not say, the planning range used for the comparison adds that labor range to the materials subtotal. The materials figure itself does not change.",
+        "Yes. The installed estimate is materials plus labor. If you say the quote covers materials only, or labor only, the check uses that part. If you say the quote covers materials and labor, or you do not say, the comparison uses the installed estimate.",
     },
     {
       question: "Where do the comparison numbers come from?",
@@ -29,7 +29,7 @@ export function quoteCheckerFaqs(): FaqItem[] {
     {
       question: "Is this a material and labor cost calculator?",
       answer:
-        "It returns a materials subtotal and a separate labor range for the job you pick, then compares your quote to them. Labor is never folded into the materials figure.",
+        "It returns the installed estimate, materials plus labor, for the job you pick, then compares your quote to it.",
     },
     {
       question: "What should a building construction quotation include?",

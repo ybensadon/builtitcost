@@ -1,10 +1,10 @@
 export function locationMeta(city: string, state: string, multiplier: number): string {
   const factor = `${multiplier.toFixed(2)}×`
   const options = [
-    `Remodel materials lists for ${city}, ${state}, priced with a ${factor} regional factor. Waste is counted per line, and labor stays separate.`,
-    `Remodel materials lists for ${city}, ${state}, priced with a ${factor} regional factor. Waste is counted per line, and labor stays separate. Not a quote.`,
-    `Remodel materials lists for ${city}, ${state}, priced with a ${factor} regional factor. Waste is counted on every line, and the labor range stays separate.`,
-    `Itemized remodel materials lists for ${city}, ${state}, priced with a ${factor} regional factor. Waste is counted per line, and labor is separate.`,
+    `Installed remodel estimates for ${city}, ${state}, priced with a ${factor} regional factor. Materials plus labor. Planning estimate, not a quote.`,
+    `Installed remodel estimates for ${city}, ${state}, with a ${factor} regional factor. Compare materials and labor costs before you plan your own project.`,
+    `Installed remodel estimates for ${city}, ${state}. Materials plus labor, priced with a ${factor} regional factor. Planning estimate, not a quote.`,
+    `See installed remodel costs for ${city}, ${state}, with a ${factor} regional factor and materials plus labor. Planning estimate, not a quote.`,
   ]
   const fit = options.find((text) => text.length >= 140 && text.length <= 155)
   if (fit) return fit

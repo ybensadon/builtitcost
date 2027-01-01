@@ -167,7 +167,7 @@ export const plans: Record<ProjectType, ProjectPlan> = {
   },
   deck: {
     permits: [
-      { id: "deck-permit", title: "Deck permit", detail: "Most cities permit a new deck, especially if it is attached or more than a step off the ground. Take this materials list to the permit desk; do not treat it as the drawing." },
+      { id: "deck-permit", title: "Deck permit", detail: "Most cities permit a new deck, especially if it is attached or more than a step off the ground. Bring this installed plan to the permit desk; do not treat it as the drawing." },
       { id: "deck-hoa", title: "HOA or historic review", detail: "Height, color, and railing style are common review items and can outlast the lumber order." },
     ],
     tools: ["Tape measure", "String line", "Post-hole digger or auger", "Circular saw", "Speed square", "Level", "Impact driver", "Clamps"],
@@ -224,7 +224,7 @@ export const plans: Record<ProjectType, ProjectPlan> = {
     permits: [
       { id: "base-permit", title: "Finish permit", detail: "Finished basements are commonly permitted: egress, smoke alarms, ceiling height, and insulation all come up." },
       { id: "base-egress", title: "Egress", detail: "A bedroom down there usually needs a legal egress window. The optional line in the estimate is the window unit, not the well or the header." },
-      { id: "base-elec", title: "Electrical permit", detail: "The device and cable counts are a shopping list. The circuit design is an electrician's, or yours if you are qualified and the city allows it." },
+      { id: "base-elec", title: "Electrical permit", detail: "The device and cable counts are a planning list. The circuit design is an electrician's, or yours if you are qualified and the city allows it." },
     ],
     tools: ["Tape measure", "Framing nailer or screws", "Level", "Drywall tools", "Fish tape", "Miter saw", "Moisture meter", "Shop vacuum"],
     steps: [

@@ -63,7 +63,6 @@ export function ShoppingList({
         </div>
         <div className="mt-4 inline-flex rounded-full bg-sand p-1 text-[16px] font-semibold">
           <button type="button" onClick={() => onGroupBy("category")} className={`min-h-12 rounded-full px-3.5 py-2 ${groupBy === "category" ? "bg-white shadow-sm" : "text-ink-soft"}`}>Build steps</button>
-          <button type="button" onClick={() => onGroupBy("aisle")} className={`min-h-12 rounded-full px-3.5 py-2 ${groupBy === "aisle" ? "bg-white shadow-sm" : "text-ink-soft"}`}>Store aisles</button>
         </div>
         <Toggle on={showWaste} onClick={() => setShowWaste((value) => !value)} ariaLabel="Show the waste math on each line">Show waste</Toggle>
         <Toggle on={showOwned} onClick={onToggleOwned} ariaLabel="What I already own">Owned items</Toggle>
@@ -134,7 +133,7 @@ export function ShoppingList({
           <span className="mono text-right text-[14px] font-semibold">{formatMoney(laborLow)}–{formatMoney(laborHigh)}</span>
         </div>
         <div className="mt-4 grid grid-cols-[1fr_auto_auto] gap-2 text-[16px] font-semibold">
-          <button type="button" onClick={onPrint} className="min-h-[52px] rounded-full bg-brick py-3.5 text-white shadow-[inset_0_-3px_0_rgba(0,0,0,.2)]">Print list</button>
+          <button type="button" onClick={onPrint} className="min-h-[52px] rounded-full bg-brick py-3.5 text-white shadow-[inset_0_-3px_0_rgba(0,0,0,.2)]">Print plan</button>
           <button type="button" onClick={onCsv} className="min-h-[52px] rounded-full border border-line px-4 py-3.5">CSV</button>
           <button type="button" onClick={onShare} className="min-h-[52px] rounded-full border border-line px-4 py-3.5">Link</button>
         </div>

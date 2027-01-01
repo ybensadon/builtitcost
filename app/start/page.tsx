@@ -4,7 +4,7 @@ import { Wizard } from "@/components/wizard"
 
 export const metadata: Metadata = {
   title: "Start a project",
-  description: "Four questions: the project, the size, the city, and the finish. Then a shopping list. No account.",
+  description: "Four questions: the project, the size, the city, and the finish. Then your plan. No account.",
   alternates: { canonical: "/start" },
   robots: { index: false, follow: true },
 }

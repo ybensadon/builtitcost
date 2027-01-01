@@ -31,7 +31,7 @@ export default function MethodologyPage() {
         <header>
           <h1 className="text-4xl">How {SITE_NAME} estimates</h1>
           <p className="mt-3 text-lg leading-8 text-muted-foreground">
-            An estimate page is a materials list: measured quantities, a waste factor, packages rounded up, and a labor range that is never folded into the material total.
+            An estimate page shows the installed cost, materials plus labor, with measured quantities, a waste factor, and packages rounded up.
           </p>
         </header>
         <section className="grid gap-3 text-base leading-7">

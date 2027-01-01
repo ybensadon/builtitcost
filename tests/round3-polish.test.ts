@@ -11,10 +11,10 @@ const read = (p: string) => readFileSync(p, "utf8")
 
 // Visualizer follow-ups 5, 6 and 9 are left for #54; their tests live with that branch.
 describe("round 3 polish", () => {
-  it("1: the mobile summary value shrinks to 16 px at 359 px and below", () => {
+  it("1: the mobile summary value shrinks to 16 px at 360 px and below", () => {
     const out = renderToStaticMarkup(createElement(MobileSummaryBar, { label: "Your estimate", value: "$9,330 – $16,340", href: "#result", action: "See details ↓" }))
-    // max-[360px] matches widths up to and including 359 px.
-    expect(out).toContain("max-[360px]:text-[16px]")
+    // max-[361px] matches widths up to and including 360 px.
+    expect(out).toContain("max-[361px]:text-[16px]")
   })
   it("2: estimator pages use 20 px side padding up to 1024 px", () => {
     expect(read("components/estimator/estimator.css")).toContain("@media (max-width:1023px){.est{--pad:20px}}")

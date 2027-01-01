@@ -8,7 +8,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "fence-cost",
     guideTitle: "Wood fence material cost",
     guideDescription: "Picket counts, rails, posts, concrete, and a gate for a straight wood fence. Cedar and pressure-treated, 4 ft and 6 ft.",
-    lede: "Pickets, rails, posts, and the bags of concrete that actually go in the holes.",
+    lede: "Build a new fence, or compare wood, vinyl, and chain link.",
     blurb: "A straight run: boards, 8 ft bays, post holes, and one gate.",
     includes: ["Pickets at a real spacing", "2×4 rails per bay", "Posts every 8 ft", "Concrete per hole", "A walk gate, screws, and caps"],
     typical: [
@@ -34,7 +34,7 @@ export const extraProjects: ProjectMeta[] = [
     guideTitle: "Concrete slab cost",
     seoTitle: "Concrete slab cost: per square foot and by size",
     guideDescription: "A concrete slab costs $6–$12 per square foot installed, or $6–$8 at 4 inches (HomeGuide). Cost by size from 10×10 to 50×80, plus a materials list.",
-    lede: "Installed cost per square foot, by thickness and by size, then a materials list for a gazebo pad, shed base or pier footings.",
+    lede: "See what a concrete slab should cost, installed, by thickness and by size.",
     blurb: "A pad or a set of piers, with the base and the forms.",
     includes: ["Concrete by the inch of thickness", "4 inches of gravel", "Wire mesh and vapor barrier", "Form boards and stakes", "Piers, when that variant is selected"],
     typical: [
@@ -58,7 +58,7 @@ export const extraProjects: ProjectMeta[] = [
     guideTitle: "Paver patio cost per square foot",
     guideDescription:
       "Paver patio cost per square foot: published installed ranges of $10–$17 or $10–$30, plus the pavers, gravel base and sand a rectangular patio needs.",
-    lede: "Bundles of pavers, a gravel base, and the sand that locks the joints. Installed prices on the linked guide are $10–$17 or $10–$30 per square foot.",
+    lede: "See what a paver patio should cost, installed. Published ranges are $10–$17 or $10–$30 per square foot.",
     blurb: "Field pavers, base, bedding sand, and edge restraint.",
     includes: ["Pavers with waste", "4 or 6 inches of gravel", "1 inch of bedding sand", "Polymeric sand", "Edge restraint"],
     typical: [
@@ -76,7 +76,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "countertop-replacement-cost",
     guideTitle: "Countertop replacement material cost",
     guideDescription: "Laminate, butcher block, or quartz for a kitchen run, priced per square foot from the cabinet length. Quartz includes a fabrication allowance.",
-    lede: "The top only: laminate, butcher block, or quartz along the base cabinets.",
+    lede: "See what a countertop replacement should cost, and compare laminate, butcher block, and quartz.",
     blurb: "Square feet of top from the cabinet run, not a whole kitchen.",
     includes: ["Counter area from the base run", "An optional 18 sq ft island", "Sealant", "Oil, when the top is butcher block"],
     typical: [
@@ -98,7 +98,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "cabinet-refacing-cost",
     guideTitle: "Cabinet door and refacing material cost",
     guideDescription: "Replacement doors, drawer fronts, and hinges, or a reface with veneer on the existing boxes.",
-    lede: "New doors on the boxes you already have, or veneer plus doors if you are refacing.",
+    lede: "See what new cabinet doors or a reface should cost, without replacing the boxes.",
     blurb: "Doors, drawer fronts, hinges, and pulls. Boxes stay.",
     includes: ["Doors from the base and wall run", "Drawer fronts", "Hinge pairs", "Pulls", "Veneer, when refacing"],
     typical: [
@@ -119,7 +119,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "tile-backsplash-cost",
     guideTitle: "Tile backsplash material cost",
     guideDescription: "Tile, thinset, grout, and edge trim for an 18 inch backsplash or a full-height splash.",
-    lede: "Boxes of tile, a bag of thinset, and grout for the wall behind the counter.",
+    lede: "See what a tile backsplash should cost for the wall behind the counter.",
     blurb: "Backsplash tile along the cabinet run, plus mortar and grout.",
     includes: ["Tile with waste", "Thinset", "Grout", "Edge trim", "Sealer"],
     typical: [
@@ -140,7 +140,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "vanity-replacement-cost",
     guideTitle: "Bathroom vanity replacement cost",
     guideDescription: "A vanity, top, faucet, supply lines, and mirror. Single or double, without a full bathroom remodel.",
-    lede: "The cabinet, the top, and the faucet. The shower stays where it is.",
+    lede: "See what a vanity replacement should cost when the shower stays where it is.",
     blurb: "Vanity, top, faucet, supplies, and a mirror.",
     includes: ["Vanity cabinet", "Top", "Faucet", "Supply lines and trap", "Mirror and sealant"],
     typical: [
@@ -162,7 +162,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "deck-board-cost",
     guideTitle: "Deck board replacement material cost",
     guideDescription: "New deck boards, joist tape, and fasteners on an existing frame. Pressure-treated, cedar, or composite.",
-    lede: "Boards and fasteners for a deck whose joists are staying.",
+    lede: "See what replacing deck boards should cost when the frame is staying.",
     blurb: "Decking, joist tape, and screws or clips. No new frame.",
     includes: ["Boards with waste", "Joist tape", "Screws or hidden clips", "End-cut sealer"],
     typical: [
@@ -185,7 +185,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "gutter-cost",
     guideTitle: "Gutter material cost",
     guideDescription: "Gutter, downspouts, hangers, and elbows for both eaves of a simple house.",
-    lede: "Both eaves, the downspouts, and a hanger every two feet.",
+    lede: "See what gutter replacement should cost for both eaves of a simple house.",
     blurb: "Gutter length, outlets, hangers, and elbows.",
     includes: ["Gutter on both eaves", "Downspouts", "Hangers every 2 ft", "Elbows and end caps", "Sealant"],
     typical: [
@@ -207,7 +207,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "siding-cost",
     guideTitle: "Siding material cost",
     guideDescription: "Lap siding, housewrap, and trim from a house footprint and wall height. Vinyl or fiber cement.",
-    lede: "Wall area from the footprint, with doors and windows taken out.",
+    lede: "See what siding replacement should cost, and compare vinyl with fiber cement.",
     blurb: "Siding, housewrap, starter, and trim.",
     includes: ["Lap siding on the net wall", "Housewrap", "Starter and trim", "Nails"],
     typical: [
@@ -229,7 +229,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "window-replacement-cost",
     guideTitle: "Window replacement material cost",
     guideDescription: "Double-hung windows or patio doors from the length of the wall, plus low-expansion foam and drip cap.",
-    lede: "The units, the foam, and a drip cap. Not a whole-house energy model.",
+    lede: "See what window replacement should cost, and compare double-hung units with patio doors.",
     blurb: "Window or patio-door units, foam, and drip cap.",
     includes: ["Units from the wall length", "Low-expansion foam", "Drip cap"],
     typical: [
@@ -251,7 +251,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "driveway-cost",
     guideTitle: "Driveway material cost",
     guideDescription: "A concrete or asphalt driveway from length and width, with a gravel base.",
-    lede: "The rectangle you park on: concrete or asphalt, plus the gravel under it.",
+    lede: "See what a driveway should cost, and compare concrete with asphalt.",
     blurb: "Surface, gravel base, and edge forms.",
     includes: ["Concrete or asphalt", "Gravel base", "Forms or an edge", "Mesh, on concrete"],
     typical: [
@@ -293,7 +293,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "shed-cost",
     guideTitle: "Shed material cost",
     guideDescription: "Floor, walls, roof, and a door for a small shed on skids. The concrete pad is a separate estimate.",
-    lede: "Skids, a floor, studs, siding, a simple roof, and a door.",
+    lede: "See what a shed should cost, and compare a kit with a stick-built shed.",
     blurb: "A wood shed on skids. Pour the pad as its own project.",
     includes: ["Skids and floor joists", "Floor sheathing", "Studs and plates", "T1-11 siding", "Roof sheathing, shingles, and a door"],
     typical: [
@@ -311,7 +311,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "closet-system-cost",
     guideTitle: "Closet system material cost",
     guideDescription: "Rods, shelves, brackets, and a drawer for a reach-in or a walk-in closet.",
-    lede: "Rod, shelves, and brackets sized to the closet you measured.",
+    lede: "See what a closet system should cost for a reach-in or a walk-in.",
     blurb: "Rods, shelves, brackets, a drawer, and paint.",
     includes: ["Closet rod", "Shelves", "Brackets", "A drawer stack on walk-ins", "Paint for the walls"],
     typical: [
@@ -334,7 +334,7 @@ export const extraProjects: ProjectMeta[] = [
     seoTitle: "Laundry room renovation and remodel cost",
     linkLabel: "Laundry room renovation cost",
     guideDescription: "A laundry room remodel runs $1,500–$5,000 for a minor refresh and $5,000–$15,000 on average (HomeGuide). Ranges by size, upgrade costs, and materials list.",
-    lede: "Published ranges by scope and room size, what each upgrade adds, and a materials list for a basic refresh.",
+    lede: "See what a laundry room refresh should cost, with published ranges by scope and room size.",
     blurb: "Sink, faucet, base cabinets, floor, and paint.",
     includes: ["Utility sink and faucet", "Supply lines", "A short base cabinet run", "Floor and underlayment", "Paint and baseboard"],
     typical: [
@@ -351,7 +351,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "home-office-cost",
     guideTitle: "Home office material cost",
     guideDescription: "Flooring, paint, and a wall-mounted desktop for a spare room turned into an office.",
-    lede: "A floor, paint, and a desktop on brackets. Not a full addition.",
+    lede: "See what turning a spare room into an office should cost. Not a full addition.",
     blurb: "Floor, paint, baseboard, and a butcher-block desktop.",
     includes: ["Floating floor and underlayment", "Baseboard", "Wall paint and primer", "A butcher-block desktop", "Desk brackets"],
     typical: [
@@ -368,7 +368,7 @@ export const extraProjects: ProjectMeta[] = [
     guideSlug: "room-addition-cost",
     guideTitle: "Room addition material cost",
     guideDescription: "Framing, sheathing, siding, windows, a simple roof, insulation, drywall, and a floor for a rectangular room addition.",
-    lede: "A rectangular room: frame, skin, roof, and a basic interior. A planning list, not a stamped plan.",
+    lede: "See what a room addition should cost. A planning estimate, not a stamped plan.",
     blurb: "Framing, sheathing, siding, openings, roof, insulation, drywall, and a floor.",
     includes: ["Studs and plates", "Sheathing and housewrap", "Siding", "Windows and a door", "Roof, insulation, drywall, and flooring"],
     typical: [
