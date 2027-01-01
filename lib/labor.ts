@@ -185,6 +185,12 @@ export function formatInstalledRange(materialTotal: number, laborLow: number, la
   return `${formatMoney(band.low)}–${formatMoney(band.high)}`
 }
 
+/** Whole-dollar installed range, using the same Math.round the rest of the site uses for whole dollars. */
+export function formatInstalledRangeWhole(materialTotal: number, laborLow: number, laborHigh: number): string {
+  const band = installedBand(materialTotal, laborLow, laborHigh)
+  return `${formatMoney(Math.round(band.low), 0)}–${formatMoney(Math.round(band.high), 0)}`
+}
+
 export function installedCaption(type: ProjectType): string {
   if (laborIsUncited(type)) return "Planning estimate, not a quote"
   return "Materials plus labor. Planning estimate, not a quote"

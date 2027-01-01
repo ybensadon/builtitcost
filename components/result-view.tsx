@@ -19,7 +19,7 @@ import { MobileSummaryBar } from "@/components/mobile-summary-bar"
 import { estimateToCsv } from "@/lib/csv"
 import { computeEstimate } from "@/lib/estimate"
 import { formatMoney } from "@/lib/format"
-import { formatInstalledRange, installedCaption } from "@/lib/labor"
+import { formatInstalledRange, formatInstalledRangeWhole, installedCaption } from "@/lib/labor"
 import { adjustedTotal } from "@/lib/owned-qty"
 import { workspaceHref } from "@/lib/planning"
 import { shortHeadline } from "@/lib/size-label"
@@ -280,7 +280,7 @@ export function ResultView({
         </div>
       </div>
 
-      <MobileSummaryBar label="Installed cost" value={formatInstalledRange(materialsTotal, estimate.laborLow, estimate.laborHigh)} href="#shopping-list" action="See materials" testId="list-mobile-bar" />
+      <MobileSummaryBar label="Installed cost" value={formatInstalledRangeWhole(materialsTotal, estimate.laborLow, estimate.laborHigh)} href="#shopping-list" action="Materials" testId="list-mobile-bar" />
       <SharePanel input={input} name={headline} materialTotal={estimate.materialTotal} open={shareOpen} onClose={() => setShareOpen(false)} />
     </div>
   )
