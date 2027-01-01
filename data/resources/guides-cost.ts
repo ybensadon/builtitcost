@@ -598,7 +598,7 @@ export const costGuides: GuideDef[] = [
         ],
       },
       { type: "p", text: "The estimator's ready-mix prices are higher than HomeGuide's published range, so get a local supplier price before ordering. Compare bags and ready-mix on [[guide:bags-vs-ready-mix|bagged concrete versus ready-mix]]." },
-      { type: "p", text: "To price your own slab: [[hub:concrete-slab-cost|Load into estimator & adjust for my ZIP]]. If a contractor has already sent a price, enter it in the [[tool:quote-checker|contractor quote checker]]." },
+      { type: "p", text: "To price your own slab: [[hub:concrete-slab-cost|Price mine]]. If a contractor has already sent a price, enter it in the [[tool:quote-checker|contractor quote checker]]." },
       { type: "h2", text: "HomeGuide's example pours are 6 inches thick" },
       { type: "p", text: "HomeGuide's own project table lists a 10×10 shed at 1.85 yards and $320 for concrete plus delivery, a 12×12 patio at 2.66 yards and $460, and a 20×24 driveway at 8.88 yards and $1,060. Each is a 6 inch pour (1.85 × 27 ÷ 100 = 0.50 feet). Use the table above if your slab is 4 inches thick. HomeGuide also notes that a second pour can leave a cold joint. [[homeguide-concrete]]" },
       { type: "h2", text: "Delivered concrete versus installed flatwork" },
@@ -2032,8 +2032,8 @@ export const costGuides: GuideDef[] = [
   {
     slug: "bathroom-remodel-cost-breakdown",
     title: "Bathroom remodel cost breakdown by scope",
-    description: "Bathroom remodel cost by scope from HomeGuide, Angi, and Cost vs. Value, with line items, a 72 sq ft materials list, and what each scope includes.",
-    dek: "A bathroom remodel can mean $3,000 or $80,000 depending on whose scale you read. This page puts three scopes side by side, prices the line items, and shows a materials list for a full bath, so you can tell which job a quote describes.",
+    description: "Bathroom remodel cost by scope from HomeGuide, Angi, and Cost vs. Value, with line items, a 72 sq ft installed plan, and what each scope includes.",
+    dek: "A bathroom remodel can mean $3,000 or $80,000 depending on whose scale you read. This page puts three scopes side by side, prices the line items, and shows an installed plan for a full bath, so you can tell which job a quote describes.",
     updated: "December 6, 2026",
     projectTypes: ["bathroom", "vanity"],
     toolSlugs: ["tile-flooring-calculator", "paint-calculator"],
@@ -2241,8 +2241,8 @@ export const costGuides: GuideDef[] = [
         ],
       },
       { type: "p", text: "Source for each column: HomeGuide, June 20, 2025, and Angi, October 27, 2026. Angi says changing the floor plan adds about $5,000 for plumbing and electrical modifications. [[homeguide-bathroom]] [[angi-bathroom]]" },
-      { type: "h2", text: "A materials list for a 72 square foot bath" },
-      { type: "p", text: "BuildItCost’s bathroom estimate for a full bath of 72 square feet, with a tub and shower surround, is a materials list, not a remodel price. It counts floor and wet-wall tile, cement board, waterproofing, thinset, grout, silicone, a vanity, top, faucet, toilet, shower valve and trim, a door or curtain, a mirror, a fan, accessories, paint for the dry wall, and baseboard, with waste included. The list is on [[hub:bathroom-remodel-cost]]. Prices are from the BuildItCost price file, and quantities come from the tool at the dimensions shown." },
+      { type: "h2", text: "A 72 square foot bath, installed" },
+      { type: "p", text: "BuildItCost’s bathroom estimate for a full bath of 72 square feet, with a tub and shower surround, shows the installed cost, materials plus labor. At national mid-range prices the installed total is $16,713.40–$23,913.40. Materials alone are $5,193.40. It itemizes floor and wet-wall tile, cement board, waterproofing, thinset, grout, silicone, a vanity, top, faucet, toilet, shower valve and trim, a door or curtain, a mirror, a fan, accessories, paint for the dry wall, and baseboard, with waste included. The plan is on [[hub:bathroom-remodel-cost]]. Prices are from the BuildItCost price file, and quantities come from the tool at the dimensions shown." },
       {
         type: "table",
         caption: "BuildItCost materials estimate, full bath, 72 sq ft (as of December 6, 2026)",
@@ -2328,8 +2328,8 @@ export const costGuides: GuideDef[] = [
   {
     slug: "kitchen-remodel-cost-breakdown",
     title: "Kitchen remodel cost breakdown by scope and line item",
-    description: "Kitchen remodel cost by scope from HomeGuide, Angi, and Cost vs. Value, with budget shares, line items, and a materials list for a 168 sq ft kitchen.",
-    dek: "Two cost sites and the resale report price a kitchen remodel at very different scales, and each describes a different job. This page lines up the scopes, shows where the money goes, prices the line items, and lists the materials for a 168 square foot kitchen.",
+    description: "Kitchen remodel cost by scope from HomeGuide, Angi, and Cost vs. Value, with budget shares, line items, and an installed plan for a 168 sq ft kitchen.",
+    dek: "Two cost sites and the resale report price a kitchen remodel at very different scales, and each describes a different job. This page lines up the scopes, shows where the money goes, prices the line items, and shows an installed plan for a 168 square foot kitchen.",
     updated: "December 6, 2026",
     projectTypes: ["kitchen", "cabinets", "counters"],
     toolSlugs: ["kitchen-remodel-cost-calculator", "countertop-calculator", "tile-flooring-calculator", "paint-calculator"],
@@ -2566,8 +2566,8 @@ export const costGuides: GuideDef[] = [
           "Timing: Angi says custom cabinets can take 6 to 8 weeks to build, and that sequencing the trades, such as counters before appliances, can force rush scheduling. [[angi-kitchen]]",
         ],
       },
-      { type: "h2", text: "A materials list for a 168 square foot kitchen" },
-      { type: "p", text: "BuildItCost’s kitchen estimate for a typical 168 square foot kitchen is a materials list: base and wall cabinets, pulls, countertop, backsplash tile and setting materials, flooring and underlayment, an undermount sink, a faucet, supply lines and trap, and paint, with waste included. The list is on [[hub:kitchen-remodel-cost]]. Prices are from the BuildItCost price file, and quantities come from the tool at the dimensions shown." },
+      { type: "h2", text: "A 168 square foot kitchen, installed" },
+      { type: "p", text: "BuildItCost’s kitchen estimate for a typical 168 square foot kitchen shows the installed cost, materials plus labor. At national mid-range prices the installed total is $41,678.21–$51,758.21. Materials alone are $20,678.21. It itemizes base and wall cabinets, pulls, countertop, backsplash tile and setting materials, flooring and underlayment, an undermount sink, a faucet, supply lines and trap, and paint, with waste included. The plan is on [[hub:kitchen-remodel-cost]]. Prices are from the BuildItCost price file, and quantities come from the tool at the dimensions shown." },
       {
         type: "table",
         caption: "BuildItCost materials estimate, typical kitchen, 168 sq ft, by group (midrange quantities and prices in the labels; as of December 6, 2026)",
@@ -3136,7 +3136,7 @@ export const costGuides: GuideDef[] = [
     slug: "roof-replacement-cost-2000-sq-ft",
     title: "2,000 sq ft roof replacement cost",
     description: "Sample job: a 2,000 sq ft architectural shingle roof replacement, line by line, with materials, labor split, tear-off, decking, and extras quotes omit.",
-    dek: "One realistic roof, priced line by line: 2,000 sq ft of roof surface, a simple gable at 6/12, architectural shingles, and one old layer torn off. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+    dek: "One realistic roof, priced line by line: 2,000 sq ft of roof surface, a simple gable at 6/12, architectural shingles, and one old layer torn off. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
     updated: "December 22, 2026",
     projectTypes: [
       "roofing"

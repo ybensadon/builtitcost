@@ -312,7 +312,7 @@ function finishSentence(input: EstimateInput): string {
 
 function excludedSentence(input: EstimateInput): string {
   const common =
-    "Sales tax, delivery, demolition, permits, and installation are not in the material subtotal. Prices are approximate averages from the BuildItCost price file, not a supplier quote."
+    "Sales tax, delivery, demolition, and permits are not included in the installed estimate. Prices are approximate averages from the BuildItCost price file, not a supplier quote."
   const extra = extraExcluded(input)
   if (extra) return `${common} ${extra}`
   if (input.projectType === "roofing") {

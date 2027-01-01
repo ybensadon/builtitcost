@@ -695,7 +695,7 @@ export function Estimator({ catalog, states, initial, initialResult, children, a
                           key={result.low + "-" + result.high}
                           mode="compact"
                           materialsSubtotal={Math.round((result.low + result.high) / 2 / 10) * 10}
-                          costHint={"Starts at the middle of your installed estimate (" + moneyRange(result.low, result.high) + "). Change it if you want a different amount."}
+                          costHint={"Project cost starts as the mid-range installed estimate, materials plus labor (" + moneyRange(result.low, result.high) + "). Change it if you want a different amount."}
                         />
                       </div>
                     </details>

@@ -13,7 +13,7 @@ import { visualizerEnabled } from "@/lib/visualizer/config"
 import { PhotoCredit, UnsplashPhoto } from "@/components/unsplash-photo"
 import { computeEstimate, createInput } from "@/lib/estimate"
 import { homeFaqs } from "@/lib/home-faq"
-import { formatMoney, formatQty } from "@/lib/format"
+import { formatMoney } from "@/lib/format"
 import { formatInstalledRange, installedCaption } from "@/lib/labor"
 import { getEstimate } from "@/lib/estimates-store"
 import { planningPlaces, startInput, typicalSizeRow } from "@/lib/planning"
@@ -57,8 +57,8 @@ export default async function HomePage() {
   const places = planningPlaces()
   const shed = computeEstimate(createInput("shed", {
     useSketch: false,
-    lengthFt: 8,
-    widthFt: 12,
+    lengthFt: 12,
+    widthFt: 16,
     tier: "midrange",
     regionId: places.find((place) => place.city === "Missoula")?.regionId ?? "national",
     city: "Missoula",
@@ -96,27 +96,30 @@ export default async function HomePage() {
               <div className="relative aspect-[5/6] max-h-[640px] w-full overflow-hidden rounded-[1.75rem] shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)] lg:aspect-[4/5]">
                 <UnsplashPhoto photo={unsplashPhotos.shed2} width={1100} height={1300} className="size-full object-cover" linked corner="start" alt="A small blue backyard shed" />
               </div>
-              <div className="absolute -left-2 bottom-8 w-[min(320px,calc(100%-8px))] -rotate-2 lg:-left-10 lg:w-[390px]">
+              <div className="absolute -left-2 bottom-8 w-[min(340px,calc(100%-8px))] -rotate-2 lg:-left-10 lg:w-[420px]">
                 <div className="receipt mt-[9px] rounded-b-md px-5 pt-5 pb-4 shadow-[0_24px_48px_-18px_rgba(35,26,20,.35)]">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-3">
                     <div className="font-display text-[15px] font-bold">Your options</div>
-                    <span className="mono text-[11px] text-ink-mute">8×12 ft shed</span>
+                    <span className="mono text-[11px] text-ink-mute">12×16 ft shed</span>
                   </div>
                   <ul className="mt-3 space-y-2 text-[13.5px]">
-                    {shed.lines.slice(0, 4).map((line) => (
-                      <li key={line.id} className="flex items-baseline gap-2">
-                        <span className="min-w-0 leading-snug">{line.name.replace(/,.*$/, "")}</span>
-                        <span className="leader" />
-                        <span className="mono shrink-0 text-[12px] whitespace-nowrap text-ink-soft">{line.packages ? `${line.packages} ${line.packageLabel}` : `${formatQty(line.billedQuantity)} ${line.unit === "lin ft" ? "lin. ft" : line.unit}`}</span>
-                      </li>
-                    ))}
+                    <li>
+                      <div className="leading-snug">Prefab, installed</div>
+                      <div className="mono text-[12px] text-ink-soft">$1,900–$5,800 · HomeGuide</div>
+                    </li>
+                    <li>
+                      <div className="leading-snug">Custom-built</div>
+                      <div className="mono text-[12px] text-ink-soft">$4,800–$28,800 · HomeGuide</div>
+                    </li>
+                    <li>
+                      <div className="leading-snug">Stick-built plan, Missoula</div>
+                      <div className="mono text-[12px] whitespace-nowrap text-ink-soft">{formatInstalledRange(shed.materialTotal, shed.laborLow, shed.laborHigh)}</div>
+                    </li>
                   </ul>
-                  <div className="mt-3 flex items-end justify-between border-t border-dashed border-line pt-3">
-                    <div>
-                      <div className="text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">Installed</div>
-                      <div className="mono font-display text-[20px] leading-none font-extrabold whitespace-nowrap">{formatInstalledRange(shed.materialTotal, shed.laborLow, shed.laborHigh)}</div>
-                    </div>
-                    <div className="text-right text-[11px] leading-snug text-ink-mute">Missoula, MT<br />{installedCaption("shed")}</div>
+                  <div className="mt-3 border-t border-dashed border-line pt-3">
+                    <div className="text-[11px] font-semibold tracking-[.08em] text-ink-mute uppercase">Installed</div>
+                    <div className="mono font-display text-[20px] leading-none font-extrabold">{formatInstalledRange(shed.materialTotal, shed.laborLow, shed.laborHigh)}</div>
+                    <div className="mt-1 text-[11px] leading-snug text-ink-mute">HomeGuide, Aug 22, 2025. Stick-built plan is Missoula. {installedCaption("shed")}.</div>
                   </div>
                 </div>
               </div>

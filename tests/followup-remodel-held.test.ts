@@ -199,8 +199,8 @@ describe("remodel wording", () => {
 
   it("renames the estimates H1 and leaves the skipped pages and laundry H2s", () => {
     const estimates = read("app/estimates/page.tsx")
-    expect(estimates).toContain('title: "Remodel estimate library"')
-    expect(estimates).toContain(">Remodel estimate library</h1>")
+    expect(estimates).toContain('title: "Sample estimates"')
+    expect(estimates).toContain(">Sample estimates</h1>")
     expect(estimates).not.toContain(">Estimate library</h1>")
 
     expect(projectMeta("office").guideTitle).toBe("Home office material cost")

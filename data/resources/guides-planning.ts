@@ -27,7 +27,7 @@ export const planningGuides: GuideDef[] = [
     blocks: [
       { type: "h2", text: "Start with the run, not the catalog" },
       { type: "p", text: "Stretch a tape along the line you will actually build, including the returns. The calculator turns that length into bays. Eight feet is the spacing the fence materials list uses, because an 8 foot rail covers one bay. Shorter spacing adds posts and concrete and does not change the picket math, which follows the boards, not the posts. [[homeguide-fence]]" },
-      { type: "h2", text: "Privacy and picket are different shopping lists" },
+      { type: "h2", text: "Privacy and picket are different plans" },
       { type: "ul", items: [
         "Privacy: three rails per bay, boards touching at a 5.5 inch face, two 80 lb bags allowed per post.",
         "Picket: two rails, a 2 inch gap, one bag per post.",

@@ -9,7 +9,7 @@ import type { Block, Faq, GuideDef } from "@/data/resources/types"
 const UPDATED = "December 30, 2026"
 const FILE = "BuildItCost price file, November 2026, national"
 const NOTE_FILE =
-  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor and materials shares, and the estimator totals, is a planning estimate, not a quote."
+  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including every material line, the labor range, the labor and materials shares, and the estimator totals, is a planning estimate, not a quote."
 
 const money = (n: number) =>
   "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
@@ -121,8 +121,8 @@ const carpet = sampleJob({
   slug: "cost-to-carpet-a-12x12-room",
   title: "Cost to carpet a 12x12 room",
   description:
-    "Sample job: carpet for a 12x12 bedroom, 144 sq ft, with the materials list, labor split, price drivers, and extras contractor quotes leave out.",
-  dek: "One bedroom, priced line by line: a 12×12 ft room, 144 sq ft, with carpet, pad, transitions, and baseboard. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+    "Sample job: carpet for a 12x12 bedroom, 144 sq ft, with every material line, labor split, price drivers, and extras contractor quotes leave out.",
+  dek: "One bedroom, priced line by line: a 12×12 ft room, 144 sq ft, with carpet, pad, transitions, and baseboard. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["flooring"],
   toolSlugs: ["tile-flooring-calculator"],
   related: ["lvp-vs-laminate-vs-hardwood", "1000-sq-ft-lvp-flooring-cost", "what-to-look-for-in-a-flooring-quote", "how-to-read-a-quote"],
@@ -376,8 +376,8 @@ const gutters = sampleJob({
   slug: "gutter-cost-2000-sq-ft-house",
   title: "Gutter cost for a 2000 sq ft house",
   description:
-    "Sample job: about 180 linear ft of aluminum gutters on a 2,000 sq ft house, with the materials list, labor split, and extras quotes leave out.",
-  dek: "One ranch, priced line by line: about 180 linear ft of 5-inch aluminum gutter on a 2,000 sq ft single-story house, with downspouts, hangers, and elbows. The materials list, the labor split, the price drivers, and the extras quotes often leave out.",
+    "Sample job: about 180 linear ft of aluminum gutters on a 2,000 sq ft house, with every material line, labor split, and extras quotes leave out.",
+  dek: "One ranch, priced line by line: about 180 linear ft of 5-inch aluminum gutter on a 2,000 sq ft single-story house, with downspouts, hangers, and elbows. Every material line, the labor split, the price drivers, and the extras quotes often leave out.",
   projectTypes: ["gutters"],
   toolSlugs: ["roofing-calculator"],
   related: ["roof-replacement-cost-2000-sq-ft", "how-to-read-a-quote", "permit-basics"],
@@ -608,7 +608,7 @@ const garage = sampleJob({
   slug: "24x24-garage-cost",
   title: "24x24 garage cost",
   description:
-    "Sample job: a 24x24 detached garage, 576 sq ft, with published ranges, the slab materials list, price drivers, and extras contractor quotes leave out.",
+    "Sample job: a 24x24 detached garage, 576 sq ft, with published ranges, the slab plan, price drivers, and extras contractor quotes leave out.",
   dek: "One 2-car garage, priced from published ranges and a slab list: a 24×24 ft detached garage, 576 sq ft. HomeGuide's installed range, the lines that move the price, and the extras quotes often leave out. The Price mine button opens the 24×24 slab estimator, because BuildItCost has no garage estimator.",
   projectTypes: ["concrete", "shed"],
   toolSlugs: ["concrete-slab", "lumber-calculator"],
@@ -991,8 +991,8 @@ const addition = sampleJob({
   slug: "12x12-room-addition-cost",
   title: "12x12 room addition cost",
   description:
-    "Sample job: a 12x12 room addition, 144 sq ft, with the materials list, labor split, price drivers, and the extras contractor quotes leave out.",
-  dek: "One bump-out, priced line by line: a 12×12 ft single-story room, 144 sq ft, with framing, roof, a window, drywall, and a floor. The materials list, the labor split, the price drivers, and the extras quotes often leave out.",
+    "Sample job: a 12x12 room addition, 144 sq ft, with every material line, labor split, price drivers, and the extras contractor quotes leave out.",
+  dek: "One bump-out, priced line by line: a 12×12 ft single-story room, 144 sq ft, with framing, roof, a window, drywall, and a floor. Every material line, the labor split, the price drivers, and the extras quotes often leave out.",
   projectTypes: ["addition"],
   toolSlugs: ["lumber-calculator", "drywall-calculator"],
   related: ["permit-basics", "cost-to-drywall-a-12x12-room", "how-to-read-a-quote"],
@@ -1109,8 +1109,8 @@ const tile = sampleJob({
   slug: "500-sq-ft-tile-floor-cost",
   title: "500 sq ft tile floor cost",
   description:
-    "Sample job: 500 sq ft of ceramic floor tile, with the materials list, installed range, price drivers, and the extras contractor quotes leave out.",
-  dek: "One floor, priced line by line: 500 sq ft of ceramic tile for a kitchen and hall, with thinset, grout, and trim. The materials list, the installed range, the price drivers, and the extras quotes often leave out.",
+    "Sample job: 500 sq ft of ceramic floor tile, with every material line, installed range, price drivers, and the extras contractor quotes leave out.",
+  dek: "One floor, priced line by line: 500 sq ft of ceramic tile for a kitchen and hall, with thinset, grout, and trim. Every material line, the installed range, the price drivers, and the extras quotes often leave out.",
   projectTypes: ["flooring"],
   toolSlugs: ["tile-flooring-calculator"],
   related: ["lvp-vs-laminate-vs-hardwood", "1000-sq-ft-lvp-flooring-cost", "what-to-look-for-in-a-flooring-quote"],

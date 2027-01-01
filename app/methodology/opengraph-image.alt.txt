@@ -1,1 +1,1 @@
-How BuildItCost estimates. How a measurement becomes a material list.
+How BuildItCost estimates. Installed cost, materials plus labor, from a measurement.

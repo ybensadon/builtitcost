@@ -63,7 +63,6 @@ export function ShoppingList({
         </div>
         <div className="mt-4 inline-flex rounded-full bg-sand p-1 text-[16px] font-semibold">
           <button type="button" onClick={() => onGroupBy("category")} className={`min-h-12 rounded-full px-3.5 py-2 ${groupBy === "category" ? "bg-white shadow-sm" : "text-ink-soft"}`}>Build steps</button>
-          <button type="button" onClick={() => onGroupBy("aisle")} className={`min-h-12 rounded-full px-3.5 py-2 ${groupBy === "aisle" ? "bg-white shadow-sm" : "text-ink-soft"}`}>Store aisles</button>
         </div>
         <Toggle on={showWaste} onClick={() => setShowWaste((value) => !value)} ariaLabel="Show the waste math on each line">Show waste</Toggle>
         <Toggle on={showOwned} onClick={onToggleOwned} ariaLabel="What I already own">Owned items</Toggle>

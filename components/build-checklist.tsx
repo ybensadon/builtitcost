@@ -19,6 +19,7 @@ export function BuildChecklist({
   useEffect(() => {
     try {
       const raw = localStorage.getItem(`builditcost.steps.${storageKey}`)
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restore device-only checklist ticks after mount
       if (raw) setDone(JSON.parse(raw) as Record<string, boolean>)
     } catch {
       setDone({})

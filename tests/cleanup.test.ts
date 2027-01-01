@@ -13,9 +13,12 @@ describe("CLEANUP 2: header nav", () => {
     expect(NAV_LINKS.map((link) => link.label)).toEqual(["Projects", "Options", "Quotes", "Guides"])
     expect(NAV_LINKS.find((link) => link.label === "Projects")?.href).toBe("/estimate")
   })
-  it("shows one CTA, hidden where an estimator is already on screen", () => {
+  it("shows one CTA, including on estimator cost pages", () => {
     expect(showHeaderCta("/")).toBe(true)
     expect(showHeaderCta("/guides")).toBe(true)
+    expect(showHeaderCta("/roofing-cost")).toBe(true)
+    expect(showHeaderCta("/flooring-cost")).toBe(true)
+    expect(showHeaderCta("/interior-painting-cost")).toBe(true)
     for (const path of ESTIMATOR_PAGE_PATHS) expect(showHeaderCta(path)).toBe(false)
     const nav = read("components/site-nav.tsx")
     expect(nav).toContain("See options")
@@ -78,7 +81,9 @@ describe("CLEANUP 1, 11, 14, 15, 16: grid, footer, buttons, bars, spacing", () =
   it("the /list page uses the shared mobile summary bar", () => {
     const src = read("components/result-view.tsx")
     expect(src).toContain("<MobileSummaryBar")
-    expect(src).toContain("Compare quality levels")
+    expect(src).toContain("Quality levels")
+    expect(src).toContain("Sketch & 3D")
+    expect(src).toContain("Tools & permits")
     expect(src).toContain("Estimated installed cost")
   })
   it("financing is a collapsed panel below the guide content", () => {

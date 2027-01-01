@@ -255,7 +255,6 @@ describe("helpers and parameters", () => {
   })
 
   it("cost pages stay static: the server never reads searchParams, so no URL size is rendered on the server", async () => {
-    const fs = await import("node:fs")
     for (const dir of ["roofing-cost", "interior-painting-cost", "flooring-cost"]) {
       expect(readFileSync("app/" + dir + "/page.tsx", "utf8"), dir).not.toContain("searchParams")
     }

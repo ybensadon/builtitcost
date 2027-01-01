@@ -28,8 +28,8 @@ export const MOBILE_SECONDARY_LINKS = [
   { href: "/my-projects", label: "My projects" },
 ]
 
-/** Pages where an estimator is already on screen, so the header CTA is hidden. */
-export const ESTIMATOR_PAGE_PATHS: readonly string[] = ["/roofing-cost", "/interior-painting-cost", "/flooring-cost"]
+/** Header CTA stays visible on every page, including estimator cost pages. */
+export const ESTIMATOR_PAGE_PATHS: readonly string[] = []
 
 export function showHeaderCta(pathname: string | null): boolean {
   return !ESTIMATOR_PAGE_PATHS.includes(pathname ?? "")

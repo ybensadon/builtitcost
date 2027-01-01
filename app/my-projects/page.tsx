@@ -10,6 +10,8 @@ import { listHref, readSavedProjects, removeSavedProject, type SavedProject } fr
 export default function MyProjectsPage() {
   const [projects, setProjects] = useState<SavedProject[]>([])
   useEffect(() => {
+    // Saved projects live in localStorage, which is unavailable during the server render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate device-only saved projects after mount
     setProjects(readSavedProjects())
   }, [])
   return (

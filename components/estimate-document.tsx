@@ -200,10 +200,8 @@ export function EstimateDocument({
 
       <FinancingCalculator
         mode="compact"
-        materialsSubtotal={materialTotal}
-        laborLow={laborLow}
-        laborHigh={laborHigh}
-        costHint="Starts as this estimate’s material subtotal. Change it if you want a different amount."
+        materialsSubtotal={materialTotal + (laborLow + laborHigh) / 2}
+        costHint="Project cost starts as the mid-range installed estimate, materials plus labor. Change it if you want a different amount."
       />
       <RemodelRoiPanel
         projectType={input.projectType}

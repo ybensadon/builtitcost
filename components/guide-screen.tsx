@@ -173,7 +173,7 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
           <section>
             <h2 className="text-2xl">Typical installed ranges</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              National average from the price file dated {PRICE_AS_OF}, for a single rectangle with standard openings. Each figure is materials plus labor. {installedCaption(type)}. Your sketch, tier, and region will move these numbers.
+              National average from the price file dated {PRICE_AS_OF}, for a single rectangle with standard openings. Each figure is materials plus labor. Planning estimate, not a quote. Your sketch, tier, and region will move these numbers.
             </p>
             {/* CLEANUP item 12: stacked cards below 640 px, a scrolling table with an edge fade above. */}
             <ul className="mt-4 grid gap-3 sm:hidden" data-testid="ranges-cards">
@@ -243,10 +243,8 @@ export async function GuideScreen({ type }: { type: ProjectType }) {
             <div className="mt-4">
               <FinancingCalculator
                 mode="compact"
-                materialsSubtotal={sampleEstimate.materialTotal}
-                laborLow={sampleEstimate.laborLow}
-                laborHigh={sampleEstimate.laborHigh}
-                costHint={`Starts as the mid-range material subtotal for ${sampleSize.label}, at national prices. Change it if you want a different amount.`}
+                materialsSubtotal={sampleEstimate.materialTotal + (sampleEstimate.laborLow + sampleEstimate.laborHigh) / 2}
+                costHint={`Project cost starts as the mid-range installed estimate, materials plus labor, for ${sampleSize.label}, at national prices. Change it if you want a different amount.`}
               />
             </div>
           </details>

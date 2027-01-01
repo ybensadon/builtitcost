@@ -69,16 +69,13 @@ export default async function EstimatePage(props: { params: Promise<{ slug: stri
     )
   }
   if (!estimate || estimate.unpublishedAt) notFound()
+  let view: Awaited<ReturnType<typeof EstimateView>> | null = null
   try {
-    const view = await EstimateView(estimate)
-    return (
-      <>
-        <SiteHeader />
-        {view}
-        <SiteFooter leaveBarRoom />
-      </>
-    )
+    view = await EstimateView(estimate)
   } catch {
+    view = null
+  }
+  if (!view) {
     return (
       <>
         <SiteHeader />
@@ -87,6 +84,13 @@ export default async function EstimatePage(props: { params: Promise<{ slug: stri
       </>
     )
   }
+  return (
+    <>
+      <SiteHeader />
+      {view}
+      <SiteFooter leaveBarRoom />
+    </>
+  )
 }
 
 async function EstimateView(estimate: NonNullable<Awaited<ReturnType<typeof getEstimate>>>) {

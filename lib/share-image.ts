@@ -1,6 +1,6 @@
 /** Alt for the site-wide share image at app/opengraph-image.png. */
 export const SHARE_IMAGE_ALT =
-  "BuildItCost: Count all costs before you spend a dime. Pick a project, then enter the size and your ZIP to see materials plus labor adjusted to your area, with a shopping list that already counts the waste."
+  "BuildItCost: Measure twice. Spend once. Unbiased, pro-level planning so your project fits your needs and your budget."
 
 /**
  * Default Open Graph / Twitter image for pages that set `openGraph` without
@@ -42,7 +42,7 @@ export const estimatesShareImages = [
     url: "/estimates/opengraph-image.png",
     width: 1200,
     height: 630,
-    alt: "BuildItCost estimate library. A material list with the waste already counted.",
+    alt: "BuildItCost sample estimates. Sample project plans. Compare materials and labor costs before you plan your own.",
   },
 ]
 
@@ -52,6 +52,6 @@ export const methodologyShareImages = [
     url: "/methodology/opengraph-image.png",
     width: 1200,
     height: 630,
-    alt: "How BuildItCost estimates. How a measurement becomes a material list.",
+    alt: "How BuildItCost estimates. Installed cost, materials plus labor, from a measurement.",
   },
 ]

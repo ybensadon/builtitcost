@@ -197,7 +197,7 @@ export const whatToLookForInARetainingWallQuote: GuideDef = {
     },
     {
       "type": "p",
-      "text": "To price your own wall: [[hub:retaining-wall-cost|Load into estimator & adjust for my ZIP]]."
+      "text": "To price your own wall: [[hub:retaining-wall-cost|Price mine]]."
     },
     {
       "type": "h2",

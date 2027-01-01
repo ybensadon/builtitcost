@@ -148,7 +148,7 @@ export function FinancingCalculator({
             <span className="text-sm leading-6 text-muted-foreground">
               {costHint ??
                 (materialsSubtotal != null
-                  ? "Starts as the material subtotal. Change it if you want a different amount."
+                  ? "Project cost starts as the mid-range installed estimate, materials plus labor. Change it if you want a different amount."
                   : "The amount you want to plan. Materials, labor, or both — you decide what to include.")}
             </span>
             <span className="flex min-w-0 items-center gap-2">

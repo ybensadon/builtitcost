@@ -10,7 +10,7 @@ import type { Block, Faq, GuideDef } from "@/data/resources/types"
 const UPDATED = "December 28, 2026"
 const FILE = "BuildItCost price file, November 2026, national"
 const NOTE_FILE =
-  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including the materials list, the labor range, the labor and materials shares, and the estimator totals, is a planning estimate, not a quote."
+  "Ranges marked as published are copied from the named source. Any figure BuildItCost calculates, including every material line, the labor range, the labor and materials shares, and the estimator totals, is a planning estimate, not a quote."
 
 const money = (n: number) =>
   "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
@@ -118,8 +118,8 @@ const slab = sampleJob({
   slug: "40x60-concrete-slab-cost",
   title: "40x60 concrete slab cost",
   description:
-    "Sample job: a 40x60 concrete slab, 2,400 sq ft at 6 inches, with the materials list, labor split, price drivers, and extras quotes leave out.",
-  dek: "One shop-scale slab, priced line by line: a 40×60 ft concrete slab, 2,400 sq ft, 6 inches thick, for a shop or pole barn, with a gravel base, vapor barrier, wire mesh, and forms. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+    "Sample job: a 40x60 concrete slab, 2,400 sq ft at 6 inches, with every material line, labor split, price drivers, and extras quotes leave out.",
+  dek: "One shop-scale slab, priced line by line: a 40×60 ft concrete slab, 2,400 sq ft, 6 inches thick, for a shop or pole barn, with a gravel base, vapor barrier, wire mesh, and forms. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["concrete"],
   toolSlugs: ["concrete-slab", "gravel-calculator", "concrete-footing"],
   related: ["20x20-concrete-slab-cost", "concrete-cost-per-yard", "plan-a-concrete-slab", "what-to-look-for-in-a-concrete-quote"],
@@ -240,8 +240,8 @@ const patio = sampleJob({
   slug: "12x12-paver-patio-cost",
   title: "12x12 paver patio cost",
   description:
-    "Sample job: a 12x12 paver patio, 144 sq ft, with the materials list, labor split, price drivers, and the extras contractor quotes leave out.",
-  dek: "One small patio, priced line by line: a 12×12 ft concrete-paver patio, 144 sq ft, with a compacted gravel base, bedding sand, edge restraint, and polymeric sand. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+    "Sample job: a 12x12 paver patio, 144 sq ft, with every material line, labor split, price drivers, and the extras contractor quotes leave out.",
+  dek: "One small patio, priced line by line: a 12×12 ft concrete-paver patio, 144 sq ft, with a compacted gravel base, bedding sand, edge restraint, and polymeric sand. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["patio"],
   toolSlugs: ["paver-calculator", "gravel-calculator"],
   related: ["paver-base-sand-and-cost", "concrete-vs-pavers", "concrete-patio-cost", "how-to-read-a-quote"],
@@ -300,7 +300,7 @@ const patio = sampleJob({
   materialsAfter: [
     {
       type: "p",
-      text: "Pavers are the largest materials line: $672 of $1,004.66 at mid-range. HomeGuide prices a compacted gravel foundation of 4–10 inches at $2–$5 per sq ft installed, bedding sand at $15–$50 per cubic yard, and edging at $5–$18 per lin ft. Those installed figures include labor the materials list leaves out. Count pavers, base, and sand in the [[tool:paver-calculator|paver calculator]]. How the base is built is on [[guide:paver-base-sand-and-cost]]. [[homeguide-patio]]",
+      text: "Pavers are the largest materials line: $672 of $1,004.66 at mid-range. HomeGuide prices a compacted gravel foundation of 4–10 inches at $2–$5 per sq ft installed, bedding sand at $15–$50 per cubic yard, and edging at $5–$18 per lin ft. Those installed figures include labor every material line leaves out. Count pavers, base, and sand in the [[tool:paver-calculator|paver calculator]]. How the base is built is on [[guide:paver-base-sand-and-cost]]. [[homeguide-patio]]",
     },
   ],
   drivers: [
@@ -356,7 +356,7 @@ const drywall = sampleJob({
   title: "Cost to drywall a 12x12 room",
   description:
     "Sample job: drywall for a 12x12 room with an 8 ft ceiling, with the sheet count, labor split, finish level, and extras contractor quotes leave out.",
-  dek: "One room, priced line by line: a 12×12 ft room with an 8 ft ceiling, about 528 sq ft of walls and ceiling, hung, taped, and finished. The materials list, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
+  dek: "One room, priced line by line: a 12×12 ft room with an 8 ft ceiling, about 528 sq ft of walls and ceiling, hung, taped, and finished. Every material line, the labor-versus-materials split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["drywall"],
   toolSlugs: ["drywall-calculator", "paint-calculator"],
   related: ["drywall-cost-and-quantities", "interior-paint-planning", "how-to-read-a-quote"],
@@ -601,7 +601,7 @@ const tub = sampleJob({
   slug: "tub-to-shower-conversion-cost",
   title: "Tub to shower conversion cost",
   description:
-    "Sample job: a 60x32 alcove tub converted to a walk-in shower, with published ranges, a materials list, labor split, and extras quotes leave out.",
+    "Sample job: a 60x32 alcove tub converted to a walk-in shower, with published ranges, every material line, the labor split, and extras quotes leave out.",
   dek: "One conversion, priced from published ranges and a hall-bath materials list: a standard 60×32 alcove tub replaced with a walk-in shower. The published conversion ranges, a 5×8 bathroom materials list with a walk-in shower, the labor split, the lines that move the price, and the extras that quotes often leave out.",
   projectTypes: ["bathroom"],
   toolSlugs: ["tile-flooring-calculator"],
@@ -719,8 +719,8 @@ const shed = sampleJob({
   slug: "12x16-shed-cost",
   title: "12x16 shed cost",
   description:
-    "Sample job: a 12x16 shed, 192 sq ft, stick-built versus an installed kit, with the materials list, labor split, and extras quotes leave out.",
-  dek: "One storage shed, priced line by line: a 12×16 ft shed, 192 sq ft, stick-built on a wood floor, with T1-11 siding, a simple gable roof, and one door. The materials list, the labor-versus-materials split, the published kit and custom ranges, and the extras that quotes often leave out.",
+    "Sample job: a 12x16 shed, 192 sq ft, stick-built versus an installed kit, with every material line, labor split, and extras quotes leave out.",
+  dek: "One storage shed, priced line by line: a 12×16 ft shed, 192 sq ft, stick-built on a wood floor, with T1-11 siding, a simple gable roof, and one door. Every material line, the labor-versus-materials split, the published kit and custom ranges, and the extras that quotes often leave out.",
   projectTypes: ["shed"],
   toolSlugs: ["lumber-calculator", "roofing-calculator", "concrete-slab"],
   related: ["shed-cost-by-build-type", "shed-foundation-cost", "concrete-slab-and-gazebo-pad", "permit-basics"],
@@ -738,7 +738,7 @@ const shed = sampleJob({
       items: [
         "A wood floor on skids and joists, with plywood sheathing. A concrete pad is a separate estimate.",
         "2×4 walls, T1-11 siding, roof sheathing, and shingles on a simple gable.",
-        "One prehung door. Windows, electrical, and a ramp are not in the materials list.",
+        "One prehung door. Windows, electrical, and a ramp are not in every material line.",
       ],
     },
     {
@@ -838,7 +838,7 @@ const basementBath = sampleJob({
   slug: "cost-to-add-a-bathroom-in-basement",
   title: "Cost to add a bathroom in a basement",
   description:
-    "Sample job: adding a basement bathroom, with published ranges, a finish materials list, the labor split, and extras contractor quotes leave out.",
+    "Sample job: adding a basement bathroom, with published ranges, a finish plan, the labor split, and extras contractor quotes often leave out.",
   dek: "One basement bathroom, priced from published ranges: a roughly 5×8 three-piece bath with a toilet, vanity, and shower. HomeGuide's add-a-bathroom ranges, a basement-finish materials list for the smallest size the estimator allows, the labor split, and the extras that quotes often leave out.",
   projectTypes: ["basement", "bathroom"],
   toolSlugs: ["drywall-calculator", "tile-flooring-calculator"],
@@ -1039,7 +1039,7 @@ const fenceQuote: GuideDef = {
     { type: "h2", text: "Check a live bid" },
     {
       type: "p",
-      text: "Enter the total on the fence bid, with fence preselected, on the [[tool:quote-checker|quote checker]]: it compares the bid with a materials subtotal and a separate labor range. Then check the piece count in the [[tool:fence-calculator|fence calculator]] and the per-foot ranges on [[guide:wood-fence-cost-per-foot]].",
+      text: "Enter the total on the fence bid, with fence preselected, on the [[tool:quote-checker|quote checker]]: it compares the bid with the installed estimate, materials plus labor, for the same project. Then check the piece count in the [[tool:fence-calculator|fence calculator]] and the per-foot ranges on [[guide:wood-fence-cost-per-foot]].",
     },
     {
       type: "note",

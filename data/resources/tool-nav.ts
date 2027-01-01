@@ -39,7 +39,7 @@ export const MONEY_TOOLS: NavTool[] = [
     href: "/quote-checker",
     name: "Quote checker",
     title: "Quote checker",
-    summary: "Compare a contractor's total with a materials subtotal and a separate labor range. Nothing you type is stored.",
+    summary: "Compare a contractor's total with the installed estimate for the same project. Nothing you type is stored.",
     group: "money",
     related: ["financing-calculator", "remodel-roi", "concrete-slab"],
     updated: TOOLS_UPDATED,
